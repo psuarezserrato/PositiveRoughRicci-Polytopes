@@ -26,15 +26,24 @@ CHECKPOINTS_REL = ".agents/checkpoints"
 USAGE_LOG_REL = ".agents/gemma_usage.jsonl"
 
 CONTRACT_FILES: Dict[str, str] = {
-    "A1": "RoughRicciPolytopes/Smoothing/CMPP/Digits.lean",
-    "A2": "RoughRicciPolytopes/Smoothing/CMPP/Primitives.lean",
-    "A3": "RoughRicciPolytopes/Smoothing/CMPP/Relocation.lean",
-    "A4": "RoughRicciPolytopes/Smoothing/CMPP/Realize.lean",
-    "B1": "RoughRicciPolytopes/Dynamics/Reversible/Bennett.lean",
-    "B2": "RoughRicciPolytopes/Dynamics/Reversible/Universal.lean",
-    "B3": "RoughRicciPolytopes/Smoothing/CMPP/Simulator.lean",
-    "P": "RoughRicciPolytopes/Extension/PoissonHamiltonian.lean",
-    "Z": "RoughRicciPolytopes/Smoothing/CMPPInstance.lean",
+    "M0": "RoughRicciPolytopes/Interfaces.lean",
+    "M1.1": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+    "M1.2": "RoughRicciPolytopes/RoughTransport/DiscretizationStability.lean",
+    "M1.3": "RoughRicciPolytopes/RoughTransport/RoughBonnetMyers.lean",
+    "M2.1": "RoughRicciPolytopes/Polytopes/SkeletonAndFaces.lean",
+    "M2.2": "RoughRicciPolytopes/Polytopes/RadialAndSchlegel.lean",
+    "M3.1": "RoughRicciPolytopes/SphereCD/SphericalMetricMeasure.lean",
+    "M3.2": "RoughRicciPolytopes/SphereCD/CircleCD.lean",
+    "M3.3": "RoughRicciPolytopes/SphereCD/McCannSphereCD.lean",
+    "M4.1": "RoughRicciPolytopes/Midsphere3/PlanarThreeConnected.lean",
+    "M4.2": "RoughRicciPolytopes/Midsphere3/VariationalCirclePacking.lean",
+    "M4.3": "RoughRicciPolytopes/Midsphere3/PolarMidsphereAndBalancing.lean",
+    "M4.4": "RoughRicciPolytopes/Midsphere3/PlatonicWitnesses.lean",
+    "M5.1": "RoughRicciPolytopes/Curvature/NonnegPolytopalGraphs.lean",
+    "M5.2": "RoughRicciPolytopes/Curvature/SphericalSkeletonAndFacets.lean",
+    "M6": "RoughRicciPolytopes/Main.lean",
+    "M7.1": "Checks/GeoTransportChecks.lean",
+    "M7.2": "Checks/PolytopeChecks.lean",
 }
 
 SORRY_RE = re.compile(r"\b(sorry|admit)\b")
