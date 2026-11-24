@@ -44,7 +44,7 @@ modules for Pablo Suárez-Serrato, *"Positive rough Ricci curvature on polytopal
    unconditional full support under `IsOpenPosMeasure`.
 -/
 
-public section
+@[expose] public section
 
 noncomputable section
 
