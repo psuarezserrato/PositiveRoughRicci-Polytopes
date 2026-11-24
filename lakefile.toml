@@ -1,0 +1,19 @@
+name = "RoughRicciPolytopes"
+version = "0.1.0"
+defaultTargets = ["RoughRicciPolytopes", "Checks"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RoughRicciPolytopes"
+
+[[lean_lib]]
+name = "Checks"
