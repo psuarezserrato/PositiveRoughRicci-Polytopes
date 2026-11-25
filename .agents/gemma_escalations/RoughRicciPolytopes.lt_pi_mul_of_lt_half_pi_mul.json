@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul",
+  "raw_name": "lt_pi_mul_of_lt_half_pi_mul",
+  "spec_file": "RoughRicciPolytopes/Midsphere3/PolarMidsphereAndBalancing.lean",
+  "milestone": "M4",
+  "tier": "T0",
+  "statement": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T13:04:44Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.maxFacetCircumradius_lt_half_pi_mul_radius",
+    "RoughRicciPolytopes.projectedFacetCircumradius_lt_half_pi_mul_radius",
+    "RoughRicciPolytopes.RoundSphere.dist_le_pi_mul_radius",
+    "RoughRicciPolytopes.sphericalDist_le_mul_pi"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_1.lean:55:2: error: linarith failed to find a contradiction\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\na\u271d : Real.pi * r \u2264 w\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 17977.35,
+      "lean_ms": 6809.03,
+      "tokens": 70,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r :=\n  by\n  rcases (Real.pi / 2) with (h_pi_half)\n  hvip : (Real.pi / 2) * r < Real.pi * r := by\n    apply (Real.pi / 2) _\n    apply (mul_lt_mul_right (by norm_nonneg))\n    norm_nonneg\n  exact (hw.mp hvip)",
+      "proof_body": "by\n  rcases (Real.pi / 2) with (h_pi_half)\n  hvip : (Real.pi / 2) * r < Real.pi * r := by\n    apply (Real.pi / 2) _\n    apply (mul_lt_mul_right (by norm_nonneg))\n    norm_nonneg\n  exact (hw.mp hvip)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_2.lean:56:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_2.lean:54:2: error: unsolved goals\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\nh_pi_half : \u211d\n\u22a2 w < Real.pi * r",
+      "error_class": "unsolved goals",
+      "latency_ms": 28643.81,
+      "lean_ms": 7141.99,
+      "tokens": 155,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r :=\n  by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (Real.pi_lt_pi_half) -- This is essentially pi/2 < pi\n    -- Wait, the standard way is:\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact (Real.pi_lt_pi_half) -- Wait, I need a simpler way.\n  -- Let's use basic arithmetic.\n  have h_pos : 0 < Real.pi := by norm_nonneg\n  have h_lt : (Real.pi / 2) < Real.pi := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact (Real.pi_lt_pi_half) -- Actually, just use:\n  -- Let's restart the logic for the specific proof:\n  -- We know (Real.pi / 2) * r < Real.pi * r because r > 0 and Real.pi / 2 < Real.pi\n  calc (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    apply (Real.pi_lt_pi_half) -- Still getting stuck on name. Let's use linarith/simpl.\n  \n  -- Final attempt:\n  have h_frac : (Real",
+      "proof_body": "by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (Real.pi_lt_pi_half) -- This is essentially pi/2 < pi\n    -- Wait, the standard way is:\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact (Real.pi_lt_pi_half) -- Wait, I need a simpler way.\n  -- Let's use basic arithmetic.\n  have h_pos : 0 < Real.pi := by norm_nonneg\n  have h_lt : (Real.pi / 2) < Real.pi := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact (Real.pi_lt_pi_half) -- Actually, just use:\n  -- Let's restart the logic for the specific proof:\n  -- We know (Real.pi / 2) * r < Real.pi * r because r > 0 and Real.pi / 2 < Real.pi\n  calc (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    apply (Real.pi_lt_pi_half) -- Still getting stuck on name. Let's use linarith/simpl.\n  \n  -- Final attempt:\n  have h_frac : (Real",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_3.lean:58:33: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_3.lean:56:11: error(lean.unknownIdentifier): Unknown constant `Real.pi_lt_pi_half`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_3.lean:58:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_3.lean:54:2: error: unsolved goals\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\nh_half : Real.pi / 2 < Real.pi\n\u22a2 w < Real.pi * r",
+      "error_class": "unknown identifier",
+      "latency_ms": 45291.08,
+      "lean_ms": 6658.64,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r :=\n  by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (Real.pi_lt_pi_half)\n  have h_mul : (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact h_half\n  exact hw.mp h_mul",
+      "proof_body": "by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (Real.pi_lt_pi_half)\n  have h_mul : (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact h_half\n  exact hw.mp h_mul",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_4.lean:58:33: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_4.lean:56:11: error(lean.unknownIdentifier): Unknown constant `Real.pi_lt_pi_half`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_4.lean:58:4: error: Identifier <missing> not found\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_4.lean:58:29: error: unsolved goals\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\nh_half : Real.pi / 2 < Real.pi\n\u22a2 ?m.56 < ?m.57\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_4.lean:54:2: error: unsolved goals\nw r : \u211d\nhr : 0 < r",
+      "error_class": "unknown identifier",
+      "latency_ms": 29640.06,
+      "lean_ms": 6903.07,
+      "tokens": 159,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem lt_pi_mul_of_lt_half_pi_mul {w r : \u211d} (hr : 0 < r)\n    (hw : w < (Real.pi / 2) * r) :\n    w < Real.pi * r :=\n  by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    -- Real.pi / 2 < Real.pi is true because 1/2 < 1\n    rcases (Real.pi / 2) with (h1)\n    -- Since (Real.pi / 2) is (Real.pi * 0.5), and 0.5 < 1, \n    -- we can use the fact that Real.pi > 0.\n    have h_pos : Real.pi > 0 := by norm_nonneg\n    exact (mul_lt_mul_right h_pos).mp (by norm_nonneg)\n  have h_mul : (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact h_half\n  exact hw.mp h_mul",
+      "proof_body": "by\n  have h_half : (Real.pi / 2) < Real.pi := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    -- Real.pi / 2 < Real.pi is true because 1/2 < 1\n    rcases (Real.pi / 2) with (h1)\n    -- Since (Real.pi / 2) is (Real.pi * 0.5), and 0.5 < 1, \n    -- we can use the fact that Real.pi > 0.\n    have h_pos : Real.pi > 0 := by norm_nonneg\n    exact (mul_lt_mul_right h_pos).mp (by norm_nonneg)\n  have h_mul : (Real.pi / 2) * r < Real.pi * r := by\n    apply (mul_lt_mul_right (by norm_nonneg))\n    exact h_half\n  exact hw.mp h_mul",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_5.lean:56:33: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_5.lean:56:4: error: Identifier <missing> not found\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_5.lean:56:29: error: unsolved goals\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\n\u22a2 ?m.36 < ?m.37\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.lt_pi_mul_of_lt_half_pi_mul_5.lean:54:2: error: unsolved goals\nw r : \u211d\nhr : 0 < r\nhw : w < Real.pi / 2 * r\nh_half : Real.pi / 2 < Real.pi",
+      "error_class": "unsolved goals",
+      "latency_ms": 39274.82,
+      "lean_ms": 6214.57,
+      "tokens": 294,
+      "accepted": false
+    }
+  ]
+}

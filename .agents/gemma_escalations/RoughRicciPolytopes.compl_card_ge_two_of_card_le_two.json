@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.compl_card_ge_two_of_card_le_two",
+  "raw_name": "compl_card_ge_two_of_card_le_two",
+  "spec_file": "RoughRicciPolytopes/Midsphere3/PlanarThreeConnected.lean",
+  "milestone": "M4",
+  "tier": "T0",
+  "statement": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T12:25:00Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ConvexPolytope.card_vertex_ge_two",
+    "RoughRicciPolytopes.vertex_card_ge_two_of_one_le",
+    "RoughRicciPolytopes.vertex_card_ge_three_of_two_le",
+    "RoughRicciPolytopes.ConvexPolytope.card_vertex_ge_three"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card :=\n  by\n  rcases hS with r\u21a6hS_le\n  have h_univ : 4 \u2264 Fintype.card V := hV\n  have h_sub : (Finset.univ \\ S).card = Fintype.card V - S.card := (Finset.card_complement S).mp\n  have h_sub_le : (Finset.univ \\ S).card \u2264 Fintype.card V - S.card := by rw [h_sub]\n  have h_sub_ge : (Finset.univ \\ S).card \u2265 Fintype.card V - S.card := by rw [h_sub]\n  have h_diff : Fintype.card V - S.card \u2265 4 - 2 := by\n    have h_sub_less : Fintype.card V - S.card \u2265 Fintype.card V - 2 := by rw [hS_le]\n    have h_sub_minus_two : Fintype.card V - 2 \u2265 2 := by \n      rcases hV with r\u21a6hV_le\n      omega\n    exact hV_le.trans h_sub_less\n  have h_final : (Finset.univ \\ S).card \u2265 2 := by\n    have h_sub_ge_2 : (Fin",
+      "proof_body": "by\n  rcases hS with r\u21a6hS_le\n  have h_univ : 4 \u2264 Fintype.card V := hV\n  have h_sub : (Finset.univ \\ S).card = Fintype.card V - S.card := (Finset.card_complement S).mp\n  have h_sub_le : (Finset.univ \\ S).card \u2264 Fintype.card V - S.card := by rw [h_sub]\n  have h_sub_ge : (Finset.univ \\ S).card \u2265 Fintype.card V - S.card := by rw [h_sub]\n  have h_diff : Fintype.card V - S.card \u2265 4 - 2 := by\n    have h_sub_less : Fintype.card V - S.card \u2265 Fintype.card V - 2 := by rw [hS_le]\n    have h_sub_minus_two : Fintype.card V - 2 \u2265 2 := by \n      rcases hV with r\u21a6hV_le\n      omega\n    exact hV_le.trans h_sub_less\n  have h_final : (Finset.univ \\ S).card \u2265 2 := by\n    have h_sub_ge_2 : (Fin",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_1.lean:65:2: error: unsolved goals\nV : Type u_1\ninst\u271d\u00b9 : Fintype V\ninst\u271d : DecidableEq V\nS : Finset V\nhV : 4 \u2264 Fintype.card V\nhS : S.card \u2264 2\n\u22a2 2 \u2264 (Finset.univ \\ S).card\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_1.lean:66:18: error: unexpected token '\u21a6'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 41320.95,
+      "lean_ms": 6168.46,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card :=\n  by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The size of the complement is n - k\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- Prove 4 - 2 \u2264 n - k\n  -- Since n \u2265 4 and k \u2264 2, then n - k \u2265 4 - 2 = 2\n  have h_sub : n - k \u2265 4 - 2 := by\n    linarith\n  exact (h_comp.mp).trans h_n h_k h_sub",
+      "proof_body": "by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The size of the complement is n - k\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- Prove 4 - 2 \u2264 n - k\n  -- Since n \u2265 4 and k \u2264 2, then n - k \u2265 4 - 2 = 2\n  have h_sub : n - k \u2265 4 - 2 := by\n    linarith\n  exact (h_comp.mp).trans h_n h_k h_sub",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_2.lean:71:50: error(lean.unknownIdentifier): Unknown constant `Finset.card_complement`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_2.lean:75:4: error: linarith failed to find a contradiction\nV : Type u_1\ninst\u271d\u00b9 : Fintype V\ninst\u271d : DecidableEq V\nS : Finset V\nhV : 4 \u2264 Fintype.card V\nhS : S.card \u2264 2\nn : \u2115 := Fintype.card V\nk : \u2115 := S.card\nh_n : 4 \u2264 n\nh_k : k \u2264 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 34890.39,
+      "lean_ms": 5516.54,
+      "tokens": 258,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card :=\n  by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- Use the fact that (Finset.univ \\ S).card = n - k\n  -- Since Fintype.card V is finite, the complement is n - k\n  have h_comp : (Finset.univ \\ S).card = n - k := (Finset.card_complement S).mp\n  -- Prove n - k \u2265 4 - 2 = 2\n  have h_sub : n - k \u2265 4 - 2 := by\n    unfold (Finset.card_complement S)\n    linarith\n  exact h_comp.mp h_sub",
+      "proof_body": "by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- Use the fact that (Finset.univ \\ S).card = n - k\n  -- Since Fintype.card V is finite, the complement is n - k\n  have h_comp : (Finset.univ \\ S).card = n - k := (Finset.card_complement S).mp\n  -- Prove n - k \u2265 4 - 2 = 2\n  have h_sub : n - k \u2265 4 - 2 := by\n    unfold (Finset.card_complement S)\n    linarith\n  exact h_comp.mp h_sub",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_3.lean:75:10: error: unexpected token '('; expected identifier\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_3.lean:72:51: error(lean.unknownIdentifier): Unknown constant `Finset.card_complement`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_3.lean:65:2: error: unsolved goals\nV : Type u_1\ninst\u271d\u00b9 : Fintype V\ninst\u271d : DecidableEq V\nS : Finset V\nhV : 4 \u2264 Fintype.card V\nhS : S.card \u2264 2\nn : \u2115 := Fintype.card V\nk : \u2115 := S.card\nh_n : 4 \u2264 n",
+      "error_class": "unknown identifier",
+      "latency_ms": 35551.74,
+      "lean_ms": 5300.57,
+      "tokens": 268,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card :=\n  by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The cardinality of the complement of a subset of a finite set is |V| - |S|\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- Since n \u2265 4 and k \u2264 2, n - k \u2265 4 - 2 = 2\n  have h_diff : n - k \u2265 2 := by\n    unfold k\n    unfold n\n    have h1 : 4 \u2264 n := h_n\n    have h2 : k \u2264 2 := h_k\n    linarith\n  rw [h_comp]\n  exact h_diff",
+      "proof_body": "by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The cardinality of the complement of a subset of a finite set is |V| - |S|\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- Since n \u2265 4 and k \u2264 2, n - k \u2265 4 - 2 = 2\n  have h_diff : n - k \u2265 2 := by\n    unfold k\n    unfold n\n    have h1 : 4 \u2264 n := h_n\n    have h2 : k \u2264 2 := h_k\n    linarith\n  rw [h_comp]\n  exact h_diff",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_4.lean:71:50: error(lean.unknownIdentifier): Unknown constant `Finset.card_complement`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_4.lean:78:4: error: linarith failed to find a contradiction\nV : Type u_1\ninst\u271d\u00b9 : Fintype V\ninst\u271d : DecidableEq V\nS : Finset V\nhV : 4 \u2264 Fintype.card V\nhS : S.card \u2264 2\nn : \u2115 := Fintype.card V\nk : \u2115 := S.card\nh_n : 4 \u2264 n\nh_k : k \u2264 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 37627.04,
+      "lean_ms": 6522.82,
+      "tokens": 284,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem compl_card_ge_two_of_card_le_two {V : Type*} [Fintype V] [DecidableEq V]\n    {S : Finset V} (hV : 4 \u2264 Fintype.card V) (hS : S.card \u2264 2) :\n    2 \u2264 (Finset.univ \\ S).card :=\n  by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The size of the complement of a subset S of a finite set V is |V| - |S|\n  -- Use Finset.card_complement instead of Finset.card_complement\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- n - k \u2265 4 - 2 = 2\n  have h_ge : n - k \u2265 2 := by\n    linarith\n  rw [h_comp]\n  exact h_ge",
+      "proof_body": "by\n  let n := Fintype.card V\n  let k := S.card\n  have h_n : 4 \u2264 n := hV\n  have h_k : k \u2264 2 := hS\n  -- The size of the complement of a subset S of a finite set V is |V| - |S|\n  -- Use Finset.card_complement instead of Finset.card_complement\n  have h_comp : (Finset.univ \\ S).card = n - k := Finset.card_complement S\n  -- n - k \u2265 4 - 2 = 2\n  have h_ge : n - k \u2265 2 := by\n    linarith\n  rw [h_comp]\n  exact h_ge",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_5.lean:72:50: error(lean.unknownIdentifier): Unknown constant `Finset.card_complement`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.compl_card_ge_two_of_card_le_two_5.lean:75:4: error: linarith failed to find a contradiction\nV : Type u_1\ninst\u271d\u00b9 : Fintype V\ninst\u271d : DecidableEq V\nS : Finset V\nhV : 4 \u2264 Fintype.card V\nhS : S.card \u2264 2\nn : \u2115 := Fintype.card V\nk : \u2115 := S.card\nh_n : 4 \u2264 n\nh_k : k \u2264 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 36681.66,
+      "lean_ms": 4704.63,
+      "tokens": 255,
+      "accepted": false
+    }
+  ]
+}

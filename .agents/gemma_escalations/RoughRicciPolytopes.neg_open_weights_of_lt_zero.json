@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.neg_open_weights_of_lt_zero",
+  "raw_name": "neg_open_weights_of_lt_zero",
+  "spec_file": "RoughRicciPolytopes/Midsphere3/PlanarThreeConnected.lean",
+  "milestone": "M4",
+  "tier": "T0",
+  "statement": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T12:41:57Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.distortion_quad_sum_weights",
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero",
+    "RoughRicciPolytopes.roughTheta_of_neg",
+    "RoughRicciPolytopes.roughTheta_mono_h_of_neg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1 :=\n  by\n  rcases (by rfl) with \u27e8h1, h2, h3\u27e9\n  constructor\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_eq_eq (by nlinarith)",
+      "proof_body": "by\n  rcases (by rfl) with \u27e8h1, h2, h3\u27e9\n  constructor\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_eq_eq (by nlinarith)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_1.lean:72:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 30169.5,
+      "lean_ms": 7021.79,
+      "tokens": 159,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1 :=\n  by\n  constructor\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_eq_eq (by nlinarith)",
+      "proof_body": "by\n  constructor\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_lt_eq_le (by nlinarith)\n  \u00b7 mut_set_eq_eq (by nlinarith)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_2.lean:71:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_2.lean:71:2: error: unsolved goals\ncase left\nt : \u211d\nht : t < 0\n\u22a2 0 < (1 - t)\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_2.lean:69:2: error: unsolved goals\ncase right\nt : \u211d\nht : t < 0\n\u22a2 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + -t * (1 - t)\u207b\u00b9 = 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 26543.33,
+      "lean_ms": 4957.39,
+      "tokens": 138,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1 :=\n  by\n  constructor\n  \u00b7 intro h\n  \u00b7 constructor\n    \u00b7 mut_set_lt_eq_le (by nlinarith)\n    \u00b7 mut_set_eq_eq (by nlinarith)",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n  \u00b7 constructor\n    \u00b7 mut_set_lt_eq_le (by nlinarith)\n    \u00b7 mut_set_eq_eq (by nlinarith)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_3.lean:73:7: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_3.lean:73:4: error: unsolved goals\ncase right.left\nt : \u211d\nht : t < 0\n\u22a2 0 < -t * (1 - t)\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_3.lean:72:2: error: unsolved goals\ncase right.right\nt : \u211d\nht : t < 0\n\u22a2 (1 - t)\u207b\u00b9 + -t * (1 - t)\u207b\u00b9 = 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 30161.42,
+      "lean_ms": 4654.79,
+      "tokens": 129,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1 :=\n  by\n  constructor\n  \u00b7 apply lt\n    apply nlinarith\n  \u00b7 constructor\n    \u00b7 apply lt\n      apply nlinarith\n    \u00b7 apply rw\n      apply nlinarith",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt\n    apply nlinarith\n  \u00b7 constructor\n    \u00b7 apply lt\n      apply nlinarith\n    \u00b7 apply rw\n      apply nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:71:10: error(lean.unknownIdentifier): Unknown identifier `lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:72:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:74:12: error(lean.unknownIdentifier): Unknown identifier `lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:75:6: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:76:12: error(lean.unknownIdentifier): Unknown identifier `rw`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_4.lean:77:6: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 31089.03,
+      "lean_ms": 6804.66,
+      "tokens": 123,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem neg_open_weights_of_lt_zero {t : \u211d} (ht : t < 0) :\n    0 < (1 - t)\u207b\u00b9 \u2227 0 < -t * (1 - t)\u207b\u00b9 \u2227 (1 - t)\u207b\u00b9 + (-t * (1 - t)\u207b\u00b9) = 1 :=\n  by\n  constructor\n  \u00b7 apply lt\n    nlinarith\n  \u00b7 constructor\n    \u00b7 apply lt\n      nlinarith\n    \u00b7 rw\n      nlinarith",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt\n    nlinarith\n  \u00b7 constructor\n    \u00b7 apply lt\n      nlinarith\n    \u00b7 rw\n      nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_5.lean:76:8: error: unexpected identifier; expected '['\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_5.lean:71:10: error(lean.unknownIdentifier): Unknown identifier `lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_5.lean:74:12: error(lean.unknownIdentifier): Unknown identifier `lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_5.lean:75:6: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.neg_open_weights_of_lt_zero_5.lean:76:4: error: unsolved goals\ncase right.right\nt : \u211d\nht : t < 0\n\u22a2 (1 - t)\u207b\u00b9 + -t * (1 - t)\u207b\u00b9 = 1",
+      "error_class": "unknown identifier",
+      "latency_ms": 32389.1,
+      "lean_ms": 4645.53,
+      "tokens": 119,
+      "accepted": false
+    }
+  ]
+}

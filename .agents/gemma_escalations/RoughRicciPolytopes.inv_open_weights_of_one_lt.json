@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.inv_open_weights_of_one_lt",
+  "raw_name": "inv_open_weights_of_one_lt",
+  "spec_file": "RoughRicciPolytopes/Midsphere3/PlanarThreeConnected.lean",
+  "milestone": "M4",
+  "tier": "T0",
+  "statement": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T12:38:58Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.distortion_quad_sum_weights",
+    "RoughRicciPolytopes.ConvexPolytope.exists_adj_gt_of_lt",
+    "RoughRicciPolytopes.stripBinIdx_lt",
+    "RoughRicciPolytopes.radialBoundaryInv"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1 :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 mutually\n    obtain h1 := stripBinIdx_lt 1 (1 - t\u207b\u00b9)\n    -- The provided theorem stripBinIdx_lt is for a specific bound, \n    -- but we can simply use the property of t > 1.\n    -- Since t > 1, 0 < 1/t < 1, so 1 - 1/t > 0.\n    -- However, the target is 1 - t\u207b\u00b9.\n    -- If t > 1, then 0 < 1/t < 1, so 1 - 1/t > 0.\n    -- The term is 1 - t\u207b\u00b9. Since t > 1, 0 < 1/t < 1.\n    -- 1 - 1/t is between 0 and 1.\n    -- Wait, the expression is 1 - t\u207b\u00b9.\n    -- If t > 1, then t\u207b\u00b9 < 1, so 1 - t\u207b\u00b9 > 0.\n    -- Also t\u207b\u00b9 > 0 since t > 1.\n    -- So 0 < 1 - t\u207b\u00b9 and 0 < t\u207b\u00b9.\n    calc 1 - t\u207b\u00b9 > 0 := by\n      linarith\n    calc t\u207b\u00b9 > 0 := by\n      linarith\n  \u00b7 mutually\n    obtain h2 := stripBinIdx_lt",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 mutually\n    obtain h1 := stripBinIdx_lt 1 (1 - t\u207b\u00b9)\n    -- The provided theorem stripBinIdx_lt is for a specific bound, \n    -- but we can simply use the property of t > 1.\n    -- Since t > 1, 0 < 1/t < 1, so 1 - 1/t > 0.\n    -- However, the target is 1 - t\u207b\u00b9.\n    -- If t > 1, then 0 < 1/t < 1, so 1 - 1/t > 0.\n    -- The term is 1 - t\u207b\u00b9. Since t > 1, 0 < 1/t < 1.\n    -- 1 - 1/t is between 0 and 1.\n    -- Wait, the expression is 1 - t\u207b\u00b9.\n    -- If t > 1, then t\u207b\u00b9 < 1, so 1 - t\u207b\u00b9 > 0.\n    -- Also t\u207b\u00b9 > 0 since t > 1.\n    -- So 0 < 1 - t\u207b\u00b9 and 0 < t\u207b\u00b9.\n    calc 1 - t\u207b\u00b9 > 0 := by\n      linarith\n    calc t\u207b\u00b9 > 0 := by\n      linarith\n  \u00b7 mutually\n    obtain h2 := stripBinIdx_lt",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_1.lean:71:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_1.lean:71:2: error: unsolved goals\ncase right\nt : \u211d\nht : 1 < t\n\u22a2 0 < t\u207b\u00b9 \u2227 1 - t\u207b\u00b9 + t\u207b\u00b9 = 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 51427.96,
+      "lean_ms": 5185.71,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1 :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_2.lean:70:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase left\nt : \u211d\nht : 1 < t\n\u22a2 0 < 1 - t\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_2.lean:71:2: error: unsolved goals\ncase right\nt : \u211d\nht : 1 < t\n\u22a2 0 < t\u207b\u00b9 \u2227 1 - t\u207b\u00b9 + t\u207b\u00b9 = 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_2.lean:71:4: error: unexpected token 'by'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 36829.53,
+      "lean_ms": 4565.26,
+      "tokens": 176,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1 :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_3.lean:70:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase left\nt : \u211d\nht : 1 < t\n\u22a2 0 < 1 - t\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_3.lean:71:2: error: unsolved goals\ncase right.left\nt : \u211d\nht : 1 < t\n\u22a2 0 < t\u207b\u00b9\ncase right.right\nt : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 35978.98,
+      "lean_ms": 4935.83,
+      "tokens": 180,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1 :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_inv : 0 < 1 / t := by\n      apply lt_of_lt (by lia)\n      exact ht\n    have h_lt_one : 1 / t < 1 := by\n      apply lt_of_lt (by lia)\n      exact ht\n    positivity\n    \u00b7 exact h_lt_one\n    \u00b7 exact h_inv\n  \u00b7 by\n    field_simp\n    ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_4.lean:70:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase left\nt : \u211d\nht : 1 < t\n\u22a2 0 < 1 - t\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_4.lean:71:2: error: unsolved goals\ncase right.left\nt : \u211d\nht : 1 < t\n\u22a2 0 < t\u207b\u00b9\ncase right.right\nt : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 35052.38,
+      "lean_ms": 6061.83,
+      "tokens": 180,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem inv_open_weights_of_one_lt {t : \u211d} (ht : 1 < t) :\n    0 < 1 - t\u207b\u00b9 \u2227 0 < t\u207b\u00b9 \u2227 (1 - t\u207b\u00b9) + t\u207b\u00b9 = 1 :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    field_simp\n    ring\n  \u00b7 by\n    field_simp\n    ring\n  \u00b7 by\n    field_simp\n    ring",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by\n    field_simp\n    ring\n  \u00b7 by\n    field_simp\n    ring\n  \u00b7 by\n    field_simp\n    ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_5.lean:70:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase left\nt : \u211d\nht : 1 < t\n\u22a2 0 < 1 - t\u207b\u00b9\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.inv_open_weights_of_one_lt_5.lean:71:2: error: unsolved goals\ncase right.left\nt : \u211d\nht : 1 < t\n\u22a2 0 < t\u207b\u00b9\ncase right.right\nt : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 31360.57,
+      "lean_ms": 4251.23,
+      "tokens": 114,
+      "accepted": false
+    }
+  ]
+}

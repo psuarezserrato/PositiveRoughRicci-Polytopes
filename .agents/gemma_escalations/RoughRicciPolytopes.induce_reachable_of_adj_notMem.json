@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.induce_reachable_of_adj_notMem",
+  "raw_name": "induce_reachable_of_adj_notMem",
+  "spec_file": "RoughRicciPolytopes/Midsphere3/PlanarThreeConnected.lean",
+  "milestone": "M4",
+  "tier": "T0",
+  "statement": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T12:32:55Z",
+  "retrieved_premises": [
+    "SimpleGraph.IsThreeConnected",
+    "RoughRicciPolytopes.ConvexPolytope.oneSkeleton",
+    "RoughRicciPolytopes.sphericalWalkLen",
+    "RoughRicciPolytopes.ConvexPolytope.vertices_inter_edge"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v :=\n  by\n  rcases u with \u27e8u_val, hu_notS\u27e9\n  rcases v with \u27e8v_val, hv_notS\u27e9\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u_val v_val := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact h_adj",
+      "proof_body": "by\n  rcases u with \u27e8u_val, hu_notS\u27e9\n  rcases v with \u27e8v_val, hv_notS\u27e9\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u_val v_val := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact h_adj",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_1.lean:71:22: error: Application type mismatch: The argument\n  u_val\nhas type\n  V\nbut is expected to have type\n  \u2191{x | x \u2209 S}\nin the application\n  G'.Adj u_val\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_1.lean:72:8: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induce_Adj`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_1.lean:75:2: error: unsolved goals\ncase h\nV : Type u_1",
+      "error_class": "unknown identifier",
+      "latency_ms": 34843.39,
+      "lean_ms": 5008.66,
+      "tokens": 193,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v :=\n  by\n  let G' := G.induce {x : V | x \u2209 S}\n  -- Since u and v are elements of {x : V | x \u2209 S}, they are vertices in G'.\n  -- The adjacency in the induced graph is the same as in the original graph.\n  have h_adj : G'.Adj u v := by\n    simp [SimpleGraph.induce_Adj]\n    exact hadj\n  -- By definition of Reachable, if two vertices are adjacent, they are reachable.\n  constructor\n  \u00b7 exact h_adj\n  \u00b7 constructor\n    \u00b7 exact h_adj\n    \u00b7 constructor\n      \u00b7 exact h_adj\n      \u00b7 constructor\n        \u00b7 exact h_adj",
+      "proof_body": "by\n  let G' := G.induce {x : V | x \u2209 S}\n  -- Since u and v are elements of {x : V | x \u2209 S}, they are vertices in G'.\n  -- The adjacency in the induced graph is the same as in the original graph.\n  have h_adj : G'.Adj u v := by\n    simp [SimpleGraph.induce_Adj]\n    exact hadj\n  -- By definition of Reachable, if two vertices are adjacent, they are reachable.\n  constructor\n  \u00b7 exact h_adj\n  \u00b7 constructor\n    \u00b7 exact h_adj\n    \u00b7 constructor\n      \u00b7 exact h_adj\n      \u00b7 constructor\n        \u00b7 exact h_adj",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_2.lean:72:10: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induce_Adj`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_2.lean:72:4: error: `simp` made no progress\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_2.lean:76:4: error: Type mismatch\n  h_adj\nhas type\n  G'.Adj u v\nof sort `Prop` but is expected to have type\n  (SimpleGraph.induce {x | x \u2209 S} G).Walk u v\nof sort `Type u_1`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_2.lean:77:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 41729.09,
+      "lean_ms": 6904.07,
+      "tokens": 247,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v :=\n  by\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u.1 v.1 := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "proof_body": "by\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u.1 v.1 := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_3.lean:69:22: error: Application type mismatch: The argument\n  \u2191u\nhas type\n  V\nbut is expected to have type\n  \u2191{x | x \u2209 S}\nin the application\n  G'.Adj \u2191u\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_3.lean:70:8: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induce_Adj`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_3.lean:73:2: error: unsolved goals\ncase h\nV : Type u_1",
+      "error_class": "unknown identifier",
+      "latency_ms": 35224.71,
+      "lean_ms": 6227.35,
+      "tokens": 174,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v :=\n  by\n  let G' := G.induce {x : V | x \u2209 S}\n  -- In an induced subgraph, two vertices are adjacent if and only if they are adjacent in the original graph.\n  -- Note: The types of u and v are `{x : V | x \u2209 S}`, which are of type `FiniteSet V` (or similar)\n  -- where the elements are in V.\n  have h_adj : G'.Adj u v := by\n    -- The adjacency in the induced subgraph is defined by the adjacency in the original graph.\n    simp [SimpleGraph.induce_Adj]\n    exact hadj\n  -- A path of length 1 exists if the vertices are adjacent.\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "proof_body": "by\n  let G' := G.induce {x : V | x \u2209 S}\n  -- In an induced subgraph, two vertices are adjacent if and only if they are adjacent in the original graph.\n  -- Note: The types of u and v are `{x : V | x \u2209 S}`, which are of type `FiniteSet V` (or similar)\n  -- where the elements are in V.\n  have h_adj : G'.Adj u v := by\n    -- The adjacency in the induced subgraph is defined by the adjacency in the original graph.\n    simp [SimpleGraph.induce_Adj]\n    exact hadj\n  -- A path of length 1 exists if the vertices are adjacent.\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_4.lean:74:10: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induce_Adj`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_4.lean:74:4: error: `simp` made no progress\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_4.lean:78:2: error: unsolved goals\ncase h\nV : Type u_1\nG : SimpleGraph V\nS : Finset V\nu v : \u2191{x | x \u2209 S}\nhadj : G.Adj \u2191u \u2191v\nG' : SimpleGraph \u2191{x | x \u2209 S} := \u22ef\nh_adj : G'.Adj u v\n\u22a2 (SimpleGraph.induce {x | x \u2209 S} G).Adj u ?v",
+      "error_class": "unknown identifier",
+      "latency_ms": 43484.35,
+      "lean_ms": 6273.66,
+      "tokens": 274,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem induce_reachable_of_adj_notMem {V : Type*} {G : SimpleGraph V} {S : Finset V}\n    {u v : {x : V | x \u2209 S}} (hadj : G.Adj u.1 v.1) :\n    (G.induce {x : V | x \u2209 S}).Reachable u v :=\n  by\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u v := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "proof_body": "by\n  let G' := G.induce {x : V | x \u2209 S}\n  have h_adj : G'.Adj u v := by\n    rw [SimpleGraph.induce_Adj]\n    exact hadj\n  constructor\n  \u00b7 constructor\n  \u00b7 exact (G'.Walk u v).some (\u27e8h_adj, .nil\u27e9)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_5.lean:70:8: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induce_Adj`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-midsphere/.agents/gemma_scratch/RoughRicciPolytopes.induce_reachable_of_adj_notMem_5.lean:73:2: error: unsolved goals\ncase h\nV : Type u_1\nG : SimpleGraph V\nS : Finset V\nu v : \u2191{x | x \u2209 S}\nhadj : G.Adj \u2191u \u2191v\nG' : SimpleGraph \u2191{x | x \u2209 S} := \u22ef\nh_adj : G'.Adj u v\n\u22a2 (SimpleGraph.induce {x | x \u2209 S} G).Adj u ?v\ncase p",
+      "error_class": "unknown identifier",
+      "latency_ms": 36233.62,
+      "lean_ms": 4498.07,
+      "tokens": 170,
+      "accepted": false
+    }
+  ]
+}
