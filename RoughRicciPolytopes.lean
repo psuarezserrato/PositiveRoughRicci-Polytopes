@@ -15,6 +15,9 @@ public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
 public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
 public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
 public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
+public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
+public import RoughRicciPolytopes.SphereCD.CircleCD
+public import RoughRicciPolytopes.SphereCD.McCannSphereCD
 
 public section
 
