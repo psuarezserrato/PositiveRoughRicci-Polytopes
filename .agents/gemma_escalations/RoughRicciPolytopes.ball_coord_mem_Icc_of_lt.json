@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.ball_coord_mem_Icc_of_lt",
+  "raw_name": "ball_coord_mem_Icc_of_lt",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f7d872e5-5232-40f7-9923-2ff9ab3528cc/scratch/m5_t0_spec.lean",
+  "milestone": "M5",
+  "tier": "T0",
+  "statement": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T13:43:11Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero",
+    "RoughRicciPolytopes.thm_Bonciocat_BM_dist_le",
+    "RoughRicciPolytopes.unitSquare2",
+    "RoughRicciPolytopes.stripBinIdx_lt"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R :=\n  by\n  unpack hx\u2080\n  linarith",
+      "proof_body": "by\n  unpack hx\u2080\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_1.lean:29:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_1.lean:28:2: error: unsolved goals\nR x\u2080 z t : \u211d\nhR : 0 < R\nht0 : 0 < t\nht1 : t < 1\nhx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R\nhz1 : -(t * R) < z - (1 - t) * x\u2080\nhz2 : z - (1 - t) * x\u2080 < t * R\n\u22a2 -R \u2264 z \u2227 z \u2264 R",
+      "error_class": "unsolved goals",
+      "latency_ms": 25883.7,
+      "lean_ms": 6442.34,
+      "tokens": 139,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R :=\n  by\n  unpack hx\u2080\n  linarith\n  -- After linarith, the goal is still -R \u2264 z \u2227 z \u2264 R. \n  -- The condition -(t * R) < z - (1 - t) * x\u2080 can be rewritten as \n  -- (1-t) * x\u2080 + t * R < z. \n  -- Since 1-t > 0 and x\u2080 \u2264 R, then (1-t)*x\u2080 < (1-t)*R.\n  -- However, the standard way to solve this with linarith is to ensure all bounds are explicit.\n  -- Let's re-apply linarith/omega to the specific inequalities.\n  have h_lt1 : (1 - t) * x\u2080 + t * R < z := by\n    linarith\n  have h_lt2 : z < (1 - t) * x\u2080 + t * R := by\n    linarith",
+      "proof_body": "by\n  unpack hx\u2080\n  linarith\n  -- After linarith, the goal is still -R \u2264 z \u2227 z \u2264 R. \n  -- The condition -(t * R) < z - (1 - t) * x\u2080 can be rewritten as \n  -- (1-t) * x\u2080 + t * R < z. \n  -- Since 1-t > 0 and x\u2080 \u2264 R, then (1-t)*x\u2080 < (1-t)*R.\n  -- However, the standard way to solve this with linarith is to ensure all bounds are explicit.\n  -- Let's re-apply linarith/omega to the specific inequalities.\n  have h_lt1 : (1 - t) * x\u2080 + t * R < z := by\n    linarith\n  have h_lt2 : z < (1 - t) * x\u2080 + t * R := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_2.lean:29:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_2.lean:28:2: error: unsolved goals\nR x\u2080 z t : \u211d\nhR : 0 < R\nht0 : 0 < t\nht1 : t < 1\nhx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R\nhz1 : -(t * R) < z - (1 - t) * x\u2080\nhz2 : z - (1 - t) * x\u2080 < t * R\n\u22a2 -R \u2264 z \u2227 z \u2264 R",
+      "error_class": "unsolved goals",
+      "latency_ms": 54499.38,
+      "lean_ms": 7074.48,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R :=\n  by\n  unpack hx\u2080\n  calc\n    z > (1 - t) * x\u2080 - t * R := by\n      linarith\n      _ <- (hz1.implied)\n    _ \u2265 -R := by\n      linarith\n      _ <- (hx\u2080.1).implied\n      _ <- (ht1).implied\n      _ <- (ht0).implied\n      _ <- (hR).implied\n  \u00b7 constructor\n    \u00b7 exact (hz2.implied).trans (hx\u2080.2.implied).trans (ht1).implied (ht0).implied (hR).implied\n    \u00b7 exact (hz1.implied).trans (hx\u2080.1.implied).trans (ht1).implied (ht0).implied (hR).implied",
+      "proof_body": "by\n  unpack hx\u2080\n  calc\n    z > (1 - t) * x\u2080 - t * R := by\n      linarith\n      _ <- (hz1.implied)\n    _ \u2265 -R := by\n      linarith\n      _ <- (hx\u2080.1).implied\n      _ <- (ht1).implied\n      _ <- (ht0).implied\n      _ <- (hR).implied\n  \u00b7 constructor\n    \u00b7 exact (hz2.implied).trans (hx\u2080.2.implied).trans (ht1).implied (ht0).implied (hR).implied\n    \u00b7 exact (hz1.implied).trans (hx\u2080.1.implied).trans (ht1).implied (ht0).implied (hR).implied",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_3.lean:29:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_3.lean:28:2: error: unsolved goals\nR x\u2080 z t : \u211d\nhR : 0 < R\nht0 : 0 < t\nht1 : t < 1\nhx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R\nhz1 : -(t * R) < z - (1 - t) * x\u2080\nhz2 : z - (1 - t) * x\u2080 < t * R\n\u22a2 -R \u2264 z \u2227 z \u2264 R",
+      "error_class": "unsolved goals",
+      "latency_ms": 48611.89,
+      "lean_ms": 7034.06,
+      "tokens": 309,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R :=\n  by\n  unpack hx\u2080\n  constructor\n  \u00b7 split_ifs with h_ge\n    \u00b7 mut_irreducible_linarith\n      _ <- (hz1.implied).trans (hx\u2080.1.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)\n  \u00b7 split_ifs with h_le\n    \u00b7 mut_irreducible_linarith\n      _ <- (hz2.implied).trans (hx\u2080.2.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)",
+      "proof_body": "by\n  unpack hx\u2080\n  constructor\n  \u00b7 split_ifs with h_ge\n    \u00b7 mut_irreducible_linarith\n      _ <- (hz1.implied).trans (hx\u2080.1.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)\n  \u00b7 split_ifs with h_le\n    \u00b7 mut_irreducible_linarith\n      _ <- (hz2.implied).trans (hx\u2080.2.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_4.lean:29:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_4.lean:28:2: error: unsolved goals\nR x\u2080 z t : \u211d\nhR : 0 < R\nht0 : 0 < t\nht1 : t < 1\nhx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R\nhz1 : -(t * R) < z - (1 - t) * x\u2080\nhz2 : z - (1 - t) * x\u2080 < t * R\n\u22a2 -R \u2264 z \u2227 z \u2264 R",
+      "error_class": "unsolved goals",
+      "latency_ms": 43696.56,
+      "lean_ms": 6229.56,
+      "tokens": 268,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem ball_coord_mem_Icc_of_lt {R x\u2080 z t : \u211d} (hR : 0 < R) (ht0 : 0 < t) (ht1 : t < 1)\n    (hx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R) (hz1 : -(t * R) < z - (1 - t) * x\u2080)\n    (hz2 : z - (1 - t) * x\u2080 < t * R) :\n    -R \u2264 z \u2227 z \u2264 R :=\n  by\n  unpack hx\u2080\n  constructor\n  \u00b7 by\n    nlinarith\n    _ <- (hz1.implied).trans (hx\u2080.1.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)\n  \u00b7 by\n    nlinarith\n    _ <- (hz2.implied).trans (hx\u2080.2.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)",
+      "proof_body": "by\n  unpack hx\u2080\n  constructor\n  \u00b7 by\n    nlinarith\n    _ <- (hz1.implied).trans (hx\u2080.1.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)\n  \u00b7 by\n    nlinarith\n    _ <- (hz2.implied).trans (hx\u2080.2.implied).trans (ht1.implied).trans (ht0.implied).trans (hR.implied)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_5.lean:29:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.ball_coord_mem_Icc_of_lt_5.lean:28:2: error: unsolved goals\nR x\u2080 z t : \u211d\nhR : 0 < R\nht0 : 0 < t\nht1 : t < 1\nhx\u2080 : -R \u2264 x\u2080 \u2227 x\u2080 \u2264 R\nhz1 : -(t * R) < z - (1 - t) * x\u2080\nhz2 : z - (1 - t) * x\u2080 < t * R\n\u22a2 -R \u2264 z \u2227 z \u2264 R",
+      "error_class": "unsolved goals",
+      "latency_ms": 43313.41,
+      "lean_ms": 8294.18,
+      "tokens": 246,
+      "accepted": false
+    }
+  ]
+}

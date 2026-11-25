@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.pred_sub_one_div_one_sq",
+  "raw_name": "pred_sub_one_div_one_sq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f7d872e5-5232-40f7-9923-2ff9ab3528cc/scratch/m5_t0_spec.lean",
+  "milestone": "M5",
+  "tier": "T0",
+  "statement": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T13:51:28Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.circle_curv_div_sq",
+    "RoughRicciPolytopes.dist_sq_eq_two_mul_sq_one_sub_cos",
+    "RoughRicciPolytopes.distortionTau_div_sq_mul",
+    "RoughRicciPolytopes.distortionSigma_div_sq_mul"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2 :=\n  by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u2115)\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d)",
+      "proof_body": "by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u2115)\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d) ^ 2\n  unfold (1 : \u211d)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.pred_sub_one_div_one_sq_1.lean:38:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 40962.71,
+      "lean_ms": 8786.94,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2 :=\n  by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "proof_body": "by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.pred_sub_one_div_one_sq_2.lean:38:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 27982.73,
+      "lean_ms": 6678.08,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2 :=\n  by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "proof_body": "by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.pred_sub_one_div_one_sq_3.lean:38:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 28563.51,
+      "lean_ms": 6823.56,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2 :=\n  by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "proof_body": "by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.pred_sub_one_div_one_sq_4.lean:38:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 29074.11,
+      "lean_ms": 6811.38,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem pred_sub_one_div_one_sq {N : \u2115} (hN : 1 \u2264 N) :\n    (((N - 1 : \u2115) : \u211d) - 1) / (1 : \u211d) ^ 2 = (N : \u211d) - 2 :=\n  by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "proof_body": "by\n  unfold (N - 1 : \u2115)\n  unfold (N : \u211d)\n  unfold (1 : \u211d) ^ 2\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.pred_sub_one_div_one_sq_5.lean:38:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 28809.03,
+      "lean_ms": 6709.64,
+      "tokens": 109,
+      "accepted": false
+    }
+  ]
+}

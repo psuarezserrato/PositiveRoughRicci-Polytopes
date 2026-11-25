@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.facet_curv_pos_of_three_le",
+  "raw_name": "facet_curv_pos_of_three_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f7d872e5-5232-40f7-9923-2ff9ab3528cc/scratch/m5_t0_spec.lean",
+  "milestone": "M5",
+  "tier": "T0",
+  "statement": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T13:48:17Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ConvexPolytope.Facet",
+    "RoughRicciPolytopes.midsphere_curv_pos",
+    "RoughRicciPolytopes.canonicalMidsphere_curv_pos",
+    "RoughRicciPolytopes.maxVoronoiRadius_le_maxFacetCircumradius"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.facet_curv_pos_of_three_le_1.lean:37:2: error: linarith failed to find a contradiction\nN : \u2115\nhN : 3 \u2264 N\na\u271d : \u2191N - 2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 16819.03,
+      "lean_ms": 9449.33,
+      "tokens": 57,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2 :=\n  by\n  unfold (N : \u211d)\n  linarith",
+      "proof_body": "by\n  unfold (N : \u211d)\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.facet_curv_pos_of_three_le_2.lean:37:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 19676.98,
+      "lean_ms": 6776.19,
+      "tokens": 66,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2 :=\n  by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "proof_body": "by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.facet_curv_pos_of_three_le_3.lean:38:2: error: linarith failed to find a contradiction\nN : \u2115\nhN h : 3 \u2264 N\na\u271d : \u2191N - 2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 19874.94,
+      "lean_ms": 6785.54,
+      "tokens": 69,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2 :=\n  by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "proof_body": "by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.facet_curv_pos_of_three_le_4.lean:38:2: error: linarith failed to find a contradiction\nN : \u2115\nhN h : 3 \u2264 N\na\u271d : \u2191N - 2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 20139.69,
+      "lean_ms": 6762.16,
+      "tokens": 69,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem facet_curv_pos_of_three_le {N : \u2115} (hN : 3 \u2264 N) :\n    (0 : \u211d) < (N : \u211d) - 2 :=\n  by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "proof_body": "by\n  have h : 3 \u2264 N := hN\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.facet_curv_pos_of_three_le_5.lean:38:2: error: linarith failed to find a contradiction\nN : \u2115\nhN h : 3 \u2264 N\na\u271d : \u2191N - 2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 20566.55,
+      "lean_ms": 6695.32,
+      "tokens": 69,
+      "accepted": false
+    }
+  ]
+}
