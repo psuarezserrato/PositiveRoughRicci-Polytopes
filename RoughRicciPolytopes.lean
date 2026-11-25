@@ -10,6 +10,9 @@ Authored by Pablo Suárez-Serrato (November 2026).
 module
 
 public import RoughRicciPolytopes.Interfaces
+public import RoughRicciPolytopes.RoughTransport.PerturbedWasserstein
+public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
+public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
 
 public section
 
