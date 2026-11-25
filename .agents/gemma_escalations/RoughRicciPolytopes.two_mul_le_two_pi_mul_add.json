@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.two_mul_le_two_pi_mul_add",
+  "raw_name": "two_mul_le_two_pi_mul_add",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f7d872e5-5232-40f7-9923-2ff9ab3528cc/scratch/m5_t0_spec.lean",
+  "milestone": "M5",
+  "tier": "T0",
+  "statement": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T13:54:56Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.voronoi_two_radius_le",
+    "RoughRicciPolytopes.circleParam_add_int_mul_two_pi",
+    "RoughRicciPolytopes.sphericalDist_le_mul_pi",
+    "RoughRicciPolytopes.RoundSphere.dist_le_pi_mul_radius"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5) :=\n  by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    calc 4 * R\u2080 + \u03b5 \u2265 4 * R\u2080 + 0 := by linarith\n      _ \u2265 0 := by linarith\n    \u00b7 exact hR\u2080\n    \u00b7 exact h\u03b5\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    calc 2 * D \u2264 2 * Real.pi := by linarith\n      _ \u2264 2 * Real.pi := by linarith\n      _ \u2264 2 * Real.pi := (by linarith; exact hDpi)\n  _ \u2190 mul_le_mul_left h_dist\n  _ \u2190 mul_le_mul_right h_pos",
+      "proof_body": "by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    calc 4 * R\u2080 + \u03b5 \u2265 4 * R\u2080 + 0 := by linarith\n      _ \u2265 0 := by linarith\n    \u00b7 exact hR\u2080\n    \u00b7 exact h\u03b5\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    calc 2 * D \u2264 2 * Real.pi := by linarith\n      _ \u2264 2 * Real.pi := by linarith\n      _ \u2264 2 * Real.pi := (by linarith; exact hDpi)\n  _ \u2190 mul_le_mul_left h_dist\n  _ \u2190 mul_le_mul_right h_pos",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_1.lean:43:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_1.lean:48:39: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_1.lean:49:2: error: unsolved goals\nD R\u2080 \u03b5 : \u211d\nhDpi : D \u2264 Real.pi\nhR\u2080 : 0 \u2264 R\u2080\nh\u03b5 : 0 \u2264 \u03b5\nh_pos : 4 * R\u2080 + \u03b5 \u2265 0\nh_dist : 2 * D \u2264 2 * Real.pi\n\u22a2 2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_1.lean:49:4: error: unexpected token '\u2190'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 41303.93,
+      "lean_ms": 7008.23,
+      "tokens": 265,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5) :=\n  by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  _ := by\n    linarith [h_pos, h_dist]",
+      "proof_body": "by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  _ := by\n    linarith [h_pos, h_dist]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_2.lean:44:2: error: unsolved goals\nD R\u2080 \u03b5 : \u211d\nhDpi : D \u2264 Real.pi\nhR\u2080 : 0 \u2264 R\u2080\nh\u03b5 : 0 \u2264 \u03b5\nh_pos : 4 * R\u2080 + \u03b5 \u2265 0\nh_dist : 2 * D \u2264 2 * Real.pi\n\u22a2 2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_2.lean:44:4: error: unexpected token ':='; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 34657.39,
+      "lean_ms": 6944.78,
+      "tokens": 159,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5) :=\n  by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_dist]",
+      "proof_body": "by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_dist]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_3.lean:44:2: error: linarith failed to find a contradiction\nD R\u2080 \u03b5 : \u211d\nhDpi : D \u2264 Real.pi\nhR\u2080 : 0 \u2264 R\u2080\nh\u03b5 : 0 \u2264 \u03b5\nh_pos : 4 * R\u2080 + \u03b5 \u2265 0\nh_dist : 2 * D \u2264 2 * Real.pi\na\u271d : 2 * Real.pi * (4 * R\u2080 + \u03b5) < 2 * D * (4 * R\u2080 + \u03b5)\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 31727.36,
+      "lean_ms": 7961.13,
+      "tokens": 154,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5) :=\n  by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_mult : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_mult]",
+      "proof_body": "by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_mult : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_mult]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_4.lean:44:2: error: linarith failed to find a contradiction\nD R\u2080 \u03b5 : \u211d\nhDpi : D \u2264 Real.pi\nhR\u2080 : 0 \u2264 R\u2080\nh\u03b5 : 0 \u2264 \u03b5\nh_pos : 4 * R\u2080 + \u03b5 \u2265 0\nh_mult : 2 * D \u2264 2 * Real.pi\na\u271d : 2 * Real.pi * (4 * R\u2080 + \u03b5) < 2 * D * (4 * R\u2080 + \u03b5)\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 31742.31,
+      "lean_ms": 6569.05,
+      "tokens": 154,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem two_mul_le_two_pi_mul_add {D R\u2080 \u03b5 : \u211d} (hDpi : D \u2264 Real.pi)\n    (hR\u2080 : 0 \u2264 R\u2080) (h\u03b5 : 0 \u2264 \u03b5) :\n    2 * D * (4 * R\u2080 + \u03b5) \u2264 2 * Real.pi * (4 * R\u2080 + \u03b5) :=\n  by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_dist]",
+      "proof_body": "by\n  have h_pos : 4 * R\u2080 + \u03b5 \u2265 0 := by\n    linarith\n  have h_dist : 2 * D \u2264 2 * Real.pi := by\n    linarith\n  linarith [h_pos, h_dist]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-main/.agents/gemma_scratch/RoughRicciPolytopes.two_mul_le_two_pi_mul_add_5.lean:44:2: error: linarith failed to find a contradiction\nD R\u2080 \u03b5 : \u211d\nhDpi : D \u2264 Real.pi\nhR\u2080 : 0 \u2264 R\u2080\nh\u03b5 : 0 \u2264 \u03b5\nh_pos : 4 * R\u2080 + \u03b5 \u2265 0\nh_dist : 2 * D \u2264 2 * Real.pi\na\u271d : 2 * Real.pi * (4 * R\u2080 + \u03b5) < 2 * D * (4 * R\u2080 + \u03b5)\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 32605.03,
+      "lean_ms": 6515.85,
+      "tokens": 154,
+      "accepted": false
+    }
+  ]
+}
