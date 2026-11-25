@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.distortion_quad_sum_weights",
+  "raw_name": "distortion_quad_sum_weights",
+  "spec_file": ".scratch_specs/sphere_t0.lean",
+  "milestone": "M3",
+  "tier": "T0",
+  "statement": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T02:51:20Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.distortionTau_mono_theta",
+    "RoughRicciPolytopes.distortionTau_anti_theta_of_nonpos",
+    "RoughRicciPolytopes.strip_cross_gap_le_sum",
+    "RoughRicciPolytopes.VoronoiDiscretization.measure_finset_sum_apply"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2 :=\n  by\n  unfold__of_no_unfold := by\n    have h1 : (1 - t) * (1 - (1 - t) ^ 2) = (1 - t) * (1 - (1 - 2 * t + t ^ 2)) := by\n      rw [pow_two]\n      simp\n    have h2 : 1 - (1 - 2 * t + t ^ 2) = 2 * t - t ^ 2 := by\n      simp\n    have h3 : (1 - t) * (2 * t - t ^ 2) = (1 - t) * t * (2 - t) := by\n      rw [mul_assoc]\n      simp\n    have h4 : t * (1 - t ^ 2) = t * (1 - t) * (1 + t) := by\n      rw [mul_assoc]\n      simp\n    have h5 : (1 - t) * (2 * t - t ^ 2) + t * (1 - t) * (1 + t) = (1 - t) * t * (2 - t + 1 + t) := by\n      rw [h3, h4]\n      simp\n    have h6 : 2 - t + 1 + t = 3 := by\n      simp\n    have h7 : (1 - t) * t * 3 = 3 *",
+      "proof_body": "by\n  unfold__of_no_unfold := by\n    have h1 : (1 - t) * (1 - (1 - t) ^ 2) = (1 - t) * (1 - (1 - 2 * t + t ^ 2)) := by\n      rw [pow_two]\n      simp\n    have h2 : 1 - (1 - 2 * t + t ^ 2) = 2 * t - t ^ 2 := by\n      simp\n    have h3 : (1 - t) * (2 * t - t ^ 2) = (1 - t) * t * (2 - t) := by\n      rw [mul_assoc]\n      simp\n    have h4 : t * (1 - t ^ 2) = t * (1 - t) * (1 + t) := by\n      rw [mul_assoc]\n      simp\n    have h5 : (1 - t) * (2 * t - t ^ 2) + t * (1 - t) * (1 + t) = (1 - t) * t * (2 - t + 1 + t) := by\n      rw [h3, h4]\n      simp\n    have h6 : 2 - t + 1 + t = 3 := by\n      simp\n    have h7 : (1 - t) * t * 3 = 3 *",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_1.lean:25:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_1.lean:24:2: error: unsolved goals\nt : \u211d\n\u22a2 (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 42489.61,
+      "lean_ms": 23922.18,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2 :=\n  by\n  field_simp\n  norm_homogenize\n  split_ifs\n  \u00b7 mut succr := 1\n    norm_homogenize\n    linarith\n  \u00b7 mut succr := 1\n    norm_homogenize\n    linarith",
+      "proof_body": "by\n  field_simp\n  norm_homogenize\n  split_ifs\n  \u00b7 mut succr := 1\n    norm_homogenize\n    linarith\n  \u00b7 mut succr := 1\n    norm_homogenize\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_2.lean:26:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_2.lean:24:2: error: unsolved goals\nt : \u211d\n\u22a2 ((1 - t) * (1 - (1 - t) ^ 2) + t * (1 - t ^ 2)) * 2 = t * (1 - t) * 6",
+      "error_class": "unsolved goals",
+      "latency_ms": 36597.8,
+      "lean_ms": 10028.61,
+      "tokens": 127,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2 :=\n  by\n  field_simp\n  norm_homogenize\n  constructor\n  \u00b7 norm_homogenize\n    linarith\n  \u00b7 norm_homogenize\n    linarith",
+      "proof_body": "by\n  field_simp\n  norm_homogenize\n  constructor\n  \u00b7 norm_homogenize\n    linarith\n  \u00b7 norm_homogenize\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_3.lean:26:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_3.lean:24:2: error: unsolved goals\nt : \u211d\n\u22a2 ((1 - t) * (1 - (1 - t) ^ 2) + t * (1 - t ^ 2)) * 2 = t * (1 - t) * 6",
+      "error_class": "unsolved goals",
+      "latency_ms": 29903.87,
+      "lean_ms": 8861.34,
+      "tokens": 109,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2 :=\n  by\n  field_simp\n  norm_homogenize\n  congr\n  \u00b7 {\n      field_simp\n      norm_homogenize\n      congr\n      \u00b7 rfl\n      \u00b7 rfl\n      \u00b7 rfl\n    }\n    {\n      field_simp\n      norm_homogenize\n      congr\n      \u00b7 rfl\n      \u00b7 rfl\n      \u00b7 rfl\n    }",
+      "proof_body": "by\n  field_simp\n  norm_homogenize\n  congr\n  \u00b7 {\n      field_simp\n      norm_homogenize\n      congr\n      \u00b7 rfl\n      \u00b7 rfl\n      \u00b7 rfl\n    }\n    {\n      field_simp\n      norm_homogenize\n      congr\n      \u00b7 rfl\n      \u00b7 rfl\n      \u00b7 rfl\n    }",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_4.lean:26:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_4.lean:24:2: error: unsolved goals\nt : \u211d\n\u22a2 ((1 - t) * (1 - (1 - t) ^ 2) + t * (1 - t ^ 2)) * 2 = t * (1 - t) * 6",
+      "error_class": "unsolved goals",
+      "latency_ms": 33927.53,
+      "lean_ms": 9150.34,
+      "tokens": 161,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem distortion_quad_sum_weights (t : \u211d) :\n    (1 - t) * (1 - (1 - t) ^ 2) / 6 + t * (1 - t ^ 2) / 6 = t * (1 - t) / 2 :=\n  by\n  field_simp\n  norm_homogenize\n  congr\n  \u00b7 norm_homogenize\n    congr\n    \u00b7 rfl\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 norm_homogenize\n    congr\n    \u00b7 rfl\n    \u00b7 rfl\n    \u00b7 rfl",
+      "proof_body": "by\n  field_simp\n  norm_homogenize\n  congr\n  \u00b7 norm_homogenize\n    congr\n    \u00b7 rfl\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 norm_homogenize\n    congr\n    \u00b7 rfl\n    \u00b7 rfl\n    \u00b7 rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_5.lean:26:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.distortion_quad_sum_weights_5.lean:24:2: error: unsolved goals\nt : \u211d\n\u22a2 ((1 - t) * (1 - (1 - t) ^ 2) + t * (1 - t ^ 2)) * 2 = t * (1 - t) * 6",
+      "error_class": "unsolved goals",
+      "latency_ms": 30858.56,
+      "lean_ms": 8622.67,
+      "tokens": 140,
+      "accepted": false
+    }
+  ]
+}
