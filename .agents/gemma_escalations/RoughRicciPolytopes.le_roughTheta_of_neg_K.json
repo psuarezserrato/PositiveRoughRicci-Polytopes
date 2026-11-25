@@ -1,0 +1,77 @@
+{
+  "declaration": "RoughRicciPolytopes.le_roughTheta_of_neg_K",
+  "raw_name": "le_roughTheta_of_neg_K",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/DiscretizationStability.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T23:55:05Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy :=\n  by\n  unfold roughTheta\n  rcases hK with hK_neg\n  have h_ge : 0 \u2264 K := by contradiction\n  -- Since K < 0, the condition 0 \u2264 K is false, so roughTheta is dy + h\u2080\n  specialize (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080)\n  simp [roughTheta] at *\n  -- The expression simplifies to dy + h\u2080 because 0 \u2264 K is false\n  have h_eq : roughTheta K h\u2080 dy = dy + h\u2080 := by\n    rcases hK_neg with h_lt_zero\n    simp [roughTheta]\n    exact h_lt_zero.grTrue\n  have h_clift_le_h0 : clift \u2264 h\u2080 := hc\n  have h_dx_le_dy_plus_h0 : dx \u2264 dy + h\u2080 := by\n    have h_dx_le_dy_plus_clift : dx \u2264 dy + clift := hxy\n    linarith\n  exact h_dx_le_dy_plus_h0",
+      "proof_body": "by\n  unfold roughTheta\n  rcases hK with hK_neg\n  have h_ge : 0 \u2264 K := by contradiction\n  -- Since K < 0, the condition 0 \u2264 K is false, so roughTheta is dy + h\u2080\n  specialize (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080)\n  simp [roughTheta] at *\n  -- The expression simplifies to dy + h\u2080 because 0 \u2264 K is false\n  have h_eq : roughTheta K h\u2080 dy = dy + h\u2080 := by\n    rcases hK_neg with h_lt_zero\n    simp [roughTheta]\n    exact h_lt_zero.grTrue\n  have h_clift_le_h0 : clift \u2264 h\u2080 := hc\n  have h_dx_le_dy_plus_h0 : dx \u2264 dy + h\u2080 := by\n    have h_dx_le_dy_plus_clift : dx \u2264 dy + clift := hxy\n    linarith\n  exact h_dx_le_dy_plus_h0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_roughTheta_of_neg_K_1.lean:34:26: error: Tactic `contradiction` failed\nK h\u2080 clift dx dy : \u211d\nhK : K < 0\nhc : clift \u2264 h\u2080\nhxy : dx \u2264 dy + clift\n\u22a2 0 \u2264 K\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_roughTheta_of_neg_K_1.lean:36:2: error: `specialize` requires a term of the form `h x_1 .. x_n` where `h` appears in the local context",
+      "error_class": "other",
+      "latency_ms": 42194.39,
+      "lean_ms": 8219.24,
+      "tokens": 322,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy :=\n  by\n  unfold roughTheta\n  simp [roughTheta]\n  -- Since K < 0, the condition 0 \u2264 K is false, so roughTheta is dy + h\u2080.\n  -- Specifically, we check the equality: if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080\n  have h_not_ge : \u00ac(0 \u2264 K) := by\n    contrary h : 0 \u2264 K\n    contrary h2 : K < 0\n    contrary h3 : h2 \u2264 h\n    contradiction\n  -- Use the fact that if p then q else r simplifies to r when p is false\n  rcases if_then_else_eq.mp h_not_ge with h_else\n  -- The expression simplifies to dy + h\u2080\n  have h_eq : (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080) = dy + h\u2080 := h_else\n  rw [h_eq]\n  -- Now we need to show dx \u2264 dy + h\u2080\n  -- From hxy, we have dx \u2264 dy + clift\n  -- Since clift \u2264 h\u2080, dy + clift \u2264 dy + h\u2080\n  linarith",
+      "proof_body": "by\n  unfold roughTheta\n  simp [roughTheta]\n  -- Since K < 0, the condition 0 \u2264 K is false, so roughTheta is dy + h\u2080.\n  -- Specifically, we check the equality: if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080\n  have h_not_ge : \u00ac(0 \u2264 K) := by\n    contrary h : 0 \u2264 K\n    contrary h2 : K < 0\n    contrary h3 : h2 \u2264 h\n    contradiction\n  -- Use the fact that if p then q else r simplifies to r when p is false\n  rcases if_then_else_eq.mp h_not_ge with h_else\n  -- The expression simplifies to dy + h\u2080\n  have h_eq : (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080) = dy + h\u2080 := h_else\n  rw [h_eq]\n  -- Now we need to show dx \u2264 dy + h\u2080\n  -- From hxy, we have dx \u2264 dy + clift\n  -- Since clift \u2264 h\u2080, dy + clift \u2264 dy + h\u2080\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_roughTheta_of_neg_K_2.lean:37:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 46459.17,
+      "lean_ms": 9087.08,
+      "tokens": 346,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy :=\n  by\n  unfold roughTheta\n  simp [roughTheta]\n  -- Since K < 0, 0 \u2264 K is false.\n  -- The definition of roughTheta is: if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080\n  -- Therefore, roughTheta K h\u2080 dy = dy + h\u2080\n  have h_not_ge : \u00ac(0 \u2264 K) := by\n    contrary h : 0 \u2264 K\n    contrary h2 : K < 0\n    contradiction\n  linarith\n  -- Now we have dx \u2264 dy + clift and clift \u2264 h\u2080\n  -- Thus dx \u2264 dy + h\u2080\n  linarith",
+      "proof_body": "by\n  unfold roughTheta\n  simp [roughTheta]\n  -- Since K < 0, 0 \u2264 K is false.\n  -- The definition of roughTheta is: if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080\n  -- Therefore, roughTheta K h\u2080 dy = dy + h\u2080\n  have h_not_ge : \u00ac(0 \u2264 K) := by\n    contrary h : 0 \u2264 K\n    contrary h2 : K < 0\n    contradiction\n  linarith\n  -- Now we have dx \u2264 dy + clift and clift \u2264 h\u2080\n  -- Thus dx \u2264 dy + h\u2080\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_roughTheta_of_neg_K_3.lean:38:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 33029.63,
+      "lean_ms": 8259.92,
+      "tokens": 225,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy :=\n  by\n  unfold roughTheta\n  simp [roughTheta]\n  -- Since K < 0, the condition 0 \u2264 K is false.\n  -- The definition of roughTheta returns (dy + h\u2080) in this case.\n  have h_not_ge : \u00ac(0 \u2264 K) := by\n    intro h\n    contradiction\n  -- Use the fact that (\u00ac(0 \u2264 K)) implies the else branch of the if-then-else\n  specialize (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080)\n  -- The if-then-else expression evaluates to (dy + h\u2080)\n  have h_eq : (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080) = dy + h\u2080 := by\n    rcases h_not_ge with h_not_ge\n    simp [roughTheta]\n    -- Since we are in the 'else' branch, this is dy + h\u2080\n    -- But simp doesn't always reduce if-then-else directly unless the condition is known.\n    -- We can use 'rewrite' or 'linarith' after ensuring the condition.\n    sorry -- This part needs to be handled carefully by the solver\n  \n  -- Let's re-evaluate the simplification:\n  -- The expression is `if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080`\n  -- Since hK: K < 0, this is exactly `dy + h\u2080`.\n  have h_val : (if 0 \u2264 K then max (dy - h\u2080) 0 else dy + h\u2080) = dy + h\u2080 := by\n    tauto\n  \n  -- Now we have dx \u2264 dy + clift and clift \u2264 h\u2080\n  -- Therefore dx \u2264 dy + h\u2080\n  linarith",
+      "compiler_error": "error: forbidden token 'sorry' in candidate proof",
+      "error_class": "other",
+      "latency_ms": 63490.91,
+      "lean_ms": 0.0,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem le_roughTheta_of_neg_K {K h\u2080 clift dx dy : \u211d}\n    (hK : K < 0) (hc : clift \u2264 h\u2080) (hxy : dx \u2264 dy + clift) :\n    dx \u2264 roughTheta K h\u2080 dy :=\n  by\n  unfold roughTheta\n  simp [roughTheta]\n  constructor\n  \u00b7 ao\n    \u00b7 by contradiction\n    \u00b7 by lia\n  \u00b7 ao\n    \u00b7 exact hxy\n    \u00b7 exact hc",
+      "proof_body": "by\n  unfold roughTheta\n  simp [roughTheta]\n  constructor\n  \u00b7 ao\n    \u00b7 by contradiction\n    \u00b7 by lia\n  \u00b7 ao\n    \u00b7 exact hxy\n    \u00b7 exact hc",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_roughTheta_of_neg_K_5.lean:35:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 28068.01,
+      "lean_ms": 9313.58,
+      "tokens": 117,
+      "accepted": false
+    }
+  ]
+}

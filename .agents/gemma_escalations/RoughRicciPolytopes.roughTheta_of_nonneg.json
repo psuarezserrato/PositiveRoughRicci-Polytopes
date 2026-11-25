@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.roughTheta_of_nonneg",
+  "raw_name": "roughTheta_of_nonneg",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:55:10Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0 :=\n  by\n  rcases if 0 \u2264 K then hK else hK.not\n  simp [roughTheta]",
+      "proof_body": "by\n  rcases if 0 \u2264 K then hK else hK.not\n  simp [roughTheta]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_1.lean:33:31: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hK\nhas type `Real.instLE.1 0 K` which does not have the necessary form.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_1.lean:33:2: error: Tactic `rcases` failed: `x\u271d : Real.instLE.1 0 K` is not an inductive datatype",
+      "error_class": "other",
+      "latency_ms": 18757.73,
+      "lean_ms": 9181.95,
+      "tokens": 73,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0 :=\n  by\n  simp [roughTheta]\n  exact hK",
+      "proof_body": "by\n  simp [roughTheta]\n  exact hK",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_2.lean:33:8: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_2.lean:33:2: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 21142.04,
+      "lean_ms": 7867.51,
+      "tokens": 61,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0 :=\n  by\n  unfold roughTheta\n  rcases if 0 \u2264 K then hK else hK.not\n  \u00b7 rfl\n  \u00b7 contradicts hK",
+      "proof_body": "by\n  unfold roughTheta\n  rcases if 0 \u2264 K then hK else hK.not\n  \u00b7 rfl\n  \u00b7 contradicts hK",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_3.lean:36:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 22027.39,
+      "lean_ms": 7042.27,
+      "tokens": 83,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0 :=\n  by\n  simp [roughTheta]\n  exact hK",
+      "proof_body": "by\n  simp [roughTheta]\n  exact hK",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_4.lean:33:8: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_4.lean:33:2: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 19661.96,
+      "lean_ms": 7933.27,
+      "tokens": 61,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_nonneg {K h \u03b8 : \u211d} (hK : 0 \u2264 K) :\n    roughTheta K h \u03b8 = max (\u03b8 - h) 0 :=\n  by\n  unfold roughTheta\n  rcases if 0 \u2264 K then hK else hK.not\n  \u00b7 rfl\n  \u00b7 contradicts hK",
+      "proof_body": "by\n  unfold roughTheta\n  rcases if 0 \u2264 K then hK else hK.not\n  \u00b7 rfl\n  \u00b7 contradicts hK",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_nonneg_5.lean:36:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 21730.31,
+      "lean_ms": 7173.48,
+      "tokens": 83,
+      "accepted": false
+    }
+  ]
+}

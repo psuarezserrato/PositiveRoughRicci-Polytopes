@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add",
+  "raw_name": "sq_le_sq_add_mul_of_le_add",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T23:09:53Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y) :=\n  by\n  have h1 : x \u2264 y + h\u2080 := hxy\n  have h2 : x \u2264 D := hxD\n  have h3 : x \u2264 D + y := h1.add h2 -- This is actually x <= y + h0 and x <= D, not what we want",
+      "proof_body": "by\n  have h1 : x \u2264 y + h\u2080 := hxy\n  have h2 : x \u2264 D := hxD\n  have h3 : x \u2264 D + y := h1.add h2 -- This is actually x <= y + h0 and x <= D, not what we want",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_1.lean:41:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  h1\nhas type `Real.instLE.1 x (y + h\u2080)` which does not have the necessary form.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_1.lean:38:2: error: unsolved goals\nx y D h\u2080 : \u211d\nhx\u2080 : 0 \u2264 x\nhy\u2080 : 0 \u2264 y\nhxD : x \u2264 D\nhh\u2080 : 0 \u2264 h\u2080\nhxy h1 : x \u2264 y + h\u2080\nh2 : x \u2264 D\nh3 : x \u2264 D + y",
+      "error_class": "unsolved goals",
+      "latency_ms": 46860.3,
+      "lean_ms": 9215.33,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y) :=\n  by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>",
+      "proof_body": "by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_2.lean:39:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_2.lean:38:2: error: unsolved goals\nx y D h\u2080 : \u211d\nhx\u2080 : 0 \u2264 x\nhy\u2080 : 0 \u2264 y\nhxD : x \u2264 D\nhh\u2080 : 0 \u2264 h\u2080\nhxy : x \u2264 y + h\u2080\n\u22a2 x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y)",
+      "error_class": "unsolved goals",
+      "latency_ms": 42474.63,
+      "lean_ms": 7557.22,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y) :=\n  by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>\n  -- Since x > 0 and y > 0, and x <= y + h0, we can bound x^2.\n  -- Specifically, x^2 = x * x <= x * (y + h0) = x*y + x*h0\n  -- Since x <= D, x*y + x*h0 <= D*y + D*h0\n  -- And x*y <= (y+h0)*y = y^2 + h0*y (since y > 0)\n  -- Or more simply, use linearity of multiplication.\n  have h1 : x * (y + h\u2080) \u2264 (D + h\u2080) * (y + h\u2080) := by\n    have h2 : x \u2264 D + h\u2080 := hxD.add hh\u2080\n    tauto\n  have h2 : x * (y + h\u2080) = x * y + x * h\u2080 := by\n    ring\n  have h3 : x * y + x * h\u2080 \u2264 (y + h\u2080) * (y + h\u2080) := by\n    have h4 : (y + h\u2080) * (y + h\u2080) = y^2 + 2",
+      "proof_body": "by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>\n  -- Since x > 0 and y > 0, and x <= y + h0, we can bound x^2.\n  -- Specifically, x^2 = x * x <= x * (y + h0) = x*y + x*h0\n  -- Since x <= D, x*y + x*h0 <= D*y + D*h0\n  -- And x*y <= (y+h0)*y = y^2 + h0*y (since y > 0)\n  -- Or more simply, use linearity of multiplication.\n  have h1 : x * (y + h\u2080) \u2264 (D + h\u2080) * (y + h\u2080) := by\n    have h2 : x \u2264 D + h\u2080 := hxD.add hh\u2080\n    tauto\n  have h2 : x * (y + h\u2080) = x * y + x * h\u2080 := by\n    ring\n  have h3 : x * y + x * h\u2080 \u2264 (y + h\u2080) * (y + h\u2080) := by\n    have h4 : (y + h\u2080) * (y + h\u2080) = y^2 + 2",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_3.lean:39:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_3.lean:38:2: error: unsolved goals\nx y D h\u2080 : \u211d\nhx\u2080 : 0 \u2264 x\nhy\u2080 : 0 \u2264 y\nhxD : x \u2264 D\nhh\u2080 : 0 \u2264 h\u2080\nhxy : x \u2264 y + h\u2080\n\u22a2 x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y)",
+      "error_class": "unsolved goals",
+      "latency_ms": 39053.65,
+      "lean_ms": 7633.8,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y) :=\n  by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>\n  have h1 : x * (y + h\u2080) = x * y + x * h\u2080 := by\n    calc x * (y + h\u2080) = x * y + x * h\u2080 := by rw [add_comm]\n  have h2 : x * (y + h\u2080) \u2264 (y + h\u2080) * (y + h\u2080) := by\n    calc (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + h\u2080 * (y + h\u2080) := by rw [add_comm]\n    \u00b7 exact mul_le_mul_left (y + h\u2080) (y \u2264 y + h\u2080)\n    \u00b7 exact mul_le_mul_right (y + h\u2080) (h\u2080 \u2264 h\u2080)\n  have h3 : (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + (y + h\u2080) * h\u2080 := by\n    rw [add_comm]\n  have h4 : y * (y + h\u2080) \u2264 y * y + y * h\u2080 := by\n    calc y * (y + h\u2080) = y * y + y * h\u2080 := by rw [add_comm]\n    \u00b7 exact mul_le_mul_left y (y \u2264 y + h\u2080)\n    \u00b7 exact mul_le_mul_right y (h\u2080 \u2264 h\u2080)\n  have h5 : y * y + y * h\u2080 \u2264 y * y + y * h\u2080 + h\u2080 * y := by\n    apply le_add_right\n  have h6 : (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + h\u2080 * (y + h\u2080) :=",
+      "proof_body": "by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>\n  have h1 : x * (y + h\u2080) = x * y + x * h\u2080 := by\n    calc x * (y + h\u2080) = x * y + x * h\u2080 := by rw [add_comm]\n  have h2 : x * (y + h\u2080) \u2264 (y + h\u2080) * (y + h\u2080) := by\n    calc (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + h\u2080 * (y + h\u2080) := by rw [add_comm]\n    \u00b7 exact mul_le_mul_left (y + h\u2080) (y \u2264 y + h\u2080)\n    \u00b7 exact mul_le_mul_right (y + h\u2080) (h\u2080 \u2264 h\u2080)\n  have h3 : (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + (y + h\u2080) * h\u2080 := by\n    rw [add_comm]\n  have h4 : y * (y + h\u2080) \u2264 y * y + y * h\u2080 := by\n    calc y * (y + h\u2080) = y * y + y * h\u2080 := by rw [add_comm]\n    \u00b7 exact mul_le_mul_left y (y \u2264 y + h\u2080)\n    \u00b7 exact mul_le_mul_right y (h\u2080 \u2264 h\u2080)\n  have h5 : y * y + y * h\u2080 \u2264 y * y + y * h\u2080 + h\u2080 * y := by\n    apply le_add_right\n  have h6 : (y + h\u2080) * (y + h\u2080) = y * (y + h\u2080) + h\u2080 * (y + h\u2080) :=",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_4.lean:39:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_4.lean:38:2: error: unsolved goals\nx y D h\u2080 : \u211d\nhx\u2080 : 0 \u2264 x\nhy\u2080 : 0 \u2264 y\nhxD : x \u2264 D\nhh\u2080 : 0 \u2264 h\u2080\nhxy : x \u2264 y + h\u2080\n\u22a2 x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y)",
+      "error_class": "unsolved goals",
+      "latency_ms": 59694.0,
+      "lean_ms": 9304.77,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem sq_le_sq_add_mul_of_le_add {x y D h\u2080 : \u211d}\n    (hx\u2080 : 0 \u2264 x) (hy\u2080 : 0 \u2264 y) (hxD : x \u2264 D) (hh\u2080 : 0 \u2264 h\u2080) (hxy : x \u2264 y + h\u2080) :\n    x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y) :=\n  by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>",
+      "proof_body": "by\n  unpack <hx\u2080, hy\u2080, hxD, hh\u2080, hxy>",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_5.lean:39:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add_5.lean:38:2: error: unsolved goals\nx y D h\u2080 : \u211d\nhx\u2080 : 0 \u2264 x\nhy\u2080 : 0 \u2264 y\nhxD : x \u2264 D\nhh\u2080 : 0 \u2264 h\u2080\nhxy : x \u2264 y + h\u2080\n\u22a2 x ^ 2 \u2264 y ^ 2 + h\u2080 * (D + y)",
+      "error_class": "unsolved goals",
+      "latency_ms": 45111.85,
+      "lean_ms": 7032.68,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

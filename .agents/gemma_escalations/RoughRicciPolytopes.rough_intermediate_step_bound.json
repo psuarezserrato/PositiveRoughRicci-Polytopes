@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.rough_intermediate_step_bound",
+  "raw_name": "rough_intermediate_step_bound",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/DiscretizationStability.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T23:46:50Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.IsStrongRoughIntermediate",
+    "RoughRicciPolytopes.IsRoughGeodesicSpace",
+    "RoughRicciPolytopes.RoughCDs"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080 :=\n  by\n  unfold hh\u2080\n  unfold hdx\n  linarith",
+      "proof_body": "by\n  unfold hh\u2080\n  unfold hdx\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_1.lean:29:9: error: Tactic `unfold` failed: Local variable `hh\u2080` has no definition",
+      "error_class": "other",
+      "latency_ms": 22899.19,
+      "lean_ms": 6735.31,
+      "tokens": 120,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080 :=\n  by\n  have h2 : dx \u2264 s * dy + s * clift + cpush := by\n    rw [mul_add]\n    exact hdx\n  have h3 : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h4 : clift + cpush \u2264 h\u2080 := hh\u2080\n  have h5 : s * clift + cpush \u2264 h\u2080 := by\n    have h6 : s \u2264 1 := hs\u2081\n    linarith\n  have h6 : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h7 : dx \u2264 s * dy + h\u2080 := by\n    linarith\n  exact h7",
+      "proof_body": "by\n  have h2 : dx \u2264 s * dy + s * clift + cpush := by\n    rw [mul_add]\n    exact hdx\n  have h3 : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h4 : clift + cpush \u2264 h\u2080 := hh\u2080\n  have h5 : s * clift + cpush \u2264 h\u2080 := by\n    have h6 : s \u2264 1 := hs\u2081\n    linarith\n  have h6 : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h7 : dx \u2264 s * dy + h\u2080 := by\n    linarith\n  exact h7",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_2.lean:30:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b + ?c)\nin the target expression\n  dx \u2264 s * dy + s * clift + cpush\ndx dy clift cpush h\u2080 s : \u211d\nhclift : 0 \u2264 clift\nhs\u2080 : 0 \u2264 s\nhs\u2081 : s \u2264 1\nhh\u2080 : clift + cpush \u2264 h\u2080\nhdx : dx \u2264 s * (dy + clift) + cpush\n\u22a2 dx \u2264 s * dy + s * clift + cpush\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_2.lean:33:4: error: linarith failed to find a contradiction",
+      "error_class": "other",
+      "latency_ms": 35466.67,
+      "lean_ms": 7435.92,
+      "tokens": 265,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080 :=\n  by\n  unfold hh\u2080\n  unfold hdx\n  -- dx \u2264 s * dy + s * clift + cpush\n  -- Since s \u2264 1 and clift \u2265 0, s * clift \u2264 clift\n  -- Thus s * dy + s * clift + cpush \u2264 s * dy + clift + cpush\n  -- And clift + cpush \u2264 h\u2080\n  linarith",
+      "proof_body": "by\n  unfold hh\u2080\n  unfold hdx\n  -- dx \u2264 s * dy + s * clift + cpush\n  -- Since s \u2264 1 and clift \u2265 0, s * clift \u2264 clift\n  -- Thus s * dy + s * clift + cpush \u2264 s * dy + clift + cpush\n  -- And clift + cpush \u2264 h\u2080\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_3.lean:29:9: error: Tactic `unfold` failed: Local variable `hh\u2080` has no definition",
+      "error_class": "other",
+      "latency_ms": 32236.25,
+      "lean_ms": 6271.24,
+      "tokens": 195,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080 :=\n  by\n  unfold hh\u2080\n  unfold hdx\n  have h_clift_pos : 0 \u2264 clift := hclift\n  have h_s_le_1 : 0 \u2264 s \u2227 s \u2264 1 := by\n    constructor\n    . exact hs\u2080\n    . exact hs\u2081\n  -- Since s \u2264 1 and clift \u2265 0, s * clift \u2264 clift\n  -- because s * clift - clift = (s - 1) * clift. \n  -- Since s - 1 \u2264 0 and clift \u2265 0, (s - 1) * clift \u2264 0.\n  have h_scift : s * clift \u2264 clift := by\n    have h_diff : s - 1 \u2264 0 := by\n      rcases h_s_le_1 with \u27e8_\u27e9\n      linarith\n    have h_prod : (s - 1) * clift \u2264 0 := by\n      have h_pos : 0 \u2264 clift := h_clift_pos\n      linarith\n    exact (le_mul_right (by linarith) h_pos).mp (by linarith)\n  \n  -- Now we have dx \u2264 s * dy + s * clift + cpush\n  -- and s * clift \u2264 clift, so dx \u2264 s * dy + clift + cpush\n  -- and clift + cpush \u2264 h\u2080, so dx \u2264 s * dy + h\u2080\n  have h_final : dx \u2264 s * dy + clift + cpush := by\n    have h_add : s * dy + s * clift + cpush = s * dy + (s * clift + cpush) := by\n      simp\n    rcases hdx.mp with h_mp\n    linarith\n    exact h",
+      "proof_body": "by\n  unfold hh\u2080\n  unfold hdx\n  have h_clift_pos : 0 \u2264 clift := hclift\n  have h_s_le_1 : 0 \u2264 s \u2227 s \u2264 1 := by\n    constructor\n    . exact hs\u2080\n    . exact hs\u2081\n  -- Since s \u2264 1 and clift \u2265 0, s * clift \u2264 clift\n  -- because s * clift - clift = (s - 1) * clift. \n  -- Since s - 1 \u2264 0 and clift \u2265 0, (s - 1) * clift \u2264 0.\n  have h_scift : s * clift \u2264 clift := by\n    have h_diff : s - 1 \u2264 0 := by\n      rcases h_s_le_1 with \u27e8_\u27e9\n      linarith\n    have h_prod : (s - 1) * clift \u2264 0 := by\n      have h_pos : 0 \u2264 clift := h_clift_pos\n      linarith\n    exact (le_mul_right (by linarith) h_pos).mp (by linarith)\n  \n  -- Now we have dx \u2264 s * dy + s * clift + cpush\n  -- and s * clift \u2264 clift, so dx \u2264 s * dy + clift + cpush\n  -- and clift + cpush \u2264 h\u2080, so dx \u2264 s * dy + h\u2080\n  have h_final : dx \u2264 s * dy + clift + cpush := by\n    have h_add : s * dy + s * clift + cpush = s * dy + (s * clift + cpush) := by\n      simp\n    rcases hdx.mp with h_mp\n    linarith\n    exact h",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_4.lean:29:9: error: Tactic `unfold` failed: Local variable `hh\u2080` has no definition",
+      "error_class": "other",
+      "latency_ms": 69527.7,
+      "lean_ms": 8197.02,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem rough_intermediate_step_bound {dx dy clift cpush h\u2080 s : \u211d}\n    (hclift : 0 \u2264 clift) (hs\u2080 : 0 \u2264 s) (hs\u2081 : s \u2264 1) (hh\u2080 : clift + cpush \u2264 h\u2080)\n    (hdx : dx \u2264 s * (dy + clift) + cpush) :\n    dx \u2264 s * dy + h\u2080 :=\n  by\n  unfold hh\u2080\n  unfold hdx\n  have h_s_pos : 0 \u2264 s := hs\u2080\n  have h_s_le_1 : s \u2264 1 := hs\u2081\n  have h_clift_pos : 0 \u2264 clift := hclift\n  have h_mult_dist : s * (dy + clift) = s * dy + s * clift := by\n    rw [add_mul]\n  hniff : dx \u2264 s * dy + s * clift + cpush := by\n    rw [h_mult_dist]\n  have h_s_clift : s * clift \u2264 clift := by\n    have h_sub : s - 1 \u2264 0 := by\n      linarith\n    have h_prod : (s - 1) * clift \u2264 0 := by\n      linarith\n    linarith\n  have h_sum : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h_final : s * dy + clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h_combined : s * dy + clift + cpush \u2264 h\u2080 := by\n    lt_transpose h_final\n    mp_left hh\u2080\n  have h_bound : dx \u2264 s * dy + h\u2080 := by\n    linarith\n  exact h_bound",
+      "proof_body": "by\n  unfold hh\u2080\n  unfold hdx\n  have h_s_pos : 0 \u2264 s := hs\u2080\n  have h_s_le_1 : s \u2264 1 := hs\u2081\n  have h_clift_pos : 0 \u2264 clift := hclift\n  have h_mult_dist : s * (dy + clift) = s * dy + s * clift := by\n    rw [add_mul]\n  hniff : dx \u2264 s * dy + s * clift + cpush := by\n    rw [h_mult_dist]\n  have h_s_clift : s * clift \u2264 clift := by\n    have h_sub : s - 1 \u2264 0 := by\n      linarith\n    have h_prod : (s - 1) * clift \u2264 0 := by\n      linarith\n    linarith\n  have h_sum : s * clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h_final : s * dy + clift + cpush \u2264 clift + cpush := by\n    linarith\n  have h_combined : s * dy + clift + cpush \u2264 h\u2080 := by\n    lt_transpose h_final\n    mp_left hh\u2080\n  have h_bound : dx \u2264 s * dy + h\u2080 := by\n    linarith\n  exact h_bound",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.rough_intermediate_step_bound_5.lean:36:3: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 44000.95,
+      "lean_ms": 8104.98,
+      "tokens": 420,
+      "accepted": false
+    }
+  ]
+}

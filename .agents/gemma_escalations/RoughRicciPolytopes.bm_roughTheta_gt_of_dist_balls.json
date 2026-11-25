@@ -1,0 +1,77 @@
+{
+  "declaration": "RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls",
+  "raw_name": "bm_roughTheta_gt_of_dist_balls",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/RoughBonnetMyers.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T23:39:09Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.IsStrongRoughIntermediate",
+    "RoughRicciPolytopes.voronoiCell"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz :=\n  by\n  rw [roughTheta]\n  have h0 : 0 \u2264 K := hK\n  have h_max : max (dzz - h) 0 = (dzz - h) + (max 0 (dzz - h) - (dzz - h)) -- wait, let's use the definition\n  -- roughTheta K h dzz = (dzz - h) if 0 <= K else dzz + h\n  -- Since 0 <= K, roughTheta K h dzz = max (dzz - h) 0\n  refine (by rw [h0])\n  simp [max]",
+      "proof_body": "by\n  rw [roughTheta]\n  have h0 : 0 \u2264 K := hK\n  have h_max : max (dzz - h) 0 = (dzz - h) + (max 0 (dzz - h) - (dzz - h)) -- wait, let's use the definition\n  -- roughTheta K h dzz = (dzz - h) if 0 <= K else dzz + h\n  -- Since 0 <= K, roughTheta K h dzz = max (dzz - h) 0\n  refine (by rw [h0])\n  simp [max]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_1.lean:38:74: error: unexpected identifier; expected ':=' or '|'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_1.lean:37:21: error: Type mismatch\n  hK\nhas type\n  0 < K\nbut is expected to have type\n  0 \u2264 K\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLT \u21a6 2\n  Real.instLE \u21a6 2\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_1.lean:38:7: error: Missing cases:\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_1.lean:35:2: error: unsolved goals",
+      "error_class": "type mismatch",
+      "latency_ms": 43170.44,
+      "lean_ms": 8279.64,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz :=\n  by\n  rw [roughTheta]\n  \u00b7 exact Nat.le_of_lt (hK.le)\n  \u00b7 exact (hgap.add_le_add_right (by norm_basis))",
+      "proof_body": "by\n  rw [roughTheta]\n  \u00b7 exact Nat.le_of_lt (hK.le)\n  \u00b7 exact (hgap.add_le_add_right (by norm_basis))",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_2.lean:38:38: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 31731.9,
+      "lean_ms": 4958.19,
+      "tokens": 159,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz :=\n  by\n  rw [roughTheta]\n  have hK_le : 0 \u2264 K := hK.le",
+      "proof_body": "by\n  rw [roughTheta]\n  have hK_le : 0 \u2264 K := hK.le",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_3.lean:35:2: error: unsolved goals\nK d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d\nhK : 0 < K\nhz\u2080 : dz\u2080 < \u03b4\nhz\u2081 : dz\u2081 < \u03b4\nhtri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081\nhgap : B + h + 3 * \u03b4 < d\u2080\u2081\nhK_le : 0 \u2264 K\n\u22a2 B + \u03b4 < if 0 \u2264 K then max (dzz - h) 0 else dzz + h",
+      "error_class": "unsolved goals",
+      "latency_ms": 44521.05,
+      "lean_ms": 6552.46,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz :=\n  by\n  rw [roughTheta]\n  have hK_le : 0 \u2264 K := hK.le\n  specialize hK_le\n  simp [hK_le]\n  -- Now we have: B + \u03b4 < max (dzz - h) 0\n  -- Case 1: dzz - h > 0. Then max (dzz - h) 0 = dzz - h.\n  -- Case 2: dzz - h \u2264 0. Then max (dzz - h) 0 = 0.\n  rcases if_max_eq_max_else_eq_zero (dzz - h) (by norm_basis) with r\n  \u00b7 -- Case 1: dzz - h > 0 (so dzz - h = dzz - h)\n    -- Actually, the branch should be: \n    -- if dzz - h > 0 then (dzz - h) else 0.\n    -- Wait, the definition is: if 0 \u2264 K then max (dzz - h) 0 else dzz + h.\n    -- Since 0 \u2264 K, it is max (dzz - h) 0.\n    -- Let's re-simplify the goal.\n    sorry\n  \u00b7 -- Case 2: dzz - h \u2264 0 (so 0 = 0)\n    sorry\n  -- Let's try a more direct approach.\n  sorry\n  -- Let's rewrite the goal to handle the max directly.\n  have h1 : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081 := htri\n  have h2 : dz\u2080 < \u03b4 := hz\u2080\n  have h3 : dz\u2081 < \u03b4 := hz\u2081\n  have h4 : d\u2080\u2081 \u2264 2 * \u03b4 + dzz := by",
+      "compiler_error": "error: forbidden token 'sorry' in candidate proof",
+      "error_class": "other",
+      "latency_ms": 54230.61,
+      "lean_ms": 0.0,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem bm_roughTheta_gt_of_dist_balls {K d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : B + h + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 < roughTheta K h dzz :=\n  by\n  rw [roughTheta]\n  have hK_ge : 0 \u2264 K := hK.le\n  tauto",
+      "proof_body": "by\n  rw [roughTheta]\n  have hK_ge : 0 \u2264 K := hK.le\n  tauto",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls_5.lean:38:2: error: Tactic `tauto` failed\nK d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d\nhK : 0 < K\nhz\u2080 : dz\u2080 < \u03b4\nhz\u2081 : dz\u2081 < \u03b4\nhtri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081\nhgap : B + h + 3 * \u03b4 < d\u2080\u2081\nhK_ge : 0 \u2264 K\n\u22a2 B + \u03b4 < if 0 \u2264 K then max (dzz - h) 0 else dzz + h",
+      "error_class": "other",
+      "latency_ms": 52265.39,
+      "lean_ms": 9448.42,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}
