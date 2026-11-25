@@ -2,7 +2,8 @@
 # tools/sync_lake_cache.sh — Fast APFS CoW `.lake` sync for `workspace: "share"` swarm worktrees
 set -euo pipefail
 
-MAIN_REPO="/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MAIN_REPO="$(cd "${SCRIPT_DIR}/.." && pwd)"
 TARGET_DIR="${1:-$(pwd)}"
 
 if [[ "$(cd "$TARGET_DIR" && pwd)" == "$MAIN_REPO" ]]; then

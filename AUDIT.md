@@ -1,6 +1,6 @@
 # Final Verification Audit Ledger — PositiveRoughRicci-Polytopes
 
-- **Repository Commit (Lean baseline)**: `main` (`9a63b67` + `M7` documentation/blueprint/report deliverables)
+- **Repository Commit (Lean baseline)**: `main` (`a8a3ed2` + `0ebf072` `M7` documentation/blueprint/report deliverables)
 - **Toolchain**: `leanprover/lean4:v4.36.0` (Mathlib v4.35 / Lake 5.0.0)
 - **License / Header Policy**: 9-line AGPLv3 non-commercial header (`Copyright (c) 2026 Pablo Suárez-Serrato.`) and `<= 100` columns across all `.lean` files.
 
@@ -15,7 +15,7 @@
 | **G5** | Adversarial anti-vacuity & separation tests (`G5.1`–`G5.4`) | `Checks/GeoTransportChecks.lean` (`196` LOC) & `Checks/PolytopeChecks.lean` (`161` LOC) | **PASS** (`6` check theorems compiled & kernel-checked) |
 | **G6** | Docstring & blueprint correspondence | Manual + `verify_blueprint.py audit` across `blueprint/lean_decls` (`78` declarations) | **PASS** (`0` mismatches) |
 | **G7** | Zero uninstantiated geometric typeclasses on Pillar S & geometric Steinitz | `#audit_wiring` + type signature audit of `sphere_curvatureDimension*` & `thm_Steinitz_geometric` | **PASS** (`0` external geometric `instImplicit` binders) |
-| **G8** | T0 `gemma4:12B` provenance & 5-retry escalation compliance | `python3 tools/check_gemma_provenance.py --diff 2facd30..main --json` | **PASS** (`50` T0 decls: `11` `gemma_accepted`, `39` `escalated`, `0` violations) |
+| **G8** | T0 `gemma4:12B` provenance & 5-retry escalation compliance | `python3 tools/check_gemma_provenance.py --diff d84fe2a..main --json` | **PASS** (`50` T0 decls: `11` `gemma_accepted`, `39` `escalated`, `0` violations) |
 | **G9** | 100% green `leanblueprint`, dep graph & print PDF | `build_dep_graph.py check-labels`; `verify_blueprint.py audit --require-all-green`; `build_dep_graph.py full` | **PASS** (`25` nodes: `19` `#1CAC78` + `6` `#B0ECA3`; `30` labels, `0` unresolved `\uses`, `0` cycles, `0` plasTeX errors, `print.pdf` exit `0`) |
 | **G10** | Executive LaTeX report (`<= 6` pages, `0` Overfull hboxes, PDF inspection) & README/AUDIT | `report_tool.py compile-and-verify --max-total-pages 6` + visual page-by-page inspection | **PASS** (`4/6` pages: `3` main + `1` portrait `blueprint_dep_graph.pdf` appendix; `0` overfull hboxes, `0` LaTeX errors) |
 
@@ -49,7 +49,7 @@
    - **Geometric Steinitz**: `thm_Steinitz_geometric` proves unconditionally that every convex $3$-polytope has a closed non-crossing Schlegel embedding in $\mathbb{R}^2$ and a $3$-connected $1$-skeleton.
    - **Theorem 3**: `thm_LinearHirsch_BS` ($N \ge 1$) and `thm_LinearHirsch_BS_curvatureForm` ($N \ge 2$) prove unconditional combinatorial diameter bounds for all convex $(N+1)$-polytopes.
 2. **Explicit Midsphere Witness (`CanonicalMidsphere3 P`)**:
-   - Per streamlined M4 scope (`74c8e22`), Theorem 1 (`thm_pos_roughBS_3polyhedra`) and Corollary 2 (`cor_BM_roughBS_diam_bd`, `cor_BM_roughBS_diam_bd_sharp`) accept an explicit `C : CanonicalMidsphere3 P` realization witness; constructing such a realization from an arbitrary planar $3$-connected graph (Koebe–Andreev–Thurston circle packing) is deferred to future work.
+   - Per streamlined M4 scope (`a2abdd3`), Theorem 1 (`thm_pos_roughBS_3polyhedra`) and Corollary 2 (`cor_BM_roughBS_diam_bd`, `cor_BM_roughBS_diam_bd_sharp`) accept an explicit `C : CanonicalMidsphere3 P` realization witness; constructing such a realization from an arbitrary planar $3$-connected graph (Koebe–Andreev–Thurston circle packing) is deferred to future work.
 
 ## 4. Independent Final Verifier Sign-Off (`M7`)
 

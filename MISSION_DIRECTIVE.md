@@ -1,6 +1,6 @@
 # MISSION DIRECTIVE: Unconditional Lean 4 Formalization of *Positive Rough Ricci Curvature on Polytopal Graphs*
 
-- **Target Repository**: `/Users/pablosuarez/Desktop/PositiveRoughRicci Polytopes` (Lean library root `RoughRicciPolytopes`)
+- **Target Repository**: `PositiveRoughRicci-Polytopes` (Lean library root `RoughRicciPolytopes`)
 - **Source Manuscript**: Pablo Suárez-Serrato, *"Positive rough Ricci curvature on polytopal graphs"* (`RoughRicciPolytopal-Nov26.tex`, November 2026)
 - **Toolchain & Dependency Pin**:
   - `lean-toolchain`: `leanprover/lean4:v4.36.0`
@@ -15,7 +15,7 @@
 
 ## §0. Cross-Repository Reuse Audit (`TauCeti`, `RCDcurrents`, `DifferentialGeometry`, `Mathlib4`)
 
-A pre-formalization audit across `TauCeti v4.36.0`, `Mathlib4`, the `RCDcurrents` repositories (`/Users/pablosuarez/Desktop/BCG-formal/rcd-entropy-degree-rigidity` and `alexandrov-entropy-degree-applications`), and `qinz1yang/differential-geometry@v0.1.5` (`/Users/pablosuarez/Desktop/BCG-formal/DifferentialGeometry`) establishes the exact reuse architecture below.
+A pre-formalization audit across `TauCeti v4.36.0`, `Mathlib4`, the `RCDcurrents` repositories (`rcd-entropy-degree-rigidity` and `alexandrov-entropy-degree-applications`), and `qinz1yang/differential-geometry@v0.1.5` (`DifferentialGeometry`) establishes the exact reuse architecture below.
 
 > **Toolchain Isolation Rule**: `BCG-formal` (`rcd-entropy-degree-rigidity`, `alexandrov-entropy-degree-applications`, `BCG`) and `DifferentialGeometry` target Lean `v4.35.0` / `v4.35.0-rc3`, whereas `TauCeti v4.36.0` targets `leanprover/lean4:v4.36.0` with Lean's `module` / `public import` system. **Never** add `BCG-formal` or `DifferentialGeometry` to `lakefile.toml`; import `TauCeti` + `Mathlib` directly and port only self-contained proof idioms as documented in §0.2.
 

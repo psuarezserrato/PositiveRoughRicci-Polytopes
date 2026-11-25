@@ -12,6 +12,11 @@
 *.pyc
 .DS_Store
 
+# Source manuscript (excluded from public GitHub upload)
+/RoughRicciPolytopal-Nov26.tex
+/RoughRicciPolytopal-Nov26.pdf
+/images/
+
 # LaTeX / plasTeX intermediate build artifacts (keep final PDFs and web output tracked)
 *.aux
 *.log

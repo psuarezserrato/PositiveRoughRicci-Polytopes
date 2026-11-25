@@ -45,7 +45,8 @@ PositiveRoughRicci-Polytopes/
 ├── blueprint/                                # leanblueprint LaTeX, web dependency graph, print PDF
 ├── report/                                   # Executive audit report PDF & portrait dependency graph PDF
 ├── tools/                                    # Collect axioms, #audit_wiring, gemma4:12B loop & provenance checker
-├── AUDIT.md                                  # Detailed Gate G1–G10 audit ledger and traceability table
+├── AUDIT.md                                  # Gate G1–G10 audit ledger and traceability table
+├── INDEPENDENT_AUDIT.md                      # Zero-trust independent workflow & mathematical audit report
 └── LICENSE.md                                # Non-commercial AGPLv3 license
 ```
 
@@ -58,7 +59,8 @@ LEAN_NUM_THREADS=2 lake build --wfail
 # Header, <=100-col width, forbidden-token scan & #print axioms audit
 bash tools/collect_axioms.sh
 
-# Replay leaf modules sequentially in the Lean kernel checker
+# Replay concrete modules sequentially in the Lean kernel checker
+# (Note: invoke per concrete module rather than on empty barrel roots RoughRicciPolytopes / Checks)
 for mod in \
   RoughRicciPolytopes.Main \
   Checks.GeoTransportChecks \
