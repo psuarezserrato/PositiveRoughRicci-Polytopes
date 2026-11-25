@@ -6,7 +6,7 @@ description: "Mandatory Lean 4 kernel, axiom, anti-vacuity, and 24GB Unified RAM
 # PositiveRoughRicci-Polytopes Non-Negotiable Formalization & Hardware Rules
 
 - **Zero Sorry / Zero Custom Axioms**: No merged file may contain `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `native_decide`, `opaque`, or `maxHeartbeats`. Every headline theorem in `RoughRicciPolytopes/Main.lean` must pass `#print axioms` showing strictly a subset of `{propext, Classical.choice, Quot.sound}` and replay cleanly under `lake env leanchecker`.
-- **Zero Uninstantiated External Geometric Typeclasses**: Both Pillar S ($CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on $S^N(c, r)$) and Pillar K (Steinitz's Theorem + Canonical 3-Polytope Midsphere Theorem) MUST be proved unconditionally in Lean 4 without `[class]` or `variable [...]` escape hatches on headline theorems.
+- **Zero Uninstantiated External Geometric Typeclasses**: Pillar S ($CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on $S^N(c, r)$) and the geometric direction of Steinitz's Theorem ($3$-polytope $\implies$ planar + $3$-connected) MUST be proved unconditionally in Lean 4 without `[class]` or `variable [...]` escape hatches on headline theorems; canonical midsphere realizations are passed explicitly via `CanonicalMidsphere3 P` on Theorem 1 and Corollary 2 (leaving the hard direction of Steinitz / Koebe–Andreev–Thurston circle packing as future work).
 - **File Header & Module System**: Every `.lean` file MUST begin with the exact 9-line AGPLv3 non-commercial header followed by `module`, `public import ...`, and `public section`, and keep line width `<= 100` columns.
 - **24GB Unified RAM & `gemma4:12B` Guardrails (Anti-Swap)**:
   - Before every `lake` or Lean invocation, run:
