@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.homothetic_curv_quad_eq",
+  "raw_name": "homothetic_curv_quad_eq",
+  "spec_file": ".scratch_specs/sphere_t0.lean",
+  "milestone": "M3",
+  "tier": "T0",
+  "statement": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T02:47:25Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.RoughCurv",
+    "RoughRicciPolytopes.thm_BS_Stability",
+    "RoughRicciPolytopes.dist_sq_eq_two_mul_sq_one_sub_cos",
+    "RoughRicciPolytopes.SphericalGraphVertex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2 :=\n  by\n  field_simp [hr]\n  ring",
+      "proof_body": "by\n  field_simp [hr]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.homothetic_curv_quad_eq_1.lean:23:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 23343.94,
+      "lean_ms": 20838.35,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2 :=\n  by\n    field_simp [hr]\n    ring",
+      "proof_body": "by\n    field_simp [hr]\n    ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.homothetic_curv_quad_eq_2.lean:23:4: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 24779.07,
+      "lean_ms": 10897.85,
+      "tokens": 96,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2 :=\n  by\n  field_simp [hr]\n  ring",
+      "proof_body": "by\n  field_simp [hr]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.homothetic_curv_quad_eq_3.lean:23:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 24575.88,
+      "lean_ms": 6790.1,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2 :=\n  by\n  field_simp [hr]\n  ring",
+      "proof_body": "by\n  field_simp [hr]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.homothetic_curv_quad_eq_4.lean:23:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 24494.55,
+      "lean_ms": 5003.06,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem homothetic_curv_quad_eq {K r t d : \u211d} (hr : r \u2260 0) :\n    (K / r ^ 2) / 2 * t * (1 - t) * (r * d) ^ 2 = K / 2 * t * (1 - t) * d ^ 2 :=\n  by\n  field_simp [hr]\n  ring",
+      "proof_body": "by\n  field_simp [hr]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-sphere-cd/.agents/gemma_scratch/RoughRicciPolytopes.homothetic_curv_quad_eq_5.lean:23:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 24093.8,
+      "lean_ms": 7492.52,
+      "tokens": 94,
+      "accepted": false
+    }
+  ]
+}
