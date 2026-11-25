@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.roughTheta_nonneg",
+  "raw_name": "roughTheta_nonneg",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:59:57Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8 :=\n  by\n  cases hK : 0 \u2264 K\n  \u00b7 mut hh := h\n    simp [roughTheta] at *\n    linarith\n  \u00b7 mut h\u03b8 := h\u03b8\n    simp [roughTheta] at *\n    linarith",
+      "proof_body": "by\n  cases hK : 0 \u2264 K\n  \u00b7 mut hh := h\n    simp [roughTheta] at *\n    linarith\n  \u00b7 mut h\u03b8 := h\u03b8\n    simp [roughTheta] at *\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_1.lean:35:2: error: Tactic `cases` failed: major premise type is not an inductive type\n  Prop\nExplanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nConsider using the 'by_cases' tactic, which does true/false reasoning for propositions.\nK h \u03b8 : \u211d\nhh : 0 \u2264 h\nh\u03b8 : 0 \u2264 \u03b8\nx\u271d : Prop\nhK : (0 \u2264 K) = x\u271d\n\u22a2 0 \u2264 roughTheta K h \u03b8\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_1.lean:36:4: error: unexpected token 'mut'; expected command",
+      "error_class": "syntax",
+      "latency_ms": 21554.78,
+      "lean_ms": 10054.13,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8 :=\n  by\n  cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "proof_body": "by\n  cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_2.lean:35:2: error: Tactic `cases` failed: major premise type is not an inductive type\n  Prop\nExplanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nConsider using the 'by_cases' tactic, which does true/false reasoning for propositions.\nK h \u03b8 : \u211d\nhh : 0 \u2264 h\nh\u03b8 : 0 \u2264 \u03b8\nx\u271d : Prop\nhK : (0 \u2264 K) = x\u271d\n\u22a2 0 \u2264 roughTheta K h \u03b8",
+      "error_class": "other",
+      "latency_ms": 24150.73,
+      "lean_ms": 7302.98,
+      "tokens": 82,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8 :=\n  by\n  cases 'iff hK : 0 \u2264 K\n  \u00b7 rw [roughTheta]\n    linarith\n  \u00b7 rw [roughTheta]\n    linarith",
+      "proof_body": "by\n  cases 'iff hK : 0 \u2264 K\n  \u00b7 rw [roughTheta]\n    linarith\n  \u00b7 rw [roughTheta]\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_3.lean:35:11: error: missing end of character literal",
+      "error_class": "other",
+      "latency_ms": 22908.19,
+      "lean_ms": 9501.18,
+      "tokens": 84,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8 :=\n  by\n  cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "proof_body": "by\n  cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_4.lean:35:2: error: Tactic `cases` failed: major premise type is not an inductive type\n  Prop\nExplanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nConsider using the 'by_cases' tactic, which does true/false reasoning for propositions.\nK h \u03b8 : \u211d\nhh : 0 \u2264 h\nh\u03b8 : 0 \u2264 \u03b8\nx\u271d : Prop\nhK : (0 \u2264 K) = x\u271d\n\u22a2 0 \u2264 roughTheta K h \u03b8",
+      "error_class": "other",
+      "latency_ms": 20676.09,
+      "lean_ms": 6867.85,
+      "tokens": 82,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem roughTheta_nonneg {K h \u03b8 : \u211d} (hh : 0 \u2264 h) (h\u03b8 : 0 \u2264 \u03b8) :\n    0 \u2264 roughTheta K h \u03b8 :=\n  by\n  by_cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "proof_body": "by\n  by_cases hK : 0 \u2264 K\n  \u00b7 simp [roughTheta]\n    linarith\n  \u00b7 simp [roughTheta]\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_5.lean:36:10: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_5.lean:36:4: error: `simp` made no progress\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_5.lean:38:10: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_nonneg_5.lean:38:4: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 22642.31,
+      "lean_ms": 6993.76,
+      "tokens": 84,
+      "accepted": false
+    }
+  ]
+}

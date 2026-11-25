@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.le_max_add_nonneg",
+  "raw_name": "le_max_add_nonneg",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:50:28Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0 :=\n  by\n  obtain h1 := hh\n  let x := d + h\n  let y := 0\n  rcases if_then_else_max (x, y) with r\n  rcases (h : d \u2264 x \u2227 d \u2264 y) with r\n  simp [max]\n  exact r",
+      "proof_body": "by\n  obtain h1 := hh\n  let x := d + h\n  let y := 0\n  rcases if_then_else_max (x, y) with r\n  rcases (h : d \u2264 x \u2227 d \u2264 y) with r\n  simp [max]\n  exact r",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_1.lean:34:9: error(lean.unknownIdentifier): Unknown identifier `if_then_else_max`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_1.lean:35:9: error: Type mismatch\n  h\nhas type\n  \u211d\nof sort `Type` but is expected to have type\n  d \u2264 x \u2227 d \u2264 \u2191y\nof sort `Prop`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_1.lean:36:8: warning: This simp argument is unused:\n  max\nHint: Omit it from the simp argument list.\n  [apply] simp",
+      "error_class": "unknown identifier",
+      "latency_ms": 23917.48,
+      "lean_ms": 9566.52,
+      "tokens": 112,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0 :=\n  by\n  rcases if_init_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "proof_body": "by\n  rcases if_init_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_2.lean:31:9: error(lean.unknownIdentifier): Unknown identifier `if_init_max`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_2.lean:32:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh\nhas type `Real.instLE.1 0 h` which does not have the necessary form.",
+      "error_class": "unknown identifier",
+      "latency_ms": 26991.62,
+      "lean_ms": 9178.37,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0 :=\n  by\n  split at max\n  \u00b7 constructor\n    \u00b7 mutually_case h_le_h : d \u2264 d + h\n      \u00b7 exact h_le_h\n    \u00b7 mutually_case h_le_0 : d \u2264 0\n      \u00b7 constructor\n      \u00b7 mp \u2190 hh\n      \u00b7 mutually_case h_le_h : d \u2264 d + h\n        \u00b7 exact h_le_h\n  \u00b7 constructor\n    \u00b7 mutually_case h_le_h : d \u2264 d + h\n      \u00b7 exact h_le_h\n    \u00b7 mutually_case h_le_0 : d \u2264 0\n      \u00b7 constructor\n      \u00b7 mp \u2190 hh\n      \u00b7 mutually_case h_le_h : d \u2264 d + h\n        \u00b7 exact h_le_h",
+      "proof_body": "by\n  split at max\n  \u00b7 constructor\n    \u00b7 mutually_case h_le_h : d \u2264 d + h\n      \u00b7 exact h_le_h\n    \u00b7 mutually_case h_le_0 : d \u2264 0\n      \u00b7 constructor\n      \u00b7 mp \u2190 hh\n      \u00b7 mutually_case h_le_h : d \u2264 d + h\n        \u00b7 exact h_le_h\n  \u00b7 constructor\n    \u00b7 mutually_case h_le_h : d \u2264 d + h\n      \u00b7 exact h_le_h\n    \u00b7 mutually_case h_le_0 : d \u2264 0\n      \u00b7 constructor\n      \u00b7 mp \u2190 hh\n      \u00b7 mutually_case h_le_h : d \u2264 d + h\n        \u00b7 exact h_le_h",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_3.lean:33:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 35606.05,
+      "lean_ms": 9281.57,
+      "tokens": 219,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0 :=\n  by\n  rcases if_init_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "proof_body": "by\n  rcases if_init_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_4.lean:31:9: error(lean.unknownIdentifier): Unknown identifier `if_init_max`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_4.lean:32:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh\nhas type `Real.instLE.1 0 h` which does not have the necessary form.",
+      "error_class": "unknown identifier",
+      "latency_ms": 25190.68,
+      "lean_ms": 7739.11,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem le_max_add_nonneg {d h : \u211d} (hh : 0 \u2264 h) :\n    d \u2264 max (d + h) 0 :=\n  by\n  rcases if_then_else_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "proof_body": "by\n  rcases if_then_else_max (d + h) 0 with r\n  rcases (hh.le.trans (by rw [add_comm])) with r\n  exact r",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_5.lean:31:9: error(lean.unknownIdentifier): Unknown identifier `if_then_else_max`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_add_nonneg_5.lean:32:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh\nhas type `Real.instLE.1 0 h` which does not have the necessary form.",
+      "error_class": "unknown identifier",
+      "latency_ms": 25262.92,
+      "lean_ms": 8544.45,
+      "tokens": 88,
+      "accepted": false
+    }
+  ]
+}

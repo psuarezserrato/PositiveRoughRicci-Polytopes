@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.max_sub_nonneg_le",
+  "raw_name": "max_sub_nonneg_le",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:44:48Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d :=\n  by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 mut_rewrite hh\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd",
+      "proof_body": "by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 mut_rewrite hh\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_1.lean:29:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 38321.53,
+      "lean_ms": 21170.3,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d :=\n  by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 mut_rewrite hh\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n  \u00b7 constructor\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd",
+      "proof_body": "by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 mut_rewrite hh\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n  \u00b7 constructor\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd\n    \u00b7 mut_rewrite hd",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_2.lean:29:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 32563.36,
+      "lean_ms": 10681.64,
+      "tokens": 248,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d :=\n  by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "proof_body": "by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_3.lean:27:8: error(lean.unknownIdentifier): Unknown identifier `max_le_of_left_le`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_3.lean:28:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 26751.61,
+      "lean_ms": 9952.5,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d :=\n  by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "proof_body": "by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_4.lean:27:8: error(lean.unknownIdentifier): Unknown identifier `max_le_of_left_le`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_4.lean:28:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 24942.07,
+      "lean_ms": 7822.37,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem max_sub_nonneg_le {d h : \u211d} (hd : 0 \u2264 d) (hh : 0 \u2264 h) :\n    max (d - h) 0 \u2264 d :=\n  by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "proof_body": "by\n  apply max_le_of_left_le\n  \u00b7 apply le_sub_of_nonneg\n    \u00b7 exact hh\n  \u00b7 exact hd",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_5.lean:27:8: error(lean.unknownIdentifier): Unknown identifier `max_le_of_left_le`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.max_sub_nonneg_le_5.lean:28:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 25509.11,
+      "lean_ms": 9421.44,
+      "tokens": 86,
+      "accepted": false
+    }
+  ]
+}

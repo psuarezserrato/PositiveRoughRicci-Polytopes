@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.le_max_sub_add",
+  "raw_name": "le_max_sub_add",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:47:26Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h :=\n  by\n  have h1 : d \u2264 (d - h) + h := by\n    calc d \u2264 (d - h) + h := by rw [add_sub]; rfl\n  have h2 : d \u2264 0 + h := by\n    norm_compress\n  exact (h1 \u2227 h2).max",
+      "proof_body": "by\n  have h1 : d \u2264 (d - h) + h := by\n    calc d \u2264 (d - h) + h := by rw [add_sub]; rfl\n  have h2 : d \u2264 0 + h := by\n    norm_compress\n  exact (h1 \u2227 h2).max",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_1.lean:33:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_1.lean:32:25: error: unsolved goals\nd h : \u211d\n\u22a2 d \u2264 0 + h\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_1.lean:29:2: error: unsolved goals\nd h : \u211d\nh1 : d \u2264 d - h + h\n\u22a2 d \u2264 max (d - h) 0 + h",
+      "error_class": "unsolved goals",
+      "latency_ms": 23162.0,
+      "lean_ms": 9232.79,
+      "tokens": 107,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h :=\n  by\n  apply max_le_add\n  \u00b7 apply le_add_right\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 apply le_add_right\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "proof_body": "by\n  apply max_le_add\n  \u00b7 apply le_add_right\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 apply le_add_right\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_2.lean:36:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 25878.64,
+      "lean_ms": 9410.36,
+      "tokens": 84,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h :=\n  by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "proof_body": "by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_3.lean:36:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 21761.46,
+      "lean_ms": 9630.06,
+      "tokens": 74,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h :=\n  by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "proof_body": "by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 norm_compress",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_4.lean:36:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 21776.26,
+      "lean_ms": 7112.28,
+      "tokens": 74,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem le_max_sub_add {d h : \u211d} :\n    d \u2264 max (d - h) 0 + h :=\n  by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 nlinarith",
+      "proof_body": "by\n  apply max_le_add\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 rfl\n  \u00b7 constructor\n    \u00b7 rfl\n    \u00b7 nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_5.lean:30:8: error(lean.unknownIdentifier): Unknown identifier `max_le_add`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.le_max_sub_add_5.lean:31:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 21431.96,
+      "lean_ms": 8270.96,
+      "tokens": 74,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.roughTheta_anti_h_of_nonneg",
+  "raw_name": "roughTheta_anti_h_of_nonneg",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T23:02:32Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8 :=\n  by\n  tauto\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 exact (hh.le.trans (le_of_le_iff (by rw [le_of_le_iff]; tauto)))\n  \u00b7 rw [max_le_max]\n  \u00b7 exact (hh.le.trans (le_of_le_iff (by rw [le_of_le_iff]; tauto)))",
+      "proof_body": "by\n  tauto\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 exact (hh.le.trans (le_of_le_iff (by rw [le_of_le_iff]; tauto)))\n  \u00b7 rw [max_le_max]\n  \u00b7 exact (hh.le.trans (le_of_le_iff (by rw [le_of_le_iff]; tauto)))",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_anti_h_of_nonneg_1.lean:36:2: error: Tactic `tauto` failed\nK h\u2081 h\u2082 \u03b8 : \u211d\nhK : 0 \u2264 K\nhh : h\u2081 \u2264 h\u2082\n\u22a2 roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8",
+      "error_class": "other",
+      "latency_ms": 25416.26,
+      "lean_ms": 9247.13,
+      "tokens": 155,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8 :=\n  by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "proof_body": "by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_anti_h_of_nonneg_2.lean:36:10: error: Unexpected term `roughTheta`; expected single reference to variable",
+      "error_class": "other",
+      "latency_ms": 23278.5,
+      "lean_ms": 9249.08,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8 :=\n  by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "proof_body": "by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_anti_h_of_nonneg_3.lean:36:10: error: Unexpected term `roughTheta`; expected single reference to variable",
+      "error_class": "other",
+      "latency_ms": 21714.52,
+      "lean_ms": 8576.08,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8 :=\n  by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "proof_body": "by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_anti_h_of_nonneg_4.lean:36:10: error: Unexpected term `roughTheta`; expected single reference to variable",
+      "error_class": "other",
+      "latency_ms": 22199.47,
+      "lean_ms": 5708.96,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem roughTheta_anti_h_of_nonneg {K h\u2081 h\u2082 \u03b8 : \u211d} (hK : 0 \u2264 K) (hh : h\u2081 \u2264 h\u2082) :\n    roughTheta K h\u2082 \u03b8 \u2264 roughTheta K h\u2081 \u03b8 :=\n  by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "proof_body": "by\n  simp at roughTheta\n  convert roughTheta\n  \u00b7 constructor\n  \u00b7 rw [max_le_max]\n  \u00b7 exact hh",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_anti_h_of_nonneg_5.lean:36:10: error: Unexpected term `roughTheta`; expected single reference to variable",
+      "error_class": "other",
+      "latency_ms": 22316.08,
+      "lean_ms": 6877.87,
+      "tokens": 94,
+      "accepted": false
+    }
+  ]
+}

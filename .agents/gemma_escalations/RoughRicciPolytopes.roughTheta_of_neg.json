@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.roughTheta_of_neg",
+  "raw_name": "roughTheta_of_neg",
+  "spec_file": "RoughRicciPolytopes/RoughTransport/PerturbedWasserstein.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-24T22:57:24Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h :=\n  by\n  simp [roughTheta]\n  norm_compress\n  linarith",
+      "proof_body": "by\n  simp [roughTheta]\n  norm_compress\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_1.lean:35:3: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 17469.62,
+      "lean_ms": 9330.25,
+      "tokens": 59,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h :=\n  by\n  simp [roughTheta]\n  linarith",
+      "proof_body": "by\n  simp [roughTheta]\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_2.lean:34:8: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_2.lean:34:2: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 18587.95,
+      "lean_ms": 8053.34,
+      "tokens": 54,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h :=\n  by\n  unfold roughTheta\n  rewrite [hK]\n  simp",
+      "proof_body": "by\n  unfold roughTheta\n  rewrite [hK]\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_3.lean:34:9: error: Tactic `unfold` failed to unfold `roughTheta` in\n  roughTheta K h \u03b8 = \u03b8 + h",
+      "error_class": "other",
+      "latency_ms": 19864.69,
+      "lean_ms": 6563.68,
+      "tokens": 59,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h :=\n  by\n  simp [roughTheta]\n  linarith",
+      "proof_body": "by\n  simp [roughTheta]\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_4.lean:34:8: error: Invalid simp theorem `roughTheta`: Expected a definition with an exposed body\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_4.lean:34:2: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 18636.28,
+      "lean_ms": 6020.88,
+      "tokens": 54,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem roughTheta_of_neg {K h \u03b8 : \u211d} (hK : K < 0) :\n    roughTheta K h \u03b8 = \u03b8 + h :=\n  by\n  unfold roughTheta\n  rewrite [hK]\n  simp",
+      "proof_body": "by\n  unfold roughTheta\n  rewrite [hK]\n  simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-transport/.agents/gemma_scratch/RoughRicciPolytopes.roughTheta_of_neg_5.lean:34:9: error: Tactic `unfold` failed to unfold `roughTheta` in\n  roughTheta K h \u03b8 = \u03b8 + h",
+      "error_class": "other",
+      "latency_ms": 20037.56,
+      "lean_ms": 9027.0,
+      "tokens": 59,
+      "accepted": false
+    }
+  ]
+}
