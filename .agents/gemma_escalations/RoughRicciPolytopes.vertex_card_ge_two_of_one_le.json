@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.vertex_card_ge_two_of_one_le",
+  "raw_name": "vertex_card_ge_two_of_one_le",
+  "spec_file": ".agents/gemma_scratch/m2_t0_spec.lean",
+  "milestone": "M2",
+  "tier": "T0",
+  "statement": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T00:48:48Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.ConvexPolytope.instFintypeVertex",
+    "RoughRicciPolytopes.ConvexPolytope.oneSkeleton",
+    "RoughRicciPolytopes.ConvexPolytope.instDecidableEqVertex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c :=\n  by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    linarith\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  have h3 : 2 \u2264 c := by\n    linarith\n    tauto\n  linarith",
+      "proof_body": "by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    linarith\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  have h3 : 2 \u2264 c := by\n    linarith\n    tauto\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_1.lean:28:4: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 21765.85,
+      "lean_ms": 21272.45,
+      "tokens": 119,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c :=\n  by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    linarith\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  exact (hc.mp (h2.mono))",
+      "proof_body": "by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    linarith\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  exact (hc.mp (h2.mono))",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_2.lean:26:12: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Nat.le.mp`, so it is not possible to project the field `mp` from an expression\n  hc\nof type `(N + 1).le c`",
+      "error_class": "other",
+      "latency_ms": 22095.2,
+      "lean_ms": 8813.11,
+      "tokens": 108,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c :=\n  by\n  have h1 : 2 \u2264 N + 1 := by\n    tauto\n  exact hc.mp h1",
+      "proof_body": "by\n  have h1 : 2 \u2264 N + 1 := by\n    tauto\n  exact hc.mp h1",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_3.lean:23:4: error: Tactic `tauto` failed\nN c : \u2115\nhN : 1 \u2264 N\nhc : N + 1 \u2264 c\n\u22a2 2 \u2264 N + 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_3.lean:24:11: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Nat.le.mp`, so it is not possible to project the field `mp` from an expression\n  hc\nof type `(N + 1).le c`",
+      "error_class": "other",
+      "latency_ms": 18780.38,
+      "lean_ms": 7442.98,
+      "tokens": 81,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c :=\n  by\n  have h2 : 2 \u2264 N + 1 := by\n    unfold_def; omega\n  exact hc.mp h2",
+      "proof_body": "by\n  have h2 : 2 \u2264 N + 1 := by\n    unfold_def; omega\n  exact hc.mp h2",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_4.lean:23:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_4.lean:22:25: error: unsolved goals\nN c : \u2115\nhN : 1 \u2264 N\nhc : N + 1 \u2264 c\n\u22a2 2 \u2264 N + 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_4.lean:21:2: error: unsolved goals\nN c : \u2115\nhN : 1 \u2264 N\nhc : N + 1 \u2264 c\nh2 : 2 \u2264 N + 1\n\u22a2 2 \u2264 c",
+      "error_class": "unsolved goals",
+      "latency_ms": 20891.04,
+      "lean_ms": 5096.84,
+      "tokens": 85,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem vertex_card_ge_two_of_one_le {N c : \u2115} (hN : 1 \u2264 N) (hc : N + 1 \u2264 c) :\n    2 \u2264 c :=\n  by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    omega\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  exact hc.mp h2",
+      "proof_body": "by\n  have h1 : 1 + 1 \u2264 N + 1 := by\n    omega\n  have h2 : 2 \u2264 N + 1 := by\n    linarith\n  exact hc.mp h2",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.vertex_card_ge_two_of_one_le_5.lean:26:11: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Nat.le.mp`, so it is not possible to project the field `mp` from an expression\n  hc\nof type `(N + 1).le c`",
+      "error_class": "other",
+      "latency_ms": 21870.56,
+      "lean_ms": 6977.33,
+      "tokens": 102,
+      "accepted": false
+    }
+  ]
+}

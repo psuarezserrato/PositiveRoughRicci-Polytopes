@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq",
+  "raw_name": "sq_le_two_mul_sq_add_two_mul_sq",
+  "spec_file": ".agents/gemma_scratch/m2_t0_spec.lean",
+  "milestone": "M2",
+  "tier": "T0",
+  "statement": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T01:06:37Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add",
+    "RoughRicciPolytopes.le_max_sub_add",
+    "RoughRicciPolytopes.max_add_le_add",
+    "RoughRicciPolytopes.le_max_add_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2 :=\n  by\n  field_simp\n  nlinarith",
+      "proof_body": "by\n  field_simp\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_1.lean:56:2: error: linarith failed to find a contradiction\na b : \u211d\na\u271d : 2 * (a ^ 2 + b ^ 2) < (a + b) ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 17278.4,
+      "lean_ms": 5411.47,
+      "tokens": 69,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2 :=\n  by\n  expand_goals\n  nlinarith",
+      "proof_body": "by\n  expand_goals\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_2.lean:55:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_2.lean:54:2: error: unsolved goals\na b : \u211d\n\u22a2 (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 19199.42,
+      "lean_ms": 6678.81,
+      "tokens": 69,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2 :=\n  by\n  nlinarith",
+      "proof_body": "by\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_3.lean:55:2: error: linarith failed to find a contradiction\na b : \u211d\na\u271d : 2 * a ^ 2 + 2 * b ^ 2 < (a + b) ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 18966.9,
+      "lean_ms": 6647.74,
+      "tokens": 64,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2 :=\n  by\n  expand_goals\n  nlinarith",
+      "proof_body": "by\n  expand_goals\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_4.lean:55:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_4.lean:54:2: error: unsolved goals\na b : \u211d\n\u22a2 (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 19064.15,
+      "lean_ms": 6652.29,
+      "tokens": 69,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem sq_le_two_mul_sq_add_two_mul_sq (a b : \u211d) :\n    (a + b) ^ 2 \u2264 2 * a ^ 2 + 2 * b ^ 2 :=\n  by\n  field_simp\n  nlinarith",
+      "proof_body": "by\n  field_simp\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq_5.lean:56:2: error: linarith failed to find a contradiction\na b : \u211d\na\u271d : 2 * (a ^ 2 + b ^ 2) < (a + b) ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 19393.29,
+      "lean_ms": 6811.79,
+      "tokens": 69,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.interp_zero_weight_bounds",
+  "raw_name": "interp_zero_weight_bounds",
+  "spec_file": ".agents/gemma_scratch/m2_t0_spec.lean",
+  "milestone": "M2",
+  "tier": "T0",
+  "statement": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T00:52:18Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex",
+    "RoughRicciPolytopes.ConvexPolytope.nonempty"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1 :=\n  by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgz\n      \u00b7 by rw [div_add_cancel]; exact hgc\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgc\n      \u00b7 by rw [div_add_cancel]; exact hgz\n  \u00b7 constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgc\n      \u00b7 by rw [div_add_cancel]; exact hgz\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgz\n      \u00b7 by rw [div_add_cancel]; exact hgc",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgz\n      \u00b7 by rw [div_add_cancel]; exact hgc\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgc\n      \u00b7 by rw [div_add_cancel]; exact hgz\n  \u00b7 constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgc\n      \u00b7 by rw [div_add_cancel]; exact hgz\n    \u00b7 apply lt_of_lt\n      \u00b7 by rw [div_add_cancel]; exact hgz\n      \u00b7 by rw [div_add_cancel]; exact hgc",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_1.lean:37:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_1.lean:38:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_1.lean:35:2: error: unsolved goals\ncase right\ngc gz : \u211d\nhgc : gc < 0\nhgz : 0 < gz\n\u22a2 -gc / (gz - gc) < 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_1.lean:39:8: error: unexpected token 'by'; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 30658.01,
+      "lean_ms": 10353.64,
+      "tokens": 249,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1 :=\n  by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith\n    \u00b7 apply lt_of_lt\n      \u00b7 rw [sub_compress]\n      \u00b7 by nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_2.lean:37:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_2.lean:38:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_2.lean:35:2: error: unsolved goals\ncase right\ngc gz : \u211d\nhgc : gc < 0\nhgz : 0 < gz\n\u22a2 -gc / (gz - gc) < 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_2.lean:40:8: error: unexpected token 'by'; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 30676.79,
+      "lean_ms": 5297.5,
+      "tokens": 189,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1 :=\n  by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n  \u00b7 apply lt_of_lt\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]\n    \u00b7 apply lt_of_lt\n      \u00b7 nlinarith [hgc]\n      \u00b7 nlinarith [hgc, hgz]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_3.lean:37:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_3.lean:38:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_3.lean:44:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_3.lean:45:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 29259.21,
+      "lean_ms": 7137.83,
+      "tokens": 217,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1 :=\n  by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 by nlinarith [hgc, hgz]\n    \u00b7 by nlinarith [hgc, hgz]\n  \u00b7 constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 by nlinarith [hgc, hgz]\n    \u00b7 by nlinarith [hgc, hgz]",
+      "proof_body": "by\n  constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 by nlinarith [hgc, hgz]\n    \u00b7 by nlinarith [hgc, hgz]\n  \u00b7 constructor\n  \u00b7 apply lt_of_lt\n    \u00b7 by nlinarith [hgc, hgz]\n    \u00b7 by nlinarith [hgc, hgz]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_4.lean:37:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_4.lean:38:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_4.lean:35:2: error: unsolved goals\ncase right\ngc gz : \u211d\nhgc : gc < 0\nhgz : 0 < gz\n\u22a2 -gc / (gz - gc) < 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_4.lean:38:6: error: unexpected token 'by'; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 26460.97,
+      "lean_ms": 7363.58,
+      "tokens": 149,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem interp_zero_weight_bounds {gc gz : \u211d} (hgc : gc < 0) (hgz : 0 < gz) :\n    0 < (-gc) / (gz - gc) \u2227 (-gc) / (gz - gc) < 1 :=\n  by\n  constructor\n  \u00b7 by nlinarith [hgc, hgz]\n  \u00b7 by nlinarith [hgc, hgz]",
+      "proof_body": "by\n  constructor\n  \u00b7 by nlinarith [hgc, hgz]\n  \u00b7 by nlinarith [hgc, hgz]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_5.lean:37:2: error: unsolved goals\ncase left\ngc gz : \u211d\nhgc : gc < 0\nhgz : 0 < gz\n\u22a2 0 < -gc / (gz - gc)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_zero_weight_bounds_5.lean:35:2: error: unsolved goals\ncase right\ngc gz : \u211d\nhgc : gc < 0\nhgz : 0 < gz\n\u22a2 -gc / (gz - gc) < 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 24771.34,
+      "lean_ms": 7144.11,
+      "tokens": 99,
+      "accepted": false
+    }
+  ]
+}
