@@ -13,6 +13,8 @@ public import RoughRicciPolytopes.Interfaces
 public import RoughRicciPolytopes.RoughTransport.PerturbedWasserstein
 public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
 public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
+public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
+public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
 
 public section
 
