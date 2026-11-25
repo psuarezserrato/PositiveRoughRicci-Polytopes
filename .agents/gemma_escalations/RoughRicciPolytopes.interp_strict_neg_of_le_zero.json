@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.interp_strict_neg_of_le_zero",
+  "raw_name": "interp_strict_neg_of_le_zero",
+  "spec_file": ".agents/gemma_scratch/m2_t0_spec.lean",
+  "milestone": "M2",
+  "tier": "T0",
+  "statement": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T00:56:13Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.le_roughTheta_of_neg_K",
+    "RoughRicciPolytopes.roughTheta_of_neg",
+    "RoughRicciPolytopes.roughTheta_mono_h_of_neg",
+    "RoughRicciPolytopes.le_max_sub_add"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_1.lean:38:2: error: linarith failed to find a contradiction\nkc kz t : \u211d\nhkc : kc < 0\nhkz : kz \u2264 0\nht0 : 0 < t\nht1 : t < 1\na\u271d : 0 \u2264 (1 - t) * kc + t * kz\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 16680.56,
+      "lean_ms": 10012.72,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0 :=\n  by\n  have h1 : (1 - t) < 1 := by\n    tauto\n  have h2 : (1 - t) > 0 := by\n    tauto\n  have h3 : t > 0 := ht0\n  have h4 : t < 1 := ht1\n  -- (1-t)*kc + t*kz < (1-t)*kc + t*0  since kz <= 0 and t > 0\n  have h5 : (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n      haea (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by",
+      "proof_body": "by\n  have h1 : (1 - t) < 1 := by\n    tauto\n  have h2 : (1 - t) > 0 := by\n    tauto\n  have h3 : t > 0 := ht0\n  have h4 : t < 1 := ht1\n  -- (1-t)*kc + t*kz < (1-t)*kc + t*0  since kz <= 0 and t > 0\n  have h5 : (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n      haea (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by tauto) (by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_2.lean:48:322: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_2.lean:39:4: error: Tactic `tauto` failed\nkc kz t : \u211d\nhkc : kc < 0\nhkz : kz \u2264 0\nht0 : 0 < t\nht1 : t < 1\n\u22a2 1 - t < 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_2.lean:41:4: error: Tactic `tauto` failed\nkc kz t : \u211d\nhkc : kc < 0\nhkz : kz \u2264 0",
+      "error_class": "unknown identifier",
+      "latency_ms": 40664.9,
+      "lean_ms": 6970.77,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0 :=\n  by\n  constructor\n  \u00b7 have h1 : (1 - t) > 0 := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  \u00b7 have h2 : t > 0 := ht0\n  \u00b7 have h3 : (1 - t) * kc < 0 := by\n    apply lt.mp\n    calc (1 - t) * kc < 0 := by\n      refine (lt.mp (by tauto)).mp\n      rfl\n    apply h1\n  \u00b7 have h4 : t * kz \u2264 0 := by\n    apply le.mp\n    calc t * kz \u2264 0 := by\n      refine (le.mp (by tauto)).mp\n      rfl\n    apply h2\n  \u00b7 apply lt.add_le_of_lt_of_le\n    \u00b7 exact h3\n    \u00b7 exact h4",
+      "proof_body": "by\n  constructor\n  \u00b7 have h1 : (1 - t) > 0 := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  \u00b7 have h2 : t > 0 := ht0\n  \u00b7 have h3 : (1 - t) * kc < 0 := by\n    apply lt.mp\n    calc (1 - t) * kc < 0 := by\n      refine (lt.mp (by tauto)).mp\n      rfl\n    apply h1\n  \u00b7 have h4 : t * kz \u2264 0 := by\n    apply le.mp\n    calc t * kz \u2264 0 := by\n      refine (le.mp (by tauto)).mp\n      rfl\n    apply h2\n  \u00b7 apply lt.add_le_of_lt_of_le\n    \u00b7 exact h3\n    \u00b7 exact h4",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_3.lean:42:3: error: unexpected token 'have'; expected ':='",
+      "error_class": "syntax",
+      "latency_ms": 38325.63,
+      "lean_ms": 6962.21,
+      "tokens": 283,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0 :=\n  by\n  have h_t_pos : 0 < t := ht0\n  have h_t_lt1 : t < 1 := ht1\n  have h_one_minus_t_pos : 0 < 1 - t := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  -- (1-t)*kc + t*kz < (1-t)*kc + t*0\n  have h_sum_less : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz < (1 - t) * kc := by\n      apply lt.mp\n      calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n        apply lt.mp\n        calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n          apply lt.mp\n          calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n            apply lt.mp\n            calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n              apply lt.mp\n              calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                apply lt.mp\n                calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                  apply lt.mp\n                  calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                    apply lt.mp\n                    calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                      apply lt.mp\n                      calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                        apply",
+      "proof_body": "by\n  have h_t_pos : 0 < t := ht0\n  have h_t_lt1 : t < 1 := ht1\n  have h_one_minus_t_pos : 0 < 1 - t := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  -- (1-t)*kc + t*kz < (1-t)*kc + t*0\n  have h_sum_less : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz < (1 - t) * kc := by\n      apply lt.mp\n      calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n        apply lt.mp\n        calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n          apply lt.mp\n          calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n            apply lt.mp\n            calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n              apply lt.mp\n              calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                apply lt.mp\n                calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                  apply lt.mp\n                  calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                    apply lt.mp\n                    calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                      apply lt.mp\n                      calc (1 - t) * kc + t * kz \u2264 (1 - t) * kc := by\n                        apply",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_4.lean:47:17: error: unexpected token 'calc'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_4.lean:41:10: error(lean.unknownIdentifier): Unknown identifier `lt.mp`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_4.lean:42:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_4.lean:37:2: error: unsolved goals\nkc kz t : \u211d\nhkc : kc < 0\nhkz : kz \u2264 0\nht0 : 0 < t\nht1 : t < 1\nh_t_pos : 0 < t\nh_t_lt1 : t < 1\nh_one_minus_t_pos : 0 < 1 - t",
+      "error_class": "unknown identifier",
+      "latency_ms": 47170.08,
+      "lean_ms": 7097.38,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem interp_strict_neg_of_le_zero {kc kz t : \u211d} (hkc : kc < 0) (hkz : kz \u2264 0)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (1 - t) * kc + t * kz < 0 :=\n  by\n  unpack\n  have h_one_minus_t_pos : 0 < 1 - t := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  -- Since (1 - t) > 0 and kc < 0, (1 - t) * kc < 0\n  have h_first_term : (1 - t) * kc < 0 := by\n    apply lt.mp\n    calc (1 - t) * kc < 0 := by\n      apply lt.mp\n      refine (hkc.mp (by tauto)).mp\n      rfl\n    apply h_one_minus_t_pos\n  -- Since t > 0 and kz \u2264 0, t * kz \u2264 0\n  have h_second_term : t * kz \u2264 0 := by\n    apply \u2264.mp\n    calc t * kz \u2264 0 := by\n      apply mul_le_self_mul_le\n      \u00b7 exact ht0\n      \u00b7 exact hkz\n  -- (1 - t) * kc + t * kz < (1 - t) * kc + 0\n  have h_sum_less : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz < (1 - t) * kc := by\n      apply lt.mp\n      \u00b7 exact h_first_term\n      \u00b7 exact h_second_term\n  -- (1 - t) * kc < (1 - t) * kc + t * kz is false, we need addition\n  -- Let's use the standard fact: a < b and c \u2264 d implies a + c < b + d\n  have h_add : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1",
+      "proof_body": "by\n  unpack\n  have h_one_minus_t_pos : 0 < 1 - t := by\n    apply lt.mp\n    calc (1 - t) < 1 := ht1\n  -- Since (1 - t) > 0 and kc < 0, (1 - t) * kc < 0\n  have h_first_term : (1 - t) * kc < 0 := by\n    apply lt.mp\n    calc (1 - t) * kc < 0 := by\n      apply lt.mp\n      refine (hkc.mp (by tauto)).mp\n      rfl\n    apply h_one_minus_t_pos\n  -- Since t > 0 and kz \u2264 0, t * kz \u2264 0\n  have h_second_term : t * kz \u2264 0 := by\n    apply \u2264.mp\n    calc t * kz \u2264 0 := by\n      apply mul_le_self_mul_le\n      \u00b7 exact ht0\n      \u00b7 exact hkz\n  -- (1 - t) * kc + t * kz < (1 - t) * kc + 0\n  have h_sum_less : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1 - t) * kc + t * kz < (1 - t) * kc := by\n      apply lt.mp\n      \u00b7 exact h_first_term\n      \u00b7 exact h_second_term\n  -- (1 - t) * kc < (1 - t) * kc + t * kz is false, we need addition\n  -- Let's use the standard fact: a < b and c \u2264 d implies a + c < b + d\n  have h_add : (1 - t) * kc + t * kz < (1 - t) * kc := by\n    apply lt.mp\n    calc (1",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_5.lean:38:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.interp_strict_neg_of_le_zero_5.lean:37:2: error: unsolved goals\nkc kz t : \u211d\nhkc : kc < 0\nhkz : kz \u2264 0\nht0 : 0 < t\nht1 : t < 1\n\u22a2 (1 - t) * kc + t * kz < 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 54728.81,
+      "lean_ms": 6774.32,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

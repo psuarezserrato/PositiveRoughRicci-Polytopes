@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.mul_combDiam_le_of_nonpos",
+  "raw_name": "mul_combDiam_le_of_nonpos",
+  "spec_file": ".agents/gemma_scratch/m2_t0_spec.lean",
+  "milestone": "M2",
+  "tier": "T0",
+  "statement": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-25T01:02:25Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ConvexPolytope.combDiam",
+    "RoughRicciPolytopes.strong_rough_linear_comb",
+    "RoughRicciPolytopes.max_sub_nonneg_le",
+    "RoughRicciPolytopes.max_add_le_add"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d :=\n  by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_prod : \u2113 * (\u0394 : \u211d) \u2264 0 := by\n    mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "proof_body": "by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_prod : \u2113 * (\u0394 : \u211d) \u2264 0 := by\n    mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_1.lean:42:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_1.lean:41:35: error: unsolved goals\n\u2113 d : \u211d\n\u0394 : \u2115\nh\u2113 : \u2113 \u2264 0\nhd : 0 \u2264 d\nh\u0394 : \u2191\u0394 \u2265 0\n\u22a2 \u2113 * \u2191\u0394 \u2264 0\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_1.lean:38:2: error: unsolved goals\n\u2113 d : \u211d\n\u0394 : \u2115\nh\u2113 : \u2113 \u2264 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 24921.6,
+      "lean_ms": 6779.43,
+      "tokens": 124,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d :=\n  by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_nonpos : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "proof_body": "by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_nonpos : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_2.lean:41:37: error: Type mismatch\n  mul_le_mul_of_nonneg_right h\u2113 h\u0394\nhas type\n  \u2113 * \u2191\u0394 \u2264 0 * \u2191\u0394\nbut is expected to have type\n  \u2113 * \u2191\u0394 \u2264 0\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLE \u21a6 4",
+      "error_class": "type mismatch",
+      "latency_ms": 27411.74,
+      "lean_ms": 6771.78,
+      "tokens": 122,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d :=\n  by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_zero : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "proof_body": "by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_zero : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_3.lean:41:35: error: Type mismatch\n  mul_le_mul_of_nonneg_right h\u2113 h\u0394\nhas type\n  \u2113 * \u2191\u0394 \u2264 0 * \u2191\u0394\nbut is expected to have type\n  \u2113 * \u2191\u0394 \u2264 0\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLE \u21a6 4",
+      "error_class": "type mismatch",
+      "latency_ms": 26781.23,
+      "lean_ms": 7163.58,
+      "tokens": 121,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d :=\n  by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_le_zero : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "proof_body": "by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_le_zero : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_4.lean:41:38: error: Type mismatch\n  mul_le_mul_of_nonneg_right h\u2113 h\u0394\nhas type\n  \u2113 * \u2191\u0394 \u2264 0 * \u2191\u0394\nbut is expected to have type\n  \u2113 * \u2191\u0394 \u2264 0\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLE \u21a6 4",
+      "error_class": "type mismatch",
+      "latency_ms": 27648.49,
+      "lean_ms": 7217.82,
+      "tokens": 123,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem mul_combDiam_le_of_nonpos {\u2113 d : \u211d} {\u0394 : \u2115} (h\u2113 : \u2113 \u2264 0) (hd : 0 \u2264 d) :\n    \u2113 * (\u0394 : \u211d) \u2264 d :=\n  by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_nonpos : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "proof_body": "by\n  have h\u0394 : (\u0394 : \u211d) \u2265 0 := by\n    linarith\n  have h_nonpos : \u2113 * (\u0394 : \u211d) \u2264 0 := mul_le_mul_of_nonneg_right h\u2113 h\u0394\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.worktrees/worker-polytope/.agents/gemma_scratch/RoughRicciPolytopes.mul_combDiam_le_of_nonpos_5.lean:41:37: error: Type mismatch\n  mul_le_mul_of_nonneg_right h\u2113 h\u0394\nhas type\n  \u2113 * \u2191\u0394 \u2264 0 * \u2191\u0394\nbut is expected to have type\n  \u2113 * \u2191\u0394 \u2264 0\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLE \u21a6 4",
+      "error_class": "type mismatch",
+      "latency_ms": 28241.49,
+      "lean_ms": 6765.82,
+      "tokens": 122,
+      "accepted": false
+    }
+  ]
+}
