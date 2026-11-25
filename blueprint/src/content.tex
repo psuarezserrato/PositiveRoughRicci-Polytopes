@@ -134,7 +134,7 @@ $m_h(\{x_i\}) = m(A_i) > 0$ whenever $m$ is positive on nonempty open sets, givi
 \leanok
 \uses{def_h_curv, def_h_CDs_KN, def_voronoi_discretization, lem_perturbed_wasserstein_bounds}
 Every Voronoi discretization of radius $R \le h/4$ of a $CD(K, \infty)$ space has
-$\mathbb{D}(M_h, M) \le R$ and $\hCurv(M_h) \ge K$. More generally, any measurable partition
+$\mathbb{D}(M_h, M) \le R\,m(M)^{1/2}$ ($\le R$ when $m(M) = 1$) and $\hCurv(M_h) \ge K$. More generally, any measurable partition
 $M = \bigsqcup_y A_y$ of a $CD(K, N)$ space coupled to a finite metric space $(Y, d_Y, m_Y)$ with
 $c_{\mathrm{lift}} + c_{\mathrm{push}} \le h_0$ inherits weak $h_0$-$CD(K, N)$ via cell-wise
 Jensen inequality.
@@ -241,7 +241,7 @@ $n \ge 2$, motivating spherical Voronoi discretizations instead.
 \end{proposition}
 \begin{proof}\leanok
 Established by explicit $W_2$-cost lower bound on transversal strips across the central gap in
-\texttt{RoughRicciPolytopes/Curvature/NonnegPolytopalGraphs.lean}.
+\texttt{RoughRicciPolytopes/Polytopes/RadialAndSchlegel.lean}.
 \end{proof}
 
 % =========================================================================
@@ -417,16 +417,21 @@ Verified directly in \texttt{RoughRicciPolytopes/Main.lean} by explicit vertex c
   Checks.check_discrete_rough_vs_exact_separation,
   Checks.check_transversal_strip_nonconvergence,
   Checks.check_cube3_separation_and_theorems,
+  Checks.cube3CanonicalMidsphere,
+  Checks.check_cube3_thm1_and_cor2,
   Checks.check_square2_polygon_N_eq_one,
   Checks.check_hypercube4_positive_curvature}
 \leanok
 \uses{thm_LinearHirsch_BS, lem_Npolytopal_graph_nonnegBS, prop_polytope_facet_rough_ricci,
+  thm_pos_roughBS_3polyhedra, cor_BM_roughBS_diam_bd,
   rem_transversal_strip_motivation, rem_cube_stretch_asymptotics}
 Concrete Lean witnesses verify: (G5.1) a two-point space fails exact $CD(K, \infty)$ and $CD(K, N)$
 for all $K$ whereas rough $CD^s$ holds on polytopal graphs; (G5.2) \texttt{Cube3} exhibits strict
-$d_S < \Delta$ separation and satisfies Theorem~3 and geometric Steinitz; (G5.3) \texttt{Square2}
-($N=1$) and \texttt{Hypercube4} ($N=3$, facet curvature $2 > 0$) verify dimensional boundary cases;
-(G5.4) transversal strips on $[0, 1]^2$ fail $\mathbb{D}$-convergence.
+$d_S < \Delta$ separation, satisfies Theorem~3 and geometric Steinitz, and admits an explicit
+\texttt{CanonicalMidsphere3 Cube3} witness ($r_{\mathrm{mid}} = \sqrt{2}$) instantiating
+Theorem~1 and sharp Corollary~2; (G5.3) \texttt{Square2} ($N=1$) and \texttt{Hypercube4} ($N=3$,
+facet curvature $2 > 0$) verify dimensional boundary cases; (G5.4) transversal strips on $[0, 1]^2$
+fail $\mathbb{D}$-convergence.
 \end{proposition}
 \begin{proof}\leanok
 All six check theorems are verified by direct kernel evaluation in \texttt{Checks/GeoTransportChecks.lean}

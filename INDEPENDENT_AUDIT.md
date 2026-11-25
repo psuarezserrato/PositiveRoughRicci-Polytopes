@@ -135,9 +135,9 @@ Independent analysis of `.agents/gemma_usage.jsonl` (`236` JSONL records), `.age
 
 ---
 
-## 6. Prioritized Recommendations
+## 6. Prioritized Recommendations (All 4 Resolved & Verified Post-Audit)
 
-1. **Add Concrete `CanonicalMidsphere3 Cube3` Check to `Checks/PolytopeChecks.lean`** *(High Value)*: Incorporate the `cube3CanonicalMidsphere` (`c = 0`, `r_mid = √2`, edge midpoints) and `check_cube3_thm1_and_cor2` theorems verified during this audit so Theorem 1 and Corollary 2 are exercised on a concrete 3-polytope inside `lake build Checks`.
-2. **Document Barrel `leanchecker` `SIGSEGV` (`exit=139`)** *(Medium)*: Add a one-line warning in `README.md` noting that `lake env leanchecker` in Lean `v4.36.0` must be invoked per concrete module (`16/16` pass) rather than on empty barrel roots `RoughRicciPolytopes` / `Checks` (`exit=139`).
-3. **Tighten `check_gemma_provenance.py` Tier Detection** *(Medium — Future Workflows)*: Supplement `-- tier: T0` comments with an AST/length heuristic so short algebraic/`Finset`/`SimpleGraph` helper lemmas cannot bypass `gemma_loop.py` by omitting the tier comment.
-4. **Clean Minor Prose & Workspace Artifacts** *(Low)*: Update `blueprint/src/content.tex` lines `137` and `244`, remove the untracked `.worktrees/Turing-recursive` symlink, and archive or update `PREREQUISITES.md`.
+1. **Add Concrete `CanonicalMidsphere3 Cube3` Check to `Checks/PolytopeChecks.lean`** — **DONE**: Added `cube3CanonicalMidsphere : CanonicalMidsphere3 Cube3` (`c = 0`, `r_mid = √2`, edge midpoints) and `check_cube3_thm1_and_cor2` to [Checks/PolytopeChecks.lean](Checks/PolytopeChecks.lean) (`357` LOC); verified via `LEAN_NUM_THREADS=2 lake build --wfail`, `bash tools/collect_axioms.sh` (`1,946` audited declarations, `21,622` total LOC, `80` tracked blueprint declarations), and `LEAN_NUM_THREADS=2 lake env leanchecker Checks.PolytopeChecks` (`exit 0`).
+2. **Document Barrel `leanchecker` `SIGSEGV` (`exit=139`)** — **DONE**: Added explicit concrete-module vs. barrel-root warning to [README.md](README.md#L62-L64).
+3. **Tighten `check_gemma_provenance.py` Tier Detection** — **DONE**: Added `is_heuristic_t0_candidate`, `untagged_t0_candidates` reporting, and `--infer-t0` flag in [tools/check_gemma_provenance.py](tools/check_gemma_provenance.py); running `--diff d84fe2a..main` passes (`50` explicit T0 decls, `0` violations) while flagging `35` historical untagged short algebraic/arithmetic candidates when `--infer-t0` is enabled for future workflows.
+4. **Clean Minor Prose & Workspace Artifacts** — **DONE**: Updated [blueprint/src/content.tex](blueprint/src/content.tex) lines `137`, `244`, and `prop_adversarial_checks`, removed `.worktrees/Turing-recursive` and `PREREQUISITES.md`, and rebuilt both `leanblueprint` (`25/25` green, `80` decls) and [report/final_executive_report.pdf](report/final_executive_report.pdf) (`4/6` pages, `0 Overfull \hbox`).

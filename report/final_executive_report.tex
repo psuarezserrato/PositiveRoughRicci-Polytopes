@@ -38,12 +38,12 @@
 % ---- Auto-populated Repository & Audit Metrics ----
 \newcommand{\LeanToolchain}{leanprover/lean4:v4.36.0}
 \newcommand{\NModules}{18}
-\newcommand{\NLines}{21{,}426}
+\newcommand{\NLines}{21{,}622}
 \newcommand{\NTotalNodes}{25}
 \newcommand{\NProvedNodes}{19}
 \newcommand{\NDefNodes}{6}
-\newcommand{\NLeanDecls}{78}
-\newcommand{\NAuditDecls}{1{,}922}
+\newcommand{\NLeanDecls}{80}
+\newcommand{\NAuditDecls}{1{,}946}
 \newcommand{\NSorryAx}{0}
 
 \lstdefinelanguage{lean}{
@@ -201,7 +201,9 @@ construct its Voronoi discretization unconditionally in \code{PolarMidsphereAndB
 \code{Checks/GeoTransportChecks.lean} and \code{Checks/PolytopeChecks.lean} rule out
 trivialization: two-point
 spaces fail exact $CD(K, \infty)$ and $CD(K, N)$ while polytopal graphs satisfy rough $CD^s$;
-\code{Cube3} witnesses strict $\diam(V', d_S) < \Delta$; \code{Square2} ($N=1$) and
+\code{Cube3} witnesses strict $\diam(V', d_S) < \Delta$ together with an explicit
+\code{cube3CanonicalMidsphere : CanonicalMidsphere3 Cube3} instance ($r_{\mathrm{mid}} = \sqrt{2}$)
+exercising Theorem~1 and sharp Corollary~2 in \code{check\_cube3\_thm1\_and\_cor2}; \code{Square2} ($N=1$) and
 \code{Hypercube4} ($N=3$, $\hCurv(\mathcal{D}_P) \ge 2 > 0$) verify dimensional boundaries; and
 transversal unit-square strips remain uniformly bounded away from $\mathbb{D}$-convergence.
 

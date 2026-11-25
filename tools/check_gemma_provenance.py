@@ -26,9 +26,40 @@ import gemma_loop
 import s4tp_index as bm25_index
 
 TIER_COMMENT_RE = re.compile(r"--\s*tier\s*:\s*(T[012])\b", re.IGNORECASE)
-PRIMREC_OR_LIST_RE = re.compile(
-    r"\b(Primrec|Primrec₂|Nat\.Primrec|Primcodable|List|ListBlank)\b|list_",
+NON_T0_CONSTRUCT_RE = re.compile(
+    r"\b(Measure|MeasureTheory|WassersteinSpace|CurvatureDimension|CurvatureDimensionInfinity|"
+    r"RoughCurv|RoughCD|RoughCDs|ConvexPolytope|CanonicalMidsphere3|SphereMMS|RoundSphere|"
+    r"VoronoiDiscretization|SimpleGraph\.Walk|IsExposed|Continuous|Measurable|HasDerivAt|"
+    r"lintegral|integral|Alexandrov|kantorovich|renyiEntropy|boltzmannEntropy|"
+    r"distortionTau|sturmEDist|eLpNorm|BoxMMS|Facet)\b"
 )
+T0_TACTIC_RE = re.compile(
+    r"\b(linarith|nlinarith|ring|positivity|omega|field_simp|norm_num|split_ifs|decide)\b"
+)
+
+
+def is_heuristic_t0_candidate(
+    decl: gemma_loop.SpecDeclaration,
+    file_path: str = "",
+) -> bool:
+    """
+    Identify short algebraic, arithmetic, Finset, or SimpleGraph helper lemmas that omit
+    an explicit `-- tier: T0` comment so future workflows cannot bypass `gemma_loop.py`.
+    """
+    if decl.kind not in ("theorem", "lemma"):
+        return False
+    norm_path = file_path.replace("\\", "/")
+    if norm_path.startswith("Checks/") or norm_path == "Checks.lean":
+        return False
+    chunk = decl.original_chunk or ""
+    if NON_T0_CONSTRUCT_RE.search(decl.statement or "") or NON_T0_CONSTRUCT_RE.search(chunk):
+        return False
+    body_start = decl.assign_offset_in_chunk
+    body = chunk[body_start:] if 0 <= body_start < len(chunk) else chunk
+    nonempty_lines = [ln for ln in body.splitlines() if ln.strip() and not ln.strip().startswith("--")]
+    if len(nonempty_lines) > 8:
+        return False
+    return bool(T0_TACTIC_RE.search(body))
 
 
 def extract_preceding_header_window(source_text: str, decl_start: int) -> str:
@@ -61,18 +92,22 @@ def determine_declaration_tier(
     source_text: str,
     decl: gemma_loop.SpecDeclaration,
     prev_decl_end: int = 0,
+    infer_heuristic_t0: bool = False,
+    file_path: str = "",
 ) -> Optional[str]:
     """
     Return explicit tier ('T0', 'T1', 'T2') from `-- tier: T<k>` comment directly above `decl`
-    (since `prev_decl_end`), or infer 'T1' if absent for `Primrec`/list lemmas; return None
-    if unclassified non-Primrec/list.
+    (since `prev_decl_end`). When `infer_heuristic_t0=True`, untagged short algebraic/arithmetic
+    helpers matching `is_heuristic_t0_candidate` are promoted to `'T0'`; otherwise return `None`.
     """
     window = source_text[prev_decl_end:decl.start_offset]
     matches = list(TIER_COMMENT_RE.finditer(window))
     if matches:
         return matches[-1].group(1).upper()
 
-    combined = f"{decl.name} {decl.raw_name} {decl.statement}"
+    if infer_heuristic_t0 and is_heuristic_t0_candidate(decl, file_path=file_path):
+        return "T0"
+
     return None
 
 
@@ -215,10 +250,11 @@ def find_new_declarations_between_texts(
     old_text: str,
     new_text: str,
     file_path: str = "",
-) -> List[Tuple[gemma_loop.SpecDeclaration, Optional[str]]]:
+    infer_heuristic_t0: bool = False,
+) -> List[Tuple[gemma_loop.SpecDeclaration, Optional[str], bool]]:
     """
     Compare `old_text` and `new_text` of a Lean file and return all NEW declarations
-    along with their resolved tier ('T0', 'T1', 'T2', or None).
+    along with `(resolved_tier, heuristic_t0_candidate)`.
     """
     old_decls = gemma_loop.parse_spec_declarations(old_text) if old_text.strip() else []
     old_names: Set[str] = set()
@@ -227,14 +263,18 @@ def find_new_declarations_between_texts(
         old_names.add(d.raw_name)
 
     new_decls = gemma_loop.parse_spec_declarations(new_text)
-    added: List[Tuple[gemma_loop.SpecDeclaration, Optional[str]]] = []
+    added: List[Tuple[gemma_loop.SpecDeclaration, Optional[str], bool]] = []
     prev_end = 0
     for d in new_decls:
-        tier = determine_declaration_tier(new_text, d, prev_decl_end=prev_end)
+        explicit_tier = determine_declaration_tier(
+            new_text, d, prev_decl_end=prev_end, infer_heuristic_t0=False, file_path=file_path
+        )
+        heuristic_hit = (explicit_tier is None) and is_heuristic_t0_candidate(d, file_path=file_path)
+        tier = "T0" if (infer_heuristic_t0 and heuristic_hit) else explicit_tier
         prev_end = d.end_offset
         if d.name in old_names or d.raw_name in old_names:
             continue
-        added.append((d, tier))
+        added.append((d, tier, heuristic_hit))
     return added
 
 
@@ -269,6 +309,7 @@ def check_git_diff_provenance(
     required_attempts: int = 5,
     explicit_files: Optional[Sequence[str]] = None,
     enforced_tiers: Sequence[str] = ("T0",),
+    infer_heuristic_t0: bool = False,
 ) -> Dict[str, Any]:
     """
     Audit all new T0/T1 declarations introduced across `diff_range` (or `explicit_files`).
@@ -302,6 +343,7 @@ def check_git_diff_provenance(
 
     checked: List[Dict[str, Any]] = []
     skipped_t2_or_other: List[Dict[str, Any]] = []
+    untagged_t0_candidates: List[Dict[str, Any]] = []
     violations: List[Dict[str, Any]] = []
 
     for rel_path in changed_files:
@@ -317,9 +359,16 @@ def check_git_diff_provenance(
         if not new_text:
             continue
 
-        added_decls = find_new_declarations_between_texts(old_text, new_text, file_path=rel_path)
+        added_decls = find_new_declarations_between_texts(
+            old_text, new_text, file_path=rel_path, infer_heuristic_t0=infer_heuristic_t0
+        )
         enforced_set = {t.strip().upper() for t in enforced_tiers if t.strip()}
-        for decl, tier in added_decls:
+        for decl, tier, heuristic_hit in added_decls:
+            if heuristic_hit:
+                untagged_t0_candidates.append({
+                    "declaration": decl.name,
+                    "file": rel_path,
+                })
             if tier in enforced_set:
                 res = check_declaration_provenance(
                     decl=decl,
@@ -329,6 +378,7 @@ def check_git_diff_provenance(
                     required_attempts=required_attempts,
                 )
                 res["file"] = rel_path
+                res["tier_inferred"] = heuristic_hit
                 checked.append(res)
                 if not res["ok"]:
                     violations.append(res)
@@ -344,6 +394,7 @@ def check_git_diff_provenance(
         "escalated": sum(1 for c in checked if c["origin"] == "escalated"),
         "violations": len(violations),
         "t2_or_unclassified": len(skipped_t2_or_other),
+        "untagged_t0_candidates": len(untagged_t0_candidates),
     }
 
     return {
@@ -354,6 +405,7 @@ def check_git_diff_provenance(
         "origin_counts": origin_counts,
         "checked": checked,
         "skipped": skipped_t2_or_other,
+        "untagged_t0_candidates": untagged_t0_candidates,
         "violations": violations,
     }
 
@@ -375,6 +427,11 @@ def main() -> int:
     parser.add_argument("--required-attempts", type=int, default=5, help="Required failed attempts for escalation (default 5)")
     parser.add_argument("--tiers", default="T0", help="Comma-separated tiers requiring Gemma provenance (default: T0)")
     parser.add_argument("--files", nargs="*", default=None, help="Explicit .lean files to check instead of git diff --name-only")
+    parser.add_argument(
+        "--infer-t0",
+        action="store_true",
+        help="Promote untagged short algebraic/arithmetic T0 candidates to enforced T0 provenance checks",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
 
     args = parser.parse_args()
@@ -392,17 +449,20 @@ def main() -> int:
         required_attempts=args.required_attempts,
         explicit_files=args.files,
         enforced_tiers=enforced_tiers,
+        infer_heuristic_t0=args.infer_t0,
     )
 
     if args.json:
         print(json.dumps(report, indent=2))
     else:
         status = "PASSED" if report.get("passed") else "FAILED"
+        untagged_cnt = report.get("origin_counts", {}).get("untagged_t0_candidates", 0)
         print(
             f"[G8 Provenance {status}] diff={diff_range} | tiers={','.join(enforced_tiers)} | "
             f"declarations checked: {report.get('t0_t1_checked_count', 0)} | "
             f"gemma_accepted: {report.get('origin_counts', {}).get('gemma_accepted', 0)} | "
             f"escalated: {report.get('origin_counts', {}).get('escalated', 0)} | "
+            f"untagged_t0_candidates: {untagged_cnt} | "
             f"violations: {len(report.get('violations', []))}"
         )
         for c in report.get("checked", []):

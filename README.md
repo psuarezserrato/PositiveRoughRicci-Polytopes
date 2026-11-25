@@ -5,7 +5,7 @@ Machine-checked Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Pablo Suár
 ## Summary Status
 
 - **Toolchain**: `leanprover/lean4:v4.36.0` (Mathlib v4.35 / Lake 5.0.0)
-- **Modules & Scale**: `18` Lean 4 source files (`21,426` LOC across `RoughRicciPolytopes/` and `Checks/`), plus `25` `leanblueprint` dependency nodes (`19` proved `#1CAC78` + `6` definition `#B0ECA3`, `78` tracked blueprint declarations, `1,922` audited declarations total)
+- **Modules & Scale**: `18` Lean 4 source files (`21,622` LOC across `RoughRicciPolytopes/` and `Checks/`), plus `25` `leanblueprint` dependency nodes (`19` proved `#1CAC78` + `6` definition `#B0ECA3`, `80` tracked blueprint declarations, `1,946` audited declarations total)
 - **Axioms**: `0 sorryAx`, `0` custom axioms — strictly `{propext, Classical.choice, Quot.sound}`
 - **Unconditional Pillars**:
   - **Pillar S** (`RoughRicciPolytopes.sphere_curvatureDimension` and `RoughRicciPolytopes.sphere_curvatureDimensionInfinity`): unconditional synthetic $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on every round sphere $S^N(c, r)$ ($N \ge 1$, $r > 0$), proved with zero uninstantiated external geometric typeclasses.
@@ -60,7 +60,8 @@ LEAN_NUM_THREADS=2 lake build --wfail
 bash tools/collect_axioms.sh
 
 # Replay concrete modules sequentially in the Lean kernel checker
-# (Note: invoke per concrete module rather than on empty barrel roots RoughRicciPolytopes / Checks)
+# Note: in Lean v4.36.0, invoke leanchecker per concrete module (16/16 pass with exit 0)
+# rather than on empty barrel roots RoughRicciPolytopes or Checks (which exit 139 / SIGSEGV).
 for mod in \
   RoughRicciPolytopes.Main \
   Checks.GeoTransportChecks \

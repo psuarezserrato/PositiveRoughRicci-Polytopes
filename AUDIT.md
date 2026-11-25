@@ -9,17 +9,17 @@
 | Gate | Requirement | Command / Tool | Observed Result |
 | :--- | :--- | :--- | :--- |
 | **G1** | Zero errors, zero warnings, header & `<=100`-col compliance | `LEAN_NUM_THREADS=2 lake build --wfail`; `bash tools/collect_axioms.sh` | **PASS** (`8788` jobs, `0` warnings; `18` files clean) |
-| **G2** | Zero `sorry`/forbidden tokens, standard axioms only, kernel replay | `bash tools/collect_axioms.sh`; `LEAN_NUM_THREADS=2 lake env leanchecker` on `RoughRicciPolytopes.Main`, `Checks.GeoTransportChecks`, `Checks.PolytopeChecks` | **PASS** (`1,922` audited declarations, `{propext, Classical.choice, Quot.sound}` only; `0 sorryAx`; all 3 leaf modules exit `0`) |
+| **G2** | Zero `sorry`/forbidden tokens, standard axioms only, kernel replay | `bash tools/collect_axioms.sh`; `LEAN_NUM_THREADS=2 lake env leanchecker` on `RoughRicciPolytopes.Main`, `Checks.GeoTransportChecks`, `Checks.PolytopeChecks` | **PASS** (`1,946` audited declarations, `{propext, Classical.choice, Quot.sound}` only; `0 sorryAx`; all 3 leaf modules exit `0`) |
 | **G3** | Strict positivity / junk-value guards (`0 < ρ₀`, `0 < r_mid`, `2 ≤ N`) & unconditional `support = Set.univ` | Verified across `Interfaces.lean`, `RadialAndSchlegel.lean`, `SphericalMetricMeasure.lean`, `PolarMidsphereAndBalancing.lean`, `Main.lean` | **PASS** |
 | **G4** | Genuine proof-term dependency (`#audit_wiring`) | Independent `#audit_wiring` checks by `@verifier-transport` and `@verifier-geom` across M1–M6 | **PASS** (verified on board `#19`, `#22`, `#25`, `#29`, `#34`, `#36`) |
-| **G5** | Adversarial anti-vacuity & separation tests (`G5.1`–`G5.4`) | `Checks/GeoTransportChecks.lean` (`196` LOC) & `Checks/PolytopeChecks.lean` (`161` LOC) | **PASS** (`6` check theorems compiled & kernel-checked) |
-| **G6** | Docstring & blueprint correspondence | Manual + `verify_blueprint.py audit` across `blueprint/lean_decls` (`78` declarations) | **PASS** (`0` mismatches) |
+| **G5** | Adversarial anti-vacuity & separation tests (`G5.1`–`G5.4`) | `Checks/GeoTransportChecks.lean` (`196` LOC) & `Checks/PolytopeChecks.lean` (`357` LOC) | **PASS** (compiled & kernel-checked, incl. `cube3CanonicalMidsphere` & `check_cube3_thm1_and_cor2`) |
+| **G6** | Docstring & blueprint correspondence | Manual + `verify_blueprint.py audit` across `blueprint/lean_decls` (`80` declarations) | **PASS** (`0` mismatches) |
 | **G7** | Zero uninstantiated geometric typeclasses on Pillar S & geometric Steinitz | `#audit_wiring` + type signature audit of `sphere_curvatureDimension*` & `thm_Steinitz_geometric` | **PASS** (`0` external geometric `instImplicit` binders) |
 | **G8** | T0 `gemma4:12B` provenance & 5-retry escalation compliance | `python3 tools/check_gemma_provenance.py --diff d84fe2a..main --json` | **PASS** (`50` T0 decls: `11` `gemma_accepted`, `39` `escalated`, `0` violations) |
 | **G9** | 100% green `leanblueprint`, dep graph & print PDF | `build_dep_graph.py check-labels`; `verify_blueprint.py audit --require-all-green`; `build_dep_graph.py full` | **PASS** (`25` nodes: `19` `#1CAC78` + `6` `#B0ECA3`; `30` labels, `0` unresolved `\uses`, `0` cycles, `0` plasTeX errors, `print.pdf` exit `0`) |
 | **G10** | Executive LaTeX report (`<= 6` pages, `0` Overfull hboxes, PDF inspection) & README/AUDIT | `report_tool.py compile-and-verify --max-total-pages 6` + visual page-by-page inspection | **PASS** (`4/6` pages: `3` main + `1` portrait `blueprint_dep_graph.pdf` appendix; `0` overfull hboxes, `0` LaTeX errors) |
 
-## 2. Module Inventory (`18` Lean Files, `21,426` LOC)
+## 2. Module Inventory (`18` Lean Files, `21,622` LOC)
 
 | Module | Lines | Wave | Role & Key Formalizations |
 | :--- | ---: | :--- | :--- |
@@ -40,7 +40,7 @@
 | `RoughRicciPolytopes/Main.lean` | 1,941 | M6 | `thm_pos_roughBS_3polyhedra` (Thm 1), `cor_BM_roughBS_diam_bd{,_sharp}` (Cor 2), `thm_LinearHirsch_BS{,_curvatureForm}` (Thm 3), `Cube3`, Remarks 11–13 |
 | `Checks.lean` | 18 | M7 | Root adversarial check module |
 | `Checks/GeoTransportChecks.lean` | 196 | M7 | G5.1 two-point exact-$CD$ impossibility & G5.4 transversal strip non-convergence |
-| `Checks/PolytopeChecks.lean` | 161 | M7 | G5.2 `Cube3` separation + G5.3 `Square2` ($N=1$) and `Hypercube4` ($N=3$) boundary checks |
+| `Checks/PolytopeChecks.lean` | 357 | M7 | G5.2 `Cube3` separation + `cube3CanonicalMidsphere` (Thm 1 & Cor 2) + G5.3 `Square2` ($N=1$) and `Hypercube4` ($N=3$) boundary checks |
 
 ## 3. Architectural Scope & Non-Vacuity Notes
 

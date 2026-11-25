@@ -17,12 +17,14 @@ public import RoughRicciPolytopes.Main
 This module provides concrete non-vacuity and dimensional boundary evaluations for `M7`
 (Gate G5.2 and Gate G5.3):
 
-1. **Gate G5.2 (`Cube3 : ConvexPolytope 3` — Remark 11 & Unconditional Theorems)**:
+1. **Gate G5.2 (`Cube3 : ConvexPolytope 3` — Remark 11 & Midsphere Witness)**:
    Verifies `(interior Cube3.carrier).Nonempty`, `Fintype.card Cube3.Vertex = 8`,
    `Cube3.combDiam = 3`, the strict spherical-vs.-path diameter separation
-   `diam(V', d_S) = π / arccos(1/3) < 3 = diam(V', d_{G'}^{path})`, and concrete instantiations of
+   `diam(V', d_S) = π / arccos(1/3) < 3 = diam(V', d_{G'}^{path})`, concrete instantiations of
    `thm_LinearHirsch_BS`, `thm_LinearHirsch_BS_curvatureForm`, and `thm_Steinitz_geometric` on
-   `Cube3` (without constructing a Platonic `CanonicalMidsphere3` instance).
+   `Cube3`, plus an explicit non-vacuity witness `cube3CanonicalMidsphere : CanonicalMidsphere3`
+   (`c = 0`, `r_mid = √2`, edge midpoints) instantiating Theorem 1 (`thm_pos_roughBS_3polyhedra`)
+   and sharp Corollary 2 (`cor_BM_roughBS_diam_bd_sharp`) via `check_cube3_thm1_and_cor2`.
 2. **Gate G5.3 (`N = 1` Polygon `Square2` vs. `N = 3` $4$-Polytope `Hypercube4`)**:
    - Instantiates `Square2 : ConvexPolytope 2` (`[-1, 1]^2`, `N = 1`), verifying `4` vertices,
      `combDiam = 2`, and `thm_LinearHirsch_BS` at `N = 1`.
@@ -37,7 +39,8 @@ This module provides concrete non-vacuity and dimensional boundary evaluations f
 
 noncomputable section
 
-open Set Metric RoughRicciPolytopes
+open Set Metric AffineSubspace RoughRicciPolytopes
+open scoped BigOperators RealInnerProductSpace
 
 namespace Checks
 
@@ -78,6 +81,199 @@ theorem check_cube3_separation_and_theorems :
     hcomb3, hdiam_S, hlt_comb, hdiam_path, hbd_lin,
     ⟨hK_pos, hCDs_curv, hbd_curv⟩,
     ⟨hclosed, h3conn⟩⟩
+
+/-! ### 1b. Concrete `CanonicalMidsphere3 Cube3` Witness (Theorem 1 & Corollary 2) -/
+
+theorem cube3_vertex_norm_sq (u : Cube3.Vertex) : ‖u.1‖ ^ 2 = 3 := by
+  let σ := (cubeVertexEquiv 3 (by decide)).symm u
+  have hu : u = cubeVertexEquiv 3 (by decide) σ :=
+    ((cubeVertexEquiv 3 (by decide)).apply_symm_apply u).symm
+  rw [hu, coe_cubeVertexEquiv, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
+  have hterm (i : Fin 3) : ‖cubeCorner σ i‖ ^ 2 = 1 := by
+    simp only [cubeCorner_apply, Real.norm_eq_abs, sq_abs]
+    split_ifs <;> norm_num
+  rw [hterm 0, hterm 1, hterm 2]
+  norm_num
+
+theorem cube3_adj_inner_eq_one {u v : Cube3.Vertex} (hadj : Cube3.oneSkeleton.Adj u v) :
+    ⟪u.1, v.1⟫ = 1 := by
+  have hang := rem_cube_sphericalDiam_lt_combDiam.1 hadj
+  have hcos := congrArg Real.cos hang
+  rw [edgeCentralAngle, sub_zero, sub_zero, InnerProductGeometry.cos_angle,
+    Real.cos_arccos (by norm_num) (by norm_num)] at hcos
+  have hnu : ‖u.1‖ = Real.sqrt 3 := by
+    rw [← Real.sqrt_sq (norm_nonneg u.1), cube3_vertex_norm_sq u]
+  have hnv : ‖v.1‖ = Real.sqrt 3 := by
+    rw [← Real.sqrt_sq (norm_nonneg v.1), cube3_vertex_norm_sq v]
+  rw [hnu, hnv, Real.mul_self_sqrt (by norm_num)] at hcos
+  linarith
+
+/-- Euclidean midpoint `1/2 • (u + v)` lifted cleanly to `Sym2 Cube3.Vertex`. -/
+def cube3Midpoint : Sym2 Cube3.Vertex → Euc 3 :=
+  Sym2.lift ⟨fun u v ↦ (1 / 2 : ℝ) • (u.1 + v.1), fun _ _ ↦ by dsimp only; rw [add_comm]⟩
+
+/-- Coordinatewise Boolean negation on `Fin 3 → Bool`. -/
+def boolNegEquiv : (Fin 3 → Bool) ≃ (Fin 3 → Bool) where
+  toFun σ i := !σ i
+  invFun σ i := !σ i
+  left_inv σ := by ext i; simp
+  right_inv σ := by ext i; simp
+
+/-- Central inversion `v ↦ -v` on `Cube3.Vertex`. -/
+def cube3AntipodalEquiv : Cube3.Vertex ≃ Cube3.Vertex :=
+  (cubeVertexEquiv 3 (by decide)).symm.trans
+    (boolNegEquiv.trans (cubeVertexEquiv 3 (by decide)))
+
+theorem cube3AntipodalEquiv_involutive (u : Cube3.Vertex) :
+    cube3AntipodalEquiv (cube3AntipodalEquiv u) = u := by
+  simp [cube3AntipodalEquiv, boolNegEquiv]
+
+theorem cube3AntipodalEquiv_val (u : Cube3.Vertex) :
+    (cube3AntipodalEquiv u).1 = -u.1 := by
+  let σ := (cubeVertexEquiv 3 (by decide)).symm u
+  have hu : u = cubeVertexEquiv 3 (by decide) σ :=
+    ((cubeVertexEquiv 3 (by decide)).apply_symm_apply u).symm
+  have hdef : cube3AntipodalEquiv u = cubeVertexEquiv 3 (by decide) (boolNegEquiv σ) := rfl
+  rw [hdef]
+  conv_rhs => rw [hu]
+  ext i
+  change cubeCorner (fun j ↦ !σ j) i = -cubeCorner σ i
+  simp only [cubeCorner_apply]
+  cases σ i <;> simp
+
+/-- Graph automorphism of `Cube3.oneSkeleton` induced by central inversion. -/
+def cube3AntipodalGraphIso : Cube3.oneSkeleton ≃g Cube3.oneSkeleton where
+  toEquiv := cube3AntipodalEquiv
+  map_rel_iff' := by
+    intro u v
+    let σ₁ := (cubeVertexEquiv 3 (by decide)).symm u
+    let σ₂ := (cubeVertexEquiv 3 (by decide)).symm v
+    have hu : u = cubeVertexEquiv 3 (by decide) σ₁ :=
+      ((cubeVertexEquiv 3 (by decide)).apply_symm_apply u).symm
+    have hv : v = cubeVertexEquiv 3 (by decide) σ₂ :=
+      ((cubeVertexEquiv 3 (by decide)).apply_symm_apply v).symm
+    have hdu : cube3AntipodalEquiv u = cubeVertexEquiv 3 (by decide) (boolNegEquiv σ₁) := rfl
+    have hdv : cube3AntipodalEquiv v = cubeVertexEquiv 3 (by decide) (boolNegEquiv σ₂) := rfl
+    rw [hdu, hdv]
+    conv_rhs => rw [hu, hv]
+    rw [hypercube_adj_iff_card_diff_eq_one 3 (by decide),
+      hypercube_adj_iff_card_diff_eq_one 3 (by decide)]
+    have heq : boolDiffFinset (boolNegEquiv σ₁) (boolNegEquiv σ₂) = boolDiffFinset σ₁ σ₂ := by
+      ext i
+      simp [boolDiffFinset, boolNegEquiv]
+    rw [heq]
+
+/-- Explicit machine-checked `CanonicalMidsphere3 Cube3` witness (`c = 0`, `r_mid = √2`,
+`tangencyPoint = edge midpoint`), verifying non-vacuity of Theorem 1 and Corollary 2. -/
+def cube3CanonicalMidsphere : CanonicalMidsphere3 Cube3 where
+  P_can := Cube3
+  iso := SimpleGraph.Iso.refl
+  c := 0
+  c_mem_interior := hypercube_zero_mem_interior 3 (by decide)
+  r_mid := Real.sqrt 2
+  r_mid_pos := Real.sqrt_pos.mpr two_pos
+  tangencyPoint := cube3Midpoint
+  tangency_mem_sphere := by
+    intro e he
+    induction e using Sym2.ind with
+    | _ u v =>
+      have hadj : Cube3.oneSkeleton.Adj u v := Cube3.oneSkeleton.mem_edgeSet.mp he
+      rw [Metric.mem_sphere, dist_zero_right]
+      change ‖(1 / 2 : ℝ) • (u.1 + v.1)‖ = Real.sqrt 2
+      have hsq : ‖(1 / 2 : ℝ) • (u.1 + v.1)‖ ^ 2 = 2 := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2),
+          mul_pow, norm_add_sq_real, cube3_vertex_norm_sq u, cube3_vertex_norm_sq v,
+          cube3_adj_inner_eq_one hadj]
+        norm_num
+      rw [← Real.sqrt_sq (norm_nonneg _), hsq]
+  tangency_on_edge_line_orth := by
+    intro u v _hadj
+    refine ⟨?_, ?_⟩
+    · change (1 / 2 : ℝ) • (u.1 + v.1) ∈ affineSpan ℝ ({u.1, v.1} : Set (Euc 3))
+      have hl : AffineMap.lineMap u.1 v.1 (1 / 2 : ℝ) ∈
+          affineSpan ℝ ({u.1, v.1} : Set (Euc 3)) :=
+        AffineMap.lineMap_mem (1 / 2 : ℝ)
+          (subset_affineSpan ℝ _ (by simp))
+          (subset_affineSpan ℝ _ (by simp))
+      have heq : AffineMap.lineMap u.1 v.1 (1 / 2 : ℝ) = (1 / 2 : ℝ) • (u.1 + v.1) := by
+        rw [AffineMap.lineMap_apply_module]
+        module
+      rwa [heq] at hl
+    · change ⟪(1 / 2 : ℝ) • (u.1 + v.1) - 0, v.1 - u.1⟫ = 0
+      rw [sub_zero, real_inner_smul_left, inner_add_left, inner_sub_right, inner_sub_right,
+        real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, real_inner_comm u.1 v.1,
+        cube3_vertex_norm_sq u, cube3_vertex_norm_sq v]
+      ring
+  centroid_balanced := by
+    simp only [sub_zero]
+    have hmap_mem (e : Sym2 Cube3.Vertex) :
+        Sym2.map cube3AntipodalEquiv e ∈ Cube3.oneSkeleton.edgeFinset ↔
+          e ∈ Cube3.oneSkeleton.edgeFinset := by
+      induction e using Sym2.ind with
+      | _ u v =>
+        change s(cube3AntipodalEquiv u, cube3AntipodalEquiv v) ∈
+            Cube3.oneSkeleton.edgeFinset ↔
+          s(u, v) ∈ Cube3.oneSkeleton.edgeFinset
+        simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
+        exact cube3AntipodalGraphIso.map_adj_iff
+    have hmap_inv (e : Sym2 Cube3.Vertex) :
+        Sym2.map cube3AntipodalEquiv (Sym2.map cube3AntipodalEquiv e) = e := by
+      induction e using Sym2.ind with
+      | _ u v =>
+        change s(cube3AntipodalEquiv (cube3AntipodalEquiv u),
+          cube3AntipodalEquiv (cube3AntipodalEquiv v)) = s(u, v)
+        rw [cube3AntipodalEquiv_involutive, cube3AntipodalEquiv_involutive]
+    have hneg_pt (e : Sym2 Cube3.Vertex) :
+        cube3Midpoint (Sym2.map cube3AntipodalEquiv e) = -cube3Midpoint e := by
+      induction e using Sym2.ind with
+      | _ u v =>
+        have hpair : Sym2.map cube3AntipodalEquiv s(u, v) =
+            s(cube3AntipodalEquiv u, cube3AntipodalEquiv v) := rfl
+        rw [hpair]
+        simp only [cube3Midpoint, Sym2.lift_mk, cube3AntipodalEquiv_val]
+        module
+    set S := ∑ e ∈ Cube3.oneSkeleton.edgeFinset, cube3Midpoint e
+    have hS_eq : ∑ e ∈ Cube3.oneSkeleton.edgeFinset,
+        cube3Midpoint (Sym2.map cube3AntipodalEquiv e) = S := by
+      refine Finset.sum_bij (fun e _ ↦ Sym2.map cube3AntipodalEquiv e)
+        (fun e he ↦ (hmap_mem e).mpr he)
+        (fun e₁ _ e₂ _ h ↦ by
+          have := congrArg (Sym2.map cube3AntipodalEquiv) h
+          rwa [hmap_inv, hmap_inv] at this)
+        (fun e he ↦ ⟨Sym2.map cube3AntipodalEquiv e, (hmap_mem _).mpr he, hmap_inv e⟩)
+        (fun _ _ ↦ rfl)
+    have hS_neg : S = -S := by
+      calc S = ∑ e ∈ Cube3.oneSkeleton.edgeFinset,
+              cube3Midpoint (Sym2.map cube3AntipodalEquiv e) := hS_eq.symm
+        _ = ∑ e ∈ Cube3.oneSkeleton.edgeFinset, (-cube3Midpoint e) :=
+              Finset.sum_congr rfl fun e _ ↦ hneg_pt e
+        _ = -S := Finset.sum_neg_distrib _
+    have h2 : (2 : ℝ) • S = 0 := by
+      rw [two_smul]
+      calc S + S = S + (-S) := by conv_lhs => rhs; rw [hS_neg]
+        _ = 0 := add_neg_cancel S
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+
+/-- Concrete instantiation of Theorem 1 (`thm_pos_roughBS_3polyhedra`) and sharp Corollary 2
+(`cor_BM_roughBS_diam_bd_sharp`) on `Cube3` with `cube3CanonicalMidsphere`. -/
+theorem check_cube3_thm1_and_cor2 :
+    (RoughCD (canonicalSkeletonSphereSpace cube3CanonicalMidsphere)
+      (4 * maxVoronoiRadius cube3CanonicalMidsphere + 1) (1 / 2) 2 ∧
+     RoughCDs (canonicalSkeletonSphereSpace cube3CanonicalMidsphere)
+      (Real.sqrt (2 * Real.pi * Real.sqrt 2 *
+        (4 * maxVoronoiRadius cube3CanonicalMidsphere + 1))) (1 / 2) 2) ∧
+    Metric.diam
+        (Set.univ : Set (canonicalVoronoiDiscretization cube3CanonicalMidsphere).NetCarrier) ≤
+      Real.sqrt 2 * Real.pi +
+        Real.sqrt (8 * Real.pi * Real.sqrt 2 * maxVoronoiRadius cube3CanonicalMidsphere) := by
+  have h1 := thm_pos_roughBS_3polyhedra Cube3 cube3CanonicalMidsphere one_pos
+  have h2 := cor_BM_roughBS_diam_bd_sharp Cube3 cube3CanonicalMidsphere
+  have hsq : 1 / cube3CanonicalMidsphere.r_mid ^ 2 = 1 / 2 := by
+    change 1 / Real.sqrt 2 ^ 2 = 1 / 2
+    rw [Real.sq_sqrt zero_le_two]
+  dsimp only at h1
+  rw [hsq] at h1
+  exact ⟨h1, h2⟩
 
 /-! ### 2. Gate G5.3: $N = 1$ Polygon (`Square2`) vs. $4$-Polytope (`Hypercube4`) -/
 
