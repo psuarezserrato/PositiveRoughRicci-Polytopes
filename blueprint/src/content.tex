@@ -1,0 +1,434 @@
+% Copyright (c) 2026 Pablo Suárez-Serrato. All rights reserved.
+% Released under the GNU Affero General Public License v3.0 (AGPLv3) for non-commercial use;
+% see LICENSE.md for details.
+% This project is licensed under non-commercial use. If you wish to use this software in a
+% commercial product, service, or enterprise environment, please contact the developer to purchase
+% a commercial license or negotiate royalty terms.
+% Authors: Pablo Suárez-Serrato (November 2026).
+% Blueprint for PositiveRoughRicci-Polytopes.
+
+% =========================================================================
+\chapter{Status and Conventions}
+\label{chap_status}
+
+This blueprint tracks the Lean~4 formalization of P.~Su\'arez-Serrato, \emph{Positive rough
+Ricci curvature on polytopal graphs} (\texttt{RoughRicciPolytopal-Nov26.tex}, November~2026),
+built on Lean~\texttt{v4.36.0}, Mathlib4, and \texttt{TauCeti v4.36.0}. All nodes marked with
+\texttt{\textbackslash leanok} are proved unconditionally in Lean with zero \texttt{sorry}, zero
+custom axioms, and zero uninstantiated geometric typeclasses, depending strictly on
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Both external pillars
+invoked in the paper---(Pillar~S) synthetic $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on
+round spheres $S^N(c, r)$ for all $N \ge 1$ and $r > 0$, and (Pillar~K) the geometric direction of
+Steinitz's theorem ($3$-polytope $\implies$ planar and $3$-connected)---are proved unconditionally,
+while canonical midsphere realizations on Theorem~1 and Corollary~2 are passed via the explicit
+geometric witness structure \texttt{CanonicalMidsphere3}.
+
+% =========================================================================
+\chapter{Shared Interfaces and Rough Optimal Transport}
+\label{chap_interfaces_transport}
+
+\begin{definition}[Convex $N$-polytope and $1$-skeleton]
+\label{def_convex_polytope_skeleton}
+\lean{RoughRicciPolytopes.Euc, RoughRicciPolytopes.ConvexPolytope,
+  RoughRicciPolytopes.ConvexPolytope.vertices, RoughRicciPolytopes.ConvexPolytope.oneSkeleton,
+  RoughRicciPolytopes.ConvexPolytope.combDiam}
+\leanok
+A full-dimensional convex $N$-polytope $P \subset \R^N$ is the convex hull of a finite spanning set
+with nonempty interior, with vertex set $V = \mathrm{ext}(P)$, $1$-skeleton graph $G(P) = (V, E)$,
+and combinatorial diameter $\Delta = \diam(G(P))$.
+\end{definition}
+
+\begin{definition}[Weak and strong $h$-rough geodesic spaces]
+\label{def_h_rough_geodesic_space}
+\lean{RoughRicciPolytopes.IsRoughIntermediate, RoughRicciPolytopes.IsRoughGeodesicSpace,
+  RoughRicciPolytopes.IsStrongRoughIntermediate}
+\leanok
+For $h \ge 0$ and $t \in [0, 1]$, a point $x_t$ is a weak $h$-rough $t$-intermediate point between
+$x_0$ and $x_1$ if $d(x_0, x_t) \le t\,d(x_0, x_1) + h$ and $d(x_t, x_1) \le (1-t)\,d(x_0, x_1) + h$,
+and a strong $h$-rough $t$-intermediate point if
+$(1-t)\,d(x_0, x_t)^2 + t\,d(x_t, x_1)^2 \le t(1-t)\,d(x_0, x_1)^2 + h^2$.
+\end{definition}
+
+\begin{definition}[Perturbed $2$-Wasserstein distances $d_W^{\pm h}$]
+\label{def_h_wasserstein_distance}
+\lean{RoughRicciPolytopes.perturbedWassersteinEDistPlus,
+  RoughRicciPolytopes.perturbedWassersteinEDistMinus,
+  RoughRicciPolytopes.perturbedWassersteinPlus, RoughRicciPolytopes.perturbedWassersteinMinus}
+\leanok
+The perturbed Wasserstein distances $d_W^{\pm h}(\nu_0, \nu_1)$ minimize the $L^2(q)$-norm of
+$(d(x_0, x_1) \mp h)_+$ over all couplings $q \in \Pi(\nu_0, \nu_1)$.
+\end{definition}
+
+\begin{lemma}[Bonciocat--Sturm Lemma 3.6 and distortion monotonicity]
+\label{lem_perturbed_wasserstein_bounds}
+\lean{RoughRicciPolytopes.perturbedWassersteinPlus_le,
+  RoughRicciPolytopes.le_perturbedWassersteinPlus_add,
+  RoughRicciPolytopes.le_perturbedWassersteinMinus,
+  RoughRicciPolytopes.perturbedWassersteinMinus_le_add,
+  RoughRicciPolytopes.distortionTau_mono_theta}
+\leanok
+\uses{def_h_wasserstein_distance}
+For $h \ge 0$, $d_W^{+h} \le d_W \le d_W^{+h} + h$ and $d_W \le d_W^{-h} \le d_W + h$; moreover,
+for $K \ge 0$ and $N' \ge 1$, $\tau_{K, N'}^{(s)}(\theta)$ is non-decreasing in $\theta \ge 0$.
+\end{lemma}
+\begin{proof}\leanok
+Apply the $L^2(q)$ Minkowski inequality to $(d \mp h)_+$ and \texttt{TauCeti.distortionSigma\_mono}.
+\end{proof}
+
+\begin{definition}[Rough Boltzmann curvature $\hCurv(M,d,m) \ge K$]
+\label{def_h_curv}
+\lean{RoughRicciPolytopes.IsBoundedSupportAbsCont,
+  RoughRicciPolytopes.isBoundedSupportAbsCont_iff_absCont_of_boundedSpace,
+  RoughRicciPolytopes.RoughCurv}
+\leanok
+\uses{def_h_rough_geodesic_space, def_h_wasserstein_distance}
+A metric-measure space $(M, d, m)$ satisfies $\hCurv(M, d, m) \ge K$ if every pair
+$\nu_0, \nu_1 \in \mathcal{P}_\infty(M)$ of finite Boltzmann entropy is joined by an $h$-rough
+$t$-intermediate law $\eta_t \in \mathcal{P}_\infty(M)$ satisfying $K$-convexity with $d_W^{\pm h}$;
+on bounded/compact/finite spaces $\mathcal{P}_\infty(M) = \mathcal{P}_2^{\mathrm{ac}}(M)$.
+\end{definition}
+
+\begin{definition}[Weak $h$-$CD(K,N)$ and strong $h$-$CD^s(K,N)$]
+\label{def_h_CDs_KN}
+\lean{RoughRicciPolytopes.roughTheta, RoughRicciPolytopes.RoughCD, RoughRicciPolytopes.RoughCDs}
+\leanok
+\uses{def_h_rough_geodesic_space, def_h_curv}
+Weak $h$-$CD(K, N)$ and strong $h$-$CD^s(K, N)$ replace exact $W_2$-geodesics in Sturm's
+R\'enyi entropy inequality across all $N' \ge N$ by weak or strong $h$-rough intermediate curves
+and shifted distances $\theta_h(x_0, x_1) = (d(x_0, x_1) - h)_+$ (for $K \ge 0$) or
+$d(x_0, x_1) + h$ (for $K < 0$).
+\end{definition}
+
+\begin{lemma}[Unconditional weak-to-strong rough geodesic bridge]
+\label{lem_weak_to_strong_bridge}
+\lean{RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate,
+  RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le}
+\leanok
+\uses{def_h_CDs_KN}
+On any metric space of diameter $\le D$, every weak $h_0$-rough $t$-intermediate point is a strong
+$\sqrt{2 D h_0}$-rough $t$-intermediate point for all $h_0 \ge 0$; hence for $K \ge 0$ and
+$N \ge 1$, weak $h_0$-$CD(K, N)$ implies strong $\sqrt{2 D h_0}$-$CD^s(K, N)$.
+\end{lemma}
+\begin{proof}\leanok
+Compare $(1-t)a^2 + tb^2 - t(1-t)d^2$ via $(a - td)(a + td) \le h_0(D + td)$ and
+$(b - (1-t)d)(b + (1-t)d) \le h_0(D + (1-t)d)$, summing to $\le \frac{3}{2} D h_0 \le 2 D h_0$.
+\end{proof}
+
+\begin{definition}[Tie-broken Borel Voronoi discretization]
+\label{def_voronoi_discretization}
+\lean{RoughRicciPolytopes.voronoiCell, RoughRicciPolytopes.VoronoiDiscretization,
+  RoughRicciPolytopes.VoronoiDiscretization.discreteMMS,
+  RoughRicciPolytopes.VoronoiDiscretization.support_discreteMMS_eq_univ}
+\leanok
+Given a finite-measure space $(X, d, m)$ and an injective finite net $\{x_i\}_{i=1}^k$, the
+canonical tie-broken Borel Voronoi cells $\{A_i\}$ form a measurable partition of $X$ with
+$m_h(\{x_i\}) = m(A_i) > 0$ whenever $m$ is positive on nonempty open sets, giving $\supp m_h = V'$.
+\end{definition}
+
+\begin{theorem}[Bonciocat--Sturm $\mathbb{D}$-stability and R\'enyi partition coupling]
+\label{thm_BS_Stability}
+\lean{RoughRicciPolytopes.sturmEDist_voronoiDiscretization_le_mul,
+  RoughRicciPolytopes.thm_BS_Stability,
+  RoughRicciPolytopes.roughCD_of_metricCoupling_partition,
+  RoughRicciPolytopes.roughCD_of_voronoiDiscretization}
+\leanok
+\uses{def_h_curv, def_h_CDs_KN, def_voronoi_discretization, lem_perturbed_wasserstein_bounds}
+Every Voronoi discretization of radius $R \le h/4$ of a $CD(K, \infty)$ space has
+$\mathbb{D}(M_h, M) \le R$ and $\hCurv(M_h) \ge K$. More generally, any measurable partition
+$M = \bigsqcup_y A_y$ of a $CD(K, N)$ space coupled to a finite metric space $(Y, d_Y, m_Y)$ with
+$c_{\mathrm{lift}} + c_{\mathrm{push}} \le h_0$ inherits weak $h_0$-$CD(K, N)$ via cell-wise
+Jensen inequality.
+\end{theorem}
+\begin{proof}\leanok
+Lift discrete laws uniformly across cells $A_y$, evolve along an exact $CD(K, N)$ (resp.\
+$CD(K, \infty)$) $W_2$-geodesic on $M$, push forward back to $Y$, and bound cell-wise R\'enyi
+(resp.\ Boltzmann) entropy by Jensen's inequality together with $\tau_{K,N'}^{(s)}$ monotonicity.
+\end{proof}
+
+\begin{theorem}[Bonciocat's rough Bonnet--Myers diameter bound]
+\label{thm_Bonciocat_BM}
+\lean{RoughRicciPolytopes.thm_Bonciocat_BM}
+\leanok
+\uses{def_h_CDs_KN}
+If $(M, d, m)$ satisfies strong $h$-$CD^s(K, N)$ with $h > 0$, $K > 0$, and $N \ge 1$, then
+$\diam(\supp[m]) \le \sqrt{(N-1)/K}\,\pi + h$.
+\end{theorem}
+\begin{proof}\leanok
+Assume two support points exceed $\sqrt{(N-1)/K}\,\pi + h + 3\delta$; take uniform laws on
+$\delta$-balls around them and evaluate strong $h$-$CD^s(K, N)$ at $t = 1/2$ (with $N' = N$ for
+$N > 1$ and $N' = 1 + \varepsilon$ for $N = 1$), forcing $\tau_{K, N'}^{(1/2)} = \infty$ against
+finite R\'enyi entropy $S_{N'}(\eta_{1/2} \mid m) \neq \perp$.
+\end{proof}
+
+% =========================================================================
+\chapter{Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds}
+\label{chap_polytopes}
+
+\begin{lemma}[Weyl--Minkowski facets and $1$-skeleton connectivity]
+\label{lem_polytope_skeleton_faces}
+\lean{RoughRicciPolytopes.ConvexPolytope.isConvexPolyhedron,
+  RoughRicciPolytopes.ConvexPolytope.frontier_eq_biUnion_facets,
+  RoughRicciPolytopes.ConvexPolytope.oneSkeleton_connected,
+  RoughRicciPolytopes.ConvexPolytope.combDiam_eq_one_of_one}
+\leanok
+\uses{def_convex_polytope_skeleton}
+Every full-dimensional convex $N$-polytope $P$ is a convex polyhedron whose boundary is the union
+of its facets, each missing $\mathrm{int}(P)$; its $1$-skeleton is connected for $N \ge 2$ and
+has $2$ vertices with $\Delta = 1$ at $N = 1$.
+\end{lemma}
+\begin{proof}\leanok
+Dualize finitely generated height-one cones for Weyl--Minkowski half-spaces, extract irredundant
+facet normals, and apply simplex-pivot strictly-monotone linear-functional walks for connectivity.
+\end{proof}
+
+\begin{lemma}[Radial boundary homeomorphism and Schlegel hyperplane embedding]
+\label{lem_G_hyperplane_embedding}
+\lean{RoughRicciPolytopes.radialBoundaryHomeomorph, RoughRicciPolytopes.schlegelEmbedding,
+  RoughRicciPolytopes.lem_G_hyperplane_embedding}
+\leanok
+\uses{lem_polytope_skeleton_faces}
+Radial projection from $c \in \mathrm{int}(P)$ induces a homeomorphism
+$\partial P \simeq_{\mathrm{top}} S^{N-1}(c, R)$ with Minkowski-gauge inverse. For $N \ge 3$, $S^{N-1}(c, R)$
+contains a pole avoiding the projected $1$-skeleton $G'$, so stereographic projection yields a
+closed non-crossing Schlegel embedding $G(P) \hookrightarrow \R^{N-1}$.
+\end{lemma}
+\begin{proof}\leanok
+Strict convexity/interiority keeps every edge central angle in $(0, \pi)$ and distinct projected
+edges disjoint off shared endpoints; finite subspace covering of $G'$ leaves an open dense pole set
+for $N \ge 3$.
+\end{proof}
+
+\begin{lemma}[Combinatorial vs.\ spherical path diameter]
+\label{lem_comb_vs_met_diam}
+\lean{RoughRicciPolytopes.sphericalGraphPathMetric, RoughRicciPolytopes.lem_comb_vs_met_diam}
+\leanok
+\uses{lem_G_hyperplane_embedding}
+If every projected edge of $G'$ on $S^{N-1}(c, R)$ has spherical length at least $\ell > 0$, then
+the attained shortest-path metric $d_{G'}^{\mathrm{path}}$ satisfies
+$\ell \cdot \Delta \le \diam(V', d_{G'}^{\mathrm{path}})$.
+\end{lemma}
+\begin{proof}\leanok
+Every walk between combinatorially antipodal vertices of distance $\Delta$ uses at least $\Delta$
+edges, each contributing at least $\ell$ to the path length.
+\end{proof}
+
+\begin{lemma}[Optimal center $c^*$ and Cauchy--Schwarz facet circumradius bound]
+\label{lem_voronoi_facet_circumradius}
+\lean{RoughRicciPolytopes.optimalCenter, RoughRicciPolytopes.optimalRadius,
+  RoughRicciPolytopes.voronoiRadius_le_maxFacetCircumradius}
+\leanok
+\uses{def_voronoi_discretization, lem_comb_vs_met_diam}
+For any convex $(N+1)$-polytope ($N \ge 1$), maximizing $\min_e \theta_c(e)$ over the compact
+interior core yields $c^* \in \mathrm{int}(P)$ and $\rho_0 = (\min_e \theta_{c^*}(e))^{-1} > 0$
+with minimal spherical edge length $\ge 1$. Each projected facet lies in an open hemisphere of
+$S^N(c^*, \rho_0)$ with circumradius $W_F < \frac{\pi}{2}\rho_0$, and every spherical Voronoi cell
+has radius at most $W := \max_F W_F$.
+\end{lemma}
+\begin{proof}\leanok
+For any $x \in \Pi(F)$, writing $u_x = y / \|y\|$ with $y = \sum_{v \in V(F)} \alpha_v u_v$ and
+testing against the circumcenter direction $u_{z_F}$ gives $\langle u_x, u_v \rangle \ge \cos(W_F/\rho_0)$
+for some $v \in V(F)$.
+\end{proof}
+
+\begin{proposition}[Transversal strip non-convergence on the unit square]
+\label{rem_transversal_strip_motivation}
+\lean{RoughRicciPolytopes.rem_transversal_strip_sturmEDist_ge}
+\leanok
+\uses{thm_BS_Stability}
+On $[0, 1]^2$, transversal edge-subdivision strip measures remain uniformly bounded away from the
+reference measure in Sturm's $\mathbb{D}$-distance by an explicit constant $\ell_T > 0$ for all
+$n \ge 2$, motivating spherical Voronoi discretizations instead.
+\end{proposition}
+\begin{proof}\leanok
+Established by explicit $W_2$-cost lower bound on transversal strips across the central gap in
+\texttt{RoughRicciPolytopes/Curvature/NonnegPolytopalGraphs.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Unconditional Pillars: Round Sphere $CD$ and Geometric Steinitz}
+\label{chap_pillars}
+
+\begin{theorem}[Pillar S: Unconditional $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on $S^N(c, r)$]
+\label{thm_sphere_CD}
+\lean{RoughRicciPolytopes.SphereMMS, RoughRicciPolytopes.circle_curvatureDimension,
+  RoughRicciPolytopes.unitSphere_curvatureDimension, RoughRicciPolytopes.sphere_curvatureDimension,
+  RoughRicciPolytopes.sphere_curvatureDimensionInfinity}
+\leanok
+For every $N \ge 1$, center $c \in \R^{N+1}$, and radius $r > 0$, the round sphere
+$S^N(c, r)$ equipped with its intrinsic spherical geodesic distance and round volume measure
+satisfies $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ unconditionally.
+\end{theorem}
+\begin{proof}\leanok
+Prove $CD(0, 1)$ on $S^1(0, 1)$ by cut-point unwinding and monotone $W_2$ rearrangement; prove
+$CD(N-1, N)$ on $S^N(0, 1)$ ($N \ge 2$) via Kantorovich duality, McCann's antipodal cut-locus
+exclusion, Alexandrov second-order differentiability, Cordero-Erausquin--McCann--Schmuckenschl\"ager
+spherical Jacobian concavity, and the Jacobian area formula; transfer to $S^N(c, r)$ by
+homothetic scaling and pass to $CD((N-1)/r^2, \infty)$ via $N' \to \infty$.
+\end{proof}
+
+\begin{theorem}[Streamlined Pillar K: Unconditional geometric Steinitz and canonical midsphere witness]
+\label{thm_Steinitz}
+\lean{SimpleGraph.IsThreeConnected, RoughRicciPolytopes.thm_Steinitz_geometric,
+  RoughRicciPolytopes.CanonicalMidsphere3, RoughRicciPolytopes.canonicalSkeletonSphereSpace,
+  RoughRicciPolytopes.canonicalSkeletonSphereSpace_support_eq_univ,
+  RoughRicciPolytopes.maxVoronoiRadius}
+\leanok
+\uses{lem_G_hyperplane_embedding, lem_voronoi_facet_circumradius, thm_sphere_CD}
+Every convex $3$-polytope $P$ has a $1$-skeleton $G(P)$ that embeds without crossings in $\R^2$
+and is $3$-connected (Balinski's theorem). Any explicit canonical midsphere witness
+$C : \texttt{CanonicalMidsphere3}\,P$ (realization $P_{\mathrm{can}} \simeq_g P$ with edge
+tangencies on $S^2(c, r_{\mathrm{mid}})$ balanced at centroid $c$) yields a full-support spherical
+Voronoi discretization on $S^2(c, r_{\mathrm{mid}})$ with radius $0 < r_{\max} < \frac{\pi}{2}r_{\mathrm{mid}}$.
+\end{theorem}
+\begin{proof}\leanok
+Combine the $N = 3$ Schlegel embedding with orthogonal-plane projection modulo two deleted
+vertices for Balinski's $3$-connectivity, and construct the tie-broken Voronoi discretization of
+$S^2(c, r_{\mathrm{mid}})$ at the radially projected vertices of $C.P_{\mathrm{can}}$.
+\end{proof}
+
+% =========================================================================
+\chapter{Polytopal Curvature Lemmas and Headline Theorems}
+\label{chap_main_results}
+
+\begin{lemma}[Non-negative rough curvature of $3$- and $N$-polytopal graphs]
+\label{lem_Npolytopal_graph_nonnegBS}
+\lean{RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS,
+  RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS}
+\leanok
+\uses{thm_BS_Stability, lem_G_hyperplane_embedding, thm_sphere_CD}
+For every $N \ge 2$ and convex $N$-polytope $P$, equipping $V(G)$ with the combinatorial graph
+metric $d_G$ and positive Voronoi box weights inherited from a compact Euclidean box
+$B \subset \R^{N-1}$ containing the Schlegel embedding ($N \ge 3$) or unwrapped circle ($N = 2$)
+yields an explicit distortion constant $C_G > 0$ such that $(V, d_G, m_h)$ satisfies
+$C_G$-$CD^s(0, N - 1)$ and $\hCurv \ge 0$ for all $h > C_G$.
+\end{lemma}
+\begin{proof}\leanok
+Pull $CD(0, N-1)$ from
+\texttt{TauCeti.dynamicCurvatureDimension\_of\_nonpos\_of\_finrank\_le} onto the
+compact box $B$, push forward along the Voronoi box partition via
+\texttt{roughCD\_of\_metricCoupling\_partition}, bridge to strong $CD^s(0, N-1)$, and pass to
+$N' \to \infty$ for $\hCurv \ge 0$.
+\end{proof}
+
+\begin{lemma}[Unit-sphere rough curvature of projected $1$-skeleta]
+\label{lem_G_hCDsKN}
+\lean{RoughRicciPolytopes.lem_G_hCDsKN}
+\leanok
+\uses{thm_BS_Stability, lem_voronoi_facet_circumradius, thm_sphere_CD, lem_weak_to_strong_bridge}
+For any convex $(N+1)$-polytope ($N \ge 1$), interior point $p_0 \in \mathrm{int}(P)$, unit-sphere
+projected vertex Voronoi discretization $(V', d_S, m_h)$ of radius $R_0$, and $\varepsilon > 0$,
+the discrete space satisfies weak $(4R_0 + \varepsilon)$-$CD(N-1, N)$ and strong
+$\sqrt{2\pi(4R_0 + \varepsilon)}$-$CD^s(N-1, N)$.
+\end{lemma}
+\begin{proof}\leanok
+Combine $CD(N-1, N)$ on $S^N(p_0, 1)$ with \texttt{roughCD\_of\_voronoiDiscretization} and the
+weak-to-strong bridge on diameter $D \le \pi$.
+\end{proof}
+
+\begin{proposition}[Consistent scale and positive rough Ricci curvature on facet complexes]
+\label{prop_polytope_facet_rough_ricci}
+\lean{RoughRicciPolytopes.lem_consistent_scale,
+  RoughRicciPolytopes.prop_polytope_facet_positive_roughRicci}
+\leanok
+\uses{thm_BS_Stability, thm_sphere_CD, lem_polytope_skeleton_faces}
+For $N \ge 3$ and $c \in \mathrm{int}(P)$, the radial projection of facet centroids onto
+$S^{N-1}(c, 1)$ has Voronoi radius $R_0 < \pi$, hence admits scales $h \in [4R_0, 4\pi)$ at which
+the discrete facet-centroid space satisfies $\hCurv(\mathcal{D}_P) \ge N - 2 > 0$.
+\end{proposition}
+\begin{proof}\leanok
+Apply \texttt{sphere\_curvatureDimensionInfinity} ($CD(N-2, \infty)$ on $S^{N-1}(c, 1)$) and
+\texttt{thm\_BS\_Stability} for any $h \ge 4R_0$.
+\end{proof}
+
+\begin{theorem}[Theorem 1: Positive rough $CD$ on $3$-polytopal graphs]
+\label{thm_pos_roughBS_3polyhedra}
+\lean{RoughRicciPolytopes.thm_pos_roughBS_3polyhedra}
+\leanok
+\uses{thm_Steinitz, thm_sphere_CD, thm_BS_Stability, lem_weak_to_strong_bridge}
+Given a convex $3$-polytope $P$ and explicit canonical midsphere witness
+$C : \texttt{CanonicalMidsphere3}\,P$ of radius $r_{\mathrm{mid}} > 0$ and maximal Voronoi radius
+$r_{\max} > 0$, for every $\varepsilon > 0$ the discrete space
+\texttt{canonicalSkeletonSphereSpace C} satisfies weak
+$(4r_{\max} + \varepsilon)$-$CD(1/r_{\mathrm{mid}}^2, 2)$ and strong
+$\sqrt{2\pi r_{\mathrm{mid}}(4r_{\max} + \varepsilon)}$-$CD^s(1/r_{\mathrm{mid}}^2, 2)$.
+\end{theorem}
+\begin{proof}\leanok
+Apply $CD(1/r_{\mathrm{mid}}^2, 2)$ on $S^2(C.c, r_{\mathrm{mid}})$, discretize via
+\texttt{roughCD\_of\_voronoiDiscretization}, and apply the weak-to-strong bridge on diameter
+$\pi r_{\mathrm{mid}}$.
+\end{proof}
+
+\begin{corollary}[Corollary 2: Metric diameter bound for $3$-polytopal graphs]
+\label{cor_BM_roughBS_diam_bd}
+\lean{RoughRicciPolytopes.cor_BM_roughBS_diam_bd,
+  RoughRicciPolytopes.cor_BM_roughBS_diam_bd_sharp}
+\leanok
+\uses{thm_pos_roughBS_3polyhedra, thm_Bonciocat_BM}
+Under the hypotheses of Theorem~1, for every $\varepsilon > 0$,
+$\diam(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{2\pi r_{\mathrm{mid}}(4r_{\max} + \varepsilon)}$,
+and in the $\varepsilon \downarrow 0$ limit,
+$\diam(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{8\pi r_{\mathrm{mid}} r_{\max}}$.
+\end{corollary}
+\begin{proof}\leanok
+Apply \texttt{thm\_Bonciocat\_BM} with $N = 2$, $K = 1/r_{\mathrm{mid}}^2$, and full Voronoi
+support $\supp m_h = V'$, then pass to the right-hand limit as $\varepsilon \to 0^+$.
+\end{proof}
+
+\begin{theorem}[Theorem 3: Rough curvature and combinatorial diameter bound for $(N+1)$-polytopes]
+\label{thm_LinearHirsch_BS}
+\lean{RoughRicciPolytopes.thm_LinearHirsch_BS,
+  RoughRicciPolytopes.thm_LinearHirsch_BS_curvatureForm}
+\leanok
+\uses{thm_sphere_CD, thm_BS_Stability, lem_weak_to_strong_bridge, lem_voronoi_facet_circumradius,
+  thm_Bonciocat_BM}
+For every convex $(N+1)$-polytope $P$ with $N \ge 1$, the optimal shortest-path discretization
+$(V', d_{G'}^{\mathrm{path}}, m_h)$ on $S^N(c^*, \rho_0)$ has full support, satisfies strong
+$\delta$-$CD^s((N-1)/\rho_0^2, N)$, and obeys $\Delta \le \rho_0 \pi + \delta$. For $N \ge 2$
+with $K = (N-1)/\rho_0^2 > 0$, this rewrites as
+$\Delta \le \sqrt{(N-1)/K}\,\pi + \sqrt{2\pi\delta_0}((N-1)/K)^{1/4}$.
+\end{theorem}
+\begin{proof}\leanok
+Couple $S^N(c^*, \rho_0)$ to $(V', d_{G'}^{\mathrm{path}})$ with $c_{\mathrm{lift}} = 2W$ and
+$c_{\mathrm{push}} = 2W + \eta_P$, pass to strong $\delta$-$CD^s(K, N)$ on diameter
+$\rho_0\pi + \eta_P$, and conclude via \texttt{thm\_Bonciocat\_BM} $+$ \texttt{lem\_comb\_vs\_met\_diam}
+for $N \ge 2$ and exact shorter-arc polygon walks at $N = 1$.
+\end{proof}
+
+\begin{proposition}[Remarks 11--13: Cube separation, multiplicative stretch, and asymptotics]
+\label{rem_cube_stretch_asymptotics}
+\lean{RoughRicciPolytopes.Cube3, RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam,
+  RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch,
+  RoughRicciPolytopes.rem_asymptotic_scaling}
+\leanok
+\uses{thm_LinearHirsch_BS}
+On the standard $3$-cube $[-1, 1]^3$, $\diam(V', d_S) = \pi / \arccos(1/3) < 3 = \Delta =
+\diam(V', d_{G'}^{\mathrm{path}})$. Moreover $\Delta \le \lambda_P (\rho_0 \pi + \sqrt{8\rho_0\pi W})$
+and $B(N, K, \delta_0)$ scales as $\Theta(\sqrt{N})$, $\Theta(1)$, and $\Theta((N-1)^{-1/2})$ in
+the fixed, linear, and quadratic curvature regimes.
+\end{proposition}
+\begin{proof}\leanok
+Verified directly in \texttt{RoughRicciPolytopes/Main.lean} by explicit vertex coordinates for
+\texttt{Cube3} and algebraic comparison of the dimensional curvature-diameter formulas.
+\end{proof}
+
+\begin{proposition}[Adversarial anti-vacuity and separation checks]
+\label{prop_adversarial_checks}
+\lean{Checks.twoPoint_not_curvatureDimensionInfinity,
+  Checks.check_discrete_rough_vs_exact_separation,
+  Checks.check_transversal_strip_nonconvergence,
+  Checks.check_cube3_separation_and_theorems,
+  Checks.check_square2_polygon_N_eq_one,
+  Checks.check_hypercube4_positive_curvature}
+\leanok
+\uses{thm_LinearHirsch_BS, lem_Npolytopal_graph_nonnegBS, prop_polytope_facet_rough_ricci,
+  rem_transversal_strip_motivation, rem_cube_stretch_asymptotics}
+Concrete Lean witnesses verify: (G5.1) a two-point space fails exact $CD(K, \infty)$ and $CD(K, N)$
+for all $K$ whereas rough $CD^s$ holds on polytopal graphs; (G5.2) \texttt{Cube3} exhibits strict
+$d_S < \Delta$ separation and satisfies Theorem~3 and geometric Steinitz; (G5.3) \texttt{Square2}
+($N=1$) and \texttt{Hypercube4} ($N=3$, facet curvature $2 > 0$) verify dimensional boundary cases;
+(G5.4) transversal strips on $[0, 1]^2$ fail $\mathbb{D}$-convergence.
+\end{proposition}
+\begin{proof}\leanok
+All six check theorems are verified by direct kernel evaluation in \texttt{Checks/GeoTransportChecks.lean}
+and \texttt{Checks/PolytopeChecks.lean}.
+\end{proof}

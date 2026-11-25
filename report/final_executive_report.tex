@@ -1,0 +1,270 @@
+\pdfminorversion=7
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{tikz}
+\definecolor{bpgreen}{HTML}{1CAC78}
+\definecolor{bpdef}{HTML}{B0ECA3}
+\definecolor{bpblue}{HTML}{1F5FD6}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{./}{report/}}
+
+\setlist{itemsep=1.2pt,topsep=2.5pt}
+\emergencystretch=3em
+\let\origus\_
+\renewcommand{\_}{\origus\allowbreak}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hCurv}{\operatorname{h\text{-}Curv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---- Auto-populated Repository & Audit Metrics ----
+\newcommand{\LeanToolchain}{leanprover/lean4:v4.36.0}
+\newcommand{\NModules}{18}
+\newcommand{\NLines}{21{,}426}
+\newcommand{\NTotalNodes}{25}
+\newcommand{\NProvedNodes}{19}
+\newcommand{\NDefNodes}{6}
+\newcommand{\NLeanDecls}{78}
+\newcommand{\NAuditDecls}{1{,}922}
+\newcommand{\NSorryAx}{0}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,def,structure,class,where,by,fun,let,have,exact,obtain,refine,import,namespace,end,variable,open,Nonempty,Fintype,Set,Metric},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}, morestring=[b]"}
+\lstset{language=lean,basicstyle=\ttfamily\scriptsize,keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{gray},columns=fullflexible,keepspaces=true,frame=single,framerule=0.3pt,
+  xleftmargin=3pt,xrightmargin=3pt,breaklines=true,escapeinside={(*@}{@*)}}
+
+\title{\vspace{-2.0em}\textbf{Positive Rough Ricci Curvature on Polytopal Graphs in Lean~4:\\Executive Audit, Mathematical Achievements, and Swarm Workflow}}
+\author{Pablo Su\'arez-Serrato}
+\date{November 2026\vspace{-1.1em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present the machine-checked formalization in Lean~4 (\code{\LeanToolchain}) of
+\emph{Positive rough Ricci curvature on polytopal graphs} (\code{RoughRicciPolytopal-Nov26.tex}).
+Across \NModules{} Lean~4 modules (\NLines{} lines of code), \NTotalNodes{} blueprint dependency
+nodes, and \NLeanDecls{} tracked blueprint declarations (\NAuditDecls{} total audited repository
+declarations), the library compiles cleanly under \code{lake build --wfail} with
+\textbf{\NSorryAx{} \code{sorryAx}} and depends solely on Lean's three standard axioms
+(\code{propext}, \code{Classical.choice}, \code{Quot.sound}). All \NTotalNodes{} nodes in the
+\code{leanblueprint} graph are green (\NProvedNodes{} proved theorem nodes in \code{\#1CAC78} and
+\NDefNodes{} definition nodes in \code{\#B0ECA3}). We summarize the formalized headline theorems
+(Bonciocat--Sturm rough curvature-dimension theory, Theorems~1 and~3, Corollary~2, unconditional
+spherical $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on round spheres $S^N(c, r)$, and the
+unconditional geometric direction of Steinitz's theorem), document the explicit
+\code{CanonicalMidsphere3 P} witness scoping on Theorem~1 and Corollary~2, and report the
+7-agent hardware-constrained verification swarm.
+\end{abstract}
+
+\section{Executive Audit Verdict and Verification Gate}
+
+The completed formalization on \code{main} passes all static, kernel, and blueprint gates
+(\code{verify\_blueprint.py audit}, \code{build\_dep\_graph.py full}, and
+\code{tools/collect\_axioms.sh}). No \code{sorry}, \code{admit}, custom \code{axiom}, \code{unsafe},
+\code{implemented\_by}, \code{native\_decide}, \code{opaque}, or \code{maxHeartbeats} appears
+anywhere in the repository, and every source file respects the 9-line AGPLv3 non-commercial header
+and 100-column formatting bound.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l l X r@{}}
+\toprule
+Audit Gate Component & Tool / Target & Verification Scope & Result \\
+\midrule
+Strict Library Build & \code{lake build -{-}wfail} & \NModules{} modules (\NLines{} LOC, \code{\LeanToolchain}) & \textbf{Pass} (0 warnings) \\
+Kernel Axiom Audit & \code{collect\_axioms.sh} & All \NAuditDecls{} repo declarations (\code{\NLeanDecls{}} blueprint decls) & \textbf{\NSorryAx{} \code{sorryAx}} \\
+Foundational Closure & \code{\#print axioms} & Standard axioms only: \code{\{propext, Classical.choice, Quot.sound\}} & \textbf{0 custom axioms} \\
+Blueprint DAG & \code{build\_dep\_graph.py} & \NTotalNodes{} nodes, 30 labels, 0 cycles, 0 unresolved \code{\textbackslash uses} & \textbf{100\% Green} (\NProvedNodes{}+\NDefNodes{}) \\
+Print \& Report PDFs & \code{pdflatex} / \code{plasTeX} & \code{blueprint/print/print.pdf} \& executive report & \textbf{0 errors} \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the automated verification gate on \code{main}.}
+\label{tab:audit}
+\end{table}
+
+\section{Mathematical Achievements: Headline Theorems in Lean~4}
+
+\begin{theorem}[Theorem 1, Corollary 2, and Theorem 3 --- Rough $CD$ and Diameter Bounds on Polytopes]\label{thm:main}
+Let $P$ be a convex polytope.
+\begin{enumerate}
+\item \textbf{Theorem~1 \& Corollary~2 ($3$-polytopal canonical midsphere realizations).}
+  Given any convex $3$-polytope $P$ and explicit canonical midsphere witness
+  $C : \code{CanonicalMidsphere3}\,P$ of radius $r_{\mathrm{mid}} > 0$ and maximal Voronoi radius
+  $r_{\max} > 0$, the discrete skeleton space $(V', d_S, m_h)$ on $S^2(C.c, r_{\mathrm{mid}})$ has
+  full support ($\supp m_h = V'$) and satisfies weak $(4r_{\max}+\eps)$-$CD(1/r_{\mathrm{mid}}^2, 2)$
+  and strong $\sqrt{2\pi r_{\mathrm{mid}}(4r_{\max}+\eps)}$-$CD^s(1/r_{\mathrm{mid}}^2, 2)$ for all
+  $\eps > 0$, yielding the sharp diameter bound
+  $\diam(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{8\pi r_{\mathrm{mid}} r_{\max}}$.
+\item \textbf{Theorem~3 (Combinatorial diameter of $(N+1)$-polytopes, $N \ge 1$).}
+  Unconditionally for every convex $(N+1)$-polytope $P$ ($N \ge 1$), radial projection from an
+  optimal interior center $c^* \in \operatorname{int}(P)$ onto $S^N(c^*, \rho_0)$ yields a
+  shortest-path Voronoi discretization $(V', d_{G'}^{\mathrm{path}}, m_h)$ of full support satisfying
+  strong $\delta$-$CD^s((N-1)/\rho_0^2, N)$ and combinatorial diameter bound
+  $\Delta \le \rho_0\pi + \delta$; for $N \ge 2$ and $K = (N-1)/\rho_0^2 > 0$,
+  $\Delta \le \sqrt{(N-1)/K}\,\pi + \sqrt{2\pi\delta_0}((N-1)/K)^{1/4}$.
+\item \textbf{Unconditional Analytic \& Geometric Pillars.}
+  Every round sphere $S^N(c, r)$ ($N \ge 1$, $r > 0$) satisfies $CD((N-1)/r^2, N)$ and
+  $CD((N-1)/r^2, \infty)$ unconditionally without external geometric typeclasses, and every convex
+  $3$-polytope has a planar closed-embedded $3$-connected $1$-skeleton (\code{thm\_Steinitz\_geometric}).
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}[caption={Primary formalized headline theorem signatures in \code{RoughRicciPolytopes/Main.lean} and \code{Midsphere3/PlanarThreeConnected.lean}.}]
+theorem thm_pos_roughBS_3polyhedra (P : ConvexPolytope 3) (C : CanonicalMidsphere3 P)
+    {(*@$\eps$@*) : (*@$\R$@*)} (h(*@$\eps$@*) : 0 < (*@$\eps$@*)) :
+    let h(*@$_0$@*) := 4 * maxVoronoiRadius C + (*@$\eps$@*)
+    let h := Real.sqrt (2 * Real.pi * C.r_mid * (4 * maxVoronoiRadius C + (*@$\eps$@*)))
+    RoughCD (canonicalSkeletonSphereSpace C) h(*@$_0$@*) (1 / C.r_mid ^ 2) 2 (*@$\wedge$@*)
+      RoughCDs (canonicalSkeletonSphereSpace C) h (1 / C.r_mid ^ 2) 2
+
+theorem cor_BM_roughBS_diam_bd_sharp (P : ConvexPolytope 3) (C : CanonicalMidsphere3 P) :
+    Metric.diam (Set.univ : Set (canonicalVoronoiDiscretization C).NetCarrier) (*@$\le$@*)
+      C.r_mid * Real.pi + Real.sqrt (8 * Real.pi * C.r_mid * maxVoronoiRadius C)
+
+theorem thm_LinearHirsch_BS {N : (*@$\N$@*)} (P : ConvexPolytope (N + 1)) (hN : 1 (*@$\le$@*) N) :
+    let (*@$\rho_0$@*) := optimalRadius P hN; let (*@$\delta$@*) := optimalRoughScale P hN
+    0 < (*@$\rho_0$@*) (*@$\wedge$@*) 0 < (*@$\delta$@*) (*@$\wedge$@*) (optimalPathMMS P hN).support = Set.univ (*@$\wedge$@*)
+      RoughCDs (optimalPathMMS P hN) (*@$\delta$@*) (((N : (*@$\R$@*)) - 1) / (*@$\rho_0$@*) ^ 2) (N : (*@$\R$@*)) (*@$\wedge$@*)
+      (P.combDiam : (*@$\R$@*)) (*@$\le$@*) (*@$\rho_0$@*) * Real.pi + (*@$\delta$@*)
+
+theorem thm_Steinitz_geometric (P : ConvexPolytope 3) :
+    (Topology.IsClosedEmbedding (schlegelEmbedding P (le_refl 3) : P.skeletonSet (*@$\to$@*) Euc 2) (*@$\wedge$@*)
+      (*@$\forall$@*) (*@$\{\!|$@*)u(*@$_1$@*) v(*@$_1$@*) u(*@$_2$@*) v(*@$_2$@*) : P.Vertex(*@$|\!\}$@*)
+        (hadj(*@$_1$@*) : P.oneSkeleton.Adj u(*@$_1$@*) v(*@$_1$@*)) (hadj(*@$_2$@*) : P.oneSkeleton.Adj u(*@$_2$@*) v(*@$_2$@*)),
+        s(u(*@$_1$@*), v(*@$_1$@*)) (*@$\ne$@*) s(u(*@$_2$@*), v(*@$_2$@*)) (*@$\to$@*)
+        schlegelEdgeSet P (le_refl 3) hadj(*@$_1$@*) (*@$\cap$@*) schlegelEdgeSet P (le_refl 3) hadj(*@$_2$@*) (*@$\subseteq$@*)
+          (schlegelVertexEmbedding P (le_refl 3) '' ({u(*@$_1$@*), v(*@$_1$@*)} : Set P.Vertex)) (*@$\cap$@*)
+            (schlegelVertexEmbedding P (le_refl 3) '' ({u(*@$_2$@*), v(*@$_2$@*)} : Set P.Vertex))) (*@$\wedge$@*)
+    P.oneSkeleton.IsThreeConnected
+\end{lstlisting}
+
+\section{Architectural Synthesis: Unconditional Proofs vs.\ Witness Scoping}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l c X@{}}
+\toprule
+Blueprint Chapter & Nodes & Principal Proved Achievements (\code{\#1CAC78}) \\
+\midrule
+1.\ Rough Optimal Transport & 9 (5 def, 4 thm) & Perturbed $W_2$ metrics, metric-coupling discretization stability, weak-to-strong $CD^s$ bridge, and rough Bonnet--Myers diameter theorem. \\
+2.\ Polytopes \& Circumradius & 6 (1 def, 5 thm) & Weyl--Minkowski facets, $1$-skeleton connectivity, Schlegel embedding, combinatorial vs.\ spherical path diameter, optimal $c^*$/$\rho_0$, transversal strip lower bound. \\
+3.\ Unconditional Pillars & 2 (0 def, 2 thm) & Pillar~S: $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on $S^N(c, r)$; Streamlined Pillar~K: \code{thm\_Steinitz\_geometric} ($3$-polytope $\implies$ planar + $3$-connected). \\
+4.\ Curvature, Main \& Checks & 8 (0 def, 8 thm) & Non-negative polytopal $\hCurv \ge 0$, positive facet curvature, \code{thm\_pos\_roughBS\_3polyhedra}, \code{cor\_BM\_roughBS\_diam\_bd\_sharp}, \code{thm\_LinearHirsch\_BS}, Cube/Hirsch remarks, and 6 anti-vacuity checks. \\
+\bottomrule
+\end{tabularx}
+\caption{Distribution of all \NTotalNodes{} blueprint nodes (\NProvedNodes{} proved theorems/lemmas in dark green, \NDefNodes{} formalized definitions in light green) across chapters.}
+\label{tab:layers}
+\end{table}
+
+\paragraph{1. Unconditionally Proved Pillars.}
+\emph{Pillar~S} (\code{SphereCD/SphericalMetricMeasure.lean}, \code{CircleCD.lean}, and
+\code{McCannSphereCD.lean}, 10{,}058 LOC)
+proves synthetic curvature-dimension bounds $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ for
+all round spheres $S^N(c, r)$ ($N \ge 1$) from Mathlib first principles with zero external
+typeclasses: $S^1$ via cut-point unwinding and monotone rearrangement; $S^N$ ($N \ge 2$) via
+Kantorovich duality, McCann's antipodal cut-locus exclusion, Alexandrov second-order
+differentiability, Cordero-Erausquin--McCann--Schmuckenschl\"ager spherical Jacobian concavity, and
+homothetic scaling. \emph{Geometric Steinitz} (\code{Midsphere3/PlanarThreeConnected.lean})
+unconditionally establishes planar non-crossing Schlegel embeddings and Balinski $3$-connectivity.
+\emph{Theorem~3} and its curvature form (\code{Main.lean}) hold unconditionally for all convex
+$(N+1)$-polytopes ($N \ge 1$), including the $N=1$ polygon case.
+
+\paragraph{2. Explicit Midsphere Witness Scoping and Anti-Vacuity Checks.}
+Following the streamlined M4 scope (\code{74c8e22}), Koebe--Andreev--Thurston circle packing
+(constructing a canonical midsphere from an abstract planar $3$-connected graph) is left as future
+work; instead, Theorem~1 and Corollary~2 take an explicit \code{CanonicalMidsphere3 P} witness and
+construct its Voronoi discretization unconditionally in \code{PolarMidsphereAndBalancing.lean}.
+\code{Checks/GeoTransportChecks.lean} and \code{Checks/PolytopeChecks.lean} rule out
+trivialization: two-point
+spaces fail exact $CD(K, \infty)$ and $CD(K, N)$ while polytopal graphs satisfy rough $CD^s$;
+\code{Cube3} witnesses strict $\diam(V', d_S) < \Delta$; \code{Square2} ($N=1$) and
+\code{Hypercube4} ($N=3$, $\hCurv(\mathcal{D}_P) \ge 2 > 0$) verify dimensional boundaries; and
+transversal unit-square strips remain uniformly bounded away from $\mathbb{D}$-convergence.
+
+\section{Multi-Agent Autoformalization and Hardware-Constrained Swarm}
+
+\begin{figure}[!ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=4.0mm and 4.5mm, every node/.style={font=\scriptsize},
+  box/.style={draw,rounded corners,align=center,inner sep=3.2pt,minimum height=7.2mm,fill=gray!5},
+  gate/.style={draw,rounded corners,align=center,inner sep=3.2pt,minimum height=7.2mm,fill=bpgreen!15,
+               draw=bpgreen!70!black,thick},
+  arr/.style={-{Stealth[length=1.8mm]},semithick}]
+\node[box] (bp) {Blueprint \& Directive\\\NTotalNodes{} DAG nodes (M0--M7)};
+\node[box,right=of bp] (orch) {Coordinator Swarm\\Wave gating + swap guard};
+\node[box,right=of orch] (sub) {5 Specialist Workers\\1 active frontier slot\\+ T0 \code{gemma4:12B} loop};
+\node[gate,right=of sub] (ver) {2 Adversarial Verifiers\\Sequential \code{collect\_axioms.sh}\\+ \code{leanchecker} + \code{\#audit\_wiring}};
+\node[gate,right=of ver] (san) {G9 \& G10 Release Gate\\\code{verify\_blueprint.py}\\+ 2-tier \code{Checks/} + report};
+\draw[arr] (bp)--(orch);
+\draw[arr] (orch)--(sub);
+\draw[arr] (sub)--(ver);
+\draw[arr] (ver)--(san);
+\draw[arr,dashed] (ver.north) to[bend right=20] node[above,font=\tiny]{remediate errors / wiring} (sub.north);
+\draw[arr,dashed] (san.south) to[bend left=18] node[below,font=\tiny]{enforce unconditional pillars} (orch.south);
+\end{tikzpicture}%
+}
+\caption{Hardware-constrained 7-agent wave pipeline enforcing 24\,GB RAM safety and independent kernel audits.}
+\label{fig:pipeline}
+\end{figure}
+
+Execution was partitioned into waves M0--M7 across 5 authoring workers and 2 independent verifiers
+(\code{verifier-transport}, \code{verifier-geom}). To respect 24\,GB unified RAM limits, at most
+one frontier worker compiled with \code{LEAN\_NUM\_THREADS=2 lake build -{-}wfail} at a time,
+discrete/algebraic \code{-{-} tier: T0} helpers routed through \code{tools/gemma\_loop.py}
+(\code{gemma4:12B}, 5-retry escalation), and both verifiers ran \code{collect\_axioms.sh},
+\code{\#audit\_wiring}, and leaf-module \code{lean env leanchecker} replay sequentially before
+each \code{-{-}no-ff} merge to \code{main}.
+
+\begin{thebibliography}{99}\footnotesize\sloppy
+\setlength{\itemsep}{1pt}
+\bibitem{Polytopes} P.~Su\'arez-Serrato, Positive rough Ricci curvature on polytopal graphs, manuscript, Nov.\ 2026.
+\bibitem{Sturm06} K.-T.~Sturm, On the geometry of metric measure spaces.~I--II, \emph{Acta Math.} \textbf{196} (2006), 65--177.
+\bibitem{BonciocatSturm} A.-I.~Bonciocat, K.-T.~Sturm, Mass transportation and rough curvature bounds for discrete spaces, \emph{J.\ Funct.\ Anal.} \textbf{256} (2009), 2944--2966.
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean~4 theorem prover and programming language, \emph{CADE-28}, LNCS \textbf{12699} (2021).
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Blueprint Dependency Graph}\label{app:graph}
+
+\begin{center}
+\vspace{0.3em}
+\includegraphics[width=\linewidth,height=0.79\textheight,keepaspectratio]{blueprint_dep_graph.pdf}
+\end{center}
+\vspace{0.4em}
+\noindent\footnotesize\sloppy
+\textbf{Figure A.1: Complete \code{leanblueprint} Dependency Graph (Portrait View).}
+Generated from \code{blueprint/src/content.tex} via \code{build\_dep\_graph.py}
+(interactive HTML version at \code{blueprint/web/dep\_graph\_document.html}).
+Arrows point from each foundational definition or lemma to downstream theorems.
+\textbf{Rectangles (\NDefNodes{} nodes, green \code{\#B0ECA3}):} Formalized definitions.
+\textbf{Ellipses (\NProvedNodes{} nodes, dark green \code{\#1CAC78}):} Machine-checked theorems,
+lemmas, and checks with \code{0 sorryAx} and only standard Lean~4 axioms.
+\textbf{Unproved nodes:} $0$ light green (\code{\#9CEC8B}), $0$ light blue (\code{\#A3D6FF}).\par
+
+\end{document}

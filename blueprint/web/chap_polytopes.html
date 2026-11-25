@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</title>
+<link rel="next" href="chap_pillars.html" title="Unconditional Pillars: Round Sphere CD and Geometric Steinitz" />
+<link rel="prev" href="chap_interfaces_transport.html" title="Shared Interfaces and Rough Optimal Transport" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_polytopes">3 Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</h1>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_polytope_skeleton_faces">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.1</span>
+    <span class="lemma_thmtitle">Weyl–Minkowski facets and \(1\)-skeleton connectivity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_polytopes.html#lem_polytope_skeleton_faces">#</a>
+    
+    <a class="icon proof" href="chap_polytopes.html#a0000000006"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_convex_polytope_skeleton">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.isConvexPolyhedron" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.isConvexPolyhedron</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.frontier_eq_biUnion_facets" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.frontier_eq_biUnion_facets</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.oneSkeleton_connected" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.oneSkeleton_connected</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.combDiam_eq_one_of_one" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.combDiam_eq_one_of_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Every full-dimensional convex \(N\)-polytope \(P\) is a convex polyhedron whose boundary is the union of its facets, each missing \(\mathrm{int}(P)\); its \(1\)-skeleton is connected for \(N \ge 2\) and has \(2\) vertices with \(\Delta = 1\) at \(N = 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000006">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Dualize finitely generated height-one cones for Weyl–Minkowski half-spaces, extract irredundant facet normals, and apply simplex-pivot strictly-monotone linear-functional walks for connectivity. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_G_hyperplane_embedding">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.2</span>
+    <span class="lemma_thmtitle">Radial boundary homeomorphism and Schlegel hyperplane embedding</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_polytopes.html#lem_G_hyperplane_embedding">#</a>
+    
+    <a class="icon proof" href="chap_polytopes.html#a0000000007"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_polytopes.html#lem_polytope_skeleton_faces">Lemma 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.radialBoundaryHomeomorph" class="lean_decl">RoughRicciPolytopes.radialBoundaryHomeomorph</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.schlegelEmbedding" class="lean_decl">RoughRicciPolytopes.schlegelEmbedding</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_G_hyperplane_embedding" class="lean_decl">RoughRicciPolytopes.lem_G_hyperplane_embedding</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Radial projection from \(c \in \mathrm{int}(P)\) induces a homeomorphism \(\partial P \simeq _{\mathrm{top}} S^{N-1}(c, R)\) with Minkowski-gauge inverse. For \(N \ge 3\), \(S^{N-1}(c, R)\) contains a pole avoiding the projected \(1\)-skeleton \(G'\), so stereographic projection yields a closed non-crossing Schlegel embedding \(G(P) \hookrightarrow \mathbb {R}^{N-1}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000007">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Strict convexity/interiority keeps every edge central angle in \((0, \pi )\) and distinct projected edges disjoint off shared endpoints; finite subspace covering of \(G'\) leaves an open dense pole set for \(N \ge 3\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_comb_vs_met_diam">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.3</span>
+    <span class="lemma_thmtitle">Combinatorial vs. spherical path diameter</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_polytopes.html#lem_comb_vs_met_diam">#</a>
+    
+    <a class="icon proof" href="chap_polytopes.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_polytopes.html#lem_G_hyperplane_embedding">Lemma 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphericalGraphPathMetric" class="lean_decl">RoughRicciPolytopes.sphericalGraphPathMetric</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_comb_vs_met_diam" class="lean_decl">RoughRicciPolytopes.lem_comb_vs_met_diam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    If every projected edge of \(G'\) on \(S^{N-1}(c, R)\) has spherical length at least \(\ell {\gt} 0\), then the attained shortest-path metric \(d_{G'}^{\mathrm{path}}\) satisfies \(\ell \cdot \Delta \le \operatorname{diam}(V', d_{G'}^{\mathrm{path}})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Every walk between combinatorially antipodal vertices of distance \(\Delta \) uses at least \(\Delta \) edges, each contributing at least \(\ell \) to the path length. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_voronoi_facet_circumradius">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.4</span>
+    <span class="lemma_thmtitle">Optimal center \(c^*\) and Cauchy–Schwarz facet circumradius bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_polytopes.html#lem_voronoi_facet_circumradius">#</a>
+    
+    <a class="icon proof" href="chap_polytopes.html#a0000000009"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_voronoi_discretization">Definition 2.8</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_comb_vs_met_diam">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.optimalCenter" class="lean_decl">RoughRicciPolytopes.optimalCenter</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.optimalRadius" class="lean_decl">RoughRicciPolytopes.optimalRadius</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.voronoiRadius_le_maxFacetCircumradius" class="lean_decl">RoughRicciPolytopes.voronoiRadius_le_maxFacetCircumradius</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For any convex \((N+1)\)-polytope (\(N \ge 1\)), maximizing \(\min _e \theta _c(e)\) over the compact interior core yields \(c^* \in \mathrm{int}(P)\) and \(\rho _0 = (\min _e \theta _{c^*}(e))^{-1} {\gt} 0\) with minimal spherical edge length \(\ge 1\). Each projected facet lies in an open hemisphere of \(S^N(c^*, \rho _0)\) with circumradius \(W_F {\lt} \frac{\pi }{2}\rho _0\), and every spherical Voronoi cell has radius at most \(W := \max _F W_F\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000009">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>For any \(x \in \Pi (F)\), writing \(u_x = y / \| y\| \) with \(y = \sum _{v \in V(F)} \alpha _v u_v\) and testing against the circumcenter direction \(u_{z_F}\) gives \(\langle u_x, u_v \rangle \ge \cos (W_F/\rho _0)\) for some \(v \in V(F)\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_transversal_strip_motivation">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.5</span>
+    <span class="proposition_thmtitle">Transversal strip non-convergence on the unit square</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_polytopes.html#rem_transversal_strip_motivation">#</a>
+    
+    <a class="icon proof" href="chap_polytopes.html#a0000000010"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_transversal_strip_sturmEDist_ge" class="lean_decl">RoughRicciPolytopes.rem_transversal_strip_sturmEDist_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    On \([0, 1]^2\), transversal edge-subdivision strip measures remain uniformly bounded away from the reference measure in Sturm’s \(\mathbb {D}\)-distance by an explicit constant \(\ell _T {\gt} 0\) for all \(n \ge 2\), motivating spherical Voronoi discretizations instead. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000010">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Established by explicit \(W_2\)-cost lower bound on transversal strips across the central gap in <span class="ttfamily">RoughRicciPolytopes/Curvature/NonnegPolytopalGraphs.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_interfaces_transport.html" title="Shared Interfaces and Rough Optimal Transport"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_pillars.html" title="Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

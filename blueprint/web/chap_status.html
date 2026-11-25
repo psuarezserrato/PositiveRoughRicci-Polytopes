@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Status and Conventions</title>
+<link rel="next" href="chap_interfaces_transport.html" title="Shared Interfaces and Rough Optimal Transport" />
+<link rel="prev" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_status">1 Status and Conventions</h1>
+
+<p>This blueprint tracks the Lean&#160;4 formalization of P.&#160;Suárez-Serrato, <em>Positive rough Ricci curvature on polytopal graphs</em> (<span class="ttfamily">RoughRicciPolytopal-Nov26.tex</span>, November&#160;2026), built on Lean&#160;<span class="ttfamily">v4.36.0</span>, Mathlib4, and <span class="ttfamily">TauCeti v4.36.0</span>. All nodes marked with <span class="ttfamily">\leanok</span> are proved unconditionally in Lean with zero <span class="ttfamily">sorry</span>, zero custom axioms, and zero uninstantiated geometric typeclasses, depending strictly on <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span>, and <span class="ttfamily">Quot.sound</span>. Both external pillars invoked in the paper—(Pillar&#160;S) synthetic \(CD((N-1)/r^2, N)\) and \(CD((N-1)/r^2, \infty )\) on round spheres \(S^N(c, r)\) for all \(N \ge 1\) and \(r {\gt} 0\), and (Pillar&#160;K) the geometric direction of Steinitz’s theorem (\(3\)-polytope \(\implies \) planar and \(3\)-connected)—are proved unconditionally, while canonical midsphere realizations on Theorem&#160;1 and Corollary&#160;2 are passed via the explicit geometric witness structure <span class="ttfamily">CanonicalMidsphere3</span>. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_interfaces_transport.html" title="Shared Interfaces and Rough Optimal Transport"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

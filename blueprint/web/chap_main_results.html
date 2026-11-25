@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Polytopal Curvature Lemmas and Headline Theorems</title>
+<link rel="prev" href="chap_pillars.html" title="Unconditional Pillars: Round Sphere CD and Geometric Steinitz" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_main_results">5 Polytopal Curvature Lemmas and Headline Theorems</h1>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_Npolytopal_graph_nonnegBS">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.1</span>
+    <span class="lemma_thmtitle">Non-negative rough curvature of \(3\)- and \(N\)-polytopal graphs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#lem_Npolytopal_graph_nonnegBS">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000013"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_G_hyperplane_embedding">Lemma 3.2</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS" class="lean_decl">RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS" class="lean_decl">RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For every \(N \ge 2\) and convex \(N\)-polytope \(P\), equipping \(V(G)\) with the combinatorial graph metric \(d_G\) and positive Voronoi box weights inherited from a compact Euclidean box \(B \subset \mathbb {R}^{N-1}\) containing the Schlegel embedding (\(N \ge 3\)) or unwrapped circle (\(N = 2\)) yields an explicit distortion constant \(C_G {\gt} 0\) such that \((V, d_G, m_h)\) satisfies \(C_G\)-\(CD^s(0, N - 1)\) and \(\operatorname{h\text{-}Curv}\ge 0\) for all \(h {\gt} C_G\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000013">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Pull \(CD(0, N-1)\) from <span class="ttfamily">TauCeti.dynamicCurvatureDimension_of_nonpos_of_finrank_le</span> onto the compact box \(B\), push forward along the Voronoi box partition via <span class="ttfamily">roughCD_of_metricCoupling_partition</span>, bridge to strong \(CD^s(0, N-1)\), and pass to \(N' \to \infty \) for \(\operatorname{h\text{-}Curv}\ge 0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_G_hCDsKN">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.2</span>
+    <span class="lemma_thmtitle">Unit-sphere rough curvature of projected \(1\)-skeleta</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#lem_G_hCDsKN">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000014"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_voronoi_facet_circumradius">Lemma 3.4</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#lem_weak_to_strong_bridge">Lemma 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_G_hCDsKN" class="lean_decl">RoughRicciPolytopes.lem_G_hCDsKN</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For any convex \((N+1)\)-polytope (\(N \ge 1\)), interior point \(p_0 \in \mathrm{int}(P)\), unit-sphere projected vertex Voronoi discretization \((V', d_S, m_h)\) of radius \(R_0\), and \(\varepsilon {\gt} 0\), the discrete space satisfies weak \((4R_0 + \varepsilon )\)-\(CD(N-1, N)\) and strong \(\sqrt{2\pi (4R_0 + \varepsilon )}\)-\(CD^s(N-1, N)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000014">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine \(CD(N-1, N)\) on \(S^N(p_0, 1)\) with <span class="ttfamily">roughCD_of_voronoiDiscretization</span> and the weak-to-strong bridge on diameter \(D \le \pi \). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_polytope_facet_rough_ricci">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.3</span>
+    <span class="proposition_thmtitle">Consistent scale and positive rough Ricci curvature on facet complexes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#prop_polytope_facet_rough_ricci">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000015"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_polytope_skeleton_faces">Lemma 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_consistent_scale" class="lean_decl">RoughRicciPolytopes.lem_consistent_scale</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_polytope_facet_positive_roughRicci" class="lean_decl">RoughRicciPolytopes.prop_polytope_facet_positive_roughRicci</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For \(N \ge 3\) and \(c \in \mathrm{int}(P)\), the radial projection of facet centroids onto \(S^{N-1}(c, 1)\) has Voronoi radius \(R_0 {\lt} \pi \), hence admits scales \(h \in [4R_0, 4\pi )\) at which the discrete facet-centroid space satisfies \(\operatorname{h\text{-}Curv}(\mathcal{D}_P) \ge N - 2 {\gt} 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000015">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Apply <span class="ttfamily">sphere_curvatureDimensionInfinity</span> (\(CD(N-2, \infty )\) on \(S^{N-1}(c, 1)\)) and <span class="ttfamily">thm_BS_Stability</span> for any \(h \ge 4R_0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_pos_roughBS_3polyhedra">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5.4</span>
+    <span class="theorem_thmtitle">Theorem 1: Positive rough \(CD\) on \(3\)-polytopal graphs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#thm_pos_roughBS_3polyhedra">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000016"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_pillars.html#thm_Steinitz">Theorem 4.2</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#lem_weak_to_strong_bridge">Lemma 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_pos_roughBS_3polyhedra" class="lean_decl">RoughRicciPolytopes.thm_pos_roughBS_3polyhedra</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Given a convex \(3\)-polytope \(P\) and explicit canonical midsphere witness \(C : \texttt{CanonicalMidsphere3}\, P\) of radius \(r_{\mathrm{mid}} {\gt} 0\) and maximal Voronoi radius \(r_{\max } {\gt} 0\), for every \(\varepsilon {\gt} 0\) the discrete space <span class="ttfamily">canonicalSkeletonSphereSpace C</span> satisfies weak \((4r_{\max } + \varepsilon )\)-\(CD(1/r_{\mathrm{mid}}^2, 2)\) and strong \(\sqrt{2\pi r_{\mathrm{mid}}(4r_{\max } + \varepsilon )}\)-\(CD^s(1/r_{\mathrm{mid}}^2, 2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000016">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Apply \(CD(1/r_{\mathrm{mid}}^2, 2)\) on \(S^2(C.c, r_{\mathrm{mid}})\), discretize via <span class="ttfamily">roughCD_of_voronoiDiscretization</span>, and apply the weak-to-strong bridge on diameter \(\pi r_{\mathrm{mid}}\). </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor_BM_roughBS_diam_bd">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">5.5</span>
+    <span class="corollary_thmtitle">Corollary 2: Metric diameter bound for \(3\)-polytopal graphs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#cor_BM_roughBS_diam_bd">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000017"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_main_results.html#thm_pos_roughBS_3polyhedra">Theorem 5.4</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_Bonciocat_BM">Theorem 2.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_BM_roughBS_diam_bd" class="lean_decl">RoughRicciPolytopes.cor_BM_roughBS_diam_bd</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_BM_roughBS_diam_bd_sharp" class="lean_decl">RoughRicciPolytopes.cor_BM_roughBS_diam_bd_sharp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Under the hypotheses of Theorem&#160;1, for every \(\varepsilon {\gt} 0\), \(\operatorname{diam}(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{2\pi r_{\mathrm{mid}}(4r_{\max } + \varepsilon )}\), and in the \(\varepsilon \downarrow 0\) limit, \(\operatorname{diam}(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{8\pi r_{\mathrm{mid}} r_{\max }}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000017">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Apply <span class="ttfamily">thm_Bonciocat_BM</span> with \(N = 2\), \(K = 1/r_{\mathrm{mid}}^2\), and full Voronoi support \(\operatorname{supp}m_h = V'\), then pass to the right-hand limit as \(\varepsilon \to 0^+\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_LinearHirsch_BS">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5.6</span>
+    <span class="theorem_thmtitle">Theorem 3: Rough curvature and combinatorial diameter bound for \((N+1)\)-polytopes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#thm_LinearHirsch_BS">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000018"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_BS_Stability">Theorem 2.9</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#lem_weak_to_strong_bridge">Lemma 2.7</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_voronoi_facet_circumradius">Lemma 3.4</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_Bonciocat_BM">Theorem 2.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_LinearHirsch_BS" class="lean_decl">RoughRicciPolytopes.thm_LinearHirsch_BS</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_LinearHirsch_BS_curvatureForm" class="lean_decl">RoughRicciPolytopes.thm_LinearHirsch_BS_curvatureForm</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every convex \((N+1)\)-polytope \(P\) with \(N \ge 1\), the optimal shortest-path discretization \((V', d_{G'}^{\mathrm{path}}, m_h)\) on \(S^N(c^*, \rho _0)\) has full support, satisfies strong \(\delta \)-\(CD^s((N-1)/\rho _0^2, N)\), and obeys \(\Delta \le \rho _0 \pi + \delta \). For \(N \ge 2\) with \(K = (N-1)/\rho _0^2 {\gt} 0\), this rewrites as \(\Delta \le \sqrt{(N-1)/K}\, \pi + \sqrt{2\pi \delta _0}((N-1)/K)^{1/4}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000018">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Couple \(S^N(c^*, \rho _0)\) to \((V', d_{G'}^{\mathrm{path}})\) with \(c_{\mathrm{lift}} = 2W\) and \(c_{\mathrm{push}} = 2W + \eta _P\), pass to strong \(\delta \)-\(CD^s(K, N)\) on diameter \(\rho _0\pi + \eta _P\), and conclude via <span class="ttfamily">thm_Bonciocat_BM</span> \(+\) <span class="ttfamily">lem_comb_vs_met_diam</span> for \(N \ge 2\) and exact shorter-arc polygon walks at \(N = 1\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_cube_stretch_asymptotics">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.7</span>
+    <span class="proposition_thmtitle">Remarks 11–13: Cube separation, multiplicative stretch, and asymptotics</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#rem_cube_stretch_asymptotics">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_main_results.html#thm_LinearHirsch_BS">Theorem 5.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.Cube3" class="lean_decl">RoughRicciPolytopes.Cube3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam" class="lean_decl">RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch" class="lean_decl">RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_asymptotic_scaling" class="lean_decl">RoughRicciPolytopes.rem_asymptotic_scaling</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    On the standard \(3\)-cube \([-1, 1]^3\), \(\operatorname{diam}(V', d_S) = \pi / \arccos (1/3) {\lt} 3 = \Delta = \operatorname{diam}(V', d_{G'}^{\mathrm{path}})\). Moreover \(\Delta \le \lambda _P (\rho _0 \pi + \sqrt{8\rho _0\pi W})\) and \(B(N, K, \delta _0)\) scales as \(\Theta (\sqrt{N})\), \(\Theta (1)\), and \(\Theta ((N-1)^{-1/2})\) in the fixed, linear, and quadratic curvature regimes. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000019">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified directly in <span class="ttfamily">RoughRicciPolytopes/Main.lean</span> by explicit vertex coordinates for <span class="ttfamily">Cube3</span> and algebraic comparison of the dimensional curvature-diameter formulas. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_adversarial_checks">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.8</span>
+    <span class="proposition_thmtitle">Adversarial anti-vacuity and separation checks</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_main_results.html#prop_adversarial_checks">#</a>
+    
+    <a class="icon proof" href="chap_main_results.html#a0000000020"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_main_results.html#thm_LinearHirsch_BS">Theorem 5.6</a></li>
+          
+          <li><a href="chap_main_results.html#lem_Npolytopal_graph_nonnegBS">Lemma 5.1</a></li>
+          
+          <li><a href="chap_main_results.html#prop_polytope_facet_rough_ricci">Proposition 5.3</a></li>
+          
+          <li><a href="chap_polytopes.html#rem_transversal_strip_motivation">Proposition 3.5</a></li>
+          
+          <li><a href="chap_main_results.html#rem_cube_stretch_asymptotics">Proposition 5.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.twoPoint_not_curvatureDimensionInfinity" class="lean_decl">Checks.twoPoint_not_curvatureDimensionInfinity</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_discrete_rough_vs_exact_separation" class="lean_decl">Checks.check_discrete_rough_vs_exact_separation</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_transversal_strip_nonconvergence" class="lean_decl">Checks.check_transversal_strip_nonconvergence</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_cube3_separation_and_theorems" class="lean_decl">Checks.check_cube3_separation_and_theorems</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_square2_polygon_N_eq_one" class="lean_decl">Checks.check_square2_polygon_N_eq_one</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_hypercube4_positive_curvature" class="lean_decl">Checks.check_hypercube4_positive_curvature</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Concrete Lean witnesses verify: (G5.1) a two-point space fails exact \(CD(K, \infty )\) and \(CD(K, N)\) for all \(K\) whereas rough \(CD^s\) holds on polytopal graphs; (G5.2) <span class="ttfamily">Cube3</span> exhibits strict \(d_S {\lt} \Delta \) separation and satisfies Theorem&#160;3 and geometric Steinitz; (G5.3) <span class="ttfamily">Square2</span> (\(N=1\)) and <span class="ttfamily">Hypercube4</span> (\(N=3\), facet curvature \(2 {\gt} 0\)) verify dimensional boundary cases; (G5.4) transversal strips on \([0, 1]^2\) fail \(\mathbb {D}\)-convergence. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000020">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>All six check theorems are verified by direct kernel evaluation in <span class="ttfamily">Checks/GeoTransportChecks.lean</span> and <span class="ttfamily">Checks/PolytopeChecks.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_pillars.html" title="Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

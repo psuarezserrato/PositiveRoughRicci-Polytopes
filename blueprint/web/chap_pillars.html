@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</title>
+<link rel="next" href="chap_main_results.html" title="Polytopal Curvature Lemmas and Headline Theorems" />
+<link rel="prev" href="chap_polytopes.html" title="Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_pillars">4 Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</h1>
+
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_sphere_CD">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.1</span>
+    <span class="theorem_thmtitle">Pillar S: Unconditional \(CD((N-1)/r^2, N)\) and \(CD((N-1)/r^2, \infty )\) on \(S^N(c, r)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_pillars.html#thm_sphere_CD">#</a>
+    
+    <a class="icon proof" href="chap_pillars.html#a0000000011"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.SphereMMS" class="lean_decl">RoughRicciPolytopes.SphereMMS</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.circle_curvatureDimension" class="lean_decl">RoughRicciPolytopes.circle_curvatureDimension</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.unitSphere_curvatureDimension" class="lean_decl">RoughRicciPolytopes.unitSphere_curvatureDimension</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphere_curvatureDimension" class="lean_decl">RoughRicciPolytopes.sphere_curvatureDimension</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphere_curvatureDimensionInfinity" class="lean_decl">RoughRicciPolytopes.sphere_curvatureDimensionInfinity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For every \(N \ge 1\), center \(c \in \mathbb {R}^{N+1}\), and radius \(r {\gt} 0\), the round sphere \(S^N(c, r)\) equipped with its intrinsic spherical geodesic distance and round volume measure satisfies \(CD((N-1)/r^2, N)\) and \(CD((N-1)/r^2, \infty )\) unconditionally. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000011">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Prove \(CD(0, 1)\) on \(S^1(0, 1)\) by cut-point unwinding and monotone \(W_2\) rearrangement; prove \(CD(N-1, N)\) on \(S^N(0, 1)\) (\(N \ge 2\)) via Kantorovich duality, McCann’s antipodal cut-locus exclusion, Alexandrov second-order differentiability, Cordero-Erausquin–McCann–Schmuckenschläger spherical Jacobian concavity, and the Jacobian area formula; transfer to \(S^N(c, r)\) by homothetic scaling and pass to \(CD((N-1)/r^2, \infty )\) via \(N' \to \infty \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_Steinitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.2</span>
+    <span class="theorem_thmtitle">Streamlined Pillar K: Unconditional geometric Steinitz and canonical midsphere witness</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_pillars.html#thm_Steinitz">#</a>
+    
+    <a class="icon proof" href="chap_pillars.html#a0000000012"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_polytopes.html#lem_G_hyperplane_embedding">Lemma 3.2</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_voronoi_facet_circumradius">Lemma 3.4</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/SimpleGraph.IsThreeConnected" class="lean_decl">SimpleGraph.IsThreeConnected</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_Steinitz_geometric" class="lean_decl">RoughRicciPolytopes.thm_Steinitz_geometric</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.CanonicalMidsphere3" class="lean_decl">RoughRicciPolytopes.CanonicalMidsphere3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalSkeletonSphereSpace" class="lean_decl">RoughRicciPolytopes.canonicalSkeletonSphereSpace</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalSkeletonSphereSpace_support_eq_univ" class="lean_decl">RoughRicciPolytopes.canonicalSkeletonSphereSpace_support_eq_univ</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.maxVoronoiRadius" class="lean_decl">RoughRicciPolytopes.maxVoronoiRadius</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Every convex \(3\)-polytope \(P\) has a \(1\)-skeleton \(G(P)\) that embeds without crossings in \(\mathbb {R}^2\) and is \(3\)-connected (Balinski’s theorem). Any explicit canonical midsphere witness \(C : \texttt{CanonicalMidsphere3}\, P\) (realization \(P_{\mathrm{can}} \simeq _g P\) with edge tangencies on \(S^2(c, r_{\mathrm{mid}})\) balanced at centroid \(c\)) yields a full-support spherical Voronoi discretization on \(S^2(c, r_{\mathrm{mid}})\) with radius \(0 {\lt} r_{\max } {\lt} \frac{\pi }{2}r_{\mathrm{mid}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000012">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine the \(N = 3\) Schlegel embedding with orthogonal-plane projection modulo two deleted vertices for Balinski’s \(3\)-connectivity, and construct the tie-broken Voronoi discretization of \(S^2(c, r_{\mathrm{mid}})\) at the radially projected vertices of \(C.P_{\mathrm{can}}\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_polytopes.html" title="Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_main_results.html" title="Polytopal Curvature Lemmas and Headline Theorems"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

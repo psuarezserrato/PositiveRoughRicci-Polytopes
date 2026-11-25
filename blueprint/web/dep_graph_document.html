@@ -1,0 +1,1533 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-blue.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph">
+<svg width="1881pt" height="877pt"
+ viewBox="0.00 0.00 1881.00 877.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="width: 100%; height: 100%; max-width: 100%; max-height: 88vh; display: block; margin: 0 auto;">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 873)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-873 1876.51,-873 1876.51,4 -4,4"/>
+<!-- thm_LinearHirsch_BS -->
+<g id="node1" class="node">
+<title>thm_LinearHirsch_BS</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1346.24" cy="-256" rx="130.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1346.24" y="-248.25" font-family="Times,serif" font-size="20.00">thm_LinearHirsch_BS</text>
+</g>
+<!-- rem_cube_stretch_asymptotics -->
+<g id="node2" class="node">
+<title>rem_cube_stretch_asymptotics</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="701.24" cy="-137" rx="176.44" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="701.24" y="-129.25" font-family="Times,serif" font-size="20.00">rem_cube_stretch_asymptotics</text>
+</g>
+<!-- thm_LinearHirsch_BS&#45;&gt;rem_cube_stretch_asymptotics -->
+<g id="edge1" class="edge">
+<title>thm_LinearHirsch_BS&#45;&gt;rem_cube_stretch_asymptotics</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1268.12,-240.83C1149.98,-219.4 926.1,-178.79 797.88,-155.53"/>
+<polygon fill="black" stroke="black" points="788.11,-153.76 798.76,-151.12 791.83,-154.43 797.95,-155.54 797.95,-155.54 797.95,-155.54 791.83,-154.43 797.15,-159.97 788.11,-153.76"/>
+</g>
+<!-- prop_adversarial_checks -->
+<g id="node3" class="node">
+<title>prop_adversarial_checks</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="477.24" cy="-18" rx="142.6" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="477.24" y="-10.25" font-family="Times,serif" font-size="20.00">prop_adversarial_checks</text>
+</g>
+<!-- rem_cube_stretch_asymptotics&#45;&gt;prop_adversarial_checks -->
+<g id="edge2" class="edge">
+<title>rem_cube_stretch_asymptotics&#45;&gt;prop_adversarial_checks</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M667.71,-118.48C628.39,-97.95 563.14,-63.86 520.16,-41.42"/>
+<polygon fill="black" stroke="black" points="511.35,-36.82 522.3,-37.46 514.71,-38.57 520.22,-41.45 520.22,-41.45 520.22,-41.45 514.71,-38.57 518.14,-45.44 511.35,-36.82"/>
+</g>
+<!-- thm_BS_Stability -->
+<g id="node4" class="node">
+<title>thm_BS_Stability</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="613.24" cy="-375" rx="103.47" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="613.24" y="-367.25" font-family="Times,serif" font-size="20.00">thm_BS_Stability</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;thm_LinearHirsch_BS -->
+<g id="edge3" class="edge">
+<title>thm_BS_Stability&#45;&gt;thm_LinearHirsch_BS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M688.58,-361.97C822.95,-340.53 1103.64,-295.72 1251.1,-272.19"/>
+<polygon fill="black" stroke="black" points="1260.71,-270.65 1251.54,-276.67 1256.97,-271.25 1250.83,-272.23 1250.83,-272.23 1250.83,-272.23 1256.97,-271.25 1250.12,-267.79 1260.71,-270.65"/>
+</g>
+<!-- lem_Npolytopal_graph_nonnegBS -->
+<g id="node5" class="node">
+<title>lem_Npolytopal_graph_nonnegBS</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="249.24" cy="-256" rx="197.59" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="249.24" y="-248.25" font-family="Times,serif" font-size="20.00">lem_Npolytopal_graph_nonnegBS</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;lem_Npolytopal_graph_nonnegBS -->
+<g id="edge4" class="edge">
+<title>thm_BS_Stability&#45;&gt;lem_Npolytopal_graph_nonnegBS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M564.53,-358.34C499.63,-337.48 384.67,-300.53 312.95,-277.48"/>
+<polygon fill="black" stroke="black" points="303.85,-274.55 314.75,-273.33 307.45,-275.71 313.37,-277.61 313.37,-277.61 313.37,-277.61 307.45,-275.71 311.99,-281.9 303.85,-274.55"/>
+</g>
+<!-- thm_pos_roughBS_3polyhedra -->
+<g id="node6" class="node">
+<title>thm_pos_roughBS_3polyhedra</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1069.24" cy="-137" rx="177.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1069.24" y="-129.25" font-family="Times,serif" font-size="20.00">thm_pos_roughBS_3polyhedra</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;thm_pos_roughBS_3polyhedra -->
+<g id="edge5" class="edge">
+<title>thm_BS_Stability&#45;&gt;thm_pos_roughBS_3polyhedra</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M673.13,-359.67C721.96,-345.27 789.87,-318.67 834.24,-274 846.58,-261.58 837.92,-250.44 850.24,-238 889.18,-198.66 946.44,-173.26 992.65,-157.91"/>
+<polygon fill="black" stroke="black" points="1002.07,-154.87 993.93,-162.22 998.47,-156.03 992.55,-157.94 992.55,-157.94 992.55,-157.94 998.47,-156.03 991.17,-153.66 1002.07,-154.87"/>
+</g>
+<!-- rem_transversal_strip_motivation -->
+<g id="node7" class="node">
+<title>rem_transversal_strip_motivation</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="191.24" cy="-137" rx="191.24" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="191.24" y="-129.25" font-family="Times,serif" font-size="20.00">rem_transversal_strip_motivation</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;rem_transversal_strip_motivation -->
+<g id="edge6" class="edge">
+<title>thm_BS_Stability&#45;&gt;rem_transversal_strip_motivation</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M511.27,-371.04C365.06,-364.4 107.06,-342.97 49.24,-274 12.6,-230.29 84.29,-185.7 138.5,-160"/>
+<polygon fill="black" stroke="black" points="147.29,-155.93 140.1,-164.22 143.86,-157.52 138.21,-160.13 138.21,-160.13 138.21,-160.13 143.86,-157.52 136.32,-156.05 147.29,-155.93"/>
+</g>
+<!-- lem_G_hCDsKN -->
+<g id="node8" class="node">
+<title>lem_G_hCDsKN</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1109.24" cy="-256" rx="100.82" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1109.24" y="-248.25" font-family="Times,serif" font-size="20.00">lem_G_hCDsKN</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;lem_G_hCDsKN -->
+<g id="edge7" class="edge">
+<title>thm_BS_Stability&#45;&gt;lem_G_hCDsKN</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M674.06,-359.65C766.19,-337.92 940.72,-296.75 1038.43,-273.7"/>
+<polygon fill="black" stroke="black" points="1047.9,-271.47 1039.2,-278.14 1044.22,-272.34 1038.17,-273.77 1038.17,-273.77 1038.17,-273.77 1044.22,-272.34 1037.14,-269.39 1047.9,-271.47"/>
+</g>
+<!-- prop_polytope_facet_rough_ricci -->
+<g id="node9" class="node">
+<title>prop_polytope_facet_rough_ricci</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="642.24" cy="-256" rx="189.66" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="642.24" y="-248.25" font-family="Times,serif" font-size="20.00">prop_polytope_facet_rough_ricci</text>
+</g>
+<!-- thm_BS_Stability&#45;&gt;prop_polytope_facet_rough_ricci -->
+<g id="edge8" class="edge">
+<title>thm_BS_Stability&#45;&gt;prop_polytope_facet_rough_ricci</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M617.65,-356.23C622.31,-337.39 629.76,-307.38 635.23,-285.28"/>
+<polygon fill="black" stroke="black" points="637.6,-275.74 639.56,-286.53 636.69,-279.41 635.19,-285.44 635.19,-285.44 635.19,-285.44 636.69,-279.41 630.82,-284.36 637.6,-275.74"/>
+</g>
+<!-- lem_Npolytopal_graph_nonnegBS&#45;&gt;prop_adversarial_checks -->
+<g id="edge9" class="edge">
+<title>lem_Npolytopal_graph_nonnegBS&#45;&gt;prop_adversarial_checks</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M278.84,-237.45C308.02,-219.22 352.84,-188.7 385.24,-155 417.58,-121.36 446.18,-75.13 462.6,-46.17"/>
+<polygon fill="black" stroke="black" points="467.29,-37.76 466.35,-48.69 465.45,-41.06 462.42,-46.49 462.42,-46.49 462.42,-46.49 465.45,-41.06 458.49,-44.3 467.29,-37.76"/>
+</g>
+<!-- cor_BM_roughBS_diam_bd -->
+<g id="node10" class="node">
+<title>cor_BM_roughBS_diam_bd</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1419.24" cy="-18" rx="163.22" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1419.24" y="-10.25" font-family="Times,serif" font-size="20.00">cor_BM_roughBS_diam_bd</text>
+</g>
+<!-- thm_pos_roughBS_3polyhedra&#45;&gt;cor_BM_roughBS_diam_bd -->
+<g id="edge10" class="edge">
+<title>thm_pos_roughBS_3polyhedra&#45;&gt;cor_BM_roughBS_diam_bd</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1120.13,-118.99C1183.21,-97.9 1290.61,-62 1358.1,-39.44"/>
+<polygon fill="black" stroke="black" points="1367.42,-36.32 1359.36,-43.76 1363.83,-37.52 1357.93,-39.5 1357.93,-39.5 1357.93,-39.5 1363.83,-37.52 1356.51,-35.23 1367.42,-36.32"/>
+</g>
+<!-- rem_transversal_strip_motivation&#45;&gt;prop_adversarial_checks -->
+<g id="edge11" class="edge">
+<title>rem_transversal_strip_motivation&#45;&gt;prop_adversarial_checks</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M233.75,-118.61C284.91,-97.68 370.79,-62.55 425.68,-40.09"/>
+<polygon fill="black" stroke="black" points="434.77,-36.38 427.22,-44.33 431.27,-37.81 425.51,-40.16 425.51,-40.16 425.51,-40.16 431.27,-37.81 423.81,-36 434.77,-36.38"/>
+</g>
+<!-- prop_polytope_facet_rough_ricci&#45;&gt;prop_adversarial_checks -->
+<g id="edge12" class="edge">
+<title>prop_polytope_facet_rough_ricci&#45;&gt;prop_adversarial_checks</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M613.03,-237.49C585.91,-219.83 546.2,-190.19 522.24,-155 499.73,-121.94 487.74,-76.73 481.94,-47.7"/>
+<polygon fill="black" stroke="black" points="480.11,-37.89 486.37,-46.89 480.8,-41.61 481.94,-47.72 481.94,-47.72 481.94,-47.72 480.8,-41.61 477.52,-48.55 480.11,-37.89"/>
+</g>
+<!-- def_h_curv -->
+<g id="node11" class="node">
+<title>def_h_curv</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="1242.12,-631 1146.36,-631 1146.36,-595 1242.12,-595 1242.12,-631"/>
+<text xml:space="preserve" text-anchor="middle" x="1194.24" y="-605.25" font-family="Times,serif" font-size="20.00">def_h_curv</text>
+</g>
+<!-- def_h_CDs_KN -->
+<g id="node12" class="node">
+<title>def_h_CDs_KN</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="1464.25,-512 1330.24,-512 1330.24,-476 1464.25,-476 1464.25,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="1397.24" y="-486.25" font-family="Times,serif" font-size="20.00">def_h_CDs_KN</text>
+</g>
+<!-- def_h_curv&#45;&gt;def_h_CDs_KN -->
+<g id="edge13" class="edge">
+<title>def_h_curv&#45;&gt;def_h_CDs_KN</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1225.07,-594.23C1260.35,-573.9 1318.23,-540.54 1357.03,-518.18"/>
+<polygon fill="black" stroke="black" points="1365.4,-513.35 1358.98,-522.25 1362.12,-515.24 1356.73,-518.35 1356.73,-518.35 1356.73,-518.35 1362.12,-515.24 1354.49,-514.45 1365.4,-513.35"/>
+</g>
+<!-- def_h_CDs_KN&#45;&gt;thm_BS_Stability -->
+<g id="edge14" class="edge">
+<title>def_h_CDs_KN&#45;&gt;thm_BS_Stability</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1329.46,-483.24C1207.52,-465.62 943.08,-427.16 720.24,-393 713.47,-391.96 706.46,-390.88 699.41,-389.77"/>
+<polygon fill="black" stroke="black" points="689.55,-388.23 700.13,-385.33 693.29,-388.81 699.43,-389.78 699.43,-389.78 699.43,-389.78 693.29,-388.81 698.73,-394.22 689.55,-388.23"/>
+</g>
+<!-- lem_weak_to_strong_bridge -->
+<g id="node13" class="node">
+<title>lem_weak_to_strong_bridge</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1467.24" cy="-375" rx="162.69" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1467.24" y="-367.25" font-family="Times,serif" font-size="20.00">lem_weak_to_strong_bridge</text>
+</g>
+<!-- def_h_CDs_KN&#45;&gt;lem_weak_to_strong_bridge -->
+<g id="edge15" class="edge">
+<title>def_h_CDs_KN&#45;&gt;lem_weak_to_strong_bridge</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1407.87,-475.23C1419.35,-456.05 1437.76,-425.27 1451.04,-403.08"/>
+<polygon fill="black" stroke="black" points="1456.11,-394.6 1454.84,-405.49 1454.17,-397.84 1450.98,-403.18 1450.98,-403.18 1450.98,-403.18 1454.17,-397.84 1447.12,-400.87 1456.11,-394.6"/>
+</g>
+<!-- thm_Bonciocat_BM -->
+<g id="node14" class="node">
+<title>thm_Bonciocat_BM</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1754.24" cy="-375" rx="118.27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1754.24" y="-367.25" font-family="Times,serif" font-size="20.00">thm_Bonciocat_BM</text>
+</g>
+<!-- def_h_CDs_KN&#45;&gt;thm_Bonciocat_BM -->
+<g id="edge16" class="edge">
+<title>def_h_CDs_KN&#45;&gt;thm_Bonciocat_BM</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1451.85,-475.1C1517.39,-453.62 1626.91,-417.73 1694.6,-395.55"/>
+<polygon fill="black" stroke="black" points="1703.94,-392.49 1695.84,-399.88 1700.35,-393.66 1694.44,-395.6 1694.44,-395.6 1694.44,-395.6 1700.35,-393.66 1693.04,-391.32 1703.94,-392.49"/>
+</g>
+<!-- lem_weak_to_strong_bridge&#45;&gt;thm_LinearHirsch_BS -->
+<g id="edge17" class="edge">
+<title>lem_weak_to_strong_bridge&#45;&gt;thm_LinearHirsch_BS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1448.86,-356.23C1428.49,-336.53 1395.47,-304.6 1372.4,-282.29"/>
+<polygon fill="black" stroke="black" points="1365.27,-275.4 1375.59,-279.12 1367.99,-278.03 1372.46,-282.35 1372.46,-282.35 1372.46,-282.35 1367.99,-278.03 1369.33,-285.59 1365.27,-275.4"/>
+</g>
+<!-- lem_weak_to_strong_bridge&#45;&gt;thm_pos_roughBS_3polyhedra -->
+<g id="edge18" class="edge">
+<title>lem_weak_to_strong_bridge&#45;&gt;thm_pos_roughBS_3polyhedra</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1475.55,-356.37C1487.51,-328.14 1505.3,-272.47 1478.24,-238 1443.93,-194.29 1306.13,-167.23 1199.86,-152.46"/>
+<polygon fill="black" stroke="black" points="1190.23,-151.14 1200.75,-148.04 1193.98,-151.65 1200.14,-152.5 1200.14,-152.5 1200.14,-152.5 1193.98,-151.65 1199.53,-156.95 1190.23,-151.14"/>
+</g>
+<!-- lem_weak_to_strong_bridge&#45;&gt;lem_G_hCDsKN -->
+<g id="edge19" class="edge">
+<title>lem_weak_to_strong_bridge&#45;&gt;lem_G_hCDsKN</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1415.57,-357.11C1349.86,-335.64 1236.69,-298.65 1167.83,-276.15"/>
+<polygon fill="black" stroke="black" points="1158.34,-273.04 1169.24,-271.87 1161.93,-274.22 1167.84,-276.15 1167.84,-276.15 1167.84,-276.15 1161.93,-274.22 1166.44,-280.43 1158.34,-273.04"/>
+</g>
+<!-- thm_Bonciocat_BM&#45;&gt;thm_LinearHirsch_BS -->
+<g id="edge20" class="edge">
+<title>thm_Bonciocat_BM&#45;&gt;thm_LinearHirsch_BS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1699.64,-358.34C1625.35,-337.04 1492.54,-298.95 1412.59,-276.03"/>
+<polygon fill="black" stroke="black" points="1403.33,-273.37 1414.18,-271.8 1406.96,-274.41 1412.94,-276.13 1412.94,-276.13 1412.94,-276.13 1406.96,-274.41 1411.7,-280.45 1403.33,-273.37"/>
+</g>
+<!-- thm_Bonciocat_BM&#45;&gt;cor_BM_roughBS_diam_bd -->
+<g id="edge21" class="edge">
+<title>thm_Bonciocat_BM&#45;&gt;cor_BM_roughBS_diam_bd</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1737.63,-356.4C1682.93,-298.44 1508.3,-113.37 1443.63,-44.85"/>
+<polygon fill="black" stroke="black" points="1436.79,-37.6 1446.93,-41.78 1439.39,-40.35 1443.65,-44.87 1443.65,-44.87 1443.65,-44.87 1439.39,-40.35 1440.38,-47.96 1436.79,-37.6"/>
+</g>
+<!-- def_h_wasserstein_distance -->
+<g id="node15" class="node">
+<title>def_h_wasserstein_distance</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="920,-750 694.49,-750 694.49,-714 920,-714 920,-750"/>
+<text xml:space="preserve" text-anchor="middle" x="807.24" y="-724.25" font-family="Times,serif" font-size="20.00">def_h_wasserstein_distance</text>
+</g>
+<!-- def_h_wasserstein_distance&#45;&gt;def_h_curv -->
+<g id="edge22" class="edge">
+<title>def_h_wasserstein_distance&#45;&gt;def_h_curv</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M866.44,-713.1C939.29,-691.08 1062.27,-653.9 1135.1,-631.88"/>
+<polygon fill="black" stroke="black" points="1144.3,-629.1 1136.03,-636.3 1140.68,-630.19 1134.73,-631.99 1134.73,-631.99 1134.73,-631.99 1140.68,-630.19 1133.43,-627.68 1144.3,-629.1"/>
+</g>
+<!-- lem_perturbed_wasserstein_bounds -->
+<g id="node16" class="node">
+<title>lem_perturbed_wasserstein_bounds</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="750.24" cy="-613" rx="202.87" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="750.24" y="-605.25" font-family="Times,serif" font-size="20.00">lem_perturbed_wasserstein_bounds</text>
+</g>
+<!-- def_h_wasserstein_distance&#45;&gt;lem_perturbed_wasserstein_bounds -->
+<g id="edge23" class="edge">
+<title>def_h_wasserstein_distance&#45;&gt;lem_perturbed_wasserstein_bounds</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M798.58,-713.23C789.28,-694.14 774.38,-663.55 763.58,-641.38"/>
+<polygon fill="black" stroke="black" points="759.33,-632.65 767.75,-639.67 760.98,-636.05 763.71,-641.64 763.71,-641.64 763.71,-641.64 760.98,-636.05 759.66,-643.61 759.33,-632.65"/>
+</g>
+<!-- lem_perturbed_wasserstein_bounds&#45;&gt;thm_BS_Stability -->
+<g id="edge24" class="edge">
+<title>lem_perturbed_wasserstein_bounds&#45;&gt;thm_BS_Stability</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M739.94,-594.26C716.18,-553.33 657.39,-452.06 629.04,-403.21"/>
+<polygon fill="black" stroke="black" points="624.08,-394.68 633,-401.07 625.98,-397.95 629.1,-403.32 629.1,-403.32 629.1,-403.32 625.98,-397.95 625.21,-405.58 624.08,-394.68"/>
+</g>
+<!-- lem_polytope_skeleton_faces -->
+<g id="node17" class="node">
+<title>lem_polytope_skeleton_faces</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="443.24" cy="-732" rx="169.03" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="443.24" y="-724.25" font-family="Times,serif" font-size="20.00">lem_polytope_skeleton_faces</text>
+</g>
+<!-- lem_polytope_skeleton_faces&#45;&gt;prop_polytope_facet_rough_ricci -->
+<g id="edge25" class="edge">
+<title>lem_polytope_skeleton_faces&#45;&gt;prop_polytope_facet_rough_ricci</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M454.56,-713.42C466.34,-694.08 484.18,-661.67 492.24,-631 523.24,-513.02 450.4,-464.4 508.24,-357 526.93,-322.29 563.5,-296.27 593.72,-279.48"/>
+<polygon fill="black" stroke="black" points="602.21,-274.93 595.52,-283.62 598.87,-276.72 593.39,-279.66 593.39,-279.66 593.39,-279.66 598.87,-276.72 591.27,-275.69 602.21,-274.93"/>
+</g>
+<!-- lem_G_hyperplane_embedding -->
+<g id="node18" class="node">
+<title>lem_G_hyperplane_embedding</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="310.24" cy="-613" rx="179.61" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="310.24" y="-605.25" font-family="Times,serif" font-size="20.00">lem_G_hyperplane_embedding</text>
+</g>
+<!-- lem_polytope_skeleton_faces&#45;&gt;lem_G_hyperplane_embedding -->
+<g id="edge26" class="edge">
+<title>lem_polytope_skeleton_faces&#45;&gt;lem_G_hyperplane_embedding</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M423.33,-713.48C400.8,-693.67 363.94,-661.24 338.46,-638.82"/>
+<polygon fill="black" stroke="black" points="331.2,-632.44 341.68,-635.67 334.04,-634.94 338.71,-639.05 338.71,-639.05 338.71,-639.05 334.04,-634.94 335.74,-642.42 331.2,-632.44"/>
+</g>
+<!-- lem_G_hyperplane_embedding&#45;&gt;lem_Npolytopal_graph_nonnegBS -->
+<g id="edge27" class="edge">
+<title>lem_G_hyperplane_embedding&#45;&gt;lem_Npolytopal_graph_nonnegBS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M307.22,-594.4C297.38,-537.14 266.23,-355.88 254.12,-285.41"/>
+<polygon fill="black" stroke="black" points="252.49,-275.91 258.62,-285.01 253.13,-279.64 254.18,-285.77 254.18,-285.77 254.18,-285.77 253.13,-279.64 249.75,-286.53 252.49,-275.91"/>
+</g>
+<!-- lem_comb_vs_met_diam -->
+<g id="node19" class="node">
+<title>lem_comb_vs_met_diam</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1094.24" cy="-494" rx="145.24" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1094.24" y="-486.25" font-family="Times,serif" font-size="20.00">lem_comb_vs_met_diam</text>
+</g>
+<!-- lem_G_hyperplane_embedding&#45;&gt;lem_comb_vs_met_diam -->
+<g id="edge28" class="edge">
+<title>lem_G_hyperplane_embedding&#45;&gt;lem_comb_vs_met_diam</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M409.14,-597.24C558.58,-574.94 840.54,-532.86 991.96,-510.26"/>
+<polygon fill="black" stroke="black" points="1001.43,-508.85 992.2,-514.78 997.69,-509.41 991.54,-510.33 991.54,-510.33 991.54,-510.33 997.69,-509.41 990.87,-505.88 1001.43,-508.85"/>
+</g>
+<!-- lem_voronoi_facet_circumradius -->
+<g id="node20" class="node">
+<title>lem_voronoi_facet_circumradius</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="1109.24" cy="-375" rx="189.13" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1109.24" y="-367.25" font-family="Times,serif" font-size="20.00">lem_voronoi_facet_circumradius</text>
+</g>
+<!-- lem_comb_vs_met_diam&#45;&gt;lem_voronoi_facet_circumradius -->
+<g id="edge29" class="edge">
+<title>lem_comb_vs_met_diam&#45;&gt;lem_voronoi_facet_circumradius</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1096.52,-475.23C1098.92,-456.48 1102.75,-426.65 1105.58,-404.59"/>
+<polygon fill="black" stroke="black" points="1106.84,-394.76 1110.03,-405.25 1106.36,-398.51 1105.56,-404.68 1105.56,-404.68 1105.56,-404.68 1106.36,-398.51 1101.1,-404.11 1106.84,-394.76"/>
+</g>
+<!-- lem_voronoi_facet_circumradius&#45;&gt;thm_LinearHirsch_BS -->
+<g id="edge30" class="edge">
+<title>lem_voronoi_facet_circumradius&#45;&gt;thm_LinearHirsch_BS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1144.72,-356.48C1186.62,-335.8 1256.34,-301.38 1301.8,-278.94"/>
+<polygon fill="black" stroke="black" points="1310.58,-274.6 1303.61,-283.07 1307.19,-276.28 1301.62,-279.03 1301.62,-279.03 1301.62,-279.03 1307.19,-276.28 1299.62,-275 1310.58,-274.6"/>
+</g>
+<!-- lem_voronoi_facet_circumradius&#45;&gt;lem_G_hCDsKN -->
+<g id="edge31" class="edge">
+<title>lem_voronoi_facet_circumradius&#45;&gt;lem_G_hCDsKN</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1109.24,-356.23C1109.24,-337.48 1109.24,-307.65 1109.24,-285.59"/>
+<polygon fill="black" stroke="black" points="1109.24,-275.77 1113.74,-285.77 1109.24,-279.55 1109.24,-285.77 1109.24,-285.77 1109.24,-285.77 1109.24,-279.55 1104.74,-285.77 1109.24,-275.77"/>
+</g>
+<!-- thm_Steinitz -->
+<g id="node21" class="node">
+<title>thm_Steinitz</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="927.24" cy="-256" rx="74.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="927.24" y="-248.25" font-family="Times,serif" font-size="20.00">thm_Steinitz</text>
+</g>
+<!-- lem_voronoi_facet_circumradius&#45;&gt;thm_Steinitz -->
+<g id="edge32" class="edge">
+<title>lem_voronoi_facet_circumradius&#45;&gt;thm_Steinitz</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1081.99,-356.48C1050.18,-336.03 997.47,-302.15 962.55,-279.7"/>
+<polygon fill="black" stroke="black" points="954.22,-274.35 965.07,-275.97 957.41,-276.39 962.64,-279.75 962.64,-279.75 962.64,-279.75 957.41,-276.39 960.2,-283.54 954.22,-274.35"/>
+</g>
+<!-- thm_Steinitz&#45;&gt;thm_pos_roughBS_3polyhedra -->
+<g id="edge33" class="edge">
+<title>thm_Steinitz&#45;&gt;thm_pos_roughBS_3polyhedra</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M947.89,-237.99C972.04,-218.09 1012.22,-184.99 1039.67,-162.36"/>
+<polygon fill="black" stroke="black" points="1047.16,-156.19 1042.31,-166.02 1044.25,-158.59 1039.45,-162.55 1039.45,-162.55 1039.45,-162.55 1044.25,-158.59 1036.59,-159.08 1047.16,-156.19"/>
+</g>
+<!-- def_convex_polytope_skeleton -->
+<g id="node22" class="node">
+<title>def_convex_polytope_skeleton</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="568.75,-869 317.74,-869 317.74,-833 568.75,-833 568.75,-869"/>
+<text xml:space="preserve" text-anchor="middle" x="443.24" y="-843.25" font-family="Times,serif" font-size="20.00">def_convex_polytope_skeleton</text>
+</g>
+<!-- def_convex_polytope_skeleton&#45;&gt;lem_polytope_skeleton_faces -->
+<g id="edge34" class="edge">
+<title>def_convex_polytope_skeleton&#45;&gt;lem_polytope_skeleton_faces</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M443.24,-832.23C443.24,-813.48 443.24,-783.65 443.24,-761.59"/>
+<polygon fill="black" stroke="black" points="443.24,-751.77 447.74,-761.77 443.24,-755.55 443.24,-761.77 443.24,-761.77 443.24,-761.77 443.24,-755.55 438.74,-761.77 443.24,-751.77"/>
+</g>
+<!-- def_h_rough_geodesic_space -->
+<g id="node23" class="node">
+<title>def_h_rough_geodesic_space</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="1313.75,-750 1074.74,-750 1074.74,-714 1313.75,-714 1313.75,-750"/>
+<text xml:space="preserve" text-anchor="middle" x="1194.24" y="-724.25" font-family="Times,serif" font-size="20.00">def_h_rough_geodesic_space</text>
+</g>
+<!-- def_h_rough_geodesic_space&#45;&gt;def_h_curv -->
+<g id="edge35" class="edge">
+<title>def_h_rough_geodesic_space&#45;&gt;def_h_curv</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1194.24,-713.23C1194.24,-694.48 1194.24,-664.65 1194.24,-642.59"/>
+<polygon fill="black" stroke="black" points="1194.24,-632.77 1198.74,-642.77 1194.24,-636.55 1194.24,-642.77 1194.24,-642.77 1194.24,-642.77 1194.24,-636.55 1189.74,-642.77 1194.24,-632.77"/>
+</g>
+<!-- def_voronoi_discretization -->
+<g id="node24" class="node">
+<title>def_voronoi_discretization</title>
+<polygon fill="#b0eca3" stroke="green" stroke-width="1.8" points="913.87,-512 696.61,-512 696.61,-476 913.87,-476 913.87,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="805.24" y="-486.25" font-family="Times,serif" font-size="20.00">def_voronoi_discretization</text>
+</g>
+<!-- def_voronoi_discretization&#45;&gt;thm_BS_Stability -->
+<g id="edge36" class="edge">
+<title>def_voronoi_discretization&#45;&gt;thm_BS_Stability</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M776.08,-475.23C742.57,-454.81 687.48,-421.24 650.79,-398.88"/>
+<polygon fill="black" stroke="black" points="642.46,-393.81 653.35,-395.17 645.69,-395.78 651,-399.01 651,-399.01 651,-399.01 645.69,-395.78 648.66,-402.85 642.46,-393.81"/>
+</g>
+<!-- def_voronoi_discretization&#45;&gt;lem_voronoi_facet_circumradius -->
+<g id="edge37" class="edge">
+<title>def_voronoi_discretization&#45;&gt;lem_voronoi_facet_circumradius</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M851.74,-475.1C906.08,-454.19 995.9,-419.62 1053.81,-397.33"/>
+<polygon fill="black" stroke="black" points="1063.1,-393.76 1055.38,-401.55 1059.57,-395.12 1053.76,-397.35 1053.76,-397.35 1053.76,-397.35 1059.57,-395.12 1052.15,-393.15 1063.1,-393.76"/>
+</g>
+<!-- thm_sphere_CD -->
+<g id="node25" class="node">
+<title>thm_sphere_CD</title>
+<ellipse fill="#1cac78" stroke="green" stroke-width="1.8" cx="818.24" cy="-375" rx="95.54" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="818.24" y="-367.25" font-family="Times,serif" font-size="20.00">thm_sphere_CD</text>
+</g>
+<!-- thm_sphere_CD&#45;&gt;thm_LinearHirsch_BS -->
+<g id="edge38" class="edge">
+<title>thm_sphere_CD&#45;&gt;thm_LinearHirsch_BS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M879.33,-360.46C975.28,-339.2 1161.3,-297.98 1267.29,-274.5"/>
+<polygon fill="black" stroke="black" points="1277.04,-272.33 1268.25,-278.89 1273.35,-273.15 1267.28,-274.5 1267.28,-274.5 1267.28,-274.5 1273.35,-273.15 1266.3,-270.1 1277.04,-272.33"/>
+</g>
+<!-- thm_sphere_CD&#45;&gt;lem_Npolytopal_graph_nonnegBS -->
+<g id="edge39" class="edge">
+<title>thm_sphere_CD&#45;&gt;lem_Npolytopal_graph_nonnegBS</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M754.35,-360.86C652.96,-340.01 454.88,-299.28 339.19,-275.49"/>
+<polygon fill="black" stroke="black" points="329.45,-273.49 340.15,-271.1 333.15,-274.25 339.24,-275.51 339.24,-275.51 339.24,-275.51 333.15,-274.25 338.34,-279.91 329.45,-273.49"/>
+</g>
+<!-- thm_sphere_CD&#45;&gt;lem_G_hCDsKN -->
+<g id="edge40" class="edge">
+<title>thm_sphere_CD&#45;&gt;lem_G_hCDsKN</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M858.4,-357.85C910.65,-336.85 1001.98,-300.13 1058.83,-277.27"/>
+<polygon fill="black" stroke="black" points="1067.9,-273.62 1060.3,-281.53 1064.39,-275.03 1058.62,-277.35 1058.62,-277.35 1058.62,-277.35 1064.39,-275.03 1056.94,-273.18 1067.9,-273.62"/>
+</g>
+<!-- thm_sphere_CD&#45;&gt;prop_polytope_facet_rough_ricci -->
+<g id="edge41" class="edge">
+<title>thm_sphere_CD&#45;&gt;prop_polytope_facet_rough_ricci</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M792.65,-356.99C762.41,-336.88 711.92,-303.32 677.87,-280.68"/>
+<polygon fill="black" stroke="black" points="669.74,-275.28 680.56,-277.07 672.89,-277.38 678.07,-280.82 678.07,-280.82 678.07,-280.82 672.89,-277.38 675.58,-284.57 669.74,-275.28"/>
+</g>
+<!-- thm_sphere_CD&#45;&gt;thm_Steinitz -->
+<g id="edge42" class="edge">
+<title>thm_sphere_CD&#45;&gt;thm_Steinitz</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M834.56,-356.48C852.89,-336.81 882.79,-304.72 903.66,-282.32"/>
+<polygon fill="black" stroke="black" points="910.34,-275.15 906.81,-285.53 907.76,-277.91 903.52,-282.46 903.52,-282.46 903.52,-282.46 907.76,-277.91 900.23,-279.39 910.34,-275.15"/>
+</g>
+</g>
+</svg>
+</div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="cor_BM_roughBS_diam_bd_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor_BM_roughBS_diam_bd" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">5.5</span><span class="corollary_thmtitle">Corollary 2: Metric diameter bound for \(3\)-polytopal graphs</span></div>
+    <div class="thm_thmcontent"><p>    Under the hypotheses of Theorem&#160;1, for every \(\varepsilon {\gt} 0\), \(\operatorname{diam}(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{2\pi r_{\mathrm{mid}}(4r_{\max } + \varepsilon )}\), and in the \(\varepsilon \downarrow 0\) limit, \(\operatorname{diam}(V', d_S) \le r_{\mathrm{mid}}\pi + \sqrt{8\pi r_{\mathrm{mid}} r_{\max }}\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#cor_BM_roughBS_diam_bd">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_BM_roughBS_diam_bd" class="lean_decl">RoughRicciPolytopes.cor_BM_roughBS_diam_bd</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_BM_roughBS_diam_bd_sharp" class="lean_decl">RoughRicciPolytopes.cor_BM_roughBS_diam_bd_sharp</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_convex_polytope_skeleton_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_convex_polytope_skeleton" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.1</span><span class="definition_thmtitle">Convex \(N\)-polytope and \(1\)-skeleton</span></div>
+    <div class="thm_thmcontent"><p>   A full-dimensional convex \(N\)-polytope \(P \subset \mathbb {R}^N\) is the convex hull of a finite spanning set with nonempty interior, with vertex set \(V = \mathrm{ext}(P)\), \(1\)-skeleton graph \(G(P) = (V, E)\), and combinatorial diameter \(\Delta = \operatorname{diam}(G(P))\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_convex_polytope_skeleton">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.Euc" class="lean_decl">RoughRicciPolytopes.Euc</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope" class="lean_decl">RoughRicciPolytopes.ConvexPolytope</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.vertices" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.vertices</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.oneSkeleton" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.oneSkeleton</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.combDiam" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.combDiam</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_h_CDs_KN_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_h_CDs_KN" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.6</span><span class="definition_thmtitle">Weak \(h\)-\(CD(K,N)\) and strong \(h\)-\(CD^s(K,N)\)</span></div>
+    <div class="thm_thmcontent"><p>    Weak \(h\)-\(CD(K, N)\) and strong \(h\)-\(CD^s(K, N)\) replace exact \(W_2\)-geodesics in Sturm’s Rényi entropy inequality across all \(N' \ge N\) by weak or strong \(h\)-rough intermediate curves and shifted distances \(\theta _h(x_0, x_1) = (d(x_0, x_1) - h)_+\) (for \(K \ge 0\)) or \(d(x_0, x_1) + h\) (for \(K {\lt} 0\)). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_h_CDs_KN">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughTheta" class="lean_decl">RoughRicciPolytopes.roughTheta</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCD" class="lean_decl">RoughRicciPolytopes.RoughCD</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCDs" class="lean_decl">RoughRicciPolytopes.RoughCDs</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_h_curv_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_h_curv" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.5</span><span class="definition_thmtitle">Rough Boltzmann curvature \(\operatorname{h\text{-}Curv}(M,d,m) \ge K\)</span></div>
+    <div class="thm_thmcontent"><p>    A metric-measure space \((M, d, m)\) satisfies \(\operatorname{h\text{-}Curv}(M, d, m) \ge K\) if every pair \(\nu _0, \nu _1 \in \mathcal{P}_\infty (M)\) of finite Boltzmann entropy is joined by an \(h\)-rough \(t\)-intermediate law \(\eta _t \in \mathcal{P}_\infty (M)\) satisfying \(K\)-convexity with \(d_W^{\pm h}\); on bounded/compact/finite spaces \(\mathcal{P}_\infty (M) = \mathcal{P}_2^{\mathrm{ac}}(M)\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_h_curv">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsBoundedSupportAbsCont" class="lean_decl">RoughRicciPolytopes.IsBoundedSupportAbsCont</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.isBoundedSupportAbsCont_iff_absCont_of_boundedSpace" class="lean_decl">RoughRicciPolytopes.isBoundedSupportAbsCont_iff_absCont_of_boundedSpace</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCurv" class="lean_decl">RoughRicciPolytopes.RoughCurv</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_h_rough_geodesic_space_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_h_rough_geodesic_space" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.2</span><span class="definition_thmtitle">Weak and strong \(h\)-rough geodesic spaces</span></div>
+    <div class="thm_thmcontent"><p>   For \(h \ge 0\) and \(t \in [0, 1]\), a point \(x_t\) is a weak \(h\)-rough \(t\)-intermediate point between \(x_0\) and \(x_1\) if \(d(x_0, x_t) \le t\, d(x_0, x_1) + h\) and \(d(x_t, x_1) \le (1-t)\, d(x_0, x_1) + h\), and a strong \(h\)-rough \(t\)-intermediate point if \((1-t)\, d(x_0, x_t)^2 + t\, d(x_t, x_1)^2 \le t(1-t)\, d(x_0, x_1)^2 + h^2\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_h_rough_geodesic_space">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsRoughIntermediate" class="lean_decl">RoughRicciPolytopes.IsRoughIntermediate</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsRoughGeodesicSpace" class="lean_decl">RoughRicciPolytopes.IsRoughGeodesicSpace</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsStrongRoughIntermediate" class="lean_decl">RoughRicciPolytopes.IsStrongRoughIntermediate</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_h_wasserstein_distance_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_h_wasserstein_distance" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.3</span><span class="definition_thmtitle">Perturbed \(2\)-Wasserstein distances \(d_W^{\pm h}\)</span></div>
+    <div class="thm_thmcontent"><p>   The perturbed Wasserstein distances \(d_W^{\pm h}(\nu _0, \nu _1)\) minimize the \(L^2(q)\)-norm of \((d(x_0, x_1) \mp h)_+\) over all couplings \(q \in \Pi (\nu _0, \nu _1)\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_h_wasserstein_distance">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinEDistPlus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinEDistPlus</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinEDistMinus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinEDistMinus</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinPlus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinPlus</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinMinus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinMinus</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def_voronoi_discretization_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def_voronoi_discretization" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.8</span><span class="definition_thmtitle">Tie-broken Borel Voronoi discretization</span></div>
+    <div class="thm_thmcontent"><p>   Given a finite-measure space \((X, d, m)\) and an injective finite net \(\{ x_i\} _{i=1}^k\), the canonical tie-broken Borel Voronoi cells \(\{ A_i\} \) form a measurable partition of \(X\) with \(m_h(\{ x_i\} ) = m(A_i) {\gt} 0\) whenever \(m\) is positive on nonempty open sets, giving \(\operatorname{supp}m_h = V'\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#def_voronoi_discretization">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.voronoiCell" class="lean_decl">RoughRicciPolytopes.voronoiCell</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization.discreteMMS" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization.discreteMMS</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization.support_discreteMMS_eq_univ" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization.support_discreteMMS_eq_univ</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_comb_vs_met_diam_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_comb_vs_met_diam" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.3</span><span class="lemma_thmtitle">Combinatorial vs. spherical path diameter</span></div>
+    <div class="thm_thmcontent"><p>    If every projected edge of \(G'\) on \(S^{N-1}(c, R)\) has spherical length at least \(\ell {\gt} 0\), then the attained shortest-path metric \(d_{G'}^{\mathrm{path}}\) satisfies \(\ell \cdot \Delta \le \operatorname{diam}(V', d_{G'}^{\mathrm{path}})\). </p>
+</div>
+
+    <a class="latex_link" href="chap_polytopes.html#lem_comb_vs_met_diam">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphericalGraphPathMetric" class="lean_decl">RoughRicciPolytopes.sphericalGraphPathMetric</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_comb_vs_met_diam" class="lean_decl">RoughRicciPolytopes.lem_comb_vs_met_diam</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_G_hCDsKN_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_G_hCDsKN" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.2</span><span class="lemma_thmtitle">Unit-sphere rough curvature of projected \(1\)-skeleta</span></div>
+    <div class="thm_thmcontent"><p>    For any convex \((N+1)\)-polytope (\(N \ge 1\)), interior point \(p_0 \in \mathrm{int}(P)\), unit-sphere projected vertex Voronoi discretization \((V', d_S, m_h)\) of radius \(R_0\), and \(\varepsilon {\gt} 0\), the discrete space satisfies weak \((4R_0 + \varepsilon )\)-\(CD(N-1, N)\) and strong \(\sqrt{2\pi (4R_0 + \varepsilon )}\)-\(CD^s(N-1, N)\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#lem_G_hCDsKN">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_G_hCDsKN">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_G_hyperplane_embedding_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_G_hyperplane_embedding" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.2</span><span class="lemma_thmtitle">Radial boundary homeomorphism and Schlegel hyperplane embedding</span></div>
+    <div class="thm_thmcontent"><p>    Radial projection from \(c \in \mathrm{int}(P)\) induces a homeomorphism \(\partial P \simeq _{\mathrm{top}} S^{N-1}(c, R)\) with Minkowski-gauge inverse. For \(N \ge 3\), \(S^{N-1}(c, R)\) contains a pole avoiding the projected \(1\)-skeleton \(G'\), so stereographic projection yields a closed non-crossing Schlegel embedding \(G(P) \hookrightarrow \mathbb {R}^{N-1}\). </p>
+</div>
+
+    <a class="latex_link" href="chap_polytopes.html#lem_G_hyperplane_embedding">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.radialBoundaryHomeomorph" class="lean_decl">RoughRicciPolytopes.radialBoundaryHomeomorph</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.schlegelEmbedding" class="lean_decl">RoughRicciPolytopes.schlegelEmbedding</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_G_hyperplane_embedding" class="lean_decl">RoughRicciPolytopes.lem_G_hyperplane_embedding</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_Npolytopal_graph_nonnegBS_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_Npolytopal_graph_nonnegBS" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.1</span><span class="lemma_thmtitle">Non-negative rough curvature of \(3\)- and \(N\)-polytopal graphs</span></div>
+    <div class="thm_thmcontent"><p>    For every \(N \ge 2\) and convex \(N\)-polytope \(P\), equipping \(V(G)\) with the combinatorial graph metric \(d_G\) and positive Voronoi box weights inherited from a compact Euclidean box \(B \subset \mathbb {R}^{N-1}\) containing the Schlegel embedding (\(N \ge 3\)) or unwrapped circle (\(N = 2\)) yields an explicit distortion constant \(C_G {\gt} 0\) such that \((V, d_G, m_h)\) satisfies \(C_G\)-\(CD^s(0, N - 1)\) and \(\operatorname{h\text{-}Curv}\ge 0\) for all \(h {\gt} C_G\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#lem_Npolytopal_graph_nonnegBS">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS" class="lean_decl">RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS" class="lean_decl">RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_perturbed_wasserstein_bounds_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_perturbed_wasserstein_bounds" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.4</span><span class="lemma_thmtitle">Bonciocat–Sturm Lemma 3.6 and distortion monotonicity</span></div>
+    <div class="thm_thmcontent"><p>    For \(h \ge 0\), \(d_W^{+h} \le d_W \le d_W^{+h} + h\) and \(d_W \le d_W^{-h} \le d_W + h\); moreover, for \(K \ge 0\) and \(N' \ge 1\), \(\tau _{K, N'}^{(s)}(\theta )\) is non-decreasing in \(\theta \ge 0\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#lem_perturbed_wasserstein_bounds">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinPlus_le" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinPlus_le</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.le_perturbedWassersteinPlus_add" class="lean_decl">RoughRicciPolytopes.le_perturbedWassersteinPlus_add</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.le_perturbedWassersteinMinus" class="lean_decl">RoughRicciPolytopes.le_perturbedWassersteinMinus</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinMinus_le_add" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinMinus_le_add</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.distortionTau_mono_theta" class="lean_decl">RoughRicciPolytopes.distortionTau_mono_theta</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_polytope_skeleton_faces_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_polytope_skeleton_faces" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.1</span><span class="lemma_thmtitle">Weyl–Minkowski facets and \(1\)-skeleton connectivity</span></div>
+    <div class="thm_thmcontent"><p>    Every full-dimensional convex \(N\)-polytope \(P\) is a convex polyhedron whose boundary is the union of its facets, each missing \(\mathrm{int}(P)\); its \(1\)-skeleton is connected for \(N \ge 2\) and has \(2\) vertices with \(\Delta = 1\) at \(N = 1\). </p>
+</div>
+
+    <a class="latex_link" href="chap_polytopes.html#lem_polytope_skeleton_faces">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.isConvexPolyhedron" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.isConvexPolyhedron</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.frontier_eq_biUnion_facets" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.frontier_eq_biUnion_facets</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.oneSkeleton_connected" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.oneSkeleton_connected</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.combDiam_eq_one_of_one" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.combDiam_eq_one_of_one</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_voronoi_facet_circumradius_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_voronoi_facet_circumradius" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.4</span><span class="lemma_thmtitle">Optimal center \(c^*\) and Cauchy–Schwarz facet circumradius bound</span></div>
+    <div class="thm_thmcontent"><p>    For any convex \((N+1)\)-polytope (\(N \ge 1\)), maximizing \(\min _e \theta _c(e)\) over the compact interior core yields \(c^* \in \mathrm{int}(P)\) and \(\rho _0 = (\min _e \theta _{c^*}(e))^{-1} {\gt} 0\) with minimal spherical edge length \(\ge 1\). Each projected facet lies in an open hemisphere of \(S^N(c^*, \rho _0)\) with circumradius \(W_F {\lt} \frac{\pi }{2}\rho _0\), and every spherical Voronoi cell has radius at most \(W := \max _F W_F\). </p>
+</div>
+
+    <a class="latex_link" href="chap_polytopes.html#lem_voronoi_facet_circumradius">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.optimalCenter" class="lean_decl">RoughRicciPolytopes.optimalCenter</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.optimalRadius" class="lean_decl">RoughRicciPolytopes.optimalRadius</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.voronoiRadius_le_maxFacetCircumradius" class="lean_decl">RoughRicciPolytopes.voronoiRadius_le_maxFacetCircumradius</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem_weak_to_strong_bridge_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem_weak_to_strong_bridge" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.7</span><span class="lemma_thmtitle">Unconditional weak-to-strong rough geodesic bridge</span></div>
+    <div class="thm_thmcontent"><p>    On any metric space of diameter \(\le D\), every weak \(h_0\)-rough \(t\)-intermediate point is a strong \(\sqrt{2 D h_0}\)-rough \(t\)-intermediate point for all \(h_0 \ge 0\); hence for \(K \ge 0\) and \(N \ge 1\), weak \(h_0\)-\(CD(K, N)\) implies strong \(\sqrt{2 D h_0}\)-\(CD^s(K, N)\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#lem_weak_to_strong_bridge">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate" class="lean_decl">RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le" class="lean_decl">RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop_adversarial_checks_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop_adversarial_checks" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.8</span><span class="proposition_thmtitle">Adversarial anti-vacuity and separation checks</span></div>
+    <div class="thm_thmcontent"><p>    Concrete Lean witnesses verify: (G5.1) a two-point space fails exact \(CD(K, \infty )\) and \(CD(K, N)\) for all \(K\) whereas rough \(CD^s\) holds on polytopal graphs; (G5.2) <span class="ttfamily">Cube3</span> exhibits strict \(d_S {\lt} \Delta \) separation and satisfies Theorem&#160;3 and geometric Steinitz; (G5.3) <span class="ttfamily">Square2</span> (\(N=1\)) and <span class="ttfamily">Hypercube4</span> (\(N=3\), facet curvature \(2 {\gt} 0\)) verify dimensional boundary cases; (G5.4) transversal strips on \([0, 1]^2\) fail \(\mathbb {D}\)-convergence. </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#prop_adversarial_checks">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.twoPoint_not_curvatureDimensionInfinity" class="lean_decl">Checks.twoPoint_not_curvatureDimensionInfinity</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_discrete_rough_vs_exact_separation" class="lean_decl">Checks.check_discrete_rough_vs_exact_separation</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_transversal_strip_nonconvergence" class="lean_decl">Checks.check_transversal_strip_nonconvergence</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_cube3_separation_and_theorems" class="lean_decl">Checks.check_cube3_separation_and_theorems</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_square2_polygon_N_eq_one" class="lean_decl">Checks.check_square2_polygon_N_eq_one</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_hypercube4_positive_curvature" class="lean_decl">Checks.check_hypercube4_positive_curvature</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop_polytope_facet_rough_ricci_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop_polytope_facet_rough_ricci" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.3</span><span class="proposition_thmtitle">Consistent scale and positive rough Ricci curvature on facet complexes</span></div>
+    <div class="thm_thmcontent"><p>    For \(N \ge 3\) and \(c \in \mathrm{int}(P)\), the radial projection of facet centroids onto \(S^{N-1}(c, 1)\) has Voronoi radius \(R_0 {\lt} \pi \), hence admits scales \(h \in [4R_0, 4\pi )\) at which the discrete facet-centroid space satisfies \(\operatorname{h\text{-}Curv}(\mathcal{D}_P) \ge N - 2 {\gt} 0\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#prop_polytope_facet_rough_ricci">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_consistent_scale" class="lean_decl">RoughRicciPolytopes.lem_consistent_scale</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_polytope_facet_positive_roughRicci" class="lean_decl">RoughRicciPolytopes.prop_polytope_facet_positive_roughRicci</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="rem_cube_stretch_asymptotics_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="rem_cube_stretch_asymptotics" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.7</span><span class="proposition_thmtitle">Remarks 11–13: Cube separation, multiplicative stretch, and asymptotics</span></div>
+    <div class="thm_thmcontent"><p>    On the standard \(3\)-cube \([-1, 1]^3\), \(\operatorname{diam}(V', d_S) = \pi / \arccos (1/3) {\lt} 3 = \Delta = \operatorname{diam}(V', d_{G'}^{\mathrm{path}})\). Moreover \(\Delta \le \lambda _P (\rho _0 \pi + \sqrt{8\rho _0\pi W})\) and \(B(N, K, \delta _0)\) scales as \(\Theta (\sqrt{N})\), \(\Theta (1)\), and \(\Theta ((N-1)^{-1/2})\) in the fixed, linear, and quadratic curvature regimes. </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#rem_cube_stretch_asymptotics">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.Cube3" class="lean_decl">RoughRicciPolytopes.Cube3</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam" class="lean_decl">RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch" class="lean_decl">RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_asymptotic_scaling" class="lean_decl">RoughRicciPolytopes.rem_asymptotic_scaling</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="rem_transversal_strip_motivation_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="rem_transversal_strip_motivation" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.5</span><span class="proposition_thmtitle">Transversal strip non-convergence on the unit square</span></div>
+    <div class="thm_thmcontent"><p>    On \([0, 1]^2\), transversal edge-subdivision strip measures remain uniformly bounded away from the reference measure in Sturm’s \(\mathbb {D}\)-distance by an explicit constant \(\ell _T {\gt} 0\) for all \(n \ge 2\), motivating spherical Voronoi discretizations instead. </p>
+</div>
+
+    <a class="latex_link" href="chap_polytopes.html#rem_transversal_strip_motivation">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_transversal_strip_sturmEDist_ge">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_Bonciocat_BM_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_Bonciocat_BM" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2.10</span><span class="theorem_thmtitle">Bonciocat’s rough Bonnet–Myers diameter bound</span></div>
+    <div class="thm_thmcontent"><p>    If \((M, d, m)\) satisfies strong \(h\)-\(CD^s(K, N)\) with \(h {\gt} 0\), \(K {\gt} 0\), and \(N \ge 1\), then \(\operatorname{diam}(\operatorname{supp}[m]) \le \sqrt{(N-1)/K}\, \pi + h\). </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#thm_Bonciocat_BM">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_Bonciocat_BM">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_BS_Stability_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_BS_Stability" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2.9</span><span class="theorem_thmtitle">Bonciocat–Sturm \(\mathbb {D}\)-stability and Rényi partition coupling</span></div>
+    <div class="thm_thmcontent"><p>    Every Voronoi discretization of radius \(R \le h/4\) of a \(CD(K, \infty )\) space has \(\mathbb {D}(M_h, M) \le R\) and \(\operatorname{h\text{-}Curv}(M_h) \ge K\). More generally, any measurable partition \(M = \bigsqcup _y A_y\) of a \(CD(K, N)\) space coupled to a finite metric space \((Y, d_Y, m_Y)\) with \(c_{\mathrm{lift}} + c_{\mathrm{push}} \le h_0\) inherits weak \(h_0\)-\(CD(K, N)\) via cell-wise Jensen inequality. </p>
+</div>
+
+    <a class="latex_link" href="chap_interfaces_transport.html#thm_BS_Stability">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sturmEDist_voronoiDiscretization_le_mul" class="lean_decl">RoughRicciPolytopes.sturmEDist_voronoiDiscretization_le_mul</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_Stability" class="lean_decl">RoughRicciPolytopes.thm_BS_Stability</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCD_of_metricCoupling_partition" class="lean_decl">RoughRicciPolytopes.roughCD_of_metricCoupling_partition</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCD_of_voronoiDiscretization" class="lean_decl">RoughRicciPolytopes.roughCD_of_voronoiDiscretization</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_LinearHirsch_BS_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_LinearHirsch_BS" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">5.6</span><span class="theorem_thmtitle">Theorem 3: Rough curvature and combinatorial diameter bound for \((N+1)\)-polytopes</span></div>
+    <div class="thm_thmcontent"><p>    For every convex \((N+1)\)-polytope \(P\) with \(N \ge 1\), the optimal shortest-path discretization \((V', d_{G'}^{\mathrm{path}}, m_h)\) on \(S^N(c^*, \rho _0)\) has full support, satisfies strong \(\delta \)-\(CD^s((N-1)/\rho _0^2, N)\), and obeys \(\Delta \le \rho _0 \pi + \delta \). For \(N \ge 2\) with \(K = (N-1)/\rho _0^2 {\gt} 0\), this rewrites as \(\Delta \le \sqrt{(N-1)/K}\, \pi + \sqrt{2\pi \delta _0}((N-1)/K)^{1/4}\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#thm_LinearHirsch_BS">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_LinearHirsch_BS" class="lean_decl">RoughRicciPolytopes.thm_LinearHirsch_BS</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_LinearHirsch_BS_curvatureForm" class="lean_decl">RoughRicciPolytopes.thm_LinearHirsch_BS_curvatureForm</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_pos_roughBS_3polyhedra_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_pos_roughBS_3polyhedra" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">5.4</span><span class="theorem_thmtitle">Theorem 1: Positive rough \(CD\) on \(3\)-polytopal graphs</span></div>
+    <div class="thm_thmcontent"><p>    Given a convex \(3\)-polytope \(P\) and explicit canonical midsphere witness \(C : \texttt{CanonicalMidsphere3}\, P\) of radius \(r_{\mathrm{mid}} {\gt} 0\) and maximal Voronoi radius \(r_{\max } {\gt} 0\), for every \(\varepsilon {\gt} 0\) the discrete space <span class="ttfamily">canonicalSkeletonSphereSpace C</span> satisfies weak \((4r_{\max } + \varepsilon )\)-\(CD(1/r_{\mathrm{mid}}^2, 2)\) and strong \(\sqrt{2\pi r_{\mathrm{mid}}(4r_{\max } + \varepsilon )}\)-\(CD^s(1/r_{\mathrm{mid}}^2, 2)\). </p>
+</div>
+
+    <a class="latex_link" href="chap_main_results.html#thm_pos_roughBS_3polyhedra">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_pos_roughBS_3polyhedra">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_sphere_CD_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_sphere_CD" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.1</span><span class="theorem_thmtitle">Pillar S: Unconditional \(CD((N-1)/r^2, N)\) and \(CD((N-1)/r^2, \infty )\) on \(S^N(c, r)\)</span></div>
+    <div class="thm_thmcontent"><p>   For every \(N \ge 1\), center \(c \in \mathbb {R}^{N+1}\), and radius \(r {\gt} 0\), the round sphere \(S^N(c, r)\) equipped with its intrinsic spherical geodesic distance and round volume measure satisfies \(CD((N-1)/r^2, N)\) and \(CD((N-1)/r^2, \infty )\) unconditionally. </p>
+</div>
+
+    <a class="latex_link" href="chap_pillars.html#thm_sphere_CD">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.SphereMMS" class="lean_decl">RoughRicciPolytopes.SphereMMS</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.circle_curvatureDimension" class="lean_decl">RoughRicciPolytopes.circle_curvatureDimension</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.unitSphere_curvatureDimension" class="lean_decl">RoughRicciPolytopes.unitSphere_curvatureDimension</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphere_curvatureDimension" class="lean_decl">RoughRicciPolytopes.sphere_curvatureDimension</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphere_curvatureDimensionInfinity" class="lean_decl">RoughRicciPolytopes.sphere_curvatureDimensionInfinity</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm_Steinitz_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm_Steinitz" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.2</span><span class="theorem_thmtitle">Streamlined Pillar K: Unconditional geometric Steinitz and canonical midsphere witness</span></div>
+    <div class="thm_thmcontent"><p>    Every convex \(3\)-polytope \(P\) has a \(1\)-skeleton \(G(P)\) that embeds without crossings in \(\mathbb {R}^2\) and is \(3\)-connected (Balinski’s theorem). Any explicit canonical midsphere witness \(C : \texttt{CanonicalMidsphere3}\, P\) (realization \(P_{\mathrm{can}} \simeq _g P\) with edge tangencies on \(S^2(c, r_{\mathrm{mid}})\) balanced at centroid \(c\)) yields a full-support spherical Voronoi discretization on \(S^2(c, r_{\mathrm{mid}})\) with radius \(0 {\lt} r_{\max } {\lt} \frac{\pi }{2}r_{\mathrm{mid}}\). </p>
+</div>
+
+    <a class="latex_link" href="chap_pillars.html#thm_Steinitz">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/SimpleGraph.IsThreeConnected" class="lean_decl">SimpleGraph.IsThreeConnected</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_Steinitz_geometric" class="lean_decl">RoughRicciPolytopes.thm_Steinitz_geometric</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.CanonicalMidsphere3" class="lean_decl">RoughRicciPolytopes.CanonicalMidsphere3</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalSkeletonSphereSpace" class="lean_decl">RoughRicciPolytopes.canonicalSkeletonSphereSpace</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalSkeletonSphereSpace_support_eq_univ" class="lean_decl">RoughRicciPolytopes.canonicalSkeletonSphereSpace_support_eq_univ</a></li>
+        
+           <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.maxVoronoiRadius" class="lean_decl">RoughRicciPolytopes.maxVoronoiRadius</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+if (window.location.protocol !== "file:") graphContainer.graphviz({useWorker: false})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	thm_LinearHirsch_BS	[color=green,		fillcolor="#1CAC78",		label=thm_LinearHirsch_BS,		shape=ellipse,		style=filled];	rem_cube_stretch_asymptotics	[color=green,		fillcolor="#1CAC78",		label=rem_cube_stretch_asymptotics,		shape=ellipse,		style=filled];	thm_LinearHirsch_BS -> rem_cube_stretch_asymptotics	[style=dashed];	prop_adversarial_checks	[color=green,		fillcolor="#1CAC78",		label=prop_adversarial_checks,		shape=ellipse,		style=filled];	rem_cube_stretch_asymptotics -> prop_adversarial_checks	[style=dashed];	thm_BS_Stability	[color=green,		fillcolor="#1CAC78",		label=thm_BS_Stability,		shape=ellipse,		style=filled];	thm_BS_Stability -> thm_LinearHirsch_BS	[style=dashed];	lem_Npolytopal_graph_nonnegBS	[color=green,		fillcolor="#1CAC78",		label=lem_Npolytopal_graph_nonnegBS,		shape=ellipse,		style=filled];	thm_BS_Stability -> lem_Npolytopal_graph_nonnegBS	[style=dashed];	thm_pos_roughBS_3polyhedra	[color=green,		fillcolor="#1CAC78",		label=thm_pos_roughBS_3polyhedra,		shape=ellipse,		style=filled];	thm_BS_Stability -> thm_pos_roughBS_3polyhedra	[style=dashed];	rem_transversal_strip_motivation	[color=green,		fillcolor="#1CAC78",		label=rem_transversal_strip_motivation,		shape=ellipse,		style=filled];	thm_BS_Stability -> rem_transversal_strip_motivation	[style=dashed];	lem_G_hCDsKN	[color=green,		fillcolor="#1CAC78",		label=lem_G_hCDsKN,		shape=ellipse,		style=filled];	thm_BS_Stability -> lem_G_hCDsKN	[style=dashed];	prop_polytope_facet_rough_ricci	[color=green,		fillcolor="#1CAC78",		label=prop_polytope_facet_rough_ricci,		shape=ellipse,		style=filled];	thm_BS_Stability -> prop_polytope_facet_rough_ricci	[style=dashed];	lem_Npolytopal_graph_nonnegBS -> prop_adversarial_checks	[style=dashed];	cor_BM_roughBS_diam_bd	[color=green,		fillcolor="#1CAC78",		label=cor_BM_roughBS_diam_bd,		shape=ellipse,		style=filled];	thm_pos_roughBS_3polyhedra -> cor_BM_roughBS_diam_bd	[style=dashed];	rem_transversal_strip_motivation -> prop_adversarial_checks	[style=dashed];	prop_polytope_facet_rough_ricci -> prop_adversarial_checks	[style=dashed];	def_h_curv	[color=green,		fillcolor="#B0ECA3",		label=def_h_curv,		shape=box,		style=filled];	def_h_CDs_KN	[color=green,		fillcolor="#B0ECA3",		label=def_h_CDs_KN,		shape=box,		style=filled];	def_h_curv -> def_h_CDs_KN	[style=dashed];	def_h_CDs_KN -> thm_BS_Stability	[style=dashed];	lem_weak_to_strong_bridge	[color=green,		fillcolor="#1CAC78",		label=lem_weak_to_strong_bridge,		shape=ellipse,		style=filled];	def_h_CDs_KN -> lem_weak_to_strong_bridge	[style=dashed];	thm_Bonciocat_BM	[color=green,		fillcolor="#1CAC78",		label=thm_Bonciocat_BM,		shape=ellipse,		style=filled];	def_h_CDs_KN -> thm_Bonciocat_BM	[style=dashed];	lem_weak_to_strong_bridge -> thm_LinearHirsch_BS	[style=dashed];	lem_weak_to_strong_bridge -> thm_pos_roughBS_3polyhedra	[style=dashed];	lem_weak_to_strong_bridge -> lem_G_hCDsKN	[style=dashed];	thm_Bonciocat_BM -> thm_LinearHirsch_BS	[style=dashed];	thm_Bonciocat_BM -> cor_BM_roughBS_diam_bd	[style=dashed];	def_h_wasserstein_distance	[color=green,		fillcolor="#B0ECA3",		label=def_h_wasserstein_distance,		shape=box,		style=filled];	def_h_wasserstein_distance -> def_h_curv	[style=dashed];	lem_perturbed_wasserstein_bounds	[color=green,		fillcolor="#1CAC78",		label=lem_perturbed_wasserstein_bounds,		shape=ellipse,		style=filled];	def_h_wasserstein_distance -> lem_perturbed_wasserstein_bounds	[style=dashed];	lem_perturbed_wasserstein_bounds -> thm_BS_Stability	[style=dashed];	lem_polytope_skeleton_faces	[color=green,		fillcolor="#1CAC78",		label=lem_polytope_skeleton_faces,		shape=ellipse,		style=filled];	lem_polytope_skeleton_faces -> prop_polytope_facet_rough_ricci	[style=dashed];	lem_G_hyperplane_embedding	[color=green,		fillcolor="#1CAC78",		label=lem_G_hyperplane_embedding,		shape=ellipse,		style=filled];	lem_polytope_skeleton_faces -> lem_G_hyperplane_embedding	[style=dashed];	lem_G_hyperplane_embedding -> lem_Npolytopal_graph_nonnegBS	[style=dashed];	lem_comb_vs_met_diam	[color=green,		fillcolor="#1CAC78",		label=lem_comb_vs_met_diam,		shape=ellipse,		style=filled];	lem_G_hyperplane_embedding -> lem_comb_vs_met_diam	[style=dashed];	lem_voronoi_facet_circumradius	[color=green,		fillcolor="#1CAC78",		label=lem_voronoi_facet_circumradius,		shape=ellipse,		style=filled];	lem_comb_vs_met_diam -> lem_voronoi_facet_circumradius	[style=dashed];	lem_voronoi_facet_circumradius -> thm_LinearHirsch_BS	[style=dashed];	lem_voronoi_facet_circumradius -> lem_G_hCDsKN	[style=dashed];	thm_Steinitz	[color=green,		fillcolor="#1CAC78",		label=thm_Steinitz,		shape=ellipse,		style=filled];	lem_voronoi_facet_circumradius -> thm_Steinitz	[style=dashed];	thm_Steinitz -> thm_pos_roughBS_3polyhedra	[style=dashed];	def_convex_polytope_skeleton	[color=green,		fillcolor="#B0ECA3",		label=def_convex_polytope_skeleton,		shape=box,		style=filled];	def_convex_polytope_skeleton -> lem_polytope_skeleton_faces	[style=dashed];	def_h_rough_geodesic_space	[color=green,		fillcolor="#B0ECA3",		label=def_h_rough_geodesic_space,		shape=box,		style=filled];	def_h_rough_geodesic_space -> def_h_curv	[style=dashed];	def_voronoi_discretization	[color=green,		fillcolor="#B0ECA3",		label=def_voronoi_discretization,		shape=box,		style=filled];	def_voronoi_discretization -> thm_BS_Stability	[style=dashed];	def_voronoi_discretization -> lem_voronoi_facet_circumradius	[style=dashed];	thm_sphere_CD	[color=green,		fillcolor="#1CAC78",		label=thm_sphere_CD,		shape=ellipse,		style=filled];	thm_sphere_CD -> thm_LinearHirsch_BS	[style=dashed];	thm_sphere_CD -> lem_Npolytopal_graph_nonnegBS	[style=dashed];	thm_sphere_CD -> lem_G_hCDsKN	[style=dashed];	thm_sphere_CD -> prop_polytope_facet_rough_ricci	[style=dashed];	thm_sphere_CD -> thm_Steinitz	[style=dashed];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+document.addEventListener("DOMContentLoaded", function() { try { interactive(); } catch (e) {} });
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

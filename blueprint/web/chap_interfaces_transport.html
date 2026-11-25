@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shared Interfaces and Rough Optimal Transport</title>
+<link rel="next" href="chap_polytopes.html" title="Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds" />
+<link rel="prev" href="chap_status.html" title="Status and Conventions" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_interfaces_transport">2 Shared Interfaces and Rough Optimal Transport</h1>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def_convex_polytope_skeleton">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1</span>
+    <span class="definition_thmtitle">Convex \(N\)-polytope and \(1\)-skeleton</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_convex_polytope_skeleton">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.Euc" class="lean_decl">RoughRicciPolytopes.Euc</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope" class="lean_decl">RoughRicciPolytopes.ConvexPolytope</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.vertices" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.vertices</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.oneSkeleton" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.oneSkeleton</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.ConvexPolytope.combDiam" class="lean_decl">RoughRicciPolytopes.ConvexPolytope.combDiam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A full-dimensional convex \(N\)-polytope \(P \subset \mathbb {R}^N\) is the convex hull of a finite spanning set with nonempty interior, with vertex set \(V = \mathrm{ext}(P)\), \(1\)-skeleton graph \(G(P) = (V, E)\), and combinatorial diameter \(\Delta = \operatorname{diam}(G(P))\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_h_rough_geodesic_space">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.2</span>
+    <span class="definition_thmtitle">Weak and strong \(h\)-rough geodesic spaces</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_h_rough_geodesic_space">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsRoughIntermediate" class="lean_decl">RoughRicciPolytopes.IsRoughIntermediate</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsRoughGeodesicSpace" class="lean_decl">RoughRicciPolytopes.IsRoughGeodesicSpace</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsStrongRoughIntermediate" class="lean_decl">RoughRicciPolytopes.IsStrongRoughIntermediate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For \(h \ge 0\) and \(t \in [0, 1]\), a point \(x_t\) is a weak \(h\)-rough \(t\)-intermediate point between \(x_0\) and \(x_1\) if \(d(x_0, x_t) \le t\, d(x_0, x_1) + h\) and \(d(x_t, x_1) \le (1-t)\, d(x_0, x_1) + h\), and a strong \(h\)-rough \(t\)-intermediate point if \((1-t)\, d(x_0, x_t)^2 + t\, d(x_t, x_1)^2 \le t(1-t)\, d(x_0, x_1)^2 + h^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_h_wasserstein_distance">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.3</span>
+    <span class="definition_thmtitle">Perturbed \(2\)-Wasserstein distances \(d_W^{\pm h}\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_h_wasserstein_distance">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinEDistPlus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinEDistPlus</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinEDistMinus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinEDistMinus</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinPlus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinPlus</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinMinus" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinMinus</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The perturbed Wasserstein distances \(d_W^{\pm h}(\nu _0, \nu _1)\) minimize the \(L^2(q)\)-norm of \((d(x_0, x_1) \mp h)_+\) over all couplings \(q \in \Pi (\nu _0, \nu _1)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_perturbed_wasserstein_bounds">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.4</span>
+    <span class="lemma_thmtitle">Bonciocat–Sturm Lemma 3.6 and distortion monotonicity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#lem_perturbed_wasserstein_bounds">#</a>
+    
+    <a class="icon proof" href="chap_interfaces_transport.html#a0000000002"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_wasserstein_distance">Definition 2.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinPlus_le" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinPlus_le</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.le_perturbedWassersteinPlus_add" class="lean_decl">RoughRicciPolytopes.le_perturbedWassersteinPlus_add</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.le_perturbedWassersteinMinus" class="lean_decl">RoughRicciPolytopes.le_perturbedWassersteinMinus</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.perturbedWassersteinMinus_le_add" class="lean_decl">RoughRicciPolytopes.perturbedWassersteinMinus_le_add</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.distortionTau_mono_theta" class="lean_decl">RoughRicciPolytopes.distortionTau_mono_theta</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For \(h \ge 0\), \(d_W^{+h} \le d_W \le d_W^{+h} + h\) and \(d_W \le d_W^{-h} \le d_W + h\); moreover, for \(K \ge 0\) and \(N' \ge 1\), \(\tau _{K, N'}^{(s)}(\theta )\) is non-decreasing in \(\theta \ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000002">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Apply the \(L^2(q)\) Minkowski inequality to \((d \mp h)_+\) and <span class="ttfamily">TauCeti.distortionSigma_mono</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_h_curv">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.5</span>
+    <span class="definition_thmtitle">Rough Boltzmann curvature \(\operatorname{h\text{-}Curv}(M,d,m) \ge K\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_h_curv">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_rough_geodesic_space">Definition 2.2</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#def_h_wasserstein_distance">Definition 2.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IsBoundedSupportAbsCont" class="lean_decl">RoughRicciPolytopes.IsBoundedSupportAbsCont</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.isBoundedSupportAbsCont_iff_absCont_of_boundedSpace" class="lean_decl">RoughRicciPolytopes.isBoundedSupportAbsCont_iff_absCont_of_boundedSpace</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCurv" class="lean_decl">RoughRicciPolytopes.RoughCurv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A metric-measure space \((M, d, m)\) satisfies \(\operatorname{h\text{-}Curv}(M, d, m) \ge K\) if every pair \(\nu _0, \nu _1 \in \mathcal{P}_\infty (M)\) of finite Boltzmann entropy is joined by an \(h\)-rough \(t\)-intermediate law \(\eta _t \in \mathcal{P}_\infty (M)\) satisfying \(K\)-convexity with \(d_W^{\pm h}\); on bounded/compact/finite spaces \(\mathcal{P}_\infty (M) = \mathcal{P}_2^{\mathrm{ac}}(M)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_h_CDs_KN">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.6</span>
+    <span class="definition_thmtitle">Weak \(h\)-\(CD(K,N)\) and strong \(h\)-\(CD^s(K,N)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_h_CDs_KN">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_rough_geodesic_space">Definition 2.2</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#def_h_curv">Definition 2.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughTheta" class="lean_decl">RoughRicciPolytopes.roughTheta</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCD" class="lean_decl">RoughRicciPolytopes.RoughCD</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughCDs" class="lean_decl">RoughRicciPolytopes.RoughCDs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Weak \(h\)-\(CD(K, N)\) and strong \(h\)-\(CD^s(K, N)\) replace exact \(W_2\)-geodesics in Sturm’s Rényi entropy inequality across all \(N' \ge N\) by weak or strong \(h\)-rough intermediate curves and shifted distances \(\theta _h(x_0, x_1) = (d(x_0, x_1) - h)_+\) (for \(K \ge 0\)) or \(d(x_0, x_1) + h\) (for \(K {\lt} 0\)). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_weak_to_strong_bridge">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.7</span>
+    <span class="lemma_thmtitle">Unconditional weak-to-strong rough geodesic bridge</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#lem_weak_to_strong_bridge">#</a>
+    
+    <a class="icon proof" href="chap_interfaces_transport.html#a0000000003"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_CDs_KN">Definition 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate" class="lean_decl">RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le" class="lean_decl">RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    On any metric space of diameter \(\le D\), every weak \(h_0\)-rough \(t\)-intermediate point is a strong \(\sqrt{2 D h_0}\)-rough \(t\)-intermediate point for all \(h_0 \ge 0\); hence for \(K \ge 0\) and \(N \ge 1\), weak \(h_0\)-\(CD(K, N)\) implies strong \(\sqrt{2 D h_0}\)-\(CD^s(K, N)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000003">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Compare \((1-t)a^2 + tb^2 - t(1-t)d^2\) via \((a - td)(a + td) \le h_0(D + td)\) and \((b - (1-t)d)(b + (1-t)d) \le h_0(D + (1-t)d)\), summing to \(\le \frac{3}{2} D h_0 \le 2 D h_0\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_voronoi_discretization">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.8</span>
+    <span class="definition_thmtitle">Tie-broken Borel Voronoi discretization</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#def_voronoi_discretization">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.voronoiCell" class="lean_decl">RoughRicciPolytopes.voronoiCell</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization.discreteMMS" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization.discreteMMS</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.VoronoiDiscretization.support_discreteMMS_eq_univ" class="lean_decl">RoughRicciPolytopes.VoronoiDiscretization.support_discreteMMS_eq_univ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Given a finite-measure space \((X, d, m)\) and an injective finite net \(\{ x_i\} _{i=1}^k\), the canonical tie-broken Borel Voronoi cells \(\{ A_i\} \) form a measurable partition of \(X\) with \(m_h(\{ x_i\} ) = m(A_i) {\gt} 0\) whenever \(m\) is positive on nonempty open sets, giving \(\operatorname{supp}m_h = V'\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_BS_Stability">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">2.9</span>
+    <span class="theorem_thmtitle">Bonciocat–Sturm \(\mathbb {D}\)-stability and Rényi partition coupling</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#thm_BS_Stability">#</a>
+    
+    <a class="icon proof" href="chap_interfaces_transport.html#a0000000004"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_curv">Definition 2.5</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#def_h_CDs_KN">Definition 2.6</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#def_voronoi_discretization">Definition 2.8</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#lem_perturbed_wasserstein_bounds">Lemma 2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sturmEDist_voronoiDiscretization_le_mul" class="lean_decl">RoughRicciPolytopes.sturmEDist_voronoiDiscretization_le_mul</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_Stability" class="lean_decl">RoughRicciPolytopes.thm_BS_Stability</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCD_of_metricCoupling_partition" class="lean_decl">RoughRicciPolytopes.roughCD_of_metricCoupling_partition</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughCD_of_voronoiDiscretization" class="lean_decl">RoughRicciPolytopes.roughCD_of_voronoiDiscretization</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Every Voronoi discretization of radius \(R \le h/4\) of a \(CD(K, \infty )\) space has \(\mathbb {D}(M_h, M) \le R\) and \(\operatorname{h\text{-}Curv}(M_h) \ge K\). More generally, any measurable partition \(M = \bigsqcup _y A_y\) of a \(CD(K, N)\) space coupled to a finite metric space \((Y, d_Y, m_Y)\) with \(c_{\mathrm{lift}} + c_{\mathrm{push}} \le h_0\) inherits weak \(h_0\)-\(CD(K, N)\) via cell-wise Jensen inequality. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000004">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Lift discrete laws uniformly across cells \(A_y\), evolve along an exact \(CD(K, N)\) (resp. \(CD(K, \infty )\)) \(W_2\)-geodesic on \(M\), push forward back to \(Y\), and bound cell-wise Rényi (resp. Boltzmann) entropy by Jensen’s inequality together with \(\tau _{K,N'}^{(s)}\) monotonicity. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_Bonciocat_BM">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">2.10</span>
+    <span class="theorem_thmtitle">Bonciocat’s rough Bonnet–Myers diameter bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_interfaces_transport.html#thm_Bonciocat_BM">#</a>
+    
+    <a class="icon proof" href="chap_interfaces_transport.html#a0000000005"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_CDs_KN">Definition 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_Bonciocat_BM" class="lean_decl">RoughRicciPolytopes.thm_Bonciocat_BM</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \((M, d, m)\) satisfies strong \(h\)-\(CD^s(K, N)\) with \(h {\gt} 0\), \(K {\gt} 0\), and \(N \ge 1\), then \(\operatorname{diam}(\operatorname{supp}[m]) \le \sqrt{(N-1)/K}\, \pi + h\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000005">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Assume two support points exceed \(\sqrt{(N-1)/K}\, \pi + h + 3\delta \); take uniform laws on \(\delta \)-balls around them and evaluate strong \(h\)-\(CD^s(K, N)\) at \(t = 1/2\) (with \(N' = N\) for \(N {\gt} 1\) and \(N' = 1 + \varepsilon \) for \(N = 1\)), forcing \(\tau _{K, N'}^{(1/2)} = \infty \) against finite Rényi entropy \(S_{N'}(\eta _{1/2} \mid m) \neq \perp \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_status.html" title="Status and Conventions"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_polytopes.html" title="Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
