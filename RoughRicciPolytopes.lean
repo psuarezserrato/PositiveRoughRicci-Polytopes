@@ -20,6 +20,9 @@ public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
 public import RoughRicciPolytopes.Midsphere3.PlanarThreeConnected
 public import RoughRicciPolytopes.Midsphere3.PolarMidsphereAndBalancing
+public import RoughRicciPolytopes.Curvature.NonnegPolytopalGraphs
+public import RoughRicciPolytopes.Curvature.SphericalSkeletonAndFacets
+public import RoughRicciPolytopes.Main
 
 public section
 

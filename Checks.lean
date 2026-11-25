@@ -10,6 +10,8 @@ Authored by Pablo Suárez-Serrato (November 2026).
 module
 
 public import RoughRicciPolytopes
+public import Checks.GeoTransportChecks
+public import Checks.PolytopeChecks
 
 public section
 
