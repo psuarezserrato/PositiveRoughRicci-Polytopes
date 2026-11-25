@@ -18,6 +18,8 @@ public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
+public import RoughRicciPolytopes.Midsphere3.PlanarThreeConnected
+public import RoughRicciPolytopes.Midsphere3.PolarMidsphereAndBalancing
 
 public section
 
