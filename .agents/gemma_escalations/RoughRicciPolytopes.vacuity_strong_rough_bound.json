@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.vacuity_strong_rough_bound",
+  "raw_name": "vacuity_strong_rough_bound",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/12e39ab3-b762-45b0-b9de-93c742712dcf/scratch/m1_t0_spec.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T01:11:36Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.strong_rough_linear_comb",
+    "RoughRicciPolytopes.vacuity_weak_rough_bound",
+    "RoughRicciPolytopes.vacuity_roughTheta_eq_zero",
+    "RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2 :=\n  by\n  have h_t_nonneg : 0 \u2264 t := ht\u2080\n  have h_1_minus_t_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h_1_minus_t_nonneg\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h_t_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : 2 * t * (1 - t) * d ^ 2 \u2264 (1 - t) * t * d ^ 2 +",
+      "proof_body": "by\n  have h_t_nonneg : 0 \u2264 t := ht\u2080\n  have h_1_minus_t_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h_1_minus_t_nonneg\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h_t_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : 2 * t * (1 - t) * d ^ 2 \u2264 (1 - t) * t * d ^ 2 +",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_1.lean:20:59: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_1.lean:19:98: error: Application type mismatch: The argument\n  h1\nhas type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2)\nbut is expected to have type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2\nin the application\n  add_le_add h1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_1.lean:20:7: error: Missing cases:\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_1.lean:13:2: error: unsolved goals\na b d D h t : \u211d",
+      "error_class": "type mismatch",
+      "latency_ms": 38664.58,
+      "lean_ms": 7094.91,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2 :=\n  by\n  have h1_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h2_nonneg : 0 \u2264 t := ht\u2080\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2 := by\n    apply mul_le_mul_of_nonneg_left ha h1_nonneg\n  have h2 : t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 := by\n    apply mul_le_mul_of_nonneg_left hb h2_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 :=\n    add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 = 2 * t * (1 -",
+      "proof_body": "by\n  have h1_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h2_nonneg : 0 \u2264 t := ht\u2080\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2 := by\n    apply mul_le_mul_of_nonneg_left ha h1_nonneg\n  have h2 : t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 := by\n    apply mul_le_mul_of_nonneg_left hb h2_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 :=\n    add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 = 2 * t * (1 -",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_2.lean:23:68: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_2.lean:18:4: error: Tactic `apply` failed: could not unify the type of `mul_le_mul_of_nonneg_left ha h1_nonneg`\n  (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2)\nwith the goal\n  (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2\na b d D h t : \u211d\nht\u2080 : 0 \u2264 t\nht\u2081 : t \u2264 1\nhd\u2080 : 0 \u2264 d\nhdD : d \u2264 D\nhDh : D \u2264 h\nha : a ^ 2 \u2264 t * d ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 42141.16,
+      "lean_ms": 8357.85,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2 :=\n  by\n  have h_nonneg_t : 0 \u2264 t := ht\u2080\n  have h_nonneg_1_minus_t : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h_nonneg_1_minus_t\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h_nonneg_t\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add_right h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 =",
+      "proof_body": "by\n  have h_nonneg_t : 0 \u2264 t := ht\u2080\n  have h_nonneg_1_minus_t : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h_nonneg_1_minus_t\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h_nonneg_t\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add_right h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 =",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_3.lean:20:55: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_3.lean:19:107: error: Application type mismatch: The argument\n  h2\nhas type\n  t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2)\nof sort `Prop` but is expected to have type\n  \u211d\nof sort `Type` in the application\n  add_le_add_right h1 h2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_3.lean:20:7: error: Missing cases:\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_3.lean:13:2: error: unsolved goals\na b d D h t : \u211d",
+      "error_class": "type mismatch",
+      "latency_ms": 41091.88,
+      "lean_ms": 8216.06,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2 :=\n  by\n  have h1_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h2_nonneg : 0 \u2264 t := ht\u2080\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h1_nonneg\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h2_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 = 2 * t * (1 - t) * d ^ 2 := by\n    ext; simp\n  have h5 : 2 * t * (1 - t) * d ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := by\n    nlinarith\n  have h6 : 2 * t * (1 - t) * d ^ 2 \u2264 2 * (t * (1 - t) * d ^ 2) := by\n    rfl\n  have h7 : (1 - t) * t * d ^ 2 + t * (",
+      "proof_body": "by\n  have h1_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h2_nonneg : 0 \u2264 t := ht\u2080\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2) := mul_le_mul_of_nonneg_left ha h1_nonneg\n  have h2 : t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2) := mul_le_mul_of_nonneg_left hb h2_nonneg\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 = 2 * t * (1 - t) * d ^ 2 := by\n    ext; simp\n  have h5 : 2 * t * (1 - t) * d ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := by\n    nlinarith\n  have h6 : 2 * t * (1 - t) * d ^ 2 \u2264 2 * (t * (1 - t) * d ^ 2) := by\n    rfl\n  have h7 : (1 - t) * t * d ^ 2 + t * (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_4.lean:26:39: error: unexpected token 'end'; expected ')', '\u2191', '\u21a5', '\u21d1' or term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_4.lean:19:98: error: Application type mismatch: The argument\n  h1\nhas type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2)\nbut is expected to have type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2\nin the application\n  add_le_add h1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_4.lean:21:4: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+      "error_class": "type mismatch",
+      "latency_ms": 49094.36,
+      "lean_ms": 8641.29,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem vacuity_strong_rough_bound {a b d D h t : \u211d}\n    (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) (hd\u2080 : 0 \u2264 d) (hdD : d \u2264 D) (hDh : D \u2264 h)\n    (ha : a ^ 2 \u2264 t * d ^ 2) (hb : b ^ 2 \u2264 (1 - t) * d ^ 2) :\n    (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 + h ^ 2 :=\n  by\n  have h_1_minus_t_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2 := mul_le_mul_of_nonneg_left ha h_1_minus_t_nonneg\n  have h2 : t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 := mul_le_mul_of_nonneg_left hb ht\u2080\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 \u2264 2 * (1 - t) * t * d ^ 2 := by\n    have h_pos : (1 - t) * t \u2265 0 := by\n      linarith\n    rfl\n  have h5 : 2 * (1 - t) * t * d ^ 2 \u2264 2 * (1 - t) * t * D ^ 2 := mul_le_mul_of_nonneg_right hdD (by linarith)\n  have h6 : 2 * (1 - t) * t * D ^ 2 \u2264 1 * D ^ 2 := by\n    have h_sub1 : 2 * (1 - t) * t \u2264 1 := by",
+      "proof_body": "by\n  have h_1_minus_t_nonneg : 0 \u2264 (1 - t) := by\n    linarith\n  have h1 : (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2 := mul_le_mul_of_nonneg_left ha h_1_minus_t_nonneg\n  have h2 : t * b ^ 2 \u2264 t * (1 - t) * d ^ 2 := mul_le_mul_of_nonneg_left hb ht\u2080\n  have h3 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 := add_le_add h1 h2\n  have h4 : (1 - t) * t * d ^ 2 + t * (1 - t) * d ^ 2 \u2264 2 * (1 - t) * t * d ^ 2 := by\n    have h_pos : (1 - t) * t \u2265 0 := by\n      linarith\n    rfl\n  have h5 : 2 * (1 - t) * t * d ^ 2 \u2264 2 * (1 - t) * t * D ^ 2 := mul_le_mul_of_nonneg_right hdD (by linarith)\n  have h6 : 2 * (1 - t) * t * D ^ 2 \u2264 1 * D ^ 2 := by\n    have h_sub1 : 2 * (1 - t) * t \u2264 1 := by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_5.lean:16:53: error: Type mismatch\n  mul_le_mul_of_nonneg_left ha h_1_minus_t_nonneg\nhas type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * (t * d ^ 2)\nbut is expected to have type\n  (1 - t) * a ^ 2 \u2264 (1 - t) * t * d ^ 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_strong_rough_bound_5.lean:17:47: error: Type mismatch\n  mul_le_mul_of_nonneg_left hb ht\u2080\nhas type\n  t * b ^ 2 \u2264 t * ((1 - t) * d ^ 2)\nbut is expected to have type\n  t * b ^ 2 \u2264 t * (1 - t) * d ^ 2",
+      "error_class": "type mismatch",
+      "latency_ms": 60435.2,
+      "lean_ms": 8914.28,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}
