@@ -13,8 +13,11 @@ public import RoughRicciPolytopes.Interfaces
 public import RoughRicciPolytopes.RoughTransport.PerturbedWasserstein
 public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
 public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
+public import RoughRicciPolytopes.RoughTransport.VacuityAndCouplings
 public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
 public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
+public import RoughRicciPolytopes.Polytopes.IntrinsicBoundary
+public import RoughRicciPolytopes.BoundaryRoughCD.JungVoronoi
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
