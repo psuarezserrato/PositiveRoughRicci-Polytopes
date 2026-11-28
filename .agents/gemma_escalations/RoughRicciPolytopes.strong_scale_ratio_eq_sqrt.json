@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.strong_scale_ratio_eq_sqrt",
+  "raw_name": "strong_scale_ratio_eq_sqrt",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0_batch2.lean",
+  "milestone": "W345-T0-B2",
+  "tier": "T0",
+  "statement": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D))",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T17:12:58Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.optimalRoughScale",
+    "RoughRicciPolytopes.roughScaleRatio",
+    "RoughRicciPolytopes.roughScaleRatio_lt_one_iff",
+    "RoughRicciPolytopes.isNonVacuousRoughScale_iff_ratio_lt_one"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D)) :=\n  by\n  field_simp\n  norm_cast\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  norm_cast\n  field_simp\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.strong_scale_ratio_eq_sqrt_1.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 17689.49,
+      "lean_ms": 5025.49,
+      "tokens": 89,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D)) :=\n  by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "proof_body": "by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.strong_scale_ratio_eq_sqrt_2.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 19877.84,
+      "lean_ms": 5507.89,
+      "tokens": 97,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D)) :=\n  by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "proof_body": "by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.strong_scale_ratio_eq_sqrt_3.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 38128.72,
+      "lean_ms": 5193.37,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D)) :=\n  by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "proof_body": "by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.strong_scale_ratio_eq_sqrt_4.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 19824.45,
+      "lean_ms": 4904.61,
+      "tokens": 97,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem strong_scale_ratio_eq_sqrt {D R : \u211d} (hD : 0 < D) (hR : 0 \u2264 R) :\n    Real.sqrt (8 * D * R) / D = Real.sqrt (2 * (4 * R / D)) :=\n  by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "proof_body": "by\n  field_simp [hD]\n  norm_cast\n  field_simp [hD]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.strong_scale_ratio_eq_sqrt_5.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 19838.93,
+      "lean_ms": 4769.58,
+      "tokens": 97,
+      "accepted": false
+    }
+  ]
+}

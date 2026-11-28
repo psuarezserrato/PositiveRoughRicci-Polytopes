@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.cube_three_diam_lt",
+  "raw_name": "cube_three_diam_lt",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0_batch2.lean",
+  "milestone": "W345-T0-B2",
+  "tier": "T0",
+  "statement": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T17:20:28Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.rem_cube_sphericalDiam_lt_combDiam",
+    "RoughRicciPolytopes.diam_univ_boxCarrier_le",
+    "RoughRicciPolytopes.polytopeGraphDistortion",
+    "RoughRicciPolytopes.thm_Jung_enclosing_radius_diam"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5 :=\n  by\n  norm_approx",
+      "proof_body": "by\n  norm_approx",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_1.lean:23:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_1.lean:22:2: error: unsolved goals\n\u22a2 \u221a3 < \u221a5",
+      "error_class": "unsolved goals",
+      "latency_ms": 19990.95,
+      "lean_ms": 6021.2,
+      "tokens": 35,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5 :=\n  by\n  norm_approx",
+      "proof_body": "by\n  norm_approx",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_2.lean:23:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_2.lean:22:2: error: unsolved goals\n\u22a2 \u221a3 < \u221a5",
+      "error_class": "unsolved goals",
+      "latency_ms": 22327.73,
+      "lean_ms": 6738.83,
+      "tokens": 35,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5 :=\n  by\n  norm_approx",
+      "proof_body": "by\n  norm_approx",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_3.lean:23:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_3.lean:22:2: error: unsolved goals\n\u22a2 \u221a3 < \u221a5",
+      "error_class": "unsolved goals",
+      "latency_ms": 21760.09,
+      "lean_ms": 4099.13,
+      "tokens": 35,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5 :=\n  by\n  norm_approx",
+      "proof_body": "by\n  norm_approx",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_4.lean:23:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_4.lean:22:2: error: unsolved goals\n\u22a2 \u221a3 < \u221a5",
+      "error_class": "unsolved goals",
+      "latency_ms": 21741.73,
+      "lean_ms": 4176.57,
+      "tokens": 35,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem cube_three_diam_lt :\n    Real.sqrt 3 < Real.sqrt 5 :=\n  by\n  norm_approx",
+      "proof_body": "by\n  norm_approx",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_5.lean:23:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cube_three_diam_lt_5.lean:22:2: error: unsolved goals\n\u22a2 \u221a3 < \u221a5",
+      "error_class": "unsolved goals",
+      "latency_ms": 22294.97,
+      "lean_ms": 4108.32,
+      "tokens": 35,
+      "accepted": false
+    }
+  ]
+}

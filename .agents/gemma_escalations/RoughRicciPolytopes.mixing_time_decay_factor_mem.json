@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.mixing_time_decay_factor_mem",
+  "raw_name": "mixing_time_decay_factor_mem",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0_batch2.lean",
+  "milestone": "W345-T0-B2",
+  "tier": "T0",
+  "statement": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T17:23:54Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.jung_factor_dim3",
+    "RoughRicciPolytopes.jung_factor_dim3_sq",
+    "RoughRicciPolytopes.boundaryStretchFactor",
+    "RoughRicciPolytopes.jung_factor_sq_le_half"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1 :=\n  by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 exact hg0",
+      "proof_body": "by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 exact hg0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_1.lean:33:4: error: Tactic `apply` failed: could not unify the type of `hg1`\n  g \u2264 1\nwith the goal\n  0 \u2264 1 - g\ncase left\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 0 \u2264 1 - g\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_1.lean:34:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase right\ng : \u211d",
+      "error_class": "other",
+      "latency_ms": 17585.31,
+      "lean_ms": 4835.71,
+      "tokens": 80,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1 :=\n  by\n  constructor\n  \u00b7 from hg1\n  \u00b7 constructor\n  \u00b7 from hg0",
+      "proof_body": "by\n  constructor\n  \u00b7 from hg1\n  \u00b7 constructor\n  \u00b7 from hg0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_2.lean:33:2: error: unsolved goals\ncase left\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 0 \u2264 1 - g\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_2.lean:31:2: error: unsolved goals\ncase right\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 1 - g < 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 20050.37,
+      "lean_ms": 4608.44,
+      "tokens": 80,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1 :=\n  by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 exact hg0",
+      "proof_body": "by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 exact hg0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_3.lean:33:4: error: Tactic `apply` failed: could not unify the type of `hg1`\n  g \u2264 1\nwith the goal\n  0 \u2264 1 - g\ncase left\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 0 \u2264 1 - g\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_3.lean:34:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase right\ng : \u211d",
+      "error_class": "other",
+      "latency_ms": 19975.33,
+      "lean_ms": 5695.26,
+      "tokens": 80,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1 :=\n  by\n  constructor\n  \u00b7 have h : 1 - g \u2265 0 := by\n    sub hg1\n    linarith\n  \u00b7 have h : 1 - g < 1 := by\n    sub hg0\n    linarith\n  \u00b7 exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 have h : 1 - g \u2265 0 := by\n    sub hg1\n    linarith\n  \u00b7 have h : 1 - g < 1 := by\n    sub hg0\n    linarith\n  \u00b7 exact h",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_4.lean:34:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_4.lean:33:26: error: unsolved goals\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 1 - g \u2265 0\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_4.lean:33:2: error: unsolved goals\ncase left\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\nh : 1 - g \u2265 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 25091.25,
+      "lean_ms": 7924.94,
+      "tokens": 117,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem mixing_time_decay_factor_mem {g : \u211d} (hg0 : 0 < g) (hg1 : g \u2264 1) :\n    0 \u2264 1 - g \u2227 1 - g < 1 :=\n  by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 apply hg0",
+      "proof_body": "by\n  constructor\n  \u00b7 apply hg1\n  \u00b7 constructor\n  \u00b7 apply hg0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_5.lean:33:4: error: Tactic `apply` failed: could not unify the type of `hg1`\n  g \u2264 1\nwith the goal\n  0 \u2264 1 - g\ncase left\ng : \u211d\nhg0 : 0 < g\nhg1 : g \u2264 1\n\u22a2 0 \u2264 1 - g\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.mixing_time_decay_factor_mem_5.lean:34:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase right\ng : \u211d",
+      "error_class": "other",
+      "latency_ms": 28956.32,
+      "lean_ms": 5563.03,
+      "tokens": 80,
+      "accepted": false
+    }
+  ]
+}

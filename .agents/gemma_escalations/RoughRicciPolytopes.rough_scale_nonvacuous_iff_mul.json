@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul",
+  "raw_name": "rough_scale_nonvacuous_iff_mul",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0_batch2.lean",
+  "milestone": "W345-T0-B2",
+  "tier": "T0",
+  "statement": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T17:10:37Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughScaleRatio_lt_one_iff",
+    "RoughRicciPolytopes.isNonVacuousRoughScale_iff_ratio_lt_one",
+    "RoughRicciPolytopes.roughScaleRatio",
+    "RoughRicciPolytopes.optimalRoughScale_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D :=\n  by\n  _ \\<;> rw [\u2190 roughScaleRatio_lt_one_iff hD]\u27e9\n  _ \\<;> rw [\u2190 roughScaleRatio_lt_one_iff hD]\u27e9",
+      "proof_body": "by\n  _ \\<;> rw [\u2190 roughScaleRatio_lt_one_iff hD]\u27e9\n  _ \\<;> rw [\u2190 roughScaleRatio_lt_one_iff hD]\u27e9",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_1.lean:17:2: error: unsolved goals\nD R : \u211d\nhD : 0 < D\n\u22a2 4 * R / D < 1 \u2194 4 * R < D\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_1.lean:17:4: error: unexpected token '\\'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 16821.26,
+      "lean_ms": 13797.14,
+      "tokens": 98,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D :=\n  by\n  rw [roughScaleRatio_lt_one_iff hD]",
+      "proof_body": "by\n  rw [roughScaleRatio_lt_one_iff hD]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_2.lean:17:6: error(lean.unknownIdentifier): Unknown identifier `roughScaleRatio_lt_one_iff`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_2.lean:16:2: error: unsolved goals\nD R : \u211d\nhD : 0 < D\n\u22a2 4 * R / D < 1 \u2194 4 * R < D",
+      "error_class": "unknown identifier",
+      "latency_ms": 20150.47,
+      "lean_ms": 7807.93,
+      "tokens": 70,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D :=\n  by\n  rw [\u2190 roughScaleRatio_lt_one_iff hD]",
+      "proof_body": "by\n  rw [\u2190 roughScaleRatio_lt_one_iff hD]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_3.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `roughScaleRatio_lt_one_iff`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_3.lean:16:2: error: unsolved goals\nD R : \u211d\nhD : 0 < D\n\u22a2 4 * R / D < 1 \u2194 4 * R < D",
+      "error_class": "unknown identifier",
+      "latency_ms": 18979.98,
+      "lean_ms": 5410.18,
+      "tokens": 71,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D :=\n  by\n  rcases (iff_equiv .equiv) with \u27e8f, g\u27e9\n  \u00b7 rw [f]\n  \u00b7 rw [g]",
+      "proof_body": "by\n  rcases (iff_equiv .equiv) with \u27e8f, g\u27e9\n  \u00b7 rw [f]\n  \u00b7 rw [g]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_4.lean:17:10: error(lean.unknownIdentifier): Unknown identifier `iff_equiv`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_4.lean:17:33: error: Tactic `rcases` failed: `x\u271d : ?m.28` is not an inductive datatype",
+      "error_class": "unknown identifier",
+      "latency_ms": 20997.96,
+      "lean_ms": 7571.21,
+      "tokens": 86,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem rough_scale_nonvacuous_iff_mul {D R : \u211d} (hD : 0 < D) :\n    4 * R / D < 1 \u2194 4 * R < D :=\n  by\n  rw [roughScaleRatio_lt_one_iff hD]\n  field_simp",
+      "proof_body": "by\n  rw [roughScaleRatio_lt_one_iff hD]\n  field_simp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_5.lean:17:6: error(lean.unknownIdentifier): Unknown identifier `roughScaleRatio_lt_one_iff`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.rough_scale_nonvacuous_iff_mul_5.lean:16:2: error: unsolved goals\nD R : \u211d\nhD : 0 < D\n\u22a2 4 * R / D < 1 \u2194 4 * R < D",
+      "error_class": "unknown identifier",
+      "latency_ms": 19333.76,
+      "lean_ms": 6672.41,
+      "tokens": 75,
+      "accepted": false
+    }
+  ]
+}
