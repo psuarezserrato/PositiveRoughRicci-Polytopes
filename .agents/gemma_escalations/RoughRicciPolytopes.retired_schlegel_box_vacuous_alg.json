@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.retired_schlegel_box_vacuous_alg",
+  "raw_name": "retired_schlegel_box_vacuous_alg",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:28:03Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.diam_univ_boxCarrier_le",
+    "RoughRicciPolytopes.lem_nPolytopal_graph_nonnegBS",
+    "RoughRicciPolytopes.lem_threePolytopal_graph_nonnegBS",
+    "RoughRicciPolytopes.IsNonVacuousRoughScale"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G :=\n  by\n  have h1 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h2_le_h1 : 2 * D_B \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h3 : 0 \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h4 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h5 : 2 * diam - 2 * D_B \u2264 2 * diam - 2 * D_B := rfl",
+      "proof_body": "by\n  have h1 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h2_le_h1 : 2 * D_B \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h3 : 0 \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h4 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h5 : 2 * diam - 2 * D_B \u2264 2 * diam - 2 * D_B := rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_1.lean:37:55: error: Type mismatch\n  rfl\nhas type\n  ?m.207 = ?m.207\nbut is expected to have type\n  2 * diam - 2 * D_B \u2264 2 * diam - 2 * D_B\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_1.lean:28:2: error: unsolved goals\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G\nh1 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B",
+      "error_class": "type mismatch",
+      "latency_ms": 58456.79,
+      "lean_ms": 4464.15,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G :=\n  by\n  constructor\n  \u00b7 ao\n    \u00b7 rw [\u2190 h2]\n    \u00b7 rw [\u2190 hC]\n    \u00b7 linarith",
+      "proof_body": "by\n  constructor\n  \u00b7 ao\n    \u00b7 rw [\u2190 h2]\n    \u00b7 rw [\u2190 hC]\n    \u00b7 linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_2.lean:30:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_2.lean:30:2: error: unsolved goals\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G\n\u22a2 diam < C_G",
+      "error_class": "unsolved goals",
+      "latency_ms": 36516.46,
+      "lean_ms": 6851.28,
+      "tokens": 114,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G :=\n  by\n  have h1 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h2_eq : 2 * (diam - D_B) = 2 * diam - 2 * D_B := by\n    ring\n  have h2_le_h1 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h3 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h4 : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h5 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h6 : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h7 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h8 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h9 : 2 * (diam - D_",
+      "proof_body": "by\n  have h1 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h2_eq : 2 * (diam - D_B) = 2 * diam - 2 * D_B := by\n    ring\n  have h2_le_h1 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h3 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h4 : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h5 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h6 : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h7 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h8 : 2 * (diam - D_B) \u2264 2 * diam - 2 * D_B := by\n    linarith\n  have h9 : 2 * (diam - D_",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_3.lean:48:26: error: unexpected token '/-!'; expected ')', ',' or ':'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_3.lean:48:24: error(lean.unknownIdentifier): Unknown identifier `D_`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_3.lean:48:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u2115 \u211d (Sort ?u.212)\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_3.lean:48:7: error: Missing cases:\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_3.lean:28:2: error: unsolved goals\ncase refine_2\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G",
+      "error_class": "unknown identifier",
+      "latency_ms": 55049.87,
+      "lean_ms": 10523.47,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G :=\n  by\n  have h1 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h2_eq : 2 * (diam - D_B) = 2 * diam - 2 * D_B := by\n    ring\n  have h2_le_h1 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h3 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h4 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h5 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h6 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h7 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h8 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h9 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h10 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h11 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h12 : 2 * (diam - D_B",
+      "proof_body": "by\n  have h1 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h2_eq : 2 * (diam - D_B) = 2 * diam - 2 * D_B := by\n    ring\n  have h2_le_h1 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h3 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h4 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h5 : 2 * diam - 2 * D_B \u2264 2 * diam := by\n    linarith\n  have h6 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h7 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h8 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h9 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h10 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h11 : 2 * (diam - D_B) \u2264 2 * diam := by\n    rw [h2_eq]\n    linarith\n  have h12 : 2 * (diam - D_B",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_4.lean:61:28: error: unexpected token '/-!'; expected ')', ',' or ':'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_4.lean:61:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u2115 \u211d (Sort ?u.241)\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_4.lean:61:7: error: Missing cases:\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_4.lean:28:2: error: unsolved goals\ncase refine_2\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G\nh1 : 2 * diam - 2 * D_B \u2264 2 * diam",
+      "error_class": "type mismatch",
+      "latency_ms": 56750.38,
+      "lean_ms": 6787.86,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem retired_schlegel_box_vacuous_alg {D_B diam C_G : \u211d}\n    (hD : 0 \u2264 D_B) (h2 : 2 * D_B \u2264 diam) (hC : 2 * (diam - D_B) \u2264 C_G) :\n    diam \u2264 C_G :=\n  by\n  have h_sub : 0 \u2264 diam - D_B := by\n    sub cc h2\n  have h_le : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h_final : 2 * (diam - D_B) \u2264 2 * diam \u2264 2 * diam := by\n    linarith",
+      "proof_body": "by\n  have h_sub : 0 \u2264 diam - D_B := by\n    sub cc h2\n  have h_le : 2 * (diam - D_B) \u2264 2 * diam := by\n    linarith\n  have h_final : 2 * (diam - D_B) \u2264 2 * diam \u2264 2 * diam := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_5.lean:30:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_5.lean:29:33: error: unsolved goals\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G\n\u22a2 0 \u2264 diam - D_B\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_schlegel_box_vacuous_alg_5.lean:28:2: error: unsolved goals\nD_B diam C_G : \u211d\nhD : 0 \u2264 D_B\nh2 : 2 * D_B \u2264 diam\nhC : 2 * (diam - D_B) \u2264 C_G",
+      "error_class": "unsolved goals",
+      "latency_ms": 73269.54,
+      "lean_ms": 4526.61,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

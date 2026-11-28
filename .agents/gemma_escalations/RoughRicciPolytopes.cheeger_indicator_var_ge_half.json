@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.cheeger_indicator_var_ge_half",
+  "raw_name": "cheeger_indicator_var_ge_half",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:36:38Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.halfInradius",
+    "RoughRicciPolytopes.boundary_stretch_ge_one",
+    "RoughRicciPolytopes.halfInradius_pos",
+    "RoughRicciPolytopes.ConvexPolytope.card_vertex_ge_two"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p) :=\n  by\n  unpacking hp0 hp1\n  have h1 : p / 2 \u2264 p - p^2 := by\n    calc p / 2 \u2264 p * (1 - p) := by\n      simp [hp0, hp1]\n      linarith\n  rfl",
+      "proof_body": "by\n  unpacking hp0 hp1\n  have h1 : p / 2 \u2264 p - p^2 := by\n    calc p / 2 \u2264 p * (1 - p) := by\n      simp [hp0, hp1]\n      linarith\n  rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_1.lean:32:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_1.lean:31:2: error: unsolved goals\np : \u211d\nhp0 : 0 \u2264 p\nhp1 : p \u2264 1 / 2\n\u22a2 p / 2 \u2264 p * (1 - p)",
+      "error_class": "unsolved goals",
+      "latency_ms": 77200.76,
+      "lean_ms": 7387.99,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p) :=\n  by\n  unpacking hp0 hp1\n  nlinarith",
+      "proof_body": "by\n  unpacking hp0 hp1\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_2.lean:32:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_2.lean:31:2: error: unsolved goals\np : \u211d\nhp0 : 0 \u2264 p\nhp1 : p \u2264 1 / 2\n\u22a2 p / 2 \u2264 p * (1 - p)",
+      "error_class": "unsolved goals",
+      "latency_ms": 23165.7,
+      "lean_ms": 6284.99,
+      "tokens": 73,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p) :=\n  by\n  unpacking hp0 hp1\n  nlinarith",
+      "proof_body": "by\n  unpacking hp0 hp1\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_3.lean:32:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_3.lean:31:2: error: unsolved goals\np : \u211d\nhp0 : 0 \u2264 p\nhp1 : p \u2264 1 / 2\n\u22a2 p / 2 \u2264 p * (1 - p)",
+      "error_class": "unsolved goals",
+      "latency_ms": 22132.11,
+      "lean_ms": 6791.97,
+      "tokens": 73,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p) :=\n  by\n  unpacking hp0 hp1\n  nlinarith",
+      "proof_body": "by\n  unpacking hp0 hp1\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_4.lean:32:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_4.lean:31:2: error: unsolved goals\np : \u211d\nhp0 : 0 \u2264 p\nhp1 : p \u2264 1 / 2\n\u22a2 p / 2 \u2264 p * (1 - p)",
+      "error_class": "unsolved goals",
+      "latency_ms": 23312.8,
+      "lean_ms": 5069.54,
+      "tokens": 73,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem cheeger_indicator_var_ge_half {p : \u211d} (hp0 : 0 \u2264 p) (hp1 : p \u2264 1 / 2) :\n    p / 2 \u2264 p * (1 - p) :=\n  by\n  unpacking hp0 hp1\n  nlinarith",
+      "proof_body": "by\n  unpacking hp0 hp1\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_5.lean:32:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.cheeger_indicator_var_ge_half_5.lean:31:2: error: unsolved goals\np : \u211d\nhp0 : 0 \u2264 p\nhp1 : p \u2264 1 / 2\n\u22a2 p / 2 \u2264 p * (1 - p)",
+      "error_class": "unsolved goals",
+      "latency_ms": 23951.5,
+      "lean_ms": 4431.48,
+      "tokens": 73,
+      "accepted": false
+    }
+  ]
+}

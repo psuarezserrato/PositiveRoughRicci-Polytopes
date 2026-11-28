@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.orbit_avg_rho_sym_bound",
+  "raw_name": "orbit_avg_rho_sym_bound",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:48:17Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.optimalRadius",
+    "RoughRicciPolytopes.vacuity_weak_rough_bound",
+    "RoughRicciPolytopes.vacuity_strong_rough_bound",
+    "RoughRicciPolytopes.transversalStripLowerBound_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e :=\n  by\n  have hpos : \u03c1 > 0 := by\n    apply lt_of_ge_int_pos\n    exact h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos\n    exact hpos\n  have h_final : (\u03c1 * e) / \u03c1 \u2264 e := by\n    apply congr_of_mul_pos\n    exact hpos\n  linarith",
+      "proof_body": "by\n  have hpos : \u03c1 > 0 := by\n    apply lt_of_ge_int_pos\n    exact h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos\n    exact hpos\n  have h_final : (\u03c1 * e) / \u03c1 \u2264 e := by\n    apply congr_of_mul_pos\n    exact hpos\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:46:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_ge_int_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:47:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:49:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:50:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:52:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_1.lean:53:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 35559.38,
+      "lean_ms": 5571.82,
+      "tokens": 155,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e :=\n  by\n  rcases h\u03c1 with h_ge_one\n  have h_pos : 0 < \u03c1 := by\n    apply lt_of_ge_int_pos\n    exact h_ge_one\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos\n    exact h_pos\n  have h_cancel : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos\n    exact h_pos\n  linarith",
+      "proof_body": "by\n  rcases h\u03c1 with h_ge_one\n  have h_pos : 0 < \u03c1 := by\n    apply lt_of_ge_int_pos\n    exact h_ge_one\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos\n    exact h_pos\n  have h_cancel : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos\n    exact h_pos\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:47:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_ge_int_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:48:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:50:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:51:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:53:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_2.lean:54:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 42145.53,
+      "lean_ms": 4853.84,
+      "tokens": 173,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e :=\n  by\n  have hpos : 0 < \u03c1 := by\n    apply lt_of_ge_int_pos h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos hpos\n    exact hve\n  have h_eq : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos hpos\n  linarith",
+      "proof_body": "by\n  have hpos : 0 < \u03c1 := by\n    apply lt_of_ge_int_pos h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos hpos\n    exact hve\n  have h_eq : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos hpos\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_3.lean:46:10: error(lean.unknownIdentifier): Unknown identifier `lt_of_ge_int_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_3.lean:48:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_3.lean:49:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_3.lean:51:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`",
+      "error_class": "unknown identifier",
+      "latency_ms": 42540.19,
+      "lean_ms": 6196.28,
+      "tokens": 151,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e :=\n  by\n  have hpos : 0 < \u03c1 := (by_pos h\u03c1).neg_le_zero.out\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos hpos\n    exact hve\n  have h_eq : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos hpos\n  linarith",
+      "proof_body": "by\n  have hpos : 0 < \u03c1 := (by_pos h\u03c1).neg_le_zero.out\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos hpos\n    exact hve\n  have h_eq : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos hpos\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_4.lean:45:24: error(lean.unknownIdentifier): Unknown identifier `by_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_4.lean:47:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_4.lean:48:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_4.lean:50:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`",
+      "error_class": "unknown identifier",
+      "latency_ms": 40375.67,
+      "lean_ms": 7517.32,
+      "tokens": 150,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem orbit_avg_rho_sym_bound {\u03c1 v e : \u211d} (h\u03c1 : 1 \u2264 \u03c1) (hve : v \u2264 \u03c1 * e) :\n    v / \u03c1 \u2264 e :=\n  by\n  have h_pos : 0 < \u03c1 := lt_of_ge_int_pos h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos h_pos\n    exact hve\n  have h_cancel : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos h_pos\n  linarith",
+      "proof_body": "by\n  have h_pos : 0 < \u03c1 := lt_of_ge_int_pos h\u03c1\n  have h_div : (v / \u03c1) \u2264 (\u03c1 * e) / \u03c1 := by\n    apply congr_of_mul_pos h_pos\n    exact hve\n  have h_cancel : (\u03c1 * e) / \u03c1 = e := by\n    apply congr_of_mul_pos h_pos\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_5.lean:45:24: error(lean.unknownIdentifier): Unknown identifier `lt_of_ge_int_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_5.lean:47:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_5.lean:48:4: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.orbit_avg_rho_sym_bound_5.lean:50:10: error(lean.unknownIdentifier): Unknown identifier `congr_of_mul_pos`",
+      "error_class": "unknown identifier",
+      "latency_ms": 43035.34,
+      "lean_ms": 9597.54,
+      "tokens": 150,
+      "accepted": false
+    }
+  ]
+}

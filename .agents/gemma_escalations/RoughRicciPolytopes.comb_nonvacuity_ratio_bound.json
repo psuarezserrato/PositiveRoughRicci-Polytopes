@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.comb_nonvacuity_ratio_bound",
+  "raw_name": "comb_nonvacuity_ratio_bound",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:22:50Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lem_comb_vs_vertexBoundaryDiam",
+    "RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le",
+    "RoughRicciPolytopes.roughCDsOpt_of_roughCDOpt_of_diam_le_zero",
+    "RoughRicciPolytopes.ConvexPolytope.combDiam"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam) :=\n  by\n  field_simp\n  linarith",
+      "proof_body": "by\n  field_simp\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_1.lean:30:2: error: linarith failed to find a contradiction\nD_V l lam diam h\u2080 : \u211d\nhDV : 0 < D_V\nhl : 0 < l\nhlam : 0 < lam\nhdiam : 0 < diam\nhh0 : 0 \u2264 h\u2080\nhbd : l * diam / lam \u2264 D_V\na\u271d : h\u2080 * D_V * lam < h\u2080 * l * diam\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 31484.84,
+      "lean_ms": 4686.71,
+      "tokens": 124,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam) :=\n  by\n  constructor\n  \u00b7 intro h\n  \u00b7 rw [\u2190 h]\n  \u00b7 field_simp [hDV, hl, hlam, hdiam]\n  \u00b7 linarith [hh0, hbd]",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n  \u00b7 rw [\u2190 h]\n  \u00b7 field_simp [hDV, hl, hlam, hdiam]\n  \u00b7 linarith [hh0, hbd]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_2.lean:29:2: warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_2.lean:30:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\nD_V l lam diam h\u2080 : \u211d\nhDV : 0 < D_V\nhl : 0 < l\nhlam : 0 < lam\nhdiam : 0 < diam\nhh0 : 0 \u2264 h\u2080\nhbd : l * diam / lam \u2264 D_V\n\u22a2 h\u2080 / D_V < h\u2080 * lam / (l * diam)",
+      "error_class": "other",
+      "latency_ms": 39375.83,
+      "lean_ms": 6121.67,
+      "tokens": 161,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam) :=\n  by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "proof_body": "by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_3.lean:30:2: error: linarith failed to find a contradiction\nD_V l lam diam h\u2080 : \u211d\nhDV : 0 < D_V\nhl : 0 < l\nhlam : 0 < lam\nhdiam : 0 < diam\nhh0 : 0 \u2264 h\u2080\nhbd : l * diam / lam \u2264 D_V\na\u271d : h\u2080 * D_V * lam < h\u2080 * l * diam\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 47630.16,
+      "lean_ms": 7361.92,
+      "tokens": 143,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam) :=\n  by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "proof_body": "by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_4.lean:30:2: error: linarith failed to find a contradiction\nD_V l lam diam h\u2080 : \u211d\nhDV : 0 < D_V\nhl : 0 < l\nhlam : 0 < lam\nhdiam : 0 < diam\nhh0 : 0 \u2264 h\u2080\nhbd : l * diam / lam \u2264 D_V\na\u271d : h\u2080 * D_V * lam < h\u2080 * l * diam\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 41790.19,
+      "lean_ms": 9875.41,
+      "tokens": 143,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem comb_nonvacuity_ratio_bound {D_V l lam diam h\u2080 : \u211d}\n    (hDV : 0 < D_V) (hl : 0 < l) (hlam : 0 < lam) (hdiam : 0 < diam)\n    (hh0 : 0 \u2264 h\u2080) (hbd : l * diam / lam \u2264 D_V) :\n    h\u2080 / D_V \u2264 h\u2080 * lam / (l * diam) :=\n  by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "proof_body": "by\n  field_simp [hDV, hl, hlam, hdiam]\n  linarith [hh0, hbd]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.comb_nonvacuity_ratio_bound_5.lean:30:2: error: linarith failed to find a contradiction\nD_V l lam diam h\u2080 : \u211d\nhDV : 0 < D_V\nhl : 0 < l\nhlam : 0 < lam\nhdiam : 0 < diam\nhh0 : 0 \u2264 h\u2080\nhbd : l * diam / lam \u2264 D_V\na\u271d : h\u2080 * D_V * lam < h\u2080 * l * diam\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 52663.37,
+      "lean_ms": 7377.62,
+      "tokens": 143,
+      "accepted": false
+    }
+  ]
+}

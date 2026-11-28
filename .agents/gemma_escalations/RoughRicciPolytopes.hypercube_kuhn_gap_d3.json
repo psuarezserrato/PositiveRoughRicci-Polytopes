@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.hypercube_kuhn_gap_d3",
+  "raw_name": "hypercube_kuhn_gap_d3",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T08:02:21Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.Hypercube",
+    "RoughRicciPolytopes.bm_gap_pos",
+    "RoughRicciPolytopes.hypercube_card_vertex",
+    "RoughRicciPolytopes.hypercube_combDiam"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3 :=\n  by\n  norm_cast\n  field_simp\n  linarith",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d3_1.lean:61:2: error: linarith failed to find a contradiction\ncase h1\na\u271d : \u2191(Rat.divInt (2 * Int.subNatNat 3 1 * Int.subNatNat (3 ^ 2) 1) 3) * 3 < 32\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 20519.61,
+      "lean_ms": 10636.97,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3 :=\n  by\n  norm_cast\n  field_simp\n  ring",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d3_2.lean:58:2: error: unsolved goals\n\u22a2 \u2191(Rat.divInt (Int.subNatNat 3 1 * Int.subNatNat 9 1 * 2) 3) * 3 = 32",
+      "error_class": "unsolved goals",
+      "latency_ms": 26846.61,
+      "lean_ms": 11417.04,
+      "tokens": 67,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3 :=\n  by\n  norm_cast\n  field_simp\n  ring",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d3_3.lean:58:2: error: unsolved goals\n\u22a2 \u2191(Rat.divInt (Int.subNatNat 3 1 * Int.subNatNat 9 1 * 2) 3) * 3 = 32",
+      "error_class": "unsolved goals",
+      "latency_ms": 29157.74,
+      "lean_ms": 6640.31,
+      "tokens": 67,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3 :=\n  by\n  norm_cast\n  field_simp\n  ring",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d3_4.lean:58:2: error: unsolved goals\n\u22a2 \u2191(Rat.divInt (Int.subNatNat 3 1 * Int.subNatNat 9 1 * 2) 3) * 3 = 32",
+      "error_class": "unsolved goals",
+      "latency_ms": 33272.43,
+      "lean_ms": 6730.23,
+      "tokens": 67,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d3 :\n    (2 : \u211d) * (3 - 1) * (3 ^ 2 - 1) / 3 = 32 / 3 :=\n  by\n  norm_cast\n  field_simp\n  ring",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d3_5.lean:58:2: error: unsolved goals\n\u22a2 \u2191(Rat.divInt (Int.subNatNat 3 1 * Int.subNatNat 9 1 * 2) 3) * 3 = 32",
+      "error_class": "unsolved goals",
+      "latency_ms": 34277.88,
+      "lean_ms": 9066.96,
+      "tokens": 67,
+      "accepted": false
+    }
+  ]
+}

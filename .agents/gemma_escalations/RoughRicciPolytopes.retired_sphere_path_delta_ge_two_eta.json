@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta",
+  "raw_name": "retired_sphere_path_delta_ge_two_eta",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7))",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:33:18Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.rem_asymptotic_scaling",
+    "RoughRicciPolytopes.linearHirschCurvatureBound",
+    "RoughRicciPolytopes.optimalDiscretizationScale",
+    "RoughRicciPolytopes.optimalRoughScale"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) :=\n  by\n  linarith\n  \u00b7 exact h\u03b7\n  \u00b7 exact hW\n  \u00b7 exact h\u03c1",
+      "proof_body": "by\n  linarith\n  \u00b7 exact h\u03b7\n  \u00b7 exact hW\n  \u00b7 exact h\u03c1",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_1.lean:30:2: error: linarith failed to find a contradiction\n\u03c1 W \u03b7 : \u211d\nh\u03c1 : 0 \u2264 \u03c1\nhW : 0 \u2264 W\nh\u03b7 : 0 \u2264 \u03b7\na\u271d : \u221a(2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) < 2 * \u03b7\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 30970.02,
+      "lean_ms": 4762.33,
+      "tokens": 113,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) :=\n  by\n  constructor\n  \u00b7 intro h\n  \u00b7 rw [Real.sqrt_sq]\n  \u00b7 by\n    -- The goal is: (2 * \u03b7)^2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    -- 4 * \u03b7^2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    -- 2 * \u03b7^2 \u2264 (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    unfold Real.pi",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n  \u00b7 rw [Real.sqrt_sq]\n  \u00b7 by\n    -- The goal is: (2 * \u03b7)^2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    -- 4 * \u03b7^2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    -- 2 * \u03b7^2 \u2264 (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n    unfold Real.pi",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_2.lean:30:2: warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_2.lean:31:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\u03c1 W \u03b7 : \u211d\nh\u03c1 : 0 \u2264 \u03c1\nhW : 0 \u2264 W\nh\u03b7 : 0 \u2264 \u03b7\n\u22a2 2 * \u03b7 < \u221a(2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7))\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_2.lean:32:2: error: No goals to be solved\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_2.lean:33:4: error: unexpected token 'by'; expected command",
+      "error_class": "syntax",
+      "latency_ms": 54286.52,
+      "lean_ms": 6208.07,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) :=\n  by\n  let lhs := 2 * \u03b7\n  let rhs := Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7))\n  -- Goal is lhs \u2264 rhs, which is equivalent to lhs^2 \u2264 rhs^2 for non-negative values.\n  -- Note: 2 * \u03b7 is non-negative because h\u03b7: 0 \u2264 \u03b7.\n  -- Note: 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7) is non-negative because \u03c1, W, \u03b7 \u2265 0.\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs : 0 \u2264 rhs := by\n    -- Since \u03c1, \u03b7, W are non-negative, the product is non-negative.\n    linarith\n  \n  have h_sq : lhs \u2264 rhs := by",
+      "proof_body": "by\n  let lhs := 2 * \u03b7\n  let rhs := Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7))\n  -- Goal is lhs \u2264 rhs, which is equivalent to lhs^2 \u2264 rhs^2 for non-negative values.\n  -- Note: 2 * \u03b7 is non-negative because h\u03b7: 0 \u2264 \u03b7.\n  -- Note: 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7) is non-negative because \u03c1, W, \u03b7 \u2265 0.\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs : 0 \u2264 rhs := by\n    -- Since \u03c1, \u03b7, W are non-negative, the product is non-negative.\n    linarith\n  \n  have h_sq : lhs \u2264 rhs := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_3.lean:39:4: error: linarith failed to find a contradiction\n\u03c1 W \u03b7 : \u211d\nh\u03c1 : 0 \u2264 \u03c1\nhW : 0 \u2264 W\nh\u03b7 : 0 \u2264 \u03b7\nlhs : \u211d := 2 * \u03b7\nrhs : \u211d := \u221a(2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7))\nh_nonneg_lhs : 0 \u2264 lhs\na\u271d : rhs < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_3.lean:41:27: error: unsolved goals",
+      "error_class": "unsolved goals",
+      "latency_ms": 59399.96,
+      "lean_ms": 6987.58,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) :=\n  by\n  let lhs := 2 * \u03b7\n  let rhs_sq := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs_sq : 0 \u2264 rhs_sq := by\n    -- \u03c1 * \u03c0 + \u03b7 \u2265 0 because \u03c1 \u2265 0 and \u03b7 \u2265 0\n    -- 4*W + 2*\u03b7 \u2265 0 because W \u2265 0 and \u03b7 \u2265 0\n    tauto\n  apply (Real.sq_le_iff.mp h_nonneg_lhs).mp\n  \u00b7 rw [Real.sq]\n    tauto\n  \u00b7 rw [Real.sq]\n    calc (2 * \u03b7) ^ 2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7) := by",
+      "proof_body": "by\n  let lhs := 2 * \u03b7\n  let rhs_sq := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs_sq : 0 \u2264 rhs_sq := by\n    -- \u03c1 * \u03c0 + \u03b7 \u2265 0 because \u03c1 \u2265 0 and \u03b7 \u2265 0\n    -- 4*W + 2*\u03b7 \u2265 0 because W \u2265 0 and \u03b7 \u2265 0\n    tauto\n  apply (Real.sq_le_iff.mp h_nonneg_lhs).mp\n  \u00b7 rw [Real.sq]\n    tauto\n  \u00b7 rw [Real.sq]\n    calc (2 * \u03b7) ^ 2 \u2264 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7) := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_4.lean:37:4: error: Tactic `tauto` failed\n\u03c1 W \u03b7 : \u211d\nh\u03c1 : 0 \u2264 \u03c1\nhW : 0 \u2264 W\nh\u03b7 : 0 \u2264 \u03b7\nlhs : \u211d := 2 * \u03b7\nrhs_sq : \u211d := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\nh_nonneg_lhs : 0 \u2264 lhs\n\u22a2 0 \u2264 rhs_sq\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_4.lean:38:9: error(lean.unknownIdentifier): Unknown constant `Real.sq_le_iff.mp`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_4.lean:39:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 71443.46,
+      "lean_ms": 6051.69,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem retired_sphere_path_delta_ge_two_eta {\u03c1 W \u03b7 : \u211d}\n    (h\u03c1 : 0 \u2264 \u03c1) (hW : 0 \u2264 W) (h\u03b7 : 0 \u2264 \u03b7) :\n    2 * \u03b7 \u2264 Real.sqrt (2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)) :=\n  by\n  let lhs := 2 * \u03b7\n  let rhs_sq := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs_sq : 0 \u2264 rhs_sq := by\n    linarith\n  let lhs_sq := lhs * lhs\n  have h_lhs_sq_le_rhs_sq : lhs_sq \u2264 rhs_sq := by\n    -- lhs^2 = 4 * \u03b7^2\n    -- rhs_sq = 2 * (\u03c1 * \u03c0 + \u03b7) * (4*W + 2*\u03b7)\n    -- Since \u03c1, \u03c0, W, \u03b7 are non-negative:\n    -- rhs_sq = 2 * (\u03c1*\u03c0 + \u03b7) * 2 * (2*W + \u03b7) = 4 * (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- We want 4 * \u03b7^2 \u2264 4 * (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- \u03b7^2 \u2264 (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- Since \u03c1*\u03c0 + \u03b7 \u2265 \u03b7 and 2*W + \u03b7 \u2265 \u03b7 (actually 2*W + \u03b7 > \u03b7 is not always true if W=0),\n    -- but we can observe:\n    -- (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7) = \u03c1*\u03c0*(2*W + \u03b7) + \u03b7*(2*W + \u03b7)\n    -- = \u03c1*\u03c0*(2*W + \u03b7) + 2*W*\u03b7 + \u03b7^2\n    -- Since \u03c1*\u03c0*(2*W + \u03b7) \u2265 0 and 2*W*\u03b7 \u2265 0, the inequality holds.\n    tauto\n  refine",
+      "proof_body": "by\n  let lhs := 2 * \u03b7\n  let rhs_sq := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\n  have h_nonneg_lhs : 0 \u2264 lhs := by\n    linarith\n  have h_nonneg_rhs_sq : 0 \u2264 rhs_sq := by\n    linarith\n  let lhs_sq := lhs * lhs\n  have h_lhs_sq_le_rhs_sq : lhs_sq \u2264 rhs_sq := by\n    -- lhs^2 = 4 * \u03b7^2\n    -- rhs_sq = 2 * (\u03c1 * \u03c0 + \u03b7) * (4*W + 2*\u03b7)\n    -- Since \u03c1, \u03c0, W, \u03b7 are non-negative:\n    -- rhs_sq = 2 * (\u03c1*\u03c0 + \u03b7) * 2 * (2*W + \u03b7) = 4 * (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- We want 4 * \u03b7^2 \u2264 4 * (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- \u03b7^2 \u2264 (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7)\n    -- Since \u03c1*\u03c0 + \u03b7 \u2265 \u03b7 and 2*W + \u03b7 \u2265 \u03b7 (actually 2*W + \u03b7 > \u03b7 is not always true if W=0),\n    -- but we can observe:\n    -- (\u03c1*\u03c0 + \u03b7) * (2*W + \u03b7) = \u03c1*\u03c0*(2*W + \u03b7) + \u03b7*(2*W + \u03b7)\n    -- = \u03c1*\u03c0*(2*W + \u03b7) + 2*W*\u03b7 + \u03b7^2\n    -- Since \u03c1*\u03c0*(2*W + \u03b7) \u2265 0 and 2*W*\u03b7 \u2265 0, the inequality holds.\n    tauto\n  refine",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_5.lean:50:8: error: unexpected token '/-!'; expected term\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.retired_sphere_path_delta_ge_two_eta_5.lean:35:4: error: linarith failed to find a contradiction\n\u03c1 W \u03b7 : \u211d\nh\u03c1 : 0 \u2264 \u03c1\nhW : 0 \u2264 W\nh\u03b7 : 0 \u2264 \u03b7\nlhs : \u211d := 2 * \u03b7\nrhs_sq : \u211d := 2 * (\u03c1 * Real.pi + \u03b7) * (4 * W + 2 * \u03b7)\nh_nonneg_lhs : 0 \u2264 lhs\na\u271d : rhs_sq < 0\n\u22a2 False\nfailed",
+      "error_class": "syntax",
+      "latency_ms": 65424.07,
+      "lean_ms": 9073.12,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

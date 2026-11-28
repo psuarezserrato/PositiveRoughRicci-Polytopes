@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.simplex_mass_sum_sq_ge",
+  "raw_name": "simplex_mass_sum_sq_ge",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:44:20Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.convexComb_norm_sq_identity",
+    "RoughRicciPolytopes.VoronoiDiscretization.cellMass",
+    "RoughRicciPolytopes.boundary_stretch_ge_one",
+    "RoughRicciPolytopes.jung_factor_dim3_sq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2 :=\n  by\n  apply lt_self_sq",
+      "proof_body": "by\n  apply lt_self_sq",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_1.lean:44:8: error(lean.unknownIdentifier): Unknown identifier `lt_self_sq`",
+      "error_class": "unknown identifier",
+      "latency_ms": 27013.77,
+      "lean_ms": 4659.71,
+      "tokens": 53,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2 :=\n  by\n  have h_pos : 0 \u2264 s_tot ^ 2 := by\n    apply nonneg_pow\n  exact le_add_right (le_add_right s_sq s_sq h_pos)",
+      "proof_body": "by\n  have h_pos : 0 \u2264 s_tot ^ 2 := by\n    apply nonneg_pow\n  exact le_add_right (le_add_right s_sq s_sq h_pos)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_2.lean:45:10: error(lean.unknownIdentifier): Unknown identifier `nonneg_pow`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_2.lean:46:22: error: Function expected at\n  le_add_right ?m.52\nbut this term has type\n  ?m.49 \u2264 ?m.50 + ?m.51\nNote: Expected a function because this term is being applied to the argument\n  s_sq\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_2.lean:46:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  CanonicallyOrderedAdd \u211d\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_2.lean:46:35: error: Application type mismatch: The argument\n  s_sq",
+      "error_class": "unknown identifier",
+      "latency_ms": 34819.82,
+      "lean_ms": 7424.4,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2 :=\n  by\n  have h_sq : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_sq",
+      "proof_body": "by\n  have h_sq : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_sq",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_3.lean:46:22: error(lean.unknownIdentifier): Unknown identifier `le_self`",
+      "error_class": "unknown identifier",
+      "latency_ms": 37741.54,
+      "lean_ms": 4675.9,
+      "tokens": 91,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2 :=\n  by\n  have h_pos : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_pos",
+      "proof_body": "by\n  have h_pos : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_pos",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_4.lean:46:22: error(lean.unknownIdentifier): Unknown identifier `le_self`",
+      "error_class": "unknown identifier",
+      "latency_ms": 35866.24,
+      "lean_ms": 5762.23,
+      "tokens": 91,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem simplex_mass_sum_sq_ge {s_sq s_tot : \u211d} :\n    s_sq \u2264 s_sq + s_tot ^ 2 :=\n  by\n  have h_nonneg : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_nonneg",
+      "proof_body": "by\n  have h_nonneg : 0 \u2264 s_tot ^ 2 := by\n    apply pow_two_nonneg\n  exact le_add_right (le_self s_sq) h_nonneg",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.simplex_mass_sum_sq_ge_5.lean:46:22: error(lean.unknownIdentifier): Unknown identifier `le_self`",
+      "error_class": "unknown identifier",
+      "latency_ms": 34458.82,
+      "lean_ms": 5184.02,
+      "tokens": 93,
+      "accepted": false
+    }
+  ]
+}

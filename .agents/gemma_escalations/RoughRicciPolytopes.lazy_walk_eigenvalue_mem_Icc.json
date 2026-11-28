@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc",
+  "raw_name": "lazy_walk_eigenvalue_mem_Icc",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:40:29Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.boundary_stretch_mul_le",
+    "RoughRicciPolytopes.euclideanWalkLen_nonneg",
+    "RoughRicciPolytopes.euclideanWalkLen_reverse",
+    "RoughRicciPolytopes.sphericalWalkLen_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1 :=\n  by\n  constructor\n  \u00b7 apply le_add_left\n    \u00b7 apply le_add_right\n      \u00b7 apply le_add_right\n        \u00b7 linarith\n          _ (by linarith)\n  \u00b7 constructor\n    \u00b7 apply le_add_right\n      \u00b7 linarith\n        _ (by linarith)",
+      "proof_body": "by\n  constructor\n  \u00b7 apply le_add_left\n    \u00b7 apply le_add_right\n      \u00b7 apply le_add_right\n        \u00b7 linarith\n          _ (by linarith)\n  \u00b7 constructor\n    \u00b7 apply le_add_right\n      \u00b7 linarith\n        _ (by linarith)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_1.lean:36:4: error: failed to synthesize\n  CanonicallyOrderedAdd \u211d\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_1.lean:34:2: error: unsolved goals\ncase right\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 1 / 2 + 1 / 2 * lam \u2264 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_1.lean:40:12: error: unexpected token '('; expected command",
+      "error_class": "type mismatch",
+      "latency_ms": 32483.76,
+      "lean_ms": 6784.84,
+      "tokens": 164,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1 :=\n  by\n  constructor\n  \u00b7 gcongr\n    \u00b7 rw [add_right, mul_right]\n      \u00b7 linarith\n  \u00b7 gcongr\n    \u00b7 rw [add_right, mul_right]\n      \u00b7 linarith",
+      "proof_body": "by\n  constructor\n  \u00b7 gcongr\n    \u00b7 rw [add_right, mul_right]\n      \u00b7 linarith\n  \u00b7 gcongr\n    \u00b7 rw [add_right, mul_right]\n      \u00b7 linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_2.lean:36:4: error: `gcongr` did not make progress.\ncase left\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 0 \u2264 1 / 2 + 1 / 2 * lam\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_2.lean:39:4: error: `gcongr` did not make progress.\ncase right\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 1 / 2 + 1 / 2 * lam \u2264 1",
+      "error_class": "other",
+      "latency_ms": 33642.54,
+      "lean_ms": 6680.15,
+      "tokens": 144,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1 :=\n  by\n  constructor\n  \u00b7 hincl.mem_le\n    \u00b7 by linarith\n  \u00b7 hincl.mem_le\n    \u00b7 by linarith",
+      "proof_body": "by\n  constructor\n  \u00b7 hincl.mem_le\n    \u00b7 by linarith\n  \u00b7 hincl.mem_le\n    \u00b7 by linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_3.lean:36:5: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_3.lean:36:2: error: unsolved goals\ncase left\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 0 \u2264 1 / 2 + 1 / 2 * lam\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_3.lean:34:2: error: unsolved goals\ncase right\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 32760.66,
+      "lean_ms": 7728.74,
+      "tokens": 126,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1 :=\n  by\n  constructor\n  \u00b7 apply le_add_left\n    \u00b7 apply le_add_right\n      \u00b7 apply le_add_right\n        \u00b7 linarith\n          _ (by linarith)\n  \u00b7 constructor\n    \u00b7 apply le_add_right\n      \u00b7 linarith\n        _ (by linarith)",
+      "proof_body": "by\n  constructor\n  \u00b7 apply le_add_left\n    \u00b7 apply le_add_right\n      \u00b7 apply le_add_right\n        \u00b7 linarith\n          _ (by linarith)\n  \u00b7 constructor\n    \u00b7 apply le_add_right\n      \u00b7 linarith\n        _ (by linarith)",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_4.lean:36:4: error: failed to synthesize\n  CanonicallyOrderedAdd \u211d\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_4.lean:34:2: error: unsolved goals\ncase right\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 1 / 2 + 1 / 2 * lam \u2264 1\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_4.lean:40:12: error: unexpected token '('; expected command",
+      "error_class": "type mismatch",
+      "latency_ms": 62982.85,
+      "lean_ms": 7825.53,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem lazy_walk_eigenvalue_mem_Icc {lam : \u211d} (hlo : -1 \u2264 lam) (hhi : lam \u2264 1) :\n    0 \u2264 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2227 (1 / 2 : \u211d) + (1 / 2 : \u211d) * lam \u2264 1 :=\n  by\n  constructor\n  \u00b7 by linarith\n  \u00b7 by linarith",
+      "proof_body": "by\n  constructor\n  \u00b7 by linarith\n  \u00b7 by linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_5.lean:36:2: error: unsolved goals\ncase left\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 0 \u2264 1 / 2 + 1 / 2 * lam\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc_5.lean:34:2: error: unsolved goals\ncase right\nlam : \u211d\nhlo : -1 \u2264 lam\nhhi : lam \u2264 1\n\u22a2 1 / 2 + 1 / 2 * lam \u2264 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 34285.01,
+      "lean_ms": 5008.18,
+      "tokens": 108,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_to_strong_quad_bound",
+  "raw_name": "weak_to_strong_quad_bound",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:14:16Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.strong_rough_linear_comb",
+    "RoughRicciPolytopes.vacuity_strong_rough_bound",
+    "RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate",
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080 :=\n  by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  -- Verify conditions for strong_rough_linear_comb\n  -- a^2 <= (t*d)^2 + h0*(D + t*d)\n  -- b^2 <= ((1-t)*d)^2 + h0*(D + (1-t)*d)\n  -- Here, we map d = dW, D = D, h0 = h0, a = a, b = b\n  -- Note: strong_rough_linear_comb requires 0 \u2264 D, 0 \u2264 h0, 0 \u2264 t, t \u2264 1, 0 \u2264 d, d \u2264 D\n  have hD : 0 \u2264 D := (hhD).cap\n  have hh\u2080 : 0 \u2264 h\u2080 := hh0\n  have ht\u2080 : 0 \u2264 t := ht0\n  have ht\u2081 : t \u2264 1 := ht1\n  have hd\u2080 : 0 \u2264 dW := hdW0",
+      "proof_body": "by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  -- Verify conditions for strong_rough_linear_comb\n  -- a^2 <= (t*d)^2 + h0*(D + t*d)\n  -- b^2 <= ((1-t)*d)^2 + h0*(D + (1-t)*d)\n  -- Here, we map d = dW, D = D, h0 = h0, a = a, b = b\n  -- Note: strong_rough_linear_comb requires 0 \u2264 D, 0 \u2264 h0, 0 \u2264 t, t \u2264 1, 0 \u2264 d, d \u2264 D\n  have hD : 0 \u2264 D := (hhD).cap\n  have hh\u2080 : 0 \u2264 h\u2080 := hh0\n  have ht\u2080 : 0 \u2264 t := ht0\n  have ht\u2081 : t \u2264 1 := ht1\n  have hd\u2080 : 0 \u2264 dW := hdW0",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_1.lean:35:27: error(lean.invalidField): Invalid field `cap`: The environment does not contain `Or.cap`, so it is not possible to project the field `cap` from an expression\n  hhD\nof type `h\u2080 < D \u2228 h\u2080 = D`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_1.lean:27:2: error: unsolved goals\nt dW D h\u2080 : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhdW0 : 0 \u2264 dW\nhdWD : dW \u2264 D\nhh0 : 0 \u2264 h\u2080\nhhD : h\u2080 \u2264 D\na : \u211d := t * dW + h\u2080",
+      "error_class": "unsolved goals",
+      "latency_ms": 45274.42,
+      "lean_ms": 5589.59,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080 :=\n  by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW) := by\n    have h_a1 : (t * dW + h\u2080) ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n      simp [pow_two]\n      linarith\n    have h_a2 : 2 * t * dW * h\u2080 \u2264 2 * t * D * h\u2080 := by\n      apply mul_le_mul\n      linarith\n    have h_a3 : h\u2080 ^ 2 \u2264 h\u2080 * D := by\n      apply mul_le_mul\n      linarith\n    constructor\n    _ := by from h_a1; exact h_a2\n    _ := by from h_a1; exact h_a3",
+      "proof_body": "by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW) := by\n    have h_a1 : (t * dW + h\u2080) ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n      simp [pow_two]\n      linarith\n    have h_a2 : 2 * t * dW * h\u2080 \u2264 2 * t * D * h\u2080 := by\n      apply mul_le_mul\n      linarith\n    have h_a3 : h\u2080 ^ 2 \u2264 h\u2080 * D := by\n      apply mul_le_mul\n      linarith\n    constructor\n    _ := by from h_a1; exact h_a2\n    _ := by from h_a1; exact h_a3",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_2.lean:36:6: error: linarith failed to find a contradiction\ncase h\u2081\nt dW D h\u2080 : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhdW0 : 0 \u2264 dW\nhdWD : dW \u2264 D\nhh0 : 0 \u2264 h\u2080\nhhD : h\u2080 \u2264 D\na : \u211d := t * dW + h\u2080\nb : \u211d := (1 - t) * dW + h\u2080\nh_a1 : (t * dW + h\u2080) ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 91629.18,
+      "lean_ms": 7578.09,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080 :=\n  by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW) := by\n    calc a ^ 2 = (t * dW + h\u2080) ^ 2        := by rw [pow_two]\n      _ \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n      _ \u2264 (t * dW) ^ 2 + h\u2080 * (2 * t * dW + 1)      := by rw [add_comm, norm_coeff]\n      _ \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW)           := by linarith [hdWD]\n    where\n      ta : (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^",
+      "proof_body": "by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW) := by\n    calc a ^ 2 = (t * dW + h\u2080) ^ 2        := by rw [pow_two]\n      _ \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n      _ \u2264 (t * dW) ^ 2 + h\u2080 * (2 * t * dW + 1)      := by rw [add_comm, norm_coeff]\n      _ \u2264 (t * dW) ^ 2 + h\u2080 * (D + t * dW)           := by linarith [hdWD]\n    where\n      ta : (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_3.lean:32:59: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_3.lean:32:55: error: unsolved goals\nt dW D h\u2080 : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhdW0 : 0 \u2264 dW\nhdWD : dW \u2264 D\nhh0 : 0 \u2264 h\u2080\nhhD : h\u2080 \u2264 D\na : \u211d := t * dW + h\u2080\nb : \u211d := (1 - t) * dW + h\u2080\n\u22a2 (t * dW + h\u2080) ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 59316.25,
+      "lean_ms": 6954.8,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080 :=\n  by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n    simp [pow_two]\n    linarith\n  have hb : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by\n    simp [pow_two]\n    linarith\n  have h_a_bound : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := ha\n  have h_b_bound : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := hb",
+      "proof_body": "by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n    simp [pow_two]\n    linarith\n  have hb : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by\n    simp [pow_two]\n    linarith\n  have h_a_bound : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := ha\n  have h_b_bound : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := hb",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_4.lean:27:2: error: unsolved goals\nt dW D h\u2080 : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhdW0 : 0 \u2264 dW\nhdWD : dW \u2264 D\nhh0 : 0 \u2264 h\u2080\nhhD : h\u2080 \u2264 D\na : \u211d := t * dW + h\u2080\nb : \u211d := (1 - t) * dW + h\u2080\nha : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2\nhb : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 63895.18,
+      "lean_ms": 7900.56,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem weak_to_strong_quad_bound {t dW D h\u2080 : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hdW0 : 0 \u2264 dW) (hdWD : dW \u2264 D)\n    (hh0 : 0 \u2264 h\u2080) (hhD : h\u2080 \u2264 D) :\n    (1 - t) * (t * dW + h\u2080) ^ 2 + t * ((1 - t) * dW + h\u2080) ^ 2 \u2264\n      t * (1 - t) * dW ^ 2 + 2 * D * h\u2080 :=\n  by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n    calc a ^ 2 = (t * dW + h\u2080) ^ 2 := by rw [pow_two]\n      _ \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n    \u00b7 ta := by ta\n  have hb : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by\n    calc b ^ 2 = ((1 - t) * dW + h\u2080) ^ 2 := by rw [pow_two]\n      _ \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n    \u00b7 ta := by ta\n  have h_a_reduced : ha \u2264 (t * dW) ^ 2 + (2 * t * dW * h\u2080) + h\u2080 ^ 2 := by\n    rcases ha with rfi rff\n    \u00b7 rw [rfi]\n    \u00b7 rw [rff]\n  have h_b_reduced : hb \u2264 ((1 - t) * dW) ^ 2 + (2 * (1 - t) *",
+      "proof_body": "by\n  let a := t * dW + h\u2080\n  let b := (1 - t) * dW + h\u2080\n  have ha : a ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by\n    calc a ^ 2 = (t * dW + h\u2080) ^ 2 := by rw [pow_two]\n      _ \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n    \u00b7 ta := by ta\n  have hb : b ^ 2 \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by\n    calc b ^ 2 = ((1 - t) * dW + h\u2080) ^ 2 := by rw [pow_two]\n      _ \u2264 ((1 - t) * dW) ^ 2 + 2 * ((1 - t) * dW) * h\u2080 + h\u2080 ^ 2 := by ta\n    \u00b7 ta := by ta\n  have h_a_reduced : ha \u2264 (t * dW) ^ 2 + (2 * t * dW * h\u2080) + h\u2080 ^ 2 := by\n    rcases ha with rfi rff\n    \u00b7 rw [rfi]\n    \u00b7 rw [rff]\n  have h_b_reduced : hb \u2264 ((1 - t) * dW) ^ 2 + (2 * (1 - t) *",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_5.lean:32:59: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.weak_to_strong_quad_bound_5.lean:32:55: error: unsolved goals\nt dW D h\u2080 : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhdW0 : 0 \u2264 dW\nhdWD : dW \u2264 D\nhh0 : 0 \u2264 h\u2080\nhhD : h\u2080 \u2264 D\na : \u211d := t * dW + h\u2080\nb : \u211d := (1 - t) * dW + h\u2080\n\u22a2 (t * dW + h\u2080) ^ 2 \u2264 (t * dW) ^ 2 + 2 * (t * dW) * h\u2080 + h\u2080 ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 68139.32,
+      "lean_ms": 7655.57,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

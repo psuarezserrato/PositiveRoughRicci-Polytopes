@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.hypercube_kuhn_gap_d4",
+  "raw_name": "hypercube_kuhn_gap_d4",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T08:04:54Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.Hypercube",
+    "RoughRicciPolytopes.bm_gap_pos",
+    "RoughRicciPolytopes.hypercube_card_vertex",
+    "RoughRicciPolytopes.hypercube_combDiam"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30 :=\n  by\n  norm_cast\n  field_simp\n  linarith",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d4_1.lean:61:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 20243.95,
+      "lean_ms": 10630.44,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30 :=\n  by\n    norm_cast\n    field_simp\n    rfl",
+      "proof_body": "by\n    norm_cast\n    field_simp\n    rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d4_2.lean:61:4: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 21631.06,
+      "lean_ms": 7131.18,
+      "tokens": 67,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30 :=\n  by\n  norm_cast\n  field_simp\n  rfl",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d4_3.lean:61:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 23178.26,
+      "lean_ms": 8485.05,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30 :=\n  by\n  norm_cast\n  field_simp\n  rfl",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d4_4.lean:61:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 23309.95,
+      "lean_ms": 6532.01,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem hypercube_kuhn_gap_d4 :\n    (2 : \u211d) * (4 - 1) * (4 ^ 2 - 1) / 3 = 30 :=\n  by\n  norm_cast\n  field_simp\n  rfl",
+      "proof_body": "by\n  norm_cast\n  field_simp\n  rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.hypercube_kuhn_gap_d4_5.lean:61:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 24839.5,
+      "lean_ms": 6604.1,
+      "tokens": 65,
+      "accepted": false
+    }
+  ]
+}

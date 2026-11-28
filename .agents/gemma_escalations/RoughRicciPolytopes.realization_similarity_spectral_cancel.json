@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.realization_similarity_spectral_cancel",
+  "raw_name": "realization_similarity_spectral_cancel",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T08:08:06Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.boundary_stretch_mul_le",
+    "RoughRicciPolytopes.rem_LinearHirsch_multiplicativeStretch",
+    "RoughRicciPolytopes.eucPredSuccEquiv",
+    "RoughRicciPolytopes.exists_equilateralTriangle_euc2"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2 :=\n  by\n  ext\n  rfl\n  field_simp\n  ring",
+      "proof_body": "by\n  ext\n  rfl\n  field_simp\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.realization_similarity_spectral_cancel_1.lean:70:2: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+      "error_class": "other",
+      "latency_ms": 23923.52,
+      "lean_ms": 5605.65,
+      "tokens": 80,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2 :=\n  by\n  field_simp [hs]\n  ring",
+      "proof_body": "by\n  field_simp [hs]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.realization_similarity_spectral_cancel_2.lean:71:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 28872.33,
+      "lean_ms": 5195.64,
+      "tokens": 76,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2 :=\n  by\n  field_simp [hs]\n  ring",
+      "proof_body": "by\n  field_simp [hs]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.realization_similarity_spectral_cancel_3.lean:71:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 26758.11,
+      "lean_ms": 5458.21,
+      "tokens": 76,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2 :=\n  by\n  field_simp [hs]\n  ring",
+      "proof_body": "by\n  field_simp [hs]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.realization_similarity_spectral_cancel_4.lean:71:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 26106.92,
+      "lean_ms": 6895.79,
+      "tokens": 76,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem realization_similarity_spectral_cancel {s lam D : \u211d}\n    (hs : 0 < s) :\n    (s ^ (-(2 : \u2124)) * lam) * (s * D) ^ 2 = lam * D ^ 2 :=\n  by\n  field_simp [hs]\n  ring",
+      "proof_body": "by\n  field_simp [hs]\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.realization_similarity_spectral_cancel_5.lean:71:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 26611.45,
+      "lean_ms": 4986.66,
+      "tokens": 76,
+      "accepted": false
+    }
+  ]
+}

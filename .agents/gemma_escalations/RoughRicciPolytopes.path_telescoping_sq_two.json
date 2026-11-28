@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.path_telescoping_sq_two",
+  "raw_name": "path_telescoping_sq_two",
+  "spec_file": ".agents/gemma_scratch/specs/wave3_5_t0.lean",
+  "milestone": "W345-T0v2",
+  "tier": "T0",
+  "statement": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T07:52:09Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq",
+    "RoughRicciPolytopes.dist_sq_eq_two_mul_sq_one_sub_cos",
+    "RoughRicciPolytopes.jung_factor_dim3_sq",
+    "RoughRicciPolytopes.equilateral_centroid_sq_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2) :=\n  by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  _ := h",
+      "proof_body": "by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  _ := h",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_1.lean:48:50: error(lean.unknownIdentifier): Unknown identifier `sq_le_two_mul_sq_add_two_mul_sq`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_1.lean:49:2: error: unsolved goals\na b c : \u211d\nx : \u211d := a - b\ny : \u211d := b - c\nh : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2\n\u22a2 (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_1.lean:49:4: error: unexpected token ':='; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 29318.02,
+      "lean_ms": 5203.12,
+      "tokens": 128,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2) :=\n  by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := \n    sq_le_two_mul_sq_add_two_mul_sq x y\n  rcases h with rfl\n  simp [x, y]",
+      "proof_body": "by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := \n    sq_le_two_mul_sq_add_two_mul_sq x y\n  rcases h with rfl\n  simp [x, y]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_2.lean:49:4: error(lean.unknownIdentifier): Unknown identifier `sq_le_two_mul_sq_add_two_mul_sq`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_2.lean:50:16: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2\na b c : \u211d\nx : \u211d := a - b\ny : \u211d := b - c\nh : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2\n\u22a2 (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2)",
+      "error_class": "unknown identifier",
+      "latency_ms": 35367.48,
+      "lean_ms": 4772.04,
+      "tokens": 142,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2) :=\n  by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := \n    sq_le_two_mul_sq_add_two_mul_sq x y\n  -- Note: (a - c) = (a - b) + (b - c) = x + y\n  -- The goal is (x + y)^2 \u2264 2 * (x^2 + y^2)\n  -- The theorem sq_le_two_mul_sq_add_two_mul_sq says (x+y)^2 \u2264 2*x^2 + 2*y^2\n  -- Since 2*(x^2 + y^2) = 2*x^2 + 2*y^2, these are equivalent.\n  simp [x, y] at h\n  exact h",
+      "proof_body": "by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := \n    sq_le_two_mul_sq_add_two_mul_sq x y\n  -- Note: (a - c) = (a - b) + (b - c) = x + y\n  -- The goal is (x + y)^2 \u2264 2 * (x^2 + y^2)\n  -- The theorem sq_le_two_mul_sq_add_two_mul_sq says (x+y)^2 \u2264 2*x^2 + 2*y^2\n  -- Since 2*(x^2 + y^2) = 2*x^2 + 2*y^2, these are equivalent.\n  simp [x, y] at h\n  exact h",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_3.lean:49:4: error(lean.unknownIdentifier): Unknown identifier `sq_le_two_mul_sq_add_two_mul_sq`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_3.lean:55:2: error: Type mismatch\n  h\nhas type\n  (a - c) ^ 2 \u2264 2 * (a - b) ^ 2 + 2 * (b - c) ^ 2\nbut is expected to have type\n  (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2)",
+      "error_class": "unknown identifier",
+      "latency_ms": 52568.72,
+      "lean_ms": 6236.78,
+      "tokens": 268,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2) :=\n  by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  linarith",
+      "proof_body": "by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_4.lean:48:50: error(lean.unknownIdentifier): Unknown identifier `sq_le_two_mul_sq_add_two_mul_sq`",
+      "error_class": "unknown identifier",
+      "latency_ms": 43243.74,
+      "lean_ms": 9111.47,
+      "tokens": 127,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem path_telescoping_sq_two (a b c : \u211d) :\n    (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2) :=\n  by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  -- (a - c) = (a - b) + (b - c) = x + y\n  -- The goal is (x + y)^2 \u2264 2 * (x^2 + y^2)\n  -- We know (x + y)^2 \u2264 2 * x^2 + 2 * y^2 = 2 * (x^2 + y^2)\n  tauto",
+      "proof_body": "by\n  let x := a - b\n  let y := b - c\n  have h : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2 := sq_le_two_mul_sq_add_two_mul_sq x y\n  -- (a - c) = (a - b) + (b - c) = x + y\n  -- The goal is (x + y)^2 \u2264 2 * (x^2 + y^2)\n  -- We know (x + y)^2 \u2264 2 * x^2 + 2 * y^2 = 2 * (x^2 + y^2)\n  tauto",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_5.lean:48:50: error(lean.unknownIdentifier): Unknown identifier `sq_le_two_mul_sq_add_two_mul_sq`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.path_telescoping_sq_two_5.lean:52:2: error: Tactic `tauto` failed\na b c : \u211d\nx : \u211d := a - b\ny : \u211d := b - c\nh : (x + y) ^ 2 \u2264 2 * x ^ 2 + 2 * y ^ 2\n\u22a2 (a - c) ^ 2 \u2264 2 * ((a - b) ^ 2 + (b - c) ^ 2)",
+      "error_class": "unknown identifier",
+      "latency_ms": 39327.2,
+      "lean_ms": 6483.88,
+      "tokens": 214,
+      "accepted": false
+    }
+  ]
+}
