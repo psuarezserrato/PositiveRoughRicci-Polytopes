@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.vacuity_roughTheta_eq_zero",
+  "raw_name": "vacuity_roughTheta_eq_zero",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/12e39ab3-b762-45b0-b9de-93c742712dcf/scratch/m1_t0_spec.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T01:19:23Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.lintegral_distortionTau_zero_eq",
+    "RoughRicciPolytopes.vacuity_weak_rough_bound",
+    "RoughRicciPolytopes.roughTheta_anti_h_of_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0 :=\n  by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_max : 0 \u2264 (d - h) := by\n    have h_sub : (d - h) \u2264 0 := by\n      have h_le : d \u2264 h := hdh\n      exact (le_sub_self.mp h_le)._\n    linarith\n  simp only [max_eq_zero]\n  exact h_max",
+      "proof_body": "by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_max : 0 \u2264 (d - h) := by\n    have h_sub : (d - h) \u2264 0 := by\n      have h_le : d \u2264 h := hdh\n      exact (le_sub_self.mp h_le)._\n    linarith\n  simp only [max_eq_zero]\n  exact h_max",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_1.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `le_sub_self.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_1.lean:20:4: error: linarith failed to find a contradiction\nK h d : \u211d\nhK : 0 \u2264 K\nhdh : d \u2264 h\nh_sub : d - h \u2264 0\na\u271d : d - h < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_1.lean:21:2: error: `simp` made no progress",
+      "error_class": "unknown identifier",
+      "latency_ms": 36882.64,
+      "lean_ms": 5073.26,
+      "tokens": 155,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0 :=\n  by\n  unfold roughTheta\n  have h_nonneg : 0 \u2264 K := hK\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := by\n    apply (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "proof_body": "by\n  unfold roughTheta\n  have h_nonneg : 0 \u2264 K := hK\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := by\n    apply (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_2.lean:18:11: error(lean.unknownIdentifier): Unknown identifier `le_sub_self.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_2.lean:19:2: error: linarith failed to find a contradiction\ncase h1\nK h d : \u211d\nhK : 0 \u2264 K\nhdh : d \u2264 h\nh_nonneg : 0 \u2264 K\nh_le : d \u2264 h\nh_sub : d - h \u2264 0\na\u271d : (if 0 \u2264 K then max (d - h) 0 else d + h) < 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 36885.43,
+      "lean_ms": 4823.75,
+      "tokens": 139,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0 :=\n  by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := by\n    apply (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "proof_body": "by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := by\n    apply (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_3.lean:18:11: error(lean.unknownIdentifier): Unknown identifier `le_sub_self.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_3.lean:19:2: error: linarith failed to find a contradiction\ncase h1\nK h d : \u211d\nhK : 0 \u2264 K\nhdh h_le : d \u2264 h\nh_sub : d - h \u2264 0\na\u271d : (if 0 \u2264 K then max (d - h) 0 else d + h) < 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 37405.05,
+      "lean_ms": 4728.85,
+      "tokens": 136,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0 :=\n  by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "proof_body": "by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_le : d \u2264 h := hdh\n  have h_sub : d - h \u2264 0 := (le_sub_self.mp h_le).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_4.lean:17:29: error(lean.unknownIdentifier): Unknown identifier `le_sub_self.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_4.lean:18:2: error: linarith failed to find a contradiction\ncase h1\nK h d : \u211d\nhK : 0 \u2264 K\nhdh h_le : d \u2264 h\nh_sub : d - h \u2264 0\na\u271d : (if 0 \u2264 K then max (d - h) 0 else d + h) < 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 35322.95,
+      "lean_ms": 5113.02,
+      "tokens": 132,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem vacuity_roughTheta_eq_zero {K h d : \u211d} (hK : 0 \u2264 K) (hdh : d \u2264 h) :\n    roughTheta K h d = 0 :=\n  by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_sub : d - h \u2264 0 := (le_sub_self.mp hdh).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "proof_body": "by\n  unfold roughTheta\n  rcases hK with hK_nonneg\n  have h_sub : d - h \u2264 0 := (le_sub_self.mp hdh).mp\n  linarith\n  simp only [max_eq_zero]\n  exact h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_5.lean:16:29: error(lean.unknownIdentifier): Unknown identifier `le_sub_self.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.vacuity_roughTheta_eq_zero_5.lean:17:2: error: linarith failed to find a contradiction\ncase h1\nK h d : \u211d\nhK : 0 \u2264 K\nhdh : d \u2264 h\nh_sub : d - h \u2264 0\na\u271d : (if 0 \u2264 K then max (d - h) 0 else d + h) < 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 34872.44,
+      "lean_ms": 6388.63,
+      "tokens": 118,
+      "accepted": false
+    }
+  ]
+}

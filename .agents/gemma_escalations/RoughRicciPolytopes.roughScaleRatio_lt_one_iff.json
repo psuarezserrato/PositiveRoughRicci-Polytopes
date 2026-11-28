@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.roughScaleRatio_lt_one_iff",
+  "raw_name": "roughScaleRatio_lt_one_iff",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/12e39ab3-b762-45b0-b9de-93c742712dcf/scratch/m1_t0_spec.lean",
+  "milestone": "M1",
+  "tier": "T0",
+  "statement": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T01:07:03Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.isNonVacuousRoughScale_iff_ratio_lt_one",
+    "RoughRicciPolytopes.roughScaleRatio",
+    "RoughRicciPolytopes.sphereScaleEquiv",
+    "RoughRicciPolytopes.optimalRoughScale_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D :=\n  by\n  constructor\n  \u2039\u21a6\u3009\n  intro h\n  field_simp [hD]\n  exact h\n  \u2039\u21bc\u3009\n  intro h\n  field_simp [hD]\n  exact h",
+      "proof_body": "by\n  constructor\n  \u2039\u21a6\u3009\n  intro h\n  field_simp [hD]\n  exact h\n  \u2039\u21bc\u3009\n  intro h\n  field_simp [hD]\n  exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_1.lean:8:2: error: unsolved goals\ncase mp\nh D : \u211d\nhD : 0 < D\n\u22a2 h / D < 1 \u2192 h < D\ncase mpr\nh D : \u211d\nhD : 0 < D\n\u22a2 h < D \u2192 h / D < 1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_1.lean:10:2: error: unexpected token '\u2039'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 21430.99,
+      "lean_ms": 16207.98,
+      "tokens": 94,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D :=\n  by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_2.lean:14:4: error: `field_simp` made no progress at `h`",
+      "error_class": "other",
+      "latency_ms": 23987.27,
+      "lean_ms": 8153.76,
+      "tokens": 90,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D :=\n  by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_3.lean:14:4: error: `field_simp` made no progress at `h`",
+      "error_class": "other",
+      "latency_ms": 43445.17,
+      "lean_ms": 8922.82,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D :=\n  by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_4.lean:14:4: error: `field_simp` made no progress at `h`",
+      "error_class": "other",
+      "latency_ms": 21105.23,
+      "lean_ms": 5477.68,
+      "tokens": 90,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem roughScaleRatio_lt_one_iff {h D : \u211d} (hD : 0 < D) :\n    h / D < 1 \u2194 h < D :=\n  by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h\n  \u00b7 intro h\n    field_simp [hD] at h\n    exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-vacuity-jung-e5d9c02c/.agents/gemma_scratch/RoughRicciPolytopes.roughScaleRatio_lt_one_iff_5.lean:14:4: error: `field_simp` made no progress at `h`",
+      "error_class": "other",
+      "latency_ms": 21286.91,
+      "lean_ms": 5292.38,
+      "tokens": 90,
+      "accepted": false
+    }
+  ]
+}
