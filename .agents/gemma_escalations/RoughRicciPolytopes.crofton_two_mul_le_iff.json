@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.crofton_two_mul_le_iff",
+  "raw_name": "crofton_two_mul_le_iff",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/14cc3028-0358-4897-b529-16a3cf201347/scratch/pillar_b_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T02:29:02Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.vertex_card_ge_two_of_one_le",
+    "RoughRicciPolytopes.vertex_card_ge_three_of_two_le",
+    "RoughRicciPolytopes.sq_le_two_mul_sq_add_two_mul_sq",
+    "RoughRicciPolytopes.two_mul_le_two_pi_mul_add"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b :=\n  by\n  field_simp [hc]",
+      "proof_body": "by\n  field_simp [hc]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.crofton_two_mul_le_iff_1.lean:13:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 18994.73,
+      "lean_ms": 5342.63,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b :=\n  by\n  field_simp [hc]",
+      "proof_body": "by\n  field_simp [hc]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.crofton_two_mul_le_iff_2.lean:13:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 21814.85,
+      "lean_ms": 5344.7,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b :=\n  by\n  field_simp [hc]",
+      "proof_body": "by\n  field_simp [hc]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.crofton_two_mul_le_iff_3.lean:13:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 21352.01,
+      "lean_ms": 5724.48,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b :=\n  by\n  field_simp [hc]",
+      "proof_body": "by\n  field_simp [hc]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.crofton_two_mul_le_iff_4.lean:13:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 21821.65,
+      "lean_ms": 5254.51,
+      "tokens": 65,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem crofton_two_mul_le_iff {a b c : \u211d} (hc : 0 < c)\n    (h : 2 * c * a \u2264 2 * c * b) : a \u2264 b :=\n  by\n  field_simp [hc]",
+      "proof_body": "by\n  field_simp [hc]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.crofton_two_mul_le_iff_5.lean:13:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 21993.3,
+      "lean_ms": 5539.87,
+      "tokens": 65,
+      "accepted": false
+    }
+  ]
+}

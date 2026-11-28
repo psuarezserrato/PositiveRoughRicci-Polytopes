@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.lse_eps_pos",
+  "raw_name": "lse_eps_pos",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/14cc3028-0358-4897-b529-16a3cf201347/scratch/pillar_b_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T02:24:07Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.bm_one_eps_pos",
+    "RoughRicciPolytopes.maxVoronoiRadius_pos",
+    "RoughRicciPolytopes.thm_pos_roughBS_3polyhedra",
+    "RoughRicciPolytopes.maxEdgeLength_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in) :=\n  by\n  constructor\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 exact (Real.sq' R_max) / 2 > 0\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max",
+      "proof_body": "by\n  constructor\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 exact (Real.sq' R_max) / 2 > 0\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_1.lean:11:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 40006.24,
+      "lean_ms": 26139.34,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in) :=\n  by\n  constructor\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 ao",
+      "proof_body": "by\n  constructor\n  \u00b7 ao\n    \u00b7 ao\n      \u00b7 ao\n        \u00b7 ao\n          \u00b7 mut_linarith [h\u03b2, hr, hlog, hR]\n            (Real.sq' R_max) / 2 > 0\n          \u00b7 exact (Real.sq' R_max) / 2 > 0\n        \u00b7 exact (Real.sq' R_max) / 2 > 0\n      \u00b7 exact (Real.sq' R_max) / 2 > 0\n    \u00b7 ao",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_2.lean:11:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 35481.1,
+      "lean_ms": 7601.36,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in) :=\n  by\n  let numerator := (\u03b2 * log_m + R_max ^ 2 / 2)\n  let denominator := (\u03b2 ^ 2 * r_in)\n  have h_num : 0 < numerator := by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      calc \u03b2 * log_m \u2265 0 := (by rw [mul_le_mul]; tactic.constructor) (by rw [mul_nonneg]; tactic.constructor)\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      have h_sq : 0 < R_max ^ 2 := by\n        tauto\n      exact (by rw [pow_two]; tactic.constructor)\n    exact (h1.or h2)\n  have h_den : 0 < denominator := by\n    have h_sq : 0 < \u03b2 ^ 2 := by\n      tauto\n    have h_prod : 0 < \u03b2 ^ 2 * r_in := by\n      tauto\n    exact h_prod\n  exact (h_num.div_lt_self_div (h_den.le_of_lt (by rw [mul_le_mul]; tactic.constructor) (by rw [mul_",
+      "proof_body": "by\n  let numerator := (\u03b2 * log_m + R_max ^ 2 / 2)\n  let denominator := (\u03b2 ^ 2 * r_in)\n  have h_num : 0 < numerator := by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      calc \u03b2 * log_m \u2265 0 := (by rw [mul_le_mul]; tactic.constructor) (by rw [mul_nonneg]; tactic.constructor)\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      have h_sq : 0 < R_max ^ 2 := by\n        tauto\n      exact (by rw [pow_two]; tactic.constructor)\n    exact (h1.or h2)\n  have h_den : 0 < denominator := by\n    have h_sq : 0 < \u03b2 ^ 2 := by\n      tauto\n    have h_prod : 0 < \u03b2 ^ 2 * r_in := by\n      tauto\n    exact h_prod\n  exact (h_num.div_lt_self_div (h_den.le_of_lt (by rw [mul_le_mul]; tactic.constructor) (by rw [mul_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_3.lean:14:50: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_3.lean:14:36: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `mul_le_mul ?h\u2081 ?h\u2082 ?c0\n  ?b0` is a proof of\n  ?m.143 * ?m.145 \u2264 ?m.144 * ?m.146\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_3.lean:12:32: error: unsolved goals\n\u03b2 r_in log_m R_max : \u211d\nh\u03b2 : 0 < \u03b2\nhr : 0 < r_in\nhlog : 0 \u2264 log_m\nhR : 0 < R_max\nnumerator : \u211d := \u03b2 * log_m + R_max ^ 2 / 2\ndenominator : \u211d := \u03b2 ^ 2 * r_in",
+      "error_class": "unsolved goals",
+      "latency_ms": 48159.44,
+      "lean_ms": 5628.45,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in) :=\n  by\n  constructor\n  \u00b7 by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      apply mul_nonneg\n      \u00b7 exact h\u03b2\n      \u00b7 exact hlog\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      apply div_lt_self\n      \u00b7 exact hR\n      \u00b7 constructor\n      \u00b7 by rw [pow_two]; exact (by ta deduce h3 : 0 < 1 := by ta)\n    have h3 : 0 \u2264 \u03b2 * log_m := h1\n    have h4 : 0 < (\u03b2 * log_m + R_max ^ 2 / 2) := by\n      add_le_add_right h3 h2\n    exact h4\n  \u00b7 by\n    have h1 : 0 < \u03b2 ^ 2 := by\n      apply pow_two_pos\n      \u00b7 exact h\u03b2\n      \u00b7 mut_linarith [h\u03b2]\n    have h2 : 0 < r_in := hr\n    have h3 : 0 < \u03b2 ^ 2 * r_in := by\n      apply mul_pos\n      \u00b7 exact h1\n      \u00b7 exact h2\n    have h4 : 0 < (\u03b2 * log_m + R_max ^ 2 / 2) := by\n      have h5 : 0 \u2264 \u03b2 * log_m := by\n        apply mul_nonneg\n        \u00b7 exact h\u03b2\n        \u00b7 exact hlog\n      have h6 : 0 < R_max ^ 2 / 2 := by\n        apply div_lt_self\n        \u00b7 exact hR\n        \u00b7 constructor\n        \u00b7 by rw [pow_two]; exact (by ta deduce h7 : 0 < 1 := by ta)\n      exact (by add_le_add_right h5 h6",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      apply mul_nonneg\n      \u00b7 exact h\u03b2\n      \u00b7 exact hlog\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      apply div_lt_self\n      \u00b7 exact hR\n      \u00b7 constructor\n      \u00b7 by rw [pow_two]; exact (by ta deduce h3 : 0 < 1 := by ta)\n    have h3 : 0 \u2264 \u03b2 * log_m := h1\n    have h4 : 0 < (\u03b2 * log_m + R_max ^ 2 / 2) := by\n      add_le_add_right h3 h2\n    exact h4\n  \u00b7 by\n    have h1 : 0 < \u03b2 ^ 2 := by\n      apply pow_two_pos\n      \u00b7 exact h\u03b2\n      \u00b7 mut_linarith [h\u03b2]\n    have h2 : 0 < r_in := hr\n    have h3 : 0 < \u03b2 ^ 2 * r_in := by\n      apply mul_pos\n      \u00b7 exact h1\n      \u00b7 exact h2\n    have h4 : 0 < (\u03b2 * log_m + R_max ^ 2 / 2) := by\n      have h5 : 0 \u2264 \u03b2 * log_m := by\n        apply mul_nonneg\n        \u00b7 exact h\u03b2\n        \u00b7 exact hlog\n      have h6 : 0 < R_max ^ 2 / 2 := by\n        apply div_lt_self\n        \u00b7 exact hR\n        \u00b7 constructor\n        \u00b7 by rw [pow_two]; exact (by ta deduce h7 : 0 < 1 := by ta)\n      exact (by add_le_add_right h5 h6",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_4.lean:10:2: error: Tactic `constructor` failed: target is not an inductive datatype\n\u03b2 r_in log_m R_max : \u211d\nh\u03b2 : 0 < \u03b2\nhr : 0 < r_in\nhlog : 0 \u2264 log_m\nhR : 0 < R_max\n\u22a2 0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_4.lean:11:4: error: unexpected token 'by'; expected command",
+      "error_class": "syntax",
+      "latency_ms": 58915.5,
+      "lean_ms": 4779.46,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem lse_eps_pos {\u03b2 r_in log_m R_max : \u211d}\n    (h\u03b2 : 0 < \u03b2) (hr : 0 < r_in) (hlog : 0 \u2264 log_m) (hR : 0 < R_max) :\n    0 < (\u03b2 * log_m + R_max ^ 2 / 2) / (\u03b2 ^ 2 * r_in) :=\n  by\n  let num := (\u03b2 * log_m + R_max ^ 2 / 2)\n  let den := (\u03b2 ^ 2 * r_in)\n  have h_num : 0 < num := by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      apply mul_nonneg\n      \u00b7 exact h\u03b2\n      \u00b7 exact hlog\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      apply div_lt_self\n      \u00b7 exact hR\n      \u00b7 constructor\n      \u00b7 mut_linarith [hR]\n    exact (h1.and (h2).le_trans (by rw [add_le_add]; exact h1))\n  have h_den : 0 < den := by\n    apply mul_pos\n    \u00b7 exact h\u03b2\n    \u00b7 exact hr\n  exact (by rw [div_lt_self]; exact h_num).trans (by rw [div_lt_self]; exact h_den)",
+      "proof_body": "by\n  let num := (\u03b2 * log_m + R_max ^ 2 / 2)\n  let den := (\u03b2 ^ 2 * r_in)\n  have h_num : 0 < num := by\n    have h1 : 0 \u2264 \u03b2 * log_m := by\n      apply mul_nonneg\n      \u00b7 exact h\u03b2\n      \u00b7 exact hlog\n    have h2 : 0 < R_max ^ 2 / 2 := by\n      apply div_lt_self\n      \u00b7 exact hR\n      \u00b7 constructor\n      \u00b7 mut_linarith [hR]\n    exact (h1.and (h2).le_trans (by rw [add_le_add]; exact h1))\n  have h_den : 0 < den := by\n    apply mul_pos\n    \u00b7 exact h\u03b2\n    \u00b7 exact hr\n  exact (by rw [div_lt_self]; exact h_num).trans (by rw [div_lt_self]; exact h_den)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_5.lean:21:9: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_5.lean:15:8: error: Type mismatch\n  h\u03b2\nhas type\n  0 < \u03b2\nbut is expected to have type\n  0 \u2264 \u03b2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-alexandrov-bridge-017423c8/.agents/gemma_scratch/RoughRicciPolytopes.lse_eps_pos_5.lean:18:6: error: Tactic `apply` failed: could not unify the conclusion of `@div_lt_self`\n  ?a / ?b < ?a\nwith the goal\n  0 < R_max ^ 2 / 2\nNote: The full type of `@div_lt_self` is",
+      "error_class": "type mismatch",
+      "latency_ms": 45273.52,
+      "lean_ms": 6407.85,
+      "tokens": 332,
+      "accepted": false
+    }
+  ]
+}
