@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le",
+  "raw_name": "v3_sqrt_sub_lambda_mul_le",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T21:54:56Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.jung_factor_le_inv_sqrt_two",
+    "RoughRicciPolytopes.dist_le_sqrt_two_of_mem_unitSquare2",
+    "RoughRicciPolytopes.jung_factor_dim3",
+    "RoughRicciPolytopes.norm_le_of_mem_boxSet"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b) :=\n  by\n  unpack fact_sq_le_half_at_one\n  have h1 : 0 \u2264 s := hs\n  have h2 : (1 : \u211d) \u2264 (4 * \u039b) := by\n    have h3 : 1 \u2264 4 := by norm_num\n    linarith",
+      "proof_body": "by\n  unpack fact_sq_le_half_at_one\n  have h1 : 0 \u2264 s := hs\n  have h2 : (1 : \u211d) \u2264 (4 * \u039b) := by\n    have h3 : 1 \u2264 4 := by norm_num\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_1.lean:17:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_1.lean:16:2: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\n\u22a2 \u221as - \u039b * s \u2264 1 / (4 * \u039b)",
+      "error_class": "unsolved goals",
+      "latency_ms": 43566.11,
+      "lean_ms": 14689.71,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b) :=\n  by\n  let x := (Real.sqrt s : \u211d)\n  let y := (\u039b * s : \u211d)\n  -- The inequality is \u221as - \u039bs \u2264 1/(4\u039b)\n  -- Let's analyze the function f(s) = \u221as - \u039bs.\n  -- f'(s) = (1/(2\u221as)) - \u039b.\n  -- Setting f'(s) = 0 gives 1/(2\u221as) = \u039b => \u221as = 1/(2\u039b) => s = 1/(4\u039b\u00b2).\n  -- The maximum value of f(s) is f(1/(4\u039b\u00b2)) = 1/(2\u039b) - \u039b/(4\u039b\u00b2) = 1/(2\u039b) - 1/(4\u039b) = 1/(4\u039b).\n  -- We need to show f(s) \u2264 1/(4\u039b) for s \u2265 0 and \u039b \u2265 1.\n  -- Since f(s) is a concave function (f'' = -1/(4s^1.5) < 0), the maximum is at s = 1/(4\u039b\u00b2).\n  -- Let's check the value at the critical point:\n  have h_max : (Real.sqrt s - \u039b * s) \u2264 1 / (4 * \u039b) := by",
+      "proof_body": "by\n  let x := (Real.sqrt s : \u211d)\n  let y := (\u039b * s : \u211d)\n  -- The inequality is \u221as - \u039bs \u2264 1/(4\u039b)\n  -- Let's analyze the function f(s) = \u221as - \u039bs.\n  -- f'(s) = (1/(2\u221as)) - \u039b.\n  -- Setting f'(s) = 0 gives 1/(2\u221as) = \u039b => \u221as = 1/(2\u039b) => s = 1/(4\u039b\u00b2).\n  -- The maximum value of f(s) is f(1/(4\u039b\u00b2)) = 1/(2\u039b) - \u039b/(4\u039b\u00b2) = 1/(2\u039b) - 1/(4\u039b) = 1/(4\u039b).\n  -- We need to show f(s) \u2264 1/(4\u039b) for s \u2265 0 and \u039b \u2265 1.\n  -- Since f(s) is a concave function (f'' = -1/(4s^1.5) < 0), the maximum is at s = 1/(4\u039b\u00b2).\n  -- Let's check the value at the critical point:\n  have h_max : (Real.sqrt s - \u039b * s) \u2264 1 / (4 * \u039b) := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_2.lean:27:54: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\nx : \u211d := \u221as\ny : \u211d := \u039b * s\n\u22a2 \u221as - \u039b * s \u2264 1 / (4 * \u039b)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_2.lean:16:2: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\nx : \u211d := \u221as",
+      "error_class": "unsolved goals",
+      "latency_ms": 45925.72,
+      "lean_ms": 7321.52,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b) :=\n  by\n  let f := \u03bb x : \u211d => Real.sqrt x - \u039b * x",
+      "proof_body": "by\n  let f := \u03bb x : \u211d => Real.sqrt x - \u039b * x",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_3.lean:16:2: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\nf : \u211d \u2192 \u211d := fun x => \u221ax - \u039b * x\n\u22a2 \u221as - \u039b * s \u2264 1 / (4 * \u039b)",
+      "error_class": "unsolved goals",
+      "latency_ms": 44064.2,
+      "lean_ms": 8797.65,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b) :=\n  by\n  let f := \u03bb x : \u211d => Real.sqrt x - \u039b * x\n  let x0 := 1 / (4 * \u039b^2)\n  have h_x0 : 0 \u2264 x0 := by\n    have h1 : 1 \u2264 (4 : \u211d) := by norm_num\n    have h2 : 1 \u2264 (4 * \u039b) := by\n      linarith\n    _ \u2264 (4 * \u039b) / (4 * \u039b^2) := by\n      linarith\n    _ = 1 / \u039b\n    _ \u2264 1 / 1 := by\n      linarith\n    _ = 1\n    _ \u2264 1 / (4 * \u039b) := by\n      linarith\n    _ = 1 / (4 * \u039b)\n    _ \u2264 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ =",
+      "proof_body": "by\n  let f := \u03bb x : \u211d => Real.sqrt x - \u039b * x\n  let x0 := 1 / (4 * \u039b^2)\n  have h_x0 : 0 \u2264 x0 := by\n    have h1 : 1 \u2264 (4 : \u211d) := by norm_num\n    have h2 : 1 \u2264 (4 * \u039b) := by\n      linarith\n    _ \u2264 (4 * \u039b) / (4 * \u039b^2) := by\n      linarith\n    _ = 1 / \u039b\n    _ \u2264 1 / 1 := by\n      linarith\n    _ = 1\n    _ \u2264 1 / (4 * \u039b) := by\n      linarith\n    _ = 1 / (4 * \u039b)\n    _ \u2264 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ = 1 / (4 * \u039b)\n    _ =",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_4.lean:19:24: error: Type mismatch\n  ?m.75 \u2264 4 * \u039b / (4 * \u039b ^ 2)\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  0 \u2264 x0\nof sort `Prop`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_4.lean:23:4: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\nf : \u211d \u2192 \u211d := fun x => \u221ax - \u039b * x",
+      "error_class": "type mismatch",
+      "latency_ms": 55920.7,
+      "lean_ms": 10936.03,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_sqrt_sub_lambda_mul_le {\u039b s : \u211d} (h\u039b : 1 \u2264 \u039b) (hs : 0 \u2264 s) :\n    Real.sqrt s - \u039b * s \u2264 1 / (4 * \u039b) :=\n  by\n  let f := \u03bb x : \u211d => (Real.sqrt x - \u039b * x)\n  let x_max := 1 / (4 * \u039b^2)\n  have h_x_max_pos : 0 \u2264 x_max := by\n    have h1 : 1 \u2264 4 := by norm_num\n    have h2 : 1 \u2264 4 * \u039b := by\n      linarith\n    _ \u2264 (4 * \u039b) / (4 * \u039b^2) := by\n      linarith\n    _ = 1 / \u039b\n    _ \u2264 1 := by\n      linarith\n    _ = 1\n    _",
+      "proof_body": "by\n  let f := \u03bb x : \u211d => (Real.sqrt x - \u039b * x)\n  let x_max := 1 / (4 * \u039b^2)\n  have h_x_max_pos : 0 \u2264 x_max := by\n    have h1 : 1 \u2264 4 := by norm_num\n    have h2 : 1 \u2264 4 * \u039b := by\n      linarith\n    _ \u2264 (4 * \u039b) / (4 * \u039b^2) := by\n      linarith\n    _ = 1 / \u039b\n    _ \u2264 1 := by\n      linarith\n    _ = 1\n    _",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_5.lean:19:34: error: Type mismatch\n  ?m.75 \u2264 4 * \u039b / (4 * \u039b ^ 2)\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  0 \u2264 x_max\nof sort `Prop`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le_5.lean:23:4: error: unsolved goals\n\u039b s : \u211d\nh\u039b : 1 \u2264 \u039b\nhs : 0 \u2264 s\nf : \u211d \u2192 \u211d := fun x => \u221ax - \u039b * x",
+      "error_class": "type mismatch",
+      "latency_ms": 110052.03,
+      "lean_ms": 11694.26,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

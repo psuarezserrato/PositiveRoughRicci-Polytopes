@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_mean_centered_sq_sum_eq",
+  "raw_name": "v3_mean_centered_sq_sum_eq",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0.lean",
+  "milestone": "V3-W25-T0",
+  "tier": "T0",
+  "statement": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T20:11:33Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.jung_factor_sq_le_half",
+    "RoughRicciPolytopes.boundaryArea_eq_sum_facets",
+    "RoughRicciPolytopes.convexComb_norm_sq_identity",
+    "RoughRicciPolytopes.cubeVertexEquiv"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 :=\n  by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  let lhs := \u2211 i : Fin d, (g i - mean) ^ 2\n  let rhs := (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2\n  have h_lhs_exp : (\u2211 i : Fin d, (g i - mean) ^ 2) = (\u2211 i : Fin d, (g i - (sum_g / (d : \u211d))) ^ 2) := rfl\n  have h_rhs_exp : (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 =\n    (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 := rfl\n  \n  calc lhs = \u2211 i : Fin d, (g i - (sum_g / (d : \u211d))) ^ 2\n      _ = \u2211 i : Fin d, (g i -",
+      "proof_body": "by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  let lhs := \u2211 i : Fin d, (g i - mean) ^ 2\n  let rhs := (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2\n  have h_lhs_exp : (\u2211 i : Fin d, (g i - mean) ^ 2) = (\u2211 i : Fin d, (g i - (sum_g / (d : \u211d))) ^ 2) := rfl\n  have h_rhs_exp : (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 =\n    (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 := rfl\n  \n  calc lhs = \u2211 i : Fin d, (g i - (sum_g / (d : \u211d))) ^ 2\n      _ = \u2211 i : Fin d, (g i -",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_1.lean:32:29: error: unexpected token 'end'; expected term",
+      "error_class": "syntax",
+      "latency_ms": 38452.26,
+      "lean_ms": 6858.28,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 :=\n  by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  have h_mean : mean = (\u2211 j : Fin d, g j) / (d : \u211d) := rfl\n  have h_sum_sq : \u2211 i : Fin d, (g i - mean) ^ 2 =\n    (1 / (d : \u211d)) * (\u2211 i : Fin d, g i ^ 2) - (2 * (\u2211 i : Fin d, g i) * (\u2211 i : Fin d, g i) / (d * (d : \u211d))) + (d : \u211d) * (mean ^ 2) := by\n    unfold mean\n    simp_rw [sum_pow_distrib, sum_mul_distrib, sum_add_distrib, sum_pow_distrib, sum_mul_distrib]",
+      "proof_body": "by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  have h_mean : mean = (\u2211 j : Fin d, g j) / (d : \u211d) := rfl\n  have h_sum_sq : \u2211 i : Fin d, (g i - mean) ^ 2 =\n    (1 / (d : \u211d)) * (\u2211 i : Fin d, g i ^ 2) - (2 * (\u2211 i : Fin d, g i) * (\u2211 i : Fin d, g i) / (d * (d : \u211d))) + (d : \u211d) * (mean ^ 2) := by\n    unfold mean\n    simp_rw [sum_pow_distrib, sum_mul_distrib, sum_add_distrib, sum_pow_distrib, sum_mul_distrib]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_2.lean:29:13: error(lean.unknownIdentifier): Unknown identifier `sum_pow_distrib`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_2.lean:29:13: error: `simp` made no progress\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_2.lean:22:2: error: unsolved goals\nd : \u2115\nhd : \u2191d \u2260 0\ng : Fin d \u2192 \u211d\nsum_g : \u211d := \u2211 j, g j\nmean : \u211d := sum_g / \u2191d\nh_mean : mean = (\u2211 j, g j) / \u2191d\nh_sum_sq : \u2211 i, (g i - mean) ^ 2 = 1 / \u2191d * \u2211 i, g i ^ 2 - ((2 * \u2211 i, g i) * \u2211 i, g i) / (\u2191d * \u2191d) + \u2191d * mean ^ 2\n\u22a2 \u2211 i, (g i - (\u2211 j, g j) / \u2191d) ^ 2 = 1 / (2 * \u2191d) * \u2211 i, \u2211 j, (g i - g j) ^ 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 45607.15,
+      "lean_ms": 5918.61,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 :=\n  by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  have h_sum_sq : \u2211 i : Fin d, (g i - mean) ^ 2 = (1 / (d : \u211d)) * (\u2211 i : Fin d, g i ^ 2) - (2 * (\u2211 i : Fin d, g i) * (\u2211 i : Fin d, g i) / (d * (d : \u211d))) + (d : \u211d) * (mean ^ 2) := by\n    unfold mean\n    have h1 : \u2211 i : Fin d, (g i - mean) ^ 2 = (\u2211 i : Fin d, g i ^ 2) - 2 * (\u2211 i : Fin d, g i) * mean + (d : \u211d) * mean ^ 2 := by\n      unfold mean\n      simp [Finset.sum_distrib, Finset.sum_smul, Finset.sum_add]\n      rw [pow_add, pow_sub]\n      simp\n    rw [h1]\n    simp [Finset.sum_smul, Finset.sum_distrib]",
+      "proof_body": "by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  have h_sum_sq : \u2211 i : Fin d, (g i - mean) ^ 2 = (1 / (d : \u211d)) * (\u2211 i : Fin d, g i ^ 2) - (2 * (\u2211 i : Fin d, g i) * (\u2211 i : Fin d, g i) / (d * (d : \u211d))) + (d : \u211d) * (mean ^ 2) := by\n    unfold mean\n    have h1 : \u2211 i : Fin d, (g i - mean) ^ 2 = (\u2211 i : Fin d, g i ^ 2) - 2 * (\u2211 i : Fin d, g i) * mean + (d : \u211d) * mean ^ 2 := by\n      unfold mean\n      simp [Finset.sum_distrib, Finset.sum_smul, Finset.sum_add]\n      rw [pow_add, pow_sub]\n      simp\n    rw [h1]\n    simp [Finset.sum_smul, Finset.sum_distrib]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_3.lean:29:12: error(lean.unknownIdentifier): Unknown constant `Finset.sum_distrib`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_3.lean:29:49: error(lean.unknownIdentifier): Unknown constant `Finset.sum_add`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_3.lean:29:6: error: `simp` made no progress\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_3.lean:33:27: error(lean.unknownIdentifier): Unknown constant `Finset.sum_distrib`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_3.lean:25:179: error: unsolved goals\nd : \u2115\nhd : \u2191d \u2260 0\ng : Fin d \u2192 \u211d\nsum_g : \u211d := \u2211 j, g j\nmean : \u211d := sum_g / \u2191d\nh1 : \u2211 i, (g i - mean) ^ 2 = \u2211 i, g i ^ 2 - (2 * \u2211 i, g i) * mean + \u2191d * mean ^ 2\n\u22a2 \u2211 i, g i ^ 2 - (2 * \u2211 i, g i) * mean + \u2191d * mean ^ 2 =",
+      "error_class": "unknown identifier",
+      "latency_ms": 51386.02,
+      "lean_ms": 8289.29,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 :=\n  by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  let lhs := \u2211 i : Fin d, (g i - mean) ^ 2\n  let rhs := (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2\n  have h_lhs : lhs = (\u2211 i : Fin d, g i ^ 2) - (2 * sum_g * mean) + (d : \u211d) * (mean ^ 2) := by\n    calc lhs = \u2211 i, (g i - mean) ^ 2\n          = \u2211 i, g i ^ 2 - 2 * mean * (\u2211 i, g i) + mean ^ 2\n          = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n    where\n      _ = \u2211 i, g i ^ 2 - 2 * mean * (\u2211 i, g i) + (d : \u211d) * (mean ^ 2)\n      _ = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n      _ = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n    \u00b7 rw [sum_add, sum_mul, sum_const]\n    \u00b7 rw [sum_add, sum_mul, sum_const]\n    \u00b7 rw [sum_const, sum_const, sum_const]",
+      "proof_body": "by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  let lhs := \u2211 i : Fin d, (g i - mean) ^ 2\n  let rhs := (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2\n  have h_lhs : lhs = (\u2211 i : Fin d, g i ^ 2) - (2 * sum_g * mean) + (d : \u211d) * (mean ^ 2) := by\n    calc lhs = \u2211 i, (g i - mean) ^ 2\n          = \u2211 i, g i ^ 2 - 2 * mean * (\u2211 i, g i) + mean ^ 2\n          = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n    where\n      _ = \u2211 i, g i ^ 2 - 2 * mean * (\u2211 i, g i) + (d : \u211d) * (mean ^ 2)\n      _ = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n      _ = (\u2211 i, g i ^ 2) - 2 * (\u2211 i, g i) * mean + (d : \u211d) * (mean ^ 2)\n    \u00b7 rw [sum_add, sum_mul, sum_const]\n    \u00b7 rw [sum_add, sum_mul, sum_const]\n    \u00b7 rw [sum_const, sum_const, sum_const]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_4.lean:27:91: error: Type mismatch\n  ?m.267 = \u2211 i, g i ^ 2 - 2 * mean * \u2211 i, g i + mean ^ 2\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  lhs = \u2211 i, g i ^ 2 - 2 * sum_g * mean + \u2191d * mean ^ 2\nof sort `Prop`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_4.lean:28:4: error: 'calc' expression has type\n  (lhs = \u2211 i, (g i - mean) ^ 2) = (lhs = \u2211 i, (g i - mean) ^ 2)\nof sort `Prop` but is expected to have type\n  \u211d\nof sort `Type`",
+      "error_class": "type mismatch",
+      "latency_ms": 61145.67,
+      "lean_ms": 8100.68,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_mean_centered_sq_sum_eq {d : \u2115} (hd : (d : \u211d) \u2260 0) (g : Fin d \u2192 \u211d) :\n    \u2211 i : Fin d, (g i - (\u2211 j : Fin d, g j) / (d : \u211d)) ^ 2 =\n      (1 / (2 * (d : \u211d))) * \u2211 i : Fin d, \u2211 j : Fin d, (g i - g j) ^ 2 :=\n  by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  -- LHS = \u03a3 (g i - mean)^2 = \u03a3 (g i^2 - 2 * g i * mean + mean^2)\n  --    = \u03a3 g i^2 - 2 * mean * \u03a3 g i + d * mean^2\n  --    = \u03a3 g i^2 - 2 * mean * (d * mean) + d * mean^2\n  --    = \u03a3 g i^2 - 2 * (d * mean^2) + d * mean^2\n  --    = \u03a3 g i^2 - d * mean^2\n  --    = \u03a3 g i^2 - d * (sum_g / d)^2\n  --    = \u03a3 g i^2 - (sum_g)^2 / d\n  have h_lhs : \u2211 i : Fin d, (g i - mean) ^ 2 = (\u2211 i : Fin d, g i ^ 2) - (d : \u211d) * (mean ^ 2) := by\n    calc \u2211 i, (g i - mean) ^ 2 = \u2211 i, (g i ^ 2 - 2 * g i * mean + mean ^ 2) := by rw [pow_two]\n    \u00b7 := by rw [sub_melec]\n    \u00b7 := by rw [smul_const, mul_assoc]\n    \u00b7 := by rw [pow_two, one_smul]\n    _ = (\u2211 i, g i ^ 2) - 2 * mean * (\u2211 i, g i) + (d : \u211d) * (mean ^ 2) := by rw [FinSet.sum_sub_distrib, FinSet.sum_",
+      "proof_body": "by\n  let sum_g := \u2211 j : Fin d, g j\n  let mean := sum_g / (d : \u211d)\n  -- LHS = \u03a3 (g i - mean)^2 = \u03a3 (g i^2 - 2 * g i * mean + mean^2)\n  --    = \u03a3 g i^2 - 2 * mean * \u03a3 g i + d * mean^2\n  --    = \u03a3 g i^2 - 2 * mean * (d * mean) + d * mean^2\n  --    = \u03a3 g i^2 - 2 * (d * mean^2) + d * mean^2\n  --    = \u03a3 g i^2 - d * mean^2\n  --    = \u03a3 g i^2 - d * (sum_g / d)^2\n  --    = \u03a3 g i^2 - (sum_g)^2 / d\n  have h_lhs : \u2211 i : Fin d, (g i - mean) ^ 2 = (\u2211 i : Fin d, g i ^ 2) - (d : \u211d) * (mean ^ 2) := by\n    calc \u2211 i, (g i - mean) ^ 2 = \u2211 i, (g i ^ 2 - 2 * g i * mean + mean ^ 2) := by rw [pow_two]\n    \u00b7 := by rw [sub_melec]\n    \u00b7 := by rw [smul_const, mul_assoc]\n    \u00b7 := by rw [pow_two, one_smul]\n    _ = (\u2211 i, g i ^ 2) - 2 * mean * (\u2211 i, g i) + (d : \u211d) * (mean ^ 2) := by rw [FinSet.sum_sub_distrib, FinSet.sum_",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_5.lean:37:115: error: unexpected token 'end'; expected ']'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_5.lean:34:4: error: invalid occurrence of `\u00b7` notation, it must be surrounded by parentheses (e.g. `(\u00b7 + 1)`)\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_5.lean:34:4: error: invalid 'calc' step, left-hand side is\n  true : Bool\nbut previous right-hand side is\n  \u2211 i, (g i ^ 2 - 2 * g i * mean + mean ^ 2) : \u211d\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_mean_centered_sq_sum_eq_5.lean:33:79: error: unsolved goals\nd : \u2115\nhd : \u2191d \u2260 0\ng : Fin d \u2192 \u211d\nsum_g : \u211d := \u2211 j, g j\nmean : \u211d := sum_g / \u2191d",
+      "error_class": "unsolved goals",
+      "latency_ms": 74883.73,
+      "lean_ms": 11059.85,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

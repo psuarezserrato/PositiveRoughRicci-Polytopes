@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_ring_conductance_upper_bound",
+  "raw_name": "v3_ring_conductance_upper_bound",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T22:28:51Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.linearHirschCurvatureBound",
+    "RoughRicciPolytopes.transversalStripLowerBound",
+    "RoughRicciPolytopes.rem_asymptotic_scaling",
+    "RoughRicciPolytopes.dist_le_sqrt_two_of_mem_unitSquare2"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2 :=\n  by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8h_u, h_v, h_w\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_all_pos : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith",
+      "proof_body": "by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8h_u, h_v, h_w\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_all_pos : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_1.lean:36:4: error: linarith failed to find a contradiction\nt_min u v w \u03ba : \u211d\nht : 0 < t_min\nhu1 : t_min \u2264 u\nhv1 : t_min \u2264 v\nhw1 : t_min \u2264 w\nhu2 : u \u2264 \u03ba * t_min\nhv2 : v \u2264 \u03ba * t_min\nhw2 : w \u2264 \u03ba * t_min\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_1.lean:41:4: error: linarith failed to find a contradiction",
+      "error_class": "unsolved goals",
+      "latency_ms": 66562.71,
+      "lean_ms": 8178.83,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2 :=\n  by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    have h1 : 0 < u := by linarith\n    have h2 : 0 < v := by linarith\n    have h3 : 0 < w := by linarith\n    exact \u27e8h1, \u27e8h2, h3\u27e9\u27e9",
+      "proof_body": "by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    have h1 : 0 < u := by linarith\n    have h2 : 0 < v := by linarith\n    have h3 : 0 < w := by linarith\n    exact \u27e8h1, \u27e8h2, h3\u27e9\u27e9",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_2.lean:34:2: error: unsolved goals\nt_min u v w \u03ba : \u211d\nht : 0 < t_min\nhu1 : t_min \u2264 u\nhv1 : t_min \u2264 v\nhw1 : t_min \u2264 w\nhu2 : u \u2264 \u03ba * t_min\nhv2 : v \u2264 \u03ba * t_min\nhw2 : w \u2264 \u03ba * t_min\nh_pos : 0 < u \u2227 0 < v \u2227 0 < w\n\u22a2 ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) / (4 * \u221a((u + v + w) * u * v * w)) \u2264 \u221a3 * \u03ba ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 70041.27,
+      "lean_ms": 7184.14,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2 :=\n  by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith",
+      "proof_body": "by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_3.lean:36:4: error: linarith failed to find a contradiction\nt_min u v w \u03ba : \u211d\nht : 0 < t_min\nhu1 : t_min \u2264 u\nhv1 : t_min \u2264 v\nhw1 : t_min \u2264 w\nhu2 : u \u2264 \u03ba * t_min\nhv2 : v \u2264 \u03ba * t_min\nhw2 : w \u2264 \u03ba * t_min\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_3.lean:41:4: error: linarith failed to find a contradiction",
+      "error_class": "unsolved goals",
+      "latency_ms": 89702.44,
+      "lean_ms": 7654.06,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2 :=\n  by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith\n  let sum_sq := (u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2\n  let prod_root := 4 * Real.sqrt ((u + v + w) * u * v * w)\n  have h_bound : sum_sq / prod_root \u2264 Real.sqrt 3 * \u03ba ^ 2 := by",
+      "proof_body": "by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith\n  let sum_sq := (u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2\n  let prod_root := 4 * Real.sqrt ((u + v + w) * u * v * w)\n  have h_bound : sum_sq / prod_root \u2264 Real.sqrt 3 * \u03ba ^ 2 := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_4.lean:36:4: error: linarith failed to find a contradiction\nt_min u v w \u03ba : \u211d\nht : 0 < t_min\nhu1 : t_min \u2264 u\nhv1 : t_min \u2264 v\nhw1 : t_min \u2264 w\nhu2 : u \u2264 \u03ba * t_min\nhv2 : v \u2264 \u03ba * t_min\nhw2 : w \u2264 \u03ba * t_min\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_4.lean:41:4: error: linarith failed to find a contradiction",
+      "error_class": "unsolved goals",
+      "latency_ms": 91534.06,
+      "lean_ms": 7204.18,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_ring_conductance_upper_bound {t_min u v w \u03ba : \u211d}\n    (ht : 0 < t_min) (hu1 : t_min \u2264 u) (hv1 : t_min \u2264 v) (hw1 : t_min \u2264 w)\n    (hu2 : u \u2264 \u03ba * t_min) (hv2 : v \u2264 \u03ba * t_min) (hw2 : w \u2264 \u03ba * t_min) :\n    ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) /\n        (4 * Real.sqrt ((u + v + w) * u * v * w)) \u2264\n      Real.sqrt 3 * \u03ba ^ 2 :=\n  by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith\n  let lhs := ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) / (4 * Real.sqrt ((u + v + w) * u * v * w))\n  let rhs := Real.sqrt 3 * \u03ba ^ 2",
+      "proof_body": "by\n  have h_pos : 0 < u \u2227 0 < v \u2227 0 < w := by\n    linarith\n  rcases h_pos with \u27e8hu, hv, hw\u27e9\n  have h_sum : 0 < u + v + w := by\n    linarith\n  have h_prod : 0 < u * v * w := by\n    linarith\n  have h_sqrt : 0 < (u + v + w) * u * v * w := by\n    linarith\n  let lhs := ((u + v) ^ 2 + (v + w) ^ 2 + (w + u) ^ 2) / (4 * Real.sqrt ((u + v + w) * u * v * w))\n  let rhs := Real.sqrt 3 * \u03ba ^ 2",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_5.lean:36:4: error: linarith failed to find a contradiction\nt_min u v w \u03ba : \u211d\nht : 0 < t_min\nhu1 : t_min \u2264 u\nhv1 : t_min \u2264 v\nhw1 : t_min \u2264 w\nhu2 : u \u2264 \u03ba * t_min\nhv2 : v \u2264 \u03ba * t_min\nhw2 : w \u2264 \u03ba * t_min\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ring_conductance_upper_bound_5.lean:41:4: error: linarith failed to find a contradiction",
+      "error_class": "unsolved goals",
+      "latency_ms": 82345.47,
+      "lean_ms": 9035.36,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

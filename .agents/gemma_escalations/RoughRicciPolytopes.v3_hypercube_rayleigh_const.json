@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_hypercube_rayleigh_const",
+  "raw_name": "v3_hypercube_rayleigh_const",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T22:37:57Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.Hypercube",
+    "RoughRicciPolytopes.hypercube_card_vertex",
+    "RoughRicciPolytopes.hypercube_combDiam",
+    "RoughRicciPolytopes.hypercube_zero_mem_interior"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2) :=\n  by\n  field_simp\n  norm_num",
+      "proof_body": "by\n  field_simp\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_rayleigh_const_1.lean:33:2: error: unsolved goals\nd : \u211d\nhd : 3 \u2264 d\n\u22a2 (d - 1) * 4 * (d + 2) / (12 + (d - 1) * 4) = d - 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 28704.09,
+      "lean_ms": 10596.64,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2) :=\n  by\n  field_simp\n  norm_num",
+      "proof_body": "by\n  field_simp\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_rayleigh_const_2.lean:33:2: error: unsolved goals\nd : \u211d\nhd : 3 \u2264 d\n\u22a2 (d - 1) * 4 * (d + 2) / (12 + (d - 1) * 4) = d - 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 26856.25,
+      "lean_ms": 5065.61,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2) :=\n  by\n  field_simp\n  norm_num",
+      "proof_body": "by\n  field_simp\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_rayleigh_const_3.lean:33:2: error: unsolved goals\nd : \u211d\nhd : 3 \u2264 d\n\u22a2 (d - 1) * 4 * (d + 2) / (12 + (d - 1) * 4) = d - 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 27009.34,
+      "lean_ms": 5342.11,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2) :=\n  by\n  field_simp\n  norm_num",
+      "proof_body": "by\n  field_simp\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_rayleigh_const_4.lean:33:2: error: unsolved goals\nd : \u211d\nhd : 3 \u2264 d\n\u22a2 (d - 1) * 4 * (d + 2) / (12 + (d - 1) * 4) = d - 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 28907.73,
+      "lean_ms": 7311.0,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_rayleigh_const {d : \u211d} (hd : 3 \u2264 d) :\n    2 * (d - 1) / (2 * (1 / 4) + 2 * (d - 1) * (1 / 12)) =\n      12 * (d - 1) / (d + 2) :=\n  by\n  field_simp\n  nlinarith",
+      "proof_body": "by\n  field_simp\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_rayleigh_const_5.lean:35:2: error: linarith failed to find a contradiction\ncase h1\nd : \u211d\nhd : 3 \u2264 d\na\u271d : (d - 1) * 4 * (d + 2) / (12 + (d - 1) * 4) < d - 1\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 34120.75,
+      "lean_ms": 5539.44,
+      "tokens": 100,
+      "accepted": false
+    }
+  ]
+}

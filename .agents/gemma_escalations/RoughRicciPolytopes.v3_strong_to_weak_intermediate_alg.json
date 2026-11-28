@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+  "raw_name": "v3_strong_to_weak_intermediate_alg",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0.lean",
+  "milestone": "V3-W25-T0",
+  "tier": "T0",
+  "statement": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T20:32:32Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.IsStrongRoughIntermediate.mono",
+    "RoughRicciPolytopes.IsRoughIntermediate.mono",
+    "RoughRicciPolytopes.isStrongRoughIntermediate_of_isRoughIntermediate",
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h :=\n  by\n  unpack_goal\n  have h_linear_comb := (linarith).refine (by linarith)\n  have h_sq_ineq : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hquad",
+      "proof_body": "by\n  unpack_goal\n  have h_linear_comb := (linarith).refine (by linarith)\n  have h_sq_ineq : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hquad",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_1.lean:28:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_1.lean:27:2: error: unsolved goals\nt h w a b : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhh : 0 \u2264 h\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2\n\u22a2 |a - t * w| \u2264 h",
+      "error_class": "unsolved goals",
+      "latency_ms": 55178.38,
+      "lean_ms": 5290.82,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h :=\n  by\n  unpack_goals\n  have h_range : 0 \u2264 1 - t := by\n    linarith\n  have h_pos : 0 \u2264 t * (1 - t) := by\n    linarith\n  have h_mult : 0 \u2264 (1 - t) * a ^ 2 := by\n    linarith\n  have h_mult2 : 0 \u2264 t * b ^ 2 := by\n    linarith\n  have h_sq_sum : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    tauto\n  have h_quad_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hquad\n  have h_linear_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * (a - t * w)^2 + t * (b - (1 - t) * w)^2 := by",
+      "proof_body": "by\n  unpack_goals\n  have h_range : 0 \u2264 1 - t := by\n    linarith\n  have h_pos : 0 \u2264 t * (1 - t) := by\n    linarith\n  have h_mult : 0 \u2264 (1 - t) * a ^ 2 := by\n    linarith\n  have h_mult2 : 0 \u2264 t * b ^ 2 := by\n    linarith\n  have h_sq_sum : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    tauto\n  have h_quad_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hquad\n  have h_linear_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * (a - t * w)^2 + t * (b - (1 - t) * w)^2 := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_2.lean:28:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_2.lean:27:2: error: unsolved goals\nt h w a b : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhh : 0 \u2264 h\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2\n\u22a2 |a - t * w| \u2264 h",
+      "error_class": "unsolved goals",
+      "latency_ms": 52391.36,
+      "lean_ms": 6055.31,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h :=\n  by\n  have h1 : 0 \u2264 (1 - t) := by linarith\n  have h2 : 0 \u2264 t := by linarith\n  have h3 : 0 \u2264 (1 - t) * t := by linarith\n  have h4 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h5 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h6 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h7 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h8 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^",
+      "proof_body": "by\n  have h1 : 0 \u2264 (1 - t) := by linarith\n  have h2 : 0 \u2264 t := by linarith\n  have h3 : 0 \u2264 (1 - t) * t := by linarith\n  have h4 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h5 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h6 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h7 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := rfl\n  have h8 : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_3.lean:35:55: error: unexpected token 'end'; expected term\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_3.lean:30:34: error: linarith failed to find a contradiction\nt h w a b : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhh : 0 \u2264 h\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2\nh1 : 0 \u2264 1 - t\nh2 : 0 \u2264 t\na\u271d : (1 - t) * t < 0\n\u22a2 False",
+      "error_class": "type mismatch",
+      "latency_ms": 52758.78,
+      "lean_ms": 4848.97,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h :=\n  by\n  have h_pos := by linarith\n  unfold abs.le\n  have h_sq_le_sq : (a - t * w) ^ 2 \u2264 (a - t * w) ^ 2 := rfl",
+      "proof_body": "by\n  have h_pos := by linarith\n  unfold abs.le\n  have h_sq_le_sq : (a - t * w) ^ 2 \u2264 (a - t * w) ^ 2 := rfl",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_4.lean:28:19: error: linarith failed to find a contradiction\nt h w a b : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhh : 0 \u2264 h\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_4.lean:27:2: error: unsolved goals\nt h w a b : \u211d\nht0 : 0 \u2264 t",
+      "error_class": "unsolved goals",
+      "latency_ms": 67086.49,
+      "lean_ms": 5484.37,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_strong_to_weak_intermediate_alg {t h w a b : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hh : 0 \u2264 h) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    |a - t * w| \u2264 h :=\n  by\n  unpack_goals\n  have h_pos : 0 \u2264 (1 - t) := by linarith\n  have h_pos2 : 0 \u2264 t := by linarith\n  have h_pos3 : 0 \u2264 (1 - t) * t := by linarith\n  have h_pos4 : 0 \u2264 (1 - t) * a ^ 2 := by linarith\n  have h_pos5 : 0 \u2264 t * b ^ 2 := by linarith\n  have h_pos6 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos7 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos8 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos9 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos10 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos11 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos12 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos13 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith",
+      "proof_body": "by\n  unpack_goals\n  have h_pos : 0 \u2264 (1 - t) := by linarith\n  have h_pos2 : 0 \u2264 t := by linarith\n  have h_pos3 : 0 \u2264 (1 - t) * t := by linarith\n  have h_pos4 : 0 \u2264 (1 - t) * a ^ 2 := by linarith\n  have h_pos5 : 0 \u2264 t * b ^ 2 := by linarith\n  have h_pos6 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos7 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos8 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos9 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos10 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos11 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos12 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith\n  have h_pos13 : 0 \u2264 (1 - t) * a ^ 2 + t * b ^ 2 := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_5.lean:28:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg_5.lean:27:2: error: unsolved goals\nt h w a b : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhh : 0 \u2264 h\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2\n\u22a2 |a - t * w| \u2264 h",
+      "error_class": "unsolved goals",
+      "latency_ms": 58959.88,
+      "lean_ms": 5867.69,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

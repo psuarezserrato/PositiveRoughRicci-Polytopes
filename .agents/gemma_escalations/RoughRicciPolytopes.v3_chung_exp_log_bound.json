@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_chung_exp_log_bound",
+  "raw_name": "v3_chung_exp_log_bound",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0.lean",
+  "milestone": "V3-W25-T0",
+  "tier": "T0",
+  "statement": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T20:27:18Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.expVec",
+    "RoughRicciPolytopes.linearHirschCurvatureBound",
+    "RoughRicciPolytopes.transversalStripLowerBound",
+    "RoughRicciPolytopes.vacuity_weak_rough_bound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m) :=\n  by\n  unpack h\n  have h1 : 1 < Real.exp (-(t * \u03b3 / 2)) / m := h\n  have h2 : m * Real.exp (-(t * \u03b3 / 2)) > 1 := mul_self_rewrite h1\n  have h3 : (1 / m) * Real.exp (-(t * \u03b3 / 2)) > 1 := div_self_rewrite h2\n  have h4 : Real.exp (-(t * \u03b3 / 2)) > m := div_self_rewrite h3\n  have h5 : -(t * \u03b3 / 2) > Real.log m := Real.log_mean_strict_positivity h4\n  have h6 : -(t * \u03b3 / 2) > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h7 : -(t * \u03b3 / 2) > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h8 : -t * \u03b3 / 2 > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h9 : -t * \u03b3 / 2 > Real.log m := (Real.log_mean_strict_pos",
+      "proof_body": "by\n  unpack h\n  have h1 : 1 < Real.exp (-(t * \u03b3 / 2)) / m := h\n  have h2 : m * Real.exp (-(t * \u03b3 / 2)) > 1 := mul_self_rewrite h1\n  have h3 : (1 / m) * Real.exp (-(t * \u03b3 / 2)) > 1 := div_self_rewrite h2\n  have h4 : Real.exp (-(t * \u03b3 / 2)) > m := div_self_rewrite h3\n  have h5 : -(t * \u03b3 / 2) > Real.log m := Real.log_mean_strict_positivity h4\n  have h6 : -(t * \u03b3 / 2) > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h7 : -(t * \u03b3 / 2) > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h8 : -t * \u03b3 / 2 > Real.log m := (Real.log_mean_strict_positivity h4).symm\n  have h9 : -t * \u03b3 / 2 > Real.log m := (Real.log_mean_strict_pos",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_1.lean:26:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_1.lean:25:2: error: unsolved goals\n\u03b3 m t : \u211d\nh\u03b3 : 0 < \u03b3\nhm0 : 0 < m\nhm1 : m < 1\nh : 1 < Real.exp (-(t * \u03b3 / 2)) / m\n\u22a2 t < 2 / \u03b3 * Real.log (1 / m)",
+      "error_class": "unsolved goals",
+      "latency_ms": 49944.75,
+      "lean_ms": 6101.88,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m) :=\n  by\n  constructor\n  rcases h with \u27e8_ , h_strict\u27e9\n  have h_pos : 0 < \u03b3 := h\u03b3\n  have h_pos2 : 0 < (2 / \u03b3) := by\n    have h_div : 0 < 2 := by norm_num\n    exact div_lt_self_right h_pos h_div\n  \n  -- h: m < exp(-(t * \u03b3 / 2))\n  -- log(m) < -(t * \u03b3 / 2)\n  -- Since 0 < m and m < 1, log is monotonic.\n  -- However, we need to handle the sign of \u03b3 and t.\n  \n  -- From h: m < exp(-t * \u03b3 / 2)\n  -- Since 0 < m, we can take log: log(m) < -t * \u03b3 / 2\n  have h_log : Real.log m < -t * \u03b3 / 2 := by\n    have h_pos_m : 0 < m := hm0\n    have h_pos_exp : 0 < Real.exp (-(t * \u03b3 / 2)) := by",
+      "proof_body": "by\n  constructor\n  rcases h with \u27e8_ , h_strict\u27e9\n  have h_pos : 0 < \u03b3 := h\u03b3\n  have h_pos2 : 0 < (2 / \u03b3) := by\n    have h_div : 0 < 2 := by norm_num\n    exact div_lt_self_right h_pos h_div\n  \n  -- h: m < exp(-(t * \u03b3 / 2))\n  -- log(m) < -(t * \u03b3 / 2)\n  -- Since 0 < m and m < 1, log is monotonic.\n  -- However, we need to handle the sign of \u03b3 and t.\n  \n  -- From h: m < exp(-t * \u03b3 / 2)\n  -- Since 0 < m, we can take log: log(m) < -t * \u03b3 / 2\n  have h_log : Real.log m < -t * \u03b3 / 2 := by\n    have h_pos_m : 0 < m := hm0\n    have h_pos_exp : 0 < Real.exp (-(t * \u03b3 / 2)) := by",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_2.lean:26:2: error: Tactic `constructor` failed: target is not an inductive datatype\n\u03b3 m t : \u211d\nh\u03b3 : 0 < \u03b3\nhm0 : 0 < m\nhm1 : m < 1\nh : 1 < Real.exp (-(t * \u03b3 / 2)) / m\n\u22a2 t < 2 / \u03b3 * Real.log (1 / m)",
+      "error_class": "other",
+      "latency_ms": 62377.49,
+      "lean_ms": 4903.01,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m) :=\n  by\n  have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    constructor\n    \u00b7 exact h\n    \u00b7 by norm_num; exact mul_self_rewrite (by norm_num)\n  have h_log : Real.log m < -(t * \u03b3 / 2) := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1\n    -- Since 0 < m < 1, log is strictly increasing\n    exact (Real.log_lt_self_right.mp (by norm_num)).mp h_lt_one\n  have h_lt_one_inv : Real.log (1 / m) < 0 := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1",
+      "proof_body": "by\n  have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    constructor\n    \u00b7 exact h\n    \u00b7 by norm_num; exact mul_self_rewrite (by norm_num)\n  have h_log : Real.log m < -(t * \u03b3 / 2) := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1\n    -- Since 0 < m < 1, log is strictly increasing\n    exact (Real.log_lt_self_right.mp (by norm_num)).mp h_lt_one\n  have h_lt_one_inv : Real.log (1 / m) < 0 := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_3.lean:27:4: error: Tactic `constructor` failed: target is not an inductive datatype\n\u03b3 m t : \u211d\nh\u03b3 : 0 < \u03b3\nhm0 : 0 < m\nhm1 : m < 1\nh : 1 < Real.exp (-(t * \u03b3 / 2)) / m\n\u22a2 m < Real.exp (-(t * \u03b3 / 2))\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_3.lean:25:2: error: unsolved goals\n\u03b3 m t : \u211d\nh\u03b3 : 0 < \u03b3\nhm0 : 0 < m\nhm1 : m < 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 71772.39,
+      "lean_ms": 8598.84,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m) :=\n  by\n  constructor\n  \u00b7 have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    rcases h with \u27e8h_lt, h_strict\u27e9\n    have h_div : 1 / m > 0 := by\n      have h_pos : 0 < m := hm0\n      exact div_lt_self_right h_pos (by norm_num)\n    -- From 1 < exp(-t*\u03b3/2)/m, we get m < exp(-t*\u03b3/2)\n    have h_eq : (1 / m) * Real.exp (-(t * \u03b3 / 2)) = Real.exp (-(t * \u03b3 / 2)) / m := by\n      simp [Real.exp]\n    rcases h_lt.mp (by norm_num) with \u27e8_ , h_strict_new\u27e9\n    -- This is 1 < (1/m) * exp(-t*\u03b3/2). Since 1/m > 0, it's m < exp(-t*\u03b3/2)\n    have h_mul : (1 / m) * Real.exp (-(t * \u03b3 / 2)) = Real.exp (-(t * \u03b3 / 2)) / m := by\n      simp [Real.exp]\n    -- Wait, the logic is simpler: 1 < exp(-t*\u03b3/2)/m  => m < exp(-t*\u03b3/2)\n    -- Since 1/m > 0\n    have h_m_lt_exp_real : m < Real.exp (-(t * \u03b3 / 2)) := by\n      have h_div_pos : (1 / m) > 0 := by\n        have h_pos : 0 < m := hm0\n        exact div_lt_self_right h_pos (by norm_",
+      "proof_body": "by\n  constructor\n  \u00b7 have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    rcases h with \u27e8h_lt, h_strict\u27e9\n    have h_div : 1 / m > 0 := by\n      have h_pos : 0 < m := hm0\n      exact div_lt_self_right h_pos (by norm_num)\n    -- From 1 < exp(-t*\u03b3/2)/m, we get m < exp(-t*\u03b3/2)\n    have h_eq : (1 / m) * Real.exp (-(t * \u03b3 / 2)) = Real.exp (-(t * \u03b3 / 2)) / m := by\n      simp [Real.exp]\n    rcases h_lt.mp (by norm_num) with \u27e8_ , h_strict_new\u27e9\n    -- This is 1 < (1/m) * exp(-t*\u03b3/2). Since 1/m > 0, it's m < exp(-t*\u03b3/2)\n    have h_mul : (1 / m) * Real.exp (-(t * \u03b3 / 2)) = Real.exp (-(t * \u03b3 / 2)) / m := by\n      simp [Real.exp]\n    -- Wait, the logic is simpler: 1 < exp(-t*\u03b3/2)/m  => m < exp(-t*\u03b3/2)\n    -- Since 1/m > 0\n    have h_m_lt_exp_real : m < Real.exp (-(t * \u03b3 / 2)) := by\n      have h_div_pos : (1 / m) > 0 := by\n        have h_pos : 0 < m := hm0\n        exact div_lt_self_right h_pos (by norm_",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_4.lean:44:43: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 91807.05,
+      "lean_ms": 7327.89,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_chung_exp_log_bound {\u03b3 m t : \u211d} (h\u03b3 : 0 < \u03b3) (hm0 : 0 < m) (hm1 : m < 1)\n    (h : 1 < Real.exp (-(t * \u03b3 / 2)) / m) :\n    t < (2 / \u03b3) * Real.log (1 / m) :=\n  by\n  have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    rcases h with \u27e8h_lt, _\u27e9\n    have h_pos : 0 < m := hm0\n    have h_div : 1 / m > 0 := div_lt_self_right h_pos (by norm_num)\n    exact mul_lt_self_right h_div h_lt\n  have h_log_lt : Real.log m < -(t * \u03b3 / 2) := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1\n    have h_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := h_m_lt_exp\n    have h_pos_exp : 0 < Real.exp (-(t * \u03b3 / 2)) := by\n      have h_neg : -(t * \u03b3 / 2) < 0 := by\n        have h_pos : 0 < \u03b3 := h\u03b3\n        have h_pos2 : 0 < 2 := by norm_num\n        have h_div : 0 < 2 / \u03b3 := div_lt_self_right h_pos h_pos2\n        have h_mul : 0 < (2 / \u03b3) * t := by\n          have h_pos3 : 0 < t := by\n            have h_pos4 : 0 < 1 := by norm_num\n            have h_div2 : 0 < 1 / (\u03b3 / 2) := by\n              have h_pos5 : 0 < \u03b3 := h\u03b3\n              have h_div3 : 0 < 2 := by norm_num\n              exact div_lt_self_right h_pos5 h_div3",
+      "proof_body": "by\n  have h_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := by\n    rcases h with \u27e8h_lt, _\u27e9\n    have h_pos : 0 < m := hm0\n    have h_div : 1 / m > 0 := div_lt_self_right h_pos (by norm_num)\n    exact mul_lt_self_right h_div h_lt\n  have h_log_lt : Real.log m < -(t * \u03b3 / 2) := by\n    have h_pos : 0 < m := hm0\n    have h_lt_one : m < 1 := hm1\n    have h_lt_exp : m < Real.exp (-(t * \u03b3 / 2)) := h_m_lt_exp\n    have h_pos_exp : 0 < Real.exp (-(t * \u03b3 / 2)) := by\n      have h_neg : -(t * \u03b3 / 2) < 0 := by\n        have h_pos : 0 < \u03b3 := h\u03b3\n        have h_pos2 : 0 < 2 := by norm_num\n        have h_div : 0 < 2 / \u03b3 := div_lt_self_right h_pos h_pos2\n        have h_mul : 0 < (2 / \u03b3) * t := by\n          have h_pos3 : 0 < t := by\n            have h_pos4 : 0 < 1 := by norm_num\n            have h_div2 : 0 < 1 / (\u03b3 / 2) := by\n              have h_pos5 : 0 < \u03b3 := h\u03b3\n              have h_div3 : 0 < 2 := by norm_num\n              exact div_lt_self_right h_pos5 h_div3",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_5.lean:27:18: error: Tactic `rcases` failed: `h : Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 1)) \u22ef\n  ((Complex.exp \u2191(-(t * \u03b3 / 2))).1.cauchy * m.cauchy\u207b\u00b9)` is not an inductive datatype\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_5.lean:39:34: error(lean.unknownIdentifier): Unknown identifier `div_lt_self_right`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_5.lean:46:20: error(lean.unknownIdentifier): Unknown identifier `div_lt_self_right`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_chung_exp_log_bound_5.lean:41:33: error: unsolved goals\n\u03b3 m t : \u211d\nh\u03b3 : 0 < \u03b3\nhm0 : 0 < m\nhm1 : m < 1\nh : 1 < Real.exp (-(t * \u03b3 / 2)) / m\nh_m_lt_exp : m < Real.exp (-(t * \u03b3 / 2))\nh_pos\u271d : 0 < m",
+      "error_class": "unknown identifier",
+      "latency_ms": 70201.93,
+      "lean_ms": 4811.08,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

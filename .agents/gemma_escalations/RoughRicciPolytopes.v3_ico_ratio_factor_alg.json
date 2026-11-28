@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_ico_ratio_factor_alg",
+  "raw_name": "v3_ico_ratio_factor_alg",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T22:12:00Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.roughScaleRatio",
+    "RoughRicciPolytopes.roughScaleRatio_lt_one_iff",
+    "RoughRicciPolytopes.jung_factor_dim3",
+    "RoughRicciPolytopes.jung_factor_dim3_sq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9 :=\n  by\n  ext\n  simp [pow]\n  field\n  ring",
+      "proof_body": "by\n  ext\n  simp [pow]\n  field\n  ring",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ico_ratio_factor_alg_1.lean:22:2: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+      "error_class": "other",
+      "latency_ms": 53297.29,
+      "lean_ms": 11926.2,
+      "tokens": 109,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9 :=\n  by\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ico_ratio_factor_alg_2.lean:21:2: error: unsolved goals\nS : \u211d\nhS0 : 0 \u2264 S\nhS1 : S < 1\n\u22a2 9 - S ^ 2 * 9 - S ^ 2 * (1 - S ^ 2)\u207b\u00b9 * 4 + S ^ 4 * (1 - S ^ 2)\u207b\u00b9 * 4 = 9 - S ^ 2 * 13",
+      "error_class": "unsolved goals",
+      "latency_ms": 47052.22,
+      "lean_ms": 13921.29,
+      "tokens": 102,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9 :=\n  by\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ico_ratio_factor_alg_3.lean:21:2: error: unsolved goals\nS : \u211d\nhS0 : 0 \u2264 S\nhS1 : S < 1\n\u22a2 9 - S ^ 2 * 9 - S ^ 2 * (1 - S ^ 2)\u207b\u00b9 * 4 + S ^ 4 * (1 - S ^ 2)\u207b\u00b9 * 4 = 9 - S ^ 2 * 13",
+      "error_class": "unsolved goals",
+      "latency_ms": 49055.98,
+      "lean_ms": 11687.08,
+      "tokens": 102,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9 :=\n  by\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ico_ratio_factor_alg_4.lean:21:2: error: unsolved goals\nS : \u211d\nhS0 : 0 \u2264 S\nhS1 : S < 1\n\u22a2 9 - S ^ 2 * 9 - S ^ 2 * (1 - S ^ 2)\u207b\u00b9 * 4 + S ^ 4 * (1 - S ^ 2)\u207b\u00b9 * 4 = 9 - S ^ 2 * 13",
+      "error_class": "unsolved goals",
+      "latency_ms": 48041.49,
+      "lean_ms": 13249.69,
+      "tokens": 102,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_ico_ratio_factor_alg {S : \u211d} (hS0 : 0 \u2264 S) (hS1 : S < 1) :\n    (1 - S ^ 2) * (1 - (4 * S ^ 2) / (9 * (1 - S ^ 2))) = 1 - 13 * S ^ 2 / 9 :=\n  by\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  ring",
+      "compiler_error": "Try this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_ico_ratio_factor_alg_5.lean:21:2: error: unsolved goals\nS : \u211d\nhS0 : 0 \u2264 S\nhS1 : S < 1\n\u22a2 9 - S ^ 2 * 9 - S ^ 2 * (1 - S ^ 2)\u207b\u00b9 * 4 + S ^ 4 * (1 - S ^ 2)\u207b\u00b9 * 4 = 9 - S ^ 2 * 13",
+      "error_class": "unsolved goals",
+      "latency_ms": 44846.33,
+      "lean_ms": 11332.52,
+      "tokens": 102,
+      "accepted": false
+    }
+  ]
+}

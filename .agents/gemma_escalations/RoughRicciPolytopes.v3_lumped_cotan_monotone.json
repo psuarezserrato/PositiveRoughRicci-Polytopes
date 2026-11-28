@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_lumped_cotan_monotone",
+  "raw_name": "v3_lumped_cotan_monotone",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0.lean",
+  "milestone": "V3-W25-T0",
+  "tier": "T0",
+  "statement": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T20:18:09Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.le_roughTheta_of_neg_K",
+    "RoughRicciPolytopes.roughTheta_le_of_nonneg_K",
+    "RoughRicciPolytopes.frontier_ne_center",
+    "RoughRicciPolytopes.sq_le_sq_add_mul_of_le_add"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y) :=\n  by\n  have hx_pos : x > 0 := hx\n  have hx_le_y : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  have hx_plus_cx_pos : 1 + c * x > 0 := by\n    linarith\n  have hy_plus_cy_pos : 1 + c * y > 0 := by\n    linarith\n  have hx_cy : x * (1 + c * y) > 0 := by\n    linarith\n  have hy_cx : y * (1 + c * x) > 0 := by\n    linarith\n  have hx_le_y_scaled : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    unfold <+> (by rw [mul_add, mul_comm]; linarith)\n    -- x + c*x*y <= y + c*y*x\n    -- x <= y + c*x*y - c*x*y\n    -- x <= y\n    linarith\n  specialize (hxy.mp (by rw [mul_comm]; linarith)) -- this is just to ensure we use the inequality",
+      "proof_body": "by\n  have hx_pos : x > 0 := hx\n  have hx_le_y : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  have hx_plus_cx_pos : 1 + c * x > 0 := by\n    linarith\n  have hy_plus_cy_pos : 1 + c * y > 0 := by\n    linarith\n  have hx_cy : x * (1 + c * y) > 0 := by\n    linarith\n  have hy_cx : y * (1 + c * x) > 0 := by\n    linarith\n  have hx_le_y_scaled : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    unfold <+> (by rw [mul_add, mul_comm]; linarith)\n    -- x + c*x*y <= y + c*y*x\n    -- x <= y + c*x*y - c*x*y\n    -- x <= y\n    linarith\n  specialize (hxy.mp (by rw [mul_comm]; linarith)) -- this is just to ensure we use the inequality",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_1.lean:35:10: error: unexpected token '<'; expected identifier\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_1.lean:27:4: error: linarith failed to find a contradiction\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c\nhx_pos : x > 0\nhx_le_y : x \u2264 y\nhc_ge_0 : c \u2265 0\na\u271d : 1 + c * x \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "unsolved goals",
+      "latency_ms": 56014.91,
+      "lean_ms": 7207.22,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y) :=\n  by\n  have hx_pos : x > 0 := hx\n  have hx_le_y : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  -- Prove 1 + c * x > 0\n  have hx_pos_plus : 1 + c * x > 0 := by\n    have hx_pos_plus_le : 1 + c * x \u2264 0 := by contradiction\n    linarith\n  -- Prove 1 + c * y > 0\n  have hy_pos_plus : 1 + c * y > 0 := by\n    have hy_pos_plus_le : 1 + c * y \u2264 0 := by contradiction\n    linarith\n  -- The goal is (x * (1 + c * y) \u2264 y * (1 + c * x)) / ((1 + c * x) * (1 + c * y))\n  -- This simplifies to: x + c * x * y \u2264 y + c * x * y\n  -- Which simplifies to: x \u2264 y\n  refine (by\n    -- Cross-multiply: x * (1 + c * y) \u2264 y * (1 + c * x)\n    -- Since (1 + c * x) > 0 and (1 + c * y) > 0, we can multiply without changing inequality\n    have h_cross",
+      "proof_body": "by\n  have hx_pos : x > 0 := hx\n  have hx_le_y : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  -- Prove 1 + c * x > 0\n  have hx_pos_plus : 1 + c * x > 0 := by\n    have hx_pos_plus_le : 1 + c * x \u2264 0 := by contradiction\n    linarith\n  -- Prove 1 + c * y > 0\n  have hy_pos_plus : 1 + c * y > 0 := by\n    have hy_pos_plus_le : 1 + c * y \u2264 0 := by contradiction\n    linarith\n  -- The goal is (x * (1 + c * y) \u2264 y * (1 + c * x)) / ((1 + c * x) * (1 + c * y))\n  -- This simplifies to: x + c * x * y \u2264 y + c * x * y\n  -- Which simplifies to: x \u2264 y\n  refine (by\n    -- Cross-multiply: x * (1 + c * y) \u2264 y * (1 + c * x)\n    -- Since (1 + c * x) > 0 and (1 + c * y) > 0, we can multiply without changing inequality\n    have h_cross",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_2.lean:40:16: error: unexpected token 'end'; expected ':=' or '|'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_2.lean:28:46: error: Tactic `contradiction` failed\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c\nhx_pos : x > 0\nhx_le_y : x \u2264 y\nhc_ge_0 : c \u2265 0\n\u22a2 1 + c * x \u2264 0\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_2.lean:29:4: error: linarith failed to find a contradiction\nx y c : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 62120.07,
+      "lean_ms": 5113.88,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y) :=\n  by\n  have hx_pos : x > 0 := hx\n  have hxy_le : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  -- Show 1 + c * x > 0\n  have hx_plus_cx_pos : 1 + c * x > 0 := by\n    linarith\n  -- Show 1 + c * y > 0\n  have hy_plus_cy_pos : 1 + c * y > 0 := by\n    linarith\n  -- Cross multiplication: x * (1 + c * y) <= y * (1 + c * x)\n  -- Expanding: x + c * x * y <= y + c * x * y\n  -- Subtracting c * x * y: x <= y\n  have h_cross : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) = x + c * x * y := by ring\n       _ \u2264 y + c * x * y := by rw [hxy]; ring\n       _ = y * (1 + c * x) := by ring\n  -- Since denominators are positive, dividing preserves inequality\n  have h_div : (1 + c * x) * (1 + c * y) > 0 := by\n    linarith",
+      "proof_body": "by\n  have hx_pos : x > 0 := hx\n  have hxy_le : x \u2264 y := hxy\n  have hc_ge_0 : c \u2265 0 := hc\n  -- Show 1 + c * x > 0\n  have hx_plus_cx_pos : 1 + c * x > 0 := by\n    linarith\n  -- Show 1 + c * y > 0\n  have hy_plus_cy_pos : 1 + c * y > 0 := by\n    linarith\n  -- Cross multiplication: x * (1 + c * y) <= y * (1 + c * x)\n  -- Expanding: x + c * x * y <= y + c * x * y\n  -- Subtracting c * x * y: x <= y\n  have h_cross : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) = x + c * x * y := by ring\n       _ \u2264 y + c * x * y := by rw [hxy]; ring\n       _ = y * (1 + c * x) := by ring\n  -- Since denominators are positive, dividing preserves inequality\n  have h_div : (1 + c * x) * (1 + c * y) > 0 := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_3.lean:28:4: error: linarith failed to find a contradiction\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c\nhx_pos : x > 0\nhxy_le : x \u2264 y\nhc_ge_0 : c \u2265 0\na\u271d : 1 + c * x \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_3.lean:31:4: error: linarith failed to find a contradiction",
+      "error_class": "unsolved goals",
+      "latency_ms": 56544.54,
+      "lean_ms": 10800.58,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y) :=\n  by\n  have h1_cx_pos : 1 + c * x > 0 := by\n    linarith\n  have h1_cy_pos : 1 + c * y > 0 := by\n    linarith\n  -- The inequality is (x * (1 + c * y)) \u2264 (y * (1 + c * x))\n  -- Expanding: x + c*x*y \u2264 y + c*x*y\n  -- This simplifies to x \u2264 y, which is hxy.\n  have h_expanded : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) = x + c * x * y := by ring\n       _ \u2264 y + c * x * y := by linarith\n       _ = y * (1 + c * x) := by ring\n  -- Since (1 + c * x) > 0 and (1 + c * y) > 0, we can divide.\n  -- Note: if c > 0, 1 + c*x > 0 and 1 + c*y > 0.\n  -- If c = 0, it's x <= y.\n  -- We need to ensure 1 + c*y > 0 and 1 + c*x > 0 to use division.\n  -- Actually, x / (1 + c * x) \u2264 y / (1 + c * y) is equivalent to\n  -- x * (1 + c * y) \u2264 y * (1 + c * x) provided both denominators are positive.\n  -- Since x > 0 and c >= 0, 1 + c*x > 0.\n  -- Since y >= x > 0 and c >= 0, 1 + c*y > 0.\n  have h_denoms : (1 + c * x) > 0 := h1_cx_pos\n  have h_dens : (1",
+      "proof_body": "by\n  have h1_cx_pos : 1 + c * x > 0 := by\n    linarith\n  have h1_cy_pos : 1 + c * y > 0 := by\n    linarith\n  -- The inequality is (x * (1 + c * y)) \u2264 (y * (1 + c * x))\n  -- Expanding: x + c*x*y \u2264 y + c*x*y\n  -- This simplifies to x \u2264 y, which is hxy.\n  have h_expanded : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) = x + c * x * y := by ring\n       _ \u2264 y + c * x * y := by linarith\n       _ = y * (1 + c * x) := by ring\n  -- Since (1 + c * x) > 0 and (1 + c * y) > 0, we can divide.\n  -- Note: if c > 0, 1 + c*x > 0 and 1 + c*y > 0.\n  -- If c = 0, it's x <= y.\n  -- We need to ensure 1 + c*y > 0 and 1 + c*x > 0 to use division.\n  -- Actually, x / (1 + c * x) \u2264 y / (1 + c * y) is equivalent to\n  -- x * (1 + c * y) \u2264 y * (1 + c * x) provided both denominators are positive.\n  -- Since x > 0 and c >= 0, 1 + c*x > 0.\n  -- Since y >= x > 0 and c >= 0, 1 + c*y > 0.\n  have h_denoms : (1 + c * x) > 0 := h1_cx_pos\n  have h_dens : (1",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_4.lean:43:18: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_4.lean:24:4: error: linarith failed to find a contradiction\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c\na\u271d : 1 + c * x \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_4.lean:26:4: error: linarith failed to find a contradiction\nx y c : \u211d\nhx : 0 < x",
+      "error_class": "type mismatch",
+      "latency_ms": 85902.66,
+      "lean_ms": 9228.35,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_lumped_cotan_monotone {x y c : \u211d} (hx : 0 < x) (hxy : x \u2264 y) (hc : 0 \u2264 c) :\n    x / (1 + c * x) \u2264 y / (1 + c * y) :=\n  by\n  -- 1. Prove 1 + c * x > 0\n  have hx_pos : 1 + c * x > 0 := by\n    have h_pos : 1 + c * x \u2264 0 := by contradiction\n    linarith\n  -- 2. Prove 1 + c * y > 0\n  have hy_pos : 1 + c * y > 0 := by\n    have h_pos : 1 + c * y \u2264 0 := by contradiction\n    linarith\n  -- 3. Cross-multiply: x / (1 + c * x) \u2264 y / (1 + c * y) \n  -- is equivalent to x * (1 + c * y) \u2264 y * (1 + c * x) since 1 + c * y > 0\n  have h_cross : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) \u2264 x * (1 + c * y) + 0 := rfl\n      _ = x + c * x * y \u2264 y + c * x * y := by\n        -- x \u2264 y (hxy) and c * x * y \u2264 c * x * y (since c >= 0 and x > 0)\n        have h1 : x \u2264 y := hxy\n        have h2 : c * x * y \u2264 c * x * y := by rw [hc]; rfl\n        linarith\n      _ = y * (1 + c * x) := by\n        -- y + c * x * y = y * (1 + c * x)\n        tauto\n    tauto\n  -- 4. Since 1 + c * y > 0, x / (1 + c * x) \u2264 y / (1 + c * y)\n  exact (mul_div_le_mul_div_right.mp (by rw [hy_pos]; tauto)).mp",
+      "proof_body": "by\n  -- 1. Prove 1 + c * x > 0\n  have hx_pos : 1 + c * x > 0 := by\n    have h_pos : 1 + c * x \u2264 0 := by contradiction\n    linarith\n  -- 2. Prove 1 + c * y > 0\n  have hy_pos : 1 + c * y > 0 := by\n    have h_pos : 1 + c * y \u2264 0 := by contradiction\n    linarith\n  -- 3. Cross-multiply: x / (1 + c * x) \u2264 y / (1 + c * y) \n  -- is equivalent to x * (1 + c * y) \u2264 y * (1 + c * x) since 1 + c * y > 0\n  have h_cross : x * (1 + c * y) \u2264 y * (1 + c * x) := by\n    calc x * (1 + c * y) \u2264 x * (1 + c * y) + 0 := rfl\n      _ = x + c * x * y \u2264 y + c * x * y := by\n        -- x \u2264 y (hxy) and c * x * y \u2264 c * x * y (since c >= 0 and x > 0)\n        have h1 : x \u2264 y := hxy\n        have h2 : c * x * y \u2264 c * x * y := by rw [hc]; rfl\n        linarith\n      _ = y * (1 + c * x) := by\n        -- y + c * x * y = y * (1 + c * x)\n        tauto\n    tauto\n  -- 4. Since 1 + c * y > 0, x / (1 + c * x) \u2264 y / (1 + c * y)\n  exact (mul_div_le_mul_div_right.mp (by rw [hy_pos]; tauto)).mp",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_5.lean:35:23: error: unexpected token '\u2264'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_5.lean:25:37: error: Tactic `contradiction` failed\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c\n\u22a2 1 + c * x \u2264 0\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_lumped_cotan_monotone_5.lean:26:4: error: linarith failed to find a contradiction\nx y c : \u211d\nhx : 0 < x\nhxy : x \u2264 y\nhc : 0 \u2264 c",
+      "error_class": "type mismatch",
+      "latency_ms": 95675.26,
+      "lean_ms": 7761.08,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}

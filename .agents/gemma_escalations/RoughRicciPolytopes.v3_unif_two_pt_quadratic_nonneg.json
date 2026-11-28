@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg",
+  "raw_name": "v3_unif_two_pt_quadratic_nonneg",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T22:06:54Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.convexComb_norm_sq_identity",
+    "RoughRicciPolytopes.roughTheta_of_nonneg",
+    "RoughRicciPolytopes.roughTheta_nonneg",
+    "RoughRicciPolytopes.sphericalDist_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d :=\n  (1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      let \u03ba := (1 - w) * (1 - w) + w * (1 - w)\n      have h_w_lt_1 : w < 1 := by\n        linarith\n      have h_w_gt_0 : w > 0 := by\n        linarith\n      have h_w_neq_1 : w \u2260 1 := by\n        linarith\n      have h_w_neq_0 : w \u2260 0 := by\n        linarith",
+      "proof_body": "(1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      let \u03ba := (1 - w) * (1 - w) + w * (1 - w)\n      have h_w_lt_1 : w < 1 := by\n        linarith\n      have h_w_gt_0 : w > 0 := by\n        linarith\n      have h_w_neq_1 : w \u2260 1 := by\n        linarith\n      have h_w_neq_0 : w \u2260 0 := by\n        linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_1.lean:24:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\n\u03ba : \u211d := (1 - w) * (1 - w) + w * (1 - w)\na\u271d : 1 \u2264 w\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_1.lean:26:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 85832.82,
+      "lean_ms": 12295.36,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d :=\n  (1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      let \u03ba := (1 - w) * (1 - w) + w * (1 - w)\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "proof_body": "(1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      let \u03ba := (1 - w) * (1 - w) + w * (1 - w)\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_2.lean:24:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\n\u03ba : \u211d := (1 - w) * (1 - w) + w * (1 - w)\na\u271d : (1 - w) * (1 - w) < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_2.lean:26:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1",
+      "error_class": "other",
+      "latency_ms": 80891.74,
+      "lean_ms": 13386.75,
+      "tokens": 156,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d :=\n  (1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "proof_body": "(1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_3.lean:23:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\na\u271d : (1 - w) * (1 - w) < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_3.lean:25:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\nh1 : (1 - w) * (1 - w) \u2265 0",
+      "error_class": "other",
+      "latency_ms": 64043.31,
+      "lean_ms": 5943.83,
+      "tokens": 132,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d :=\n  (1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "proof_body": "(1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_4.lean:23:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\na\u271d : (1 - w) * (1 - w) < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_4.lean:25:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\nh1 : (1 - w) * (1 - w) \u2265 0",
+      "error_class": "other",
+      "latency_ms": 79530.46,
+      "lean_ms": 14842.31,
+      "tokens": 132,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_unif_two_pt_quadratic_nonneg {w : \u211d} (hw0 : 0 \u2264 w) (hw1 : w \u2264 1) :\n    let \u03ba : \u211d :=\n  (1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "proof_body": "(1 - w) * (1 - w) + w * (1 - w)\n    0 \u2264 \u03ba := by\n      have h1 : (1 - w) * (1 - w) \u2265 0 := by\n        linarith\n      have h2 : w * (1 - w) \u2265 0 := by\n        linarith\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_5.lean:23:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\na\u271d : (1 - w) * (1 - w) < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_unif_two_pt_quadratic_nonneg_5.lean:25:8: error: linarith failed to find a contradiction\nw : \u211d\nhw0 : 0 \u2264 w\nhw1 : w \u2264 1\nh1 : (1 - w) * (1 - w) \u2265 0",
+      "error_class": "other",
+      "latency_ms": 101434.53,
+      "lean_ms": 44253.56,
+      "tokens": 132,
+      "accepted": false
+    }
+  ]
+}

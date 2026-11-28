@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_strip_l2_sq_sum_ge",
+  "raw_name": "v3_strip_l2_sq_sum_ge",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w2_w5_t0_rem.lean",
+  "milestone": "V3-W25-T0-REM",
+  "tier": "T0",
+  "statement": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-28T22:21:31Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.transversalStripLowerBound",
+    "RoughRicciPolytopes.rem_transversal_strip_sturmEDist_ge",
+    "RoughRicciPolytopes.strip_cross_gap_le_sum",
+    "RoughRicciPolytopes.jung_factor_dim3"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 :=\n  by\n  hinf: (3 / 2 - Real.sqrt 2) \u2264 a + b := by\n    linarith\n  let x := (3 / 2 - Real.sqrt 2)\n  rcases h with h'\n  -- From (3/2) \u2264 \u221a2 + a + b  => (3/2 - \u221a2) \u2264 a + b\n  -- Let x = 3/2 - \u221a2. Then x \u2264 a + b.\n  -- We want to show x^2 / 2 \u2264 a^2 + b^2.\n  -- (a+b)^2 = a^2 + b^2 + 2ab.\n  -- Since x \u2264 a + b, x^2 \u2264 (a+b)^2 if x >= 0.\n  -- x = 3/2 - \u221a2 \u2248 1.5 - 1.414 > 0.\n  have h_pos : 0 < x := by\n    norm_num\n  have h_sq : x^2 \u2264 (a + b)^2 := by\n    linarith\n    _ < (a + b)^2\n  have h_sq_sq : x^2 \u2264 a^2 + b^2 + 2 * a * b := by\n    linarith",
+      "proof_body": "by\n  hinf: (3 / 2 - Real.sqrt 2) \u2264 a + b := by\n    linarith\n  let x := (3 / 2 - Real.sqrt 2)\n  rcases h with h'\n  -- From (3/2) \u2264 \u221a2 + a + b  => (3/2 - \u221a2) \u2264 a + b\n  -- Let x = 3/2 - \u221a2. Then x \u2264 a + b.\n  -- We want to show x^2 / 2 \u2264 a^2 + b^2.\n  -- (a+b)^2 = a^2 + b^2 + 2ab.\n  -- Since x \u2264 a + b, x^2 \u2264 (a+b)^2 if x >= 0.\n  -- x = 3/2 - \u221a2 \u2248 1.5 - 1.414 > 0.\n  have h_pos : 0 < x := by\n    norm_num\n  have h_sq : x^2 \u2264 (a + b)^2 := by\n    linarith\n    _ < (a + b)^2\n  have h_sq_sq : x^2 \u2264 a^2 + b^2 + 2 * a * b := by\n    linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_1.lean:30:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_1.lean:29:2: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\n\u22a2 (3 / 2 - \u221a2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 100643.46,
+      "lean_ms": 11832.57,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 :=\n  by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by rw [sub_eq_sub_left]\n    \u00b7 exact h\n    \u00b7 rfl\n    linarith\n  -- Cauchy-Schwarz: (a+b)^2 \u2264 2(a^2 + b^2)\n  -- x^2 \u2264 (a+b)^2 \u2264 2(a^2 + b^2)\n  -- x^2 / 2 \u2264 a^2 + b^2\n  have h_sq : x ^ 2 \u2264 (a + b) ^ 2 := by\n    linarith\n  have h_cs : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    apply mul_le_mul_left\n    \u00b7 rw [pow_two]\n    \u00b7 apply Mul.le_add_right\n      \u00b7 rw [pow_two]\n      \u00b7 rw [pow_two]\n      \u00b7 norm_num\n    \u00b7 norm_num\n  have h_final : x ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 := by\n    calc x ^",
+      "proof_body": "by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by rw [sub_eq_sub_left]\n    \u00b7 exact h\n    \u00b7 rfl\n    linarith\n  -- Cauchy-Schwarz: (a+b)^2 \u2264 2(a^2 + b^2)\n  -- x^2 \u2264 (a+b)^2 \u2264 2(a^2 + b^2)\n  -- x^2 / 2 \u2264 a^2 + b^2\n  have h_sq : x ^ 2 \u2264 (a + b) ^ 2 := by\n    linarith\n  have h_cs : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    apply mul_le_mul_left\n    \u00b7 rw [pow_two]\n    \u00b7 apply Mul.le_add_right\n      \u00b7 rw [pow_two]\n      \u00b7 rw [pow_two]\n      \u00b7 norm_num\n    \u00b7 norm_num\n  have h_final : x ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 := by\n    calc x ^",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_2.lean:33:13: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_2.lean:33:4: error: invalid 'calc' step, relation expected\n  ?m.140\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_2.lean:32:79: error(lean.unknownIdentifier): Unknown identifier `sub_eq_sub_left`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_2.lean:32:72: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2\n\u22a2 3 / 2 - \u221a2 \u2264 \u221a2 + a + b - \u221a2\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_2.lean:29:2: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b",
+      "error_class": "unknown identifier",
+      "latency_ms": 95615.73,
+      "lean_ms": 9724.61,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 :=\n  by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- We need to show (x^2 / 2) \u2264 (a^2 + b^2).\n  -- By Cauchy-Schwarz (or AM-QM inequality), (a+b)^2 / 2 \u2264 a^2 + b^2 is not quite right.\n  -- Actually, (a+b)^2 \u2264 2(a^2 + b^2).\n  -- Since x \u2264 a + b, and we need to be careful about signs.\n  -- 3/2 - \u221a2 is positive because 1.5 > 1.414...\n  have hx_pos : 0 < x := by\n    norm_num\n  -- Since x > 0 and x \u2264 a + b, then x^2 \u2264 (a + b)^2.\n  -- From (a+b)^2 \u2264 2(a^2 + b^2), we get x^2/2 \u2264 (a+b)^2/2 \u2264 a^2 + b^2.\n  have h_",
+      "proof_body": "by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- We need to show (x^2 / 2) \u2264 (a^2 + b^2).\n  -- By Cauchy-Schwarz (or AM-QM inequality), (a+b)^2 / 2 \u2264 a^2 + b^2 is not quite right.\n  -- Actually, (a+b)^2 \u2264 2(a^2 + b^2).\n  -- Since x \u2264 a + b, and we need to be careful about signs.\n  -- 3/2 - \u221a2 is positive because 1.5 > 1.414...\n  have hx_pos : 0 < x := by\n    norm_num\n  -- Since x > 0 and x \u2264 a + b, then x^2 \u2264 (a + b)^2.\n  -- From (a+b)^2 \u2264 2(a^2 + b^2), we get x^2/2 \u2264 (a+b)^2/2 \u2264 a^2 + b^2.\n  have h_",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_3.lean:33:15: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_3.lean:33:6: error: invalid 'calc' step, relation expected\n  ?m.140\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_3.lean:32:72: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2\n\u22a2 3 / 2 - \u221a2 \u2264 \u221a2 + a + b - \u221a2\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_3.lean:29:2: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2",
+      "error_class": "unsolved goals",
+      "latency_ms": 90040.21,
+      "lean_ms": 8861.36,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 :=\n  by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- Use the inequality (a+b)^2 \u2264 2(a^2 + b^2) which is a standard result.\n  -- Specifically, (a+b)^2 - 2(a^2 + b^2) = (a-b)^2 - a^2 - b^2 is not quite right.\n  -- The standard inequality is (a+b)^2 \u2264 2(a^2 + b^2).\n  -- Let's prove it: 2(a^2+b^2) - (a+b)^2 = 2a^2 + 2b^2 - (a^2 + 2ab + b^2) = a^2 - 2ab + b^2 = (a-b)^2 \u2265 0.\n  have h_cs : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    apply (le_add_self.mp (by rw [pow_add]; norm_num)).mp\n    \u00b7 rw [pow_add]\n    \u00b7 rw [pow_add]\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 mut_ta\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]",
+      "proof_body": "by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- Use the inequality (a+b)^2 \u2264 2(a^2 + b^2) which is a standard result.\n  -- Specifically, (a+b)^2 - 2(a^2 + b^2) = (a-b)^2 - a^2 - b^2 is not quite right.\n  -- The standard inequality is (a+b)^2 \u2264 2(a^2 + b^2).\n  -- Let's prove it: 2(a^2+b^2) - (a+b)^2 = 2a^2 + 2b^2 - (a^2 + 2ab + b^2) = a^2 - 2ab + b^2 = (a-b)^2 \u2265 0.\n  have h_cs : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    apply (le_add_self.mp (by rw [pow_add]; norm_num)).mp\n    \u00b7 rw [pow_add]\n    \u00b7 rw [pow_add]\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 mut_ta\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]\n    \u00b7 norm_num\n    \u00b7 rw [pow_add]",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_4.lean:33:15: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_4.lean:33:6: error: invalid 'calc' step, relation expected\n  ?m.140\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_4.lean:32:72: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2\n\u22a2 3 / 2 - \u221a2 \u2264 \u221a2 + a + b - \u221a2\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_4.lean:29:2: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2",
+      "error_class": "unsolved goals",
+      "latency_ms": 84096.56,
+      "lean_ms": 7051.98,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "theorem v3_strip_l2_sq_sum_ge {a b : \u211d} (h : (3 : \u211d) / 2 \u2264 Real.sqrt 2 + a + b) :\n    (3 / 2 - Real.sqrt 2) ^ 2 / 2 \u2264 a ^ 2 + b ^ 2 :=\n  by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- Use the fact that (a+b)^2 \u2264 2(a^2 + b^2)\n  -- This is derived from (a-b)^2 \u2265 0 => a^2 - 2ab + b^2 \u2265 0 => a^2 + b^2 \u2265 2ab\n  -- And (a+b)^2 = a^2 + b^2 + 2ab \u2264 a^2 + b^2 + (a^2 + b^2) = 2(a^2 + b^2)\n  have h_cq : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    calc (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b\n      \u2264 a ^ 2 + b ^ 2 + (a ^ 2 + b ^ 2) := by\n        apply mul_le_add_right\n        norm_basis\n    \u00b7 norm_basis\n    \u00b7 norm_basis\n  -- Since x \u2264 a + b, then x^2 \u2264 (a + b)^2 if x >= 0.\n  -- Is x >= 0? x = 1.5 - 1.414... > 0.\n  have hx_pos : x > 0 := by\n    norm_basis\n  have hx_sq : x ^ 2 \u2264 (a + b) ^ 2 := by\n    apply congr_arg (sq)\n    \u00b7 exact hx\n    \u00b7 exact hx_pos",
+      "proof_body": "by\n  let x := (3 / 2 - Real.sqrt 2)\n  have hx : x \u2264 a + b := by\n    calc (3 / 2) - Real.sqrt 2 \u2264 (Real.sqrt 2 + a + b) - Real.sqrt 2 := by\n      \u00b7 exact h\n      \u00b7 rfl\n    linarith\n  -- Use the fact that (a+b)^2 \u2264 2(a^2 + b^2)\n  -- This is derived from (a-b)^2 \u2265 0 => a^2 - 2ab + b^2 \u2265 0 => a^2 + b^2 \u2265 2ab\n  -- And (a+b)^2 = a^2 + b^2 + 2ab \u2264 a^2 + b^2 + (a^2 + b^2) = 2(a^2 + b^2)\n  have h_cq : (a + b) ^ 2 \u2264 2 * (a ^ 2 + b ^ 2) := by\n    calc (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b\n      \u2264 a ^ 2 + b ^ 2 + (a ^ 2 + b ^ 2) := by\n        apply mul_le_add_right\n        norm_basis\n    \u00b7 norm_basis\n    \u00b7 norm_basis\n  -- Since x \u2264 a + b, then x^2 \u2264 (a + b)^2 if x >= 0.\n  -- Is x >= 0? x = 1.5 - 1.414... > 0.\n  have hx_pos : x > 0 := by\n    norm_basis\n  have hx_sq : x ^ 2 \u2264 (a + b) ^ 2 := by\n    apply congr_arg (sq)\n    \u00b7 exact hx\n    \u00b7 exact hx_pos",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_5.lean:33:15: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_5.lean:33:6: error: invalid 'calc' step, relation expected\n  ?m.140\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_5.lean:32:72: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2\n\u22a2 3 / 2 - \u221a2 \u2264 \u221a2 + a + b - \u221a2\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_strip_l2_sq_sum_ge_5.lean:29:2: error: unsolved goals\na b : \u211d\nh : 3 / 2 \u2264 \u221a2 + a + b\nx : \u211d := 3 / 2 - \u221a2",
+      "error_class": "unsolved goals",
+      "latency_ms": 111423.9,
+      "lean_ms": 5796.18,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}
