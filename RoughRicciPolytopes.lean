@@ -18,6 +18,8 @@ public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
 public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
 public import RoughRicciPolytopes.Polytopes.IntrinsicBoundary
 public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothApproximation
+public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothHypersurfaceCD
+public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryCDAndRCD
 public import RoughRicciPolytopes.BoundaryRoughCD.JungVoronoi
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
