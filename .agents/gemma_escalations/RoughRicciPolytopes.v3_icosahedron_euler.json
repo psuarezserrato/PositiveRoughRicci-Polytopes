@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_icosahedron_euler",
+  "raw_name": "v3_icosahedron_euler",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w3_w5_t0_batch5_24k.lean",
+  "milestone": "V3-W35-B5-24K",
+  "tier": "T0",
+  "statement": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T08:08:26Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.Cube3",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.ConvexPolytope.Facet.convex",
+    "RoughRicciPolytopes.Shell",
+    "RoughRicciPolytopes.Euc",
+    "RoughRicciPolytopes.ConvexPolytope.convex",
+    "RoughRicciPolytopes.Hypercube",
+    "RoughRicciPolytopes.ConvexPolytope.facets",
+    "RoughRicciPolytopes.roughTheta_of_neg",
+    "RoughRicciPolytopes.roughScaleRatio"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2 :=\n  by\n  unfold 4 -- Not needed but follows logic\n  norm_num",
+      "proof_body": "by\n  unfold 4 -- Not needed but follows logic\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_1.lean:50:8: error: unexpected token; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 28499.02,
+      "lean_ms": 2415.01,
+      "tokens": 87,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2 :=\n  by\n  simp [pow]\n  norm_num",
+      "proof_body": "by\n  simp [pow]\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_2.lean:50:8: error(lean.unknownIdentifier): Unknown identifier `pow`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_2.lean:50:2: error: `simp` made no progress",
+      "error_class": "unknown identifier",
+      "latency_ms": 20937.77,
+      "lean_ms": 2304.72,
+      "tokens": 81,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2 :=\n  by\n  unfold_theorem\n  norm_num",
+      "proof_body": "by\n  unfold_theorem\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_3.lean:50:3: error: unknown tactic\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_3.lean:49:2: error: unsolved goals\nk : \u2115\n\u22a2 10 * 4 ^ k + 2 - 30 * 4 ^ k + 20 * 4 ^ k = 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 9158.2,
+      "lean_ms": 2197.7,
+      "tokens": 81,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2 :=\n  by\n      simp\n      norm_num",
+      "proof_body": "by\n      simp\n      norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_4.lean:50:6: error: `simp` made no progress",
+      "error_class": "other",
+      "latency_ms": 91908.65,
+      "lean_ms": 2302.92,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v3_icosahedron_euler (k : \u2115) :\n    (10 * (4 : \u2124) ^ k + 2) - 30 * (4 : \u2124) ^ k + 20 * (4 : \u2124) ^ k = 2 :=\n  by\n      norm_num",
+      "proof_body": "by\n      norm_num",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_icosahedron_euler_5.lean:49:2: error: unsolved goals\nk : \u2115\n\u22a2 10 * 4 ^ k + 2 - 30 * 4 ^ k + 20 * 4 ^ k = 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 96406.51,
+      "lean_ms": 2218.53,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
