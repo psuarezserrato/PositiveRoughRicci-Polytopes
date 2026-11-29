@@ -14,6 +14,7 @@ public import RoughRicciPolytopes.RoughTransport.PerturbedWasserstein
 public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
 public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
 public import RoughRicciPolytopes.RoughTransport.VacuityAndCouplings
+public import RoughRicciPolytopes.RoughTransport.SharpCalibration
 public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
 public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
 public import RoughRicciPolytopes.Polytopes.IntrinsicBoundary
@@ -23,12 +24,17 @@ public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothHypersurfaceCD
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryCDAndRCD
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryBishopGromov
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryPoincare
+public import RoughRicciPolytopes.Doubling.TheoremC
 public import RoughRicciPolytopes.Spectral.SimplexFEM
 public import RoughRicciPolytopes.Spectral.IntrinsicDeltaComplex
 public import RoughRicciPolytopes.Spectral.PullingTriangulation
 public import RoughRicciPolytopes.Spectral.TheoremA
 public import RoughRicciPolytopes.Spectral.CheegerMixingAndChung
 public import RoughRicciPolytopes.BoundaryRoughCD.JungVoronoi
+public import RoughRicciPolytopes.BoundaryRoughCD.TheoremD
+public import RoughRicciPolytopes.BoundaryRoughCD.IcosahedronAndNets
+public import RoughRicciPolytopes.BoundaryRoughCD.DimensionOptimality
+public import RoughRicciPolytopes.BoundaryRoughCD.GraphTransfer
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
