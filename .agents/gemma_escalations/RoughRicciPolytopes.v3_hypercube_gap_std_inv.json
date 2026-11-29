@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_hypercube_gap_std_inv",
+  "raw_name": "v3_hypercube_gap_std_inv",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w4_w5_t0_batch7_24k.lean",
+  "milestone": "V3-W45-B7-24K",
+  "tier": "T0",
+  "statement": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T17:57:56Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.Hypercube",
+    "RoughRicciPolytopes.hypercube_card_vertex",
+    "RoughRicciPolytopes.hypercube_combDiam",
+    "RoughRicciPolytopes.hypercube_zero_mem_interior",
+    "RoughRicciPolytopes.hypercube_vertices_eq_range",
+    "RoughRicciPolytopes.cubeVertexEquiv",
+    "RoughRicciPolytopes.hypercube_dist_eq_card_diff",
+    "RoughRicciPolytopes.isExposed_cubeCorner",
+    "RoughRicciPolytopes.hypercube_adj_iff_card_diff_eq_one",
+    "RoughRicciPolytopes.bm_gap_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d :=\n  by\n  have h : 0 < d := hd\n  have h2 : 0 < 2 := by norm_num\n  linarith",
+      "proof_body": "by\n  have h : 0 < d := hd\n  have h2 : 0 < 2 := by norm_num\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_1.lean:88:2: error: linarith failed to find a contradiction\nd : \u211d\nhd h : 0 < d\nh2 : 0 < 2\na\u271d : 2 / d \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 29658.03,
+      "lean_ms": 10622.79,
+      "tokens": 72,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d :=\n  by\n  have h1 : 0 < 2 := by norm_num\n  have h2 : 0 < d := hd\n  have h3 : 0 < (2 / d) := by\n    apply congr_lt\n    linarith\n  exact h3",
+      "proof_body": "by\n  have h1 : 0 < 2 := by norm_num\n  have h2 : 0 < d := hd\n  have h3 : 0 < (2 / d) := by\n    apply congr_lt\n    linarith\n  exact h3",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_2.lean:89:10: error(lean.unknownIdentifier): Unknown identifier `congr_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_2.lean:90:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 23810.68,
+      "lean_ms": 6441.23,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d :=\n  by\n  have h1 : 0 < 2 := by norm_num\n  have h2 : 0 < d := hd\n  have h3 : 0 < (2 / d) := by\n    apply congr_lt\n    linarith\n  exact h3",
+      "proof_body": "by\n  have h1 : 0 < 2 := by norm_num\n  have h2 : 0 < d := hd\n  have h3 : 0 < (2 / d) := by\n    apply congr_lt\n    linarith\n  exact h3",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_3.lean:89:10: error(lean.unknownIdentifier): Unknown identifier `congr_lt`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_3.lean:90:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 9047.92,
+      "lean_ms": 1988.55,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d :=\n  by\n      linarith",
+      "proof_body": "by\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_4.lean:86:6: error: linarith failed to find a contradiction\nd : \u211d\nhd : 0 < d\na\u271d : 2 / d \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 88071.94,
+      "lean_ms": 2080.43,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v3_hypercube_gap_std_inv {d : \u211d} (hd : 0 < d) : 0 < 2 / d :=\n  by\n  have h_inv : 0 < 1 / d := (hd.elim).elim -- No, 0 < d implies 0 < 1/d.",
+      "proof_body": "by\n  have h_inv : 0 < 1 / d := (hd.elim).elim -- No, 0 < d implies 0 < 1/d.",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_5.lean:86:32: error(lean.invalidField): Invalid field `elim`: The environment does not contain `Quot.lift.elim`, so it is not possible to project the field `elim` from an expression\n  hd\nof type\n  Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 0)) \u22ef d.cauchy\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_hypercube_gap_std_inv_5.lean:85:2: error: unsolved goals\nd : \u211d\nhd : 0 < d\nh_inv : 0 < 1 / d\n\u22a2 0 < 2 / d",
+      "error_class": "unsolved goals",
+      "latency_ms": 95039.06,
+      "lean_ms": 2051.75,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
