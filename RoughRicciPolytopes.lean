@@ -23,6 +23,11 @@ public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothHypersurfaceCD
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryCDAndRCD
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryBishopGromov
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryPoincare
+public import RoughRicciPolytopes.Spectral.SimplexFEM
+public import RoughRicciPolytopes.Spectral.IntrinsicDeltaComplex
+public import RoughRicciPolytopes.Spectral.PullingTriangulation
+public import RoughRicciPolytopes.Spectral.TheoremA
+public import RoughRicciPolytopes.Spectral.CheegerMixingAndChung
 public import RoughRicciPolytopes.BoundaryRoughCD.JungVoronoi
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
