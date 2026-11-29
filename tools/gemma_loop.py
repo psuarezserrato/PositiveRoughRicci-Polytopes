@@ -39,7 +39,12 @@ FORBIDDEN_TOKENS_RE = re.compile(
 
 TIER_COMMENT_RE = re.compile(r"--\s*tier\s*:\s*(T[012])\b", re.IGNORECASE)
 
-MAX_PROMPT_CHARS = 4000
+_HW_GUARDRAILS = ollama_lean4_client.ACTIVE_CONFIG.get("hardware_guardrails", {})
+MAX_PROMPT_CHARS = int(_HW_GUARDRAILS.get("max_prompt_chars", 24000))
+DEFAULT_NUM_CTX = int(_HW_GUARDRAILS.get("locked_num_ctx", 24576))
+TOP_K_PREMISES = int(_HW_GUARDRAILS.get("bm25_top_k_premises", 16))
+TOP_K_ACCEPTED = int(_HW_GUARDRAILS.get("bm25_top_k_accepted_proofs", 5))
+ADAPTIVE_THINK_ATTEMPT = int(_HW_GUARDRAILS.get("adaptive_think_from_attempt", 3))
 
 TACTIC_STARTERS = {
     "intro", "intros", "rintro", "exact", "refine", "apply", "rw", "rwa",
@@ -230,7 +235,7 @@ def extract_module_context(spec_text: str, up_to_offset: int) -> str:
             )
         ):
             lines.append(raw_line)
-    return "\n".join(lines[-40:])
+    return "\n".join(lines[-80:])
 
 
 def build_prover_messages(
@@ -251,15 +256,15 @@ def build_prover_messages(
 
     if premises:
         p_lines = []
-        for i, p in enumerate(premises[:4], 1):
-            doc_str = f" -- {p['doc'][:120]}" if p.get("doc") else ""
+        for i, p in enumerate(premises[:TOP_K_PREMISES], 1):
+            doc_str = f" -- {p['doc'][:160]}" if p.get("doc") else ""
             p_lines.append(f"-- [{i}] {p['name']} ({p.get('file', '')}){doc_str}\n{p['signature']}")
         parts.append("Top retrieved premises:\n```lean4\n" + "\n".join(p_lines) + "\n```")
 
     if accepted_proofs:
         a_lines = []
-        for i, a in enumerate(accepted_proofs[:1], 1):
-            a_lines.append(f"-- Example {i}: {a['name']} ({a.get('file', '')})\n{a['signature']} :=\n  {a['proof'][:600]}")
+        for i, a in enumerate(accepted_proofs[:TOP_K_ACCEPTED], 1):
+            a_lines.append(f"-- Example {i}: {a['name']} ({a.get('file', '')})\n{a['signature']} :=\n  {a['proof'][:1200]}")
         parts.append("Top retrieved verified proofs:\n```lean4\n" + "\n\n".join(a_lines) + "\n```")
 
     target_preview = f"{decl.statement} := by\n  sorry" if decl.had_by_before_sorry else f"{decl.statement} :=\n  sorry"
@@ -271,14 +276,14 @@ def build_prover_messages(
     if attempt >= 2 and prev_error_lines.strip():
         if prior_attempts and len(prior_attempts) > 1:
             failed_bodies = [
-                f"-- Failed attempt {a['attempt']}: {(a.get('proof_body') or a.get('candidate_code', ''))[:300]}"
+                f"-- Failed attempt {a['attempt']}: {(a.get('proof_body') or a.get('candidate_code', ''))[:800]}"
                 for a in prior_attempts
             ]
             parts.append("All previous failed attempts (DO NOT repeat any of these):\n```lean4\n" + "\n".join(failed_bodies) + "\n```")
         elif prev_candidate.strip():
-            parts.append(f"Previous attempt ({attempt - 1}) code (DO NOT repeat this):\n```lean4\n{prev_candidate.strip()[:400]}\n```")
+            parts.append(f"Previous attempt ({attempt - 1}) code (DO NOT repeat this):\n```lean4\n{prev_candidate.strip()[:1000]}\n```")
         parts.append(
-            f"Compiler errors from attempt {attempt - 1} (first <= 12 lines):\n```\n{prev_error_lines.strip()}\n```\n"
+            f"Compiler errors from attempt {attempt - 1} (first <= 24 lines):\n```\n{prev_error_lines.strip()}\n```\n"
             "Write a DIFFERENT proof that fixes the compiler error while keeping the declaration "
             "statement before `:=` byte-for-byte identical."
         )
@@ -541,8 +546,8 @@ def prove_declaration(
     ex_list = list(exclude or []) + [decl.name, decl.raw_name, decl.short_name]
     clean_q_name = re.sub(r"^cal_", "", decl.name)
     query_str = f"{clean_q_name} {decl.statement}"
-    premises = idx.retrieve_premises(query_str, top_k=4, exclude=ex_list)
-    accepted_proofs = idx.retrieve_accepted_proofs(query_str, top_k=1, exclude=ex_list)
+    premises = idx.retrieve_premises(query_str, top_k=TOP_K_PREMISES, exclude=ex_list)
+    accepted_proofs = idx.retrieve_accepted_proofs(query_str, top_k=TOP_K_ACCEPTED, exclude=ex_list)
 
     caller = model_caller or ollama_lean4_client.query_ollama_chat
     checker = lean_checker or run_lean_check
@@ -561,7 +566,7 @@ def prove_declaration(
                 "attempts": attempts_history,
             }
 
-        think = False
+        think = (attempt >= ADAPTIVE_THINK_ATTEMPT)
         msgs = build_prover_messages(
             decl=decl,
             module_context=module_ctx,
@@ -578,8 +583,8 @@ def prove_declaration(
             "temperature": 1.0,
             "top_p": 0.95,
             "top_k": 64,
-            "num_ctx": 4096,
-            "num_predict": 512 if attempt >= 4 else 384,
+            "num_ctx": DEFAULT_NUM_CTX,
+            "num_predict": 2048 if think else 768,
         }
 
         res = caller(
@@ -793,7 +798,7 @@ def prove_declaration(
             }
 
         prev_candidate = spliced_or_err.strip()
-        prev_errors = first_n_error_lines(diagnostics, 12)
+        prev_errors = first_n_error_lines(diagnostics, 24)
 
     escalation_file = escalations_dir / f"{safe_name}.json"
     escalation_payload = {
@@ -878,6 +883,8 @@ def prove_spec_file(
             return {"status": "paused", "spec_file": str(spec_path), "results": results}
 
     accepted_count = sum(1 for r in results if r.get("accepted"))
+    if not dry_run:
+        ollama_lean4_client.unload_model(ollama_model)
     return {
         "status": "ok",
         "spec_file": str(spec_path),

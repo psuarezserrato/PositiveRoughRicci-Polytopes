@@ -37,36 +37,43 @@ DEFAULT_PROFILES: Dict[str, Dict[str, Any]] = {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 384,
-        "num_ctx": 4096,
+        "num_predict": 768,
+        "num_ctx": 24576,
+    },
+    "prove_think": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "num_predict": 2048,
+        "num_ctx": 24576,
     },
     "autoformalize": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 768,
-        "num_ctx": 4096,
+        "num_predict": 1024,
+        "num_ctx": 24576,
     },
     "tactic": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 256,
-        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_ctx": 24576,
     },
     "premise": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 384,
-        "num_ctx": 4096,
+        "num_predict": 768,
+        "num_ctx": 24576,
     },
     "skeleton": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 1024,
-        "num_ctx": 4096,
+        "num_predict": 1536,
+        "num_ctx": 24576,
     },
 }
 
@@ -198,7 +205,9 @@ def ensure_ollama_daemon(
     try:
         daemon_env = os.environ.copy()
         daemon_env["OLLAMA_NUM_PARALLEL"] = "1"
-        daemon_env["OLLAMA_CONTEXT_LENGTH"] = "4096"
+        daemon_env["OLLAMA_CONTEXT_LENGTH"] = str(
+            ACTIVE_CONFIG.get("hardware_guardrails", {}).get("locked_num_ctx", 24576)
+        )
         proc = subprocess.Popen(
             [ollama_bin, "serve"],
             env=daemon_env,
@@ -277,9 +286,10 @@ def build_messages(
     """Build system/user chat messages for the specified Lean 4 task."""
     premise_block = ""
     if premises:
+        top_k = int(ACTIVE_CONFIG.get("hardware_guardrails", {}).get("bm25_top_k_premises", 16))
         p_lines = [
             f"-- [{i}] {p['name']} ({p.get('file', '')})\n{p['signature']}"
-            for i, p in enumerate(premises[:4], 1)
+            for i, p in enumerate(premises[:top_k], 1)
         ]
         premise_block = "\n\nRetrieved premises:\n```lean4\n" + "\n".join(p_lines) + "\n```"
 
@@ -390,7 +400,7 @@ def query_ollama_chat(
     profiles = ACTIVE_CONFIG.get("parameter_profiles", DEFAULT_PROFILES)
     opts = dict(profiles.get(task_type, DEFAULT_PROFILES.get("prove", DEFAULT_PROFILES["autoformalize"])))
     if think:
-        opts["num_predict"] = 1024
+        opts["num_predict"] = max(int(opts.get("num_predict", 2048)), 2048)
     if options_override:
         opts.update(options_override)
 
