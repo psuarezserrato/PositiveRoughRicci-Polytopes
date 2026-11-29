@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.cbb_step_numerator_le",
+  "raw_name": "cbb_step_numerator_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cf9649d2-320d-4676-bfe2-cd2c2c09c7c5/scratch/spec_sps_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T01:00:19Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.rough_intermediate_step_bound",
+    "RoughRicciPolytopes.le_max_sub_add",
+    "RoughRicciPolytopes.voronoi_four_radius_le",
+    "RoughRicciPolytopes.le_max_add_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2) :=\n  by\n  unpack hle\n  rewrite [hle]\n  nlinarith",
+      "proof_body": "by\n  unpack hle\n  rewrite [hle]\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_1.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_1.lean:11:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_1.lean:10:2: error: unsolved goals\nr A B dab dar : \u211d\nhle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2\n\u22a2 (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 19996.3,
+      "lean_ms": 14133.6,
+      "tokens": 124,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2) :=\n  by\n    /-\n    The goal can be rewritten as:\n    (r * A)^2 + B^2 - dar^2 \u2264 r * (A^2 + B^2 - dab^2)\n    Subtracting r * (A^2 + B^2 - dab^2) from both sides:\n    (r * A)^2 + B^2 - r * A^2 - r * B^2 + r * dab^2 - dar^2 \u2264 0\n    (r * A)^2 - r * A^2 + B^2 - r * B^2 + r * dab^2 - dar^2 \u2264 0\n    (r - 1) * A^2 + (1 - r) * B^2 + r * dab^2 - dar^2 \u2264 0\n    which is:\n    (1 - r) * B^2 - (1 - r) * A^2 + r * dab^2 \u2264 dar^2\n    Which is exactly the hypothesis hle (since (1-r)*B^2 + r*dab^2 - r*(1-r)*A^2 is just\n    (1-r)*B^2 - (1-r)*A^2 + r*dab^2 if we",
+      "proof_body": "by\n    /-\n    The goal can be rewritten as:\n    (r * A)^2 + B^2 - dar^2 \u2264 r * (A^2 + B^2 - dab^2)\n    Subtracting r * (A^2 + B^2 - dab^2) from both sides:\n    (r * A)^2 + B^2 - r * A^2 - r * B^2 + r * dab^2 - dar^2 \u2264 0\n    (r * A)^2 - r * A^2 + B^2 - r * B^2 + r * dab^2 - dar^2 \u2264 0\n    (r - 1) * A^2 + (1 - r) * B^2 + r * dab^2 - dar^2 \u2264 0\n    which is:\n    (1 - r) * B^2 - (1 - r) * A^2 + r * dab^2 \u2264 dar^2\n    Which is exactly the hypothesis hle (since (1-r)*B^2 + r*dab^2 - r*(1-r)*A^2 is just\n    (1-r)*B^2 - (1-r)*A^2 + r*dab^2 if we",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_2.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_2.lean:26:0: error: unterminated comment\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_2.lean:10:2: error: elaboration function for `by` has not been implemented\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)",
+      "error_class": "syntax",
+      "latency_ms": 39596.66,
+      "lean_ms": 6689.5,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2) :=\n  by\n  unpack hle\n  nlinarith",
+      "proof_body": "by\n  unpack hle\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_3.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_3.lean:11:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_3.lean:10:2: error: unsolved goals\nr A B dab dar : \u211d\nhle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2\n\u22a2 (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 26100.76,
+      "lean_ms": 5006.43,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2) :=\n  by\n  unpack hle\n  nlinarith",
+      "proof_body": "by\n  unpack hle\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_4.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_4.lean:11:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_4.lean:10:2: error: unsolved goals\nr A B dab dar : \u211d\nhle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2\n\u22a2 (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 25990.95,
+      "lean_ms": 4769.38,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "private theorem cbb_step_numerator_le (r A B dab dar : \u211d)\n    (hle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2) :\n    (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2) :=\n  by\n  unpack hle\n  nlinarith",
+      "proof_body": "by\n  unpack hle\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_5.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_5.lean:11:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_step_numerator_le_5.lean:10:2: error: unsolved goals\nr A B dab dar : \u211d\nhle : (1 - r) * B ^ 2 + r * dab ^ 2 - r * (1 - r) * A ^ 2 \u2264 dar ^ 2\n\u22a2 (r * A) ^ 2 + B ^ 2 - dar ^ 2 \u2264 r * (A ^ 2 + B ^ 2 - dab ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 27139.41,
+      "lean_ms": 6256.9,
+      "tokens": 143,
+      "accepted": false
+    }
+  ]
+}

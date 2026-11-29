@@ -1,0 +1,78 @@
+{
+  "declaration": "RoughRicciPolytopes.cbb_limit_midpoint_ineq",
+  "raw_name": "cbb_limit_midpoint_ineq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cf9649d2-320d-4676-bfe2-cd2c2c09c7c5/scratch/spec_sps_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T01:05:01Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.boundaryVoronoiRadius_pos",
+    "RoughRicciPolytopes.Cube3",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.ConvexPolytope.Facet.convex"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 :=\n  by\n  unfold (L * rz)\n  have h1 : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    linarith\n  have h2 : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz) / (L * rz) := by",
+      "proof_body": "by\n  unfold (L * rz)\n  have h1 : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    linarith\n  have h2 : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz) / (L * rz) := by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_1.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_1.lean:15:8: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 35535.34,
+      "lean_ms": 7756.57,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 :=\n  by\n    -- From h, since L > 0 and rz > 0, (L * rz) > 0.\n    -- The inequality 0 \u2264 (a + b) / c where c > 0 implies a + b \u2265 0.\n    have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n      replace h := by rw [mul_self, div_self]\n      exact h.mp (by constructor; rfl)",
+      "proof_body": "by\n    -- From h, since L > 0 and rz > 0, (L * rz) > 0.\n    -- The inequality 0 \u2264 (a + b) / c where c > 0 implies a + b \u2265 0.\n    have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n      replace h := by rw [mul_self, div_self]\n      exact h.mp (by constructor; rfl)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_2.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_2.lean:18:26: error(lean.unknownIdentifier): Unknown identifier `mul_self`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_2.lean:18:19: error: unsolved goals\nL rz dxz dyz : \u211d\nhL : 0 < L\nhrz : 0 < rz\nh : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)\n\u22a2 ?m.299\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_2.lean:14:2: error: unsolved goals\nL rz dxz dyz : \u211d",
+      "error_class": "unknown identifier",
+      "latency_ms": 41430.39,
+      "lean_ms": 6678.83,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 :=\n  by\n  have h_pos : 0 < L * rz := by\n    constructor\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_transformed : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz) \u2265 0 := by\n    replace h := by",
+      "proof_body": "by\n  have h_pos : 0 < L * rz := by\n    constructor\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_transformed : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz) \u2265 0 := by\n    replace h := by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_3.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_3.lean:17:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_3.lean:16:4: error: Tactic `constructor` failed: target is not an inductive datatype\nL rz dxz dyz : \u211d\nhL : 0 < L\nhrz : 0 < rz\nh : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)\n\u22a2 0 < L * rz\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_3.lean:14:2: error: unsolved goals\nL rz dxz dyz : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 45365.07,
+      "lean_ms": 6155.19,
+      "tokens": 384,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": false,
+      "candidate_code": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 :=\n  by\n  have h_pos : 0 < L * rz := by\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_rewrite : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) = (L ^ 2 / 2 + 2 * rz ^ 2 - (dxz ^ 2 + dyz ^ 2) / 2) := by\n    rw [add_comm, add_assoc, mul_div, div_add, div_sub, fpar_add_fsub, fpar_mul_fdiv, fpar_sub_div, fpar_add_div, fpar_sub_div, fpar_mul_div, fpar_div_div, fpar_div_mul, fpar_mul_mul, fpar_div_add, fpar_div_sub, fpar_sub_add, f",
+      "proof_body": "by\n  have h_pos : 0 < L * rz := by\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_rewrite : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) = (L ^ 2 / 2 + 2 * rz ^ 2 - (dxz ^ 2 + dyz ^ 2) / 2) := by\n    rw [add_comm, add_assoc, mul_div, div_add, div_sub, fpar_add_fsub, fpar_mul_fdiv, fpar_sub_div, fpar_add_div, fpar_sub_div, fpar_mul_div, fpar_div_div, fpar_div_mul, fpar_mul_mul, fpar_div_add, fpar_div_sub, fpar_sub_add, f",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_4.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_4.lean:16:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_4.lean:15:29: error: unsolved goals\nL rz dxz dyz : \u211d\nhL : 0 < L\nhrz : 0 < rz\nh : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)\n\u22a2 0 < L * rz\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_4.lean:14:2: error: unsolved goals\nL rz dxz dyz : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 55043.93,
+      "lean_ms": 8555.91,
+      "tokens": 512,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": false,
+      "candidate_code": "private theorem cbb_limit_midpoint_ineq (L rz dxz dyz : \u211d) (hL : 0 < L) (hrz : 0 < rz)\n    (h : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) +\n      (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)) :\n    (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 :=\n  by\n  have h_pos : 0 < L * rz := by\n    constructor\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_rearranged : (L ^ 2 / 2 + 2 * rz ^ 2 - (dxz ^ 2 + dyz ^ 2)) \u2265 0 := by\n    replace h_final := by rw [add_comm, add_self]\n    field_simp [h_pos]\n    linarith\n  have h_final_2 : (dxz ^ 2 + dyz ^ 2) / 2 \u2264 L ^ 2 / 4 + rz ^ 2 := by\n    replace h_rearranged := by rw [mul_self, div_self]\n    field_simp [h_pos]\n    linarith\n  have h_final_3 : (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 := by\n    replace h_",
+      "proof_body": "by\n  have h_pos : 0 < L * rz := by\n    constructor\n    hnf\n    linarith\n  have h_sum : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := by\n    replace h := by rw [mul_self, div_self]\n    exact h.mp (by constructor; rfl)\n  have h_final : (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) \u2265 0 := h_sum\n  have h_rearranged : (L ^ 2 / 2 + 2 * rz ^ 2 - (dxz ^ 2 + dyz ^ 2)) \u2265 0 := by\n    replace h_final := by rw [add_comm, add_self]\n    field_simp [h_pos]\n    linarith\n  have h_final_2 : (dxz ^ 2 + dyz ^ 2) / 2 \u2264 L ^ 2 / 4 + rz ^ 2 := by\n    replace h_rearranged := by rw [mul_self, div_self]\n    field_simp [h_pos]\n    linarith\n  have h_final_3 : (dxz ^ 2 + dyz ^ 2) / 2 - L ^ 2 / 4 \u2264 rz ^ 2 := by\n    replace h_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_5.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_5.lean:17:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_5.lean:16:4: error: Tactic `constructor` failed: target is not an inductive datatype\nL rz dxz dyz : \u211d\nhL : 0 < L\nhrz : 0 < rz\nh : 0 \u2264 (L ^ 2 / 4 + rz ^ 2 - dxz ^ 2) / (L * rz) + (L ^ 2 / 4 + rz ^ 2 - dyz ^ 2) / (L * rz)\n\u22a2 0 < L * rz\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-pillar-b-bg-poin-304533be/.agents/gemma_scratch/RoughRicciPolytopes.cbb_limit_midpoint_ineq_5.lean:14:2: error: unsolved goals\nL rz dxz dyz : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 64237.57,
+      "lean_ms": 10715.68,
+      "tokens": 512,
+      "accepted": false
+    }
+  ]
+}
