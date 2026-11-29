@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_graph_transfer_kappa_pos",
+  "raw_name": "v3_graph_transfer_kappa_pos",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w3_w5_t0_24k.lean",
+  "milestone": "V3-W35-24K",
+  "tier": "T0",
+  "statement": "theorem v3_graph_transfer_kappa_pos {s lmax R lmin diam : \u211d}\n    (hs : 0 < s) (hlmax : 0 < lmax) (hR : 0 < R) (hlmin : 0 < lmin) (hdiam : 0 < diam) :\n    0 < 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam)",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T07:05:23Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.CombGraphVertex.combDiam_pos",
+    "RoughRicciPolytopes.boundaryDiam_pos",
+    "RoughRicciPolytopes.vertexBoundaryDiam_pos",
+    "RoughRicciPolytopes.CombGraphVertex.diam_univ_eq_combDiam",
+    "RoughRicciPolytopes.combDiam_le_optimalSphericalPathDiam",
+    "RoughRicciPolytopes.wassersteinSpace_dist_le_of_diam_univ_le",
+    "RoughRicciPolytopes.roughCDsOpt_of_roughCDOpt_of_diam_le_zero",
+    "RoughRicciPolytopes.roughCDs_of_roughCD_of_diam_le",
+    "RoughRicciPolytopes.polytopeGraphDistortion",
+    "RoughRicciPolytopes.combGraphBoxCell_mass_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_graph_transfer_kappa_pos {s lmax R lmin diam : \u211d}\n    (hs : 0 < s) (hlmax : 0 < lmax) (hR : 0 < R) (hlmin : 0 < lmin) (hdiam : 0 < diam) :\n    0 < 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_1.lean:33:2: error: linarith failed to find a contradiction\ns lmax R lmin diam : \u211d\nhs : 0 < s\nhlmax : 0 < lmax\nhR : 0 < R\nhlmin : 0 < lmin\nhdiam : 0 < diam\na\u271d : 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 26755.08,
+      "lean_ms": 3898.56,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_graph_transfer_kappa_pos {s lmax R lmin diam : \u211d}\n    (hs : 0 < s) (hlmax : 0 < lmax) (hR : 0 < R) (hlmin : 0 < lmin) (hdiam : 0 < diam) :\n    0 < 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) :=\n  by\n  apply (lt_of_lt_of_le (by \n    apply (mul_pos.mp (hs.gr)) (by \n      apply (mul_pos.mp (hlmax.gr)) (by \n        apply (mul_pos.mp (hR.gr)) (by \n          apply (mul_pos.mp (hs.gr)) (by \n            apply (mul_pos.mp (hlmax.gr)) (by \n              apply (mul_pos.mp (hR.gr)) (by \n                apply (mul_pos.mp (hlmin.gr)) (by \n                  apply (mul_pos.mp (hdiam.gr)) (by \n                    apply (mul_pos.mp (hs.gr)) (by \n                      apply (mul_pos.mp (hlmax.gr)) (by \n                        apply (mul_pos.mp (hR.gr)) (by \n                          apply (mul_pos.mp (hlmin.gr)) (by \n                            apply (mul_pos.mp (hdiam.gr)) (by \n                              apply (mul_pos.mp (hs.gr)) (by \n                                apply (mul_pos.mp (hlmax.gr)) (by \n                                  apply (mul_pos.mp (hR.gr)) (by \n                                    apply (mul_pos.mp (hlmin.gr)) (by \n                                      apply (mul_pos.mp (hdiam.gr)) (by \n                                        apply (mul_pos.mp (hs.gr)) (by \n                                          apply (mul_pos.mp (hlmax.gr)) (by \n                                            apply (mul_pos.mp (hR.gr)) (by \n                                              apply (mul_pos.mp (hlmin.gr)) (by \n                                                apply (mul_pos.mp (hdiam.gr)) (by \n                                                  apply (mul_pos.mp (hs.gr)) (by \n                                                    apply (mul_pos.mp (hlmax.gr)) (by \n                                                      apply (mul_pos.mp (hR.gr)) (by \n                                                        apply (mul_pos.mp (hlmin.gr)) (by \n                                                          apply (mul_pos.mp (hdiam.gr)) (by \n                                                            apply (mul_pos.",
+      "proof_body": "by\n  apply (lt_of_lt_of_le (by \n    apply (mul_pos.mp (hs.gr)) (by \n      apply (mul_pos.mp (hlmax.gr)) (by \n        apply (mul_pos.mp (hR.gr)) (by \n          apply (mul_pos.mp (hs.gr)) (by \n            apply (mul_pos.mp (hlmax.gr)) (by \n              apply (mul_pos.mp (hR.gr)) (by \n                apply (mul_pos.mp (hlmin.gr)) (by \n                  apply (mul_pos.mp (hdiam.gr)) (by \n                    apply (mul_pos.mp (hs.gr)) (by \n                      apply (mul_pos.mp (hlmax.gr)) (by \n                        apply (mul_pos.mp (hR.gr)) (by \n                          apply (mul_pos.mp (hlmin.gr)) (by \n                            apply (mul_pos.mp (hdiam.gr)) (by \n                              apply (mul_pos.mp (hs.gr)) (by \n                                apply (mul_pos.mp (hlmax.gr)) (by \n                                  apply (mul_pos.mp (hR.gr)) (by \n                                    apply (mul_pos.mp (hlmin.gr)) (by \n                                      apply (mul_pos.mp (hdiam.gr)) (by \n                                        apply (mul_pos.mp (hs.gr)) (by \n                                          apply (mul_pos.mp (hlmax.gr)) (by \n                                            apply (mul_pos.mp (hR.gr)) (by \n                                              apply (mul_pos.mp (hlmin.gr)) (by \n                                                apply (mul_pos.mp (hdiam.gr)) (by \n                                                  apply (mul_pos.mp (hs.gr)) (by \n                                                    apply (mul_pos.mp (hlmax.gr)) (by \n                                                      apply (mul_pos.mp (hR.gr)) (by \n                                                        apply (mul_pos.mp (hlmin.gr)) (by \n                                                          apply (mul_pos.mp (hdiam.gr)) (by \n                                                            apply (mul_pos.",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_2.lean:62:75: error: unexpected token 'end'; expected ')', ',' or ':'",
+      "error_class": "syntax",
+      "latency_ms": 53164.61,
+      "lean_ms": 2362.08,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_graph_transfer_kappa_pos {s lmax R lmin diam : \u211d}\n    (hs : 0 < s) (hlmax : 0 < lmax) (hR : 0 < R) (hlmin : 0 < lmin) (hdiam : 0 < diam) :\n    0 < 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_3.lean:33:2: error: linarith failed to find a contradiction\ns lmax R lmin diam : \u211d\nhs : 0 < s\nhlmax : 0 < lmax\nhR : 0 < R\nhlmin : 0 < lmin\nhdiam : 0 < diam\na\u271d : 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 10586.92,
+      "lean_ms": 2368.23,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 139073.28,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v3_graph_transfer_kappa_pos {s lmax R lmin diam : \u211d}\n    (hs : 0 < s) (hlmax : 0 < lmax) (hR : 0 < R) (hlmin : 0 < lmin) (hdiam : 0 < diam) :\n    0 < 16 * s ^ 2 * lmax * R / (lmin ^ 2 * diam) :=\n  by\n      have h_s2 : 0 < s ^ 2 := by\n        have h_s_pos : 0 < s := hs\n        exact mul_pos.mp (h_s_pos.gr)\n      have h_lmin2 : 0 < lmin ^ 2 := by\n        have h_lmin_pos : 0 < lmin := hlmin\n        exact mul_pos.mp (h_lmin_pos.gr",
+      "proof_body": "by\n      have h_s2 : 0 < s ^ 2 := by\n        have h_s_pos : 0 < s := hs\n        exact mul_pos.mp (h_s_pos.gr)\n      have h_lmin2 : 0 < lmin ^ 2 := by\n        have h_lmin_pos : 0 < lmin := hlmin\n        exact mul_pos.mp (h_lmin_pos.gr",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_5.lean:38:39: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_5.lean:35:14: error(lean.unknownIdentifier): Unknown constant `mul_pos.mp`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_5.lean:38:14: error(lean.unknownIdentifier): Unknown constant `mul_pos.mp`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_graph_transfer_kappa_pos_5.lean:32:2: error: unsolved goals\ns lmax R lmin diam : \u211d\nhs : 0 < s\nhlmax : 0 < lmax\nhR : 0 < R\nhlmin : 0 < lmin\nhdiam : 0 < diam\nh_s2 : 0 < s ^ 2\nh_lmin2 : 0 < lmin ^ 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 108486.82,
+      "lean_ms": 11564.71,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
