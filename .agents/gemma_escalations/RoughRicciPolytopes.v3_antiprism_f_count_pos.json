@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_antiprism_f_count_pos",
+  "raw_name": "v3_antiprism_f_count_pos",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w4_w5_t0_batch6_24k.lean",
+  "milestone": "V3-W45-B6-24K",
+  "tier": "T0",
+  "statement": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-29T10:39:11Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.card_can_vertex_pos",
+    "RoughRicciPolytopes.bm_gap_pos",
+    "RoughRicciPolytopes.boundaryInradius_pos",
+    "RoughRicciPolytopes.boundaryCircumradius_pos",
+    "RoughRicciPolytopes.optimalRoughScale_pos",
+    "RoughRicciPolytopes.midsphere_curv_pos",
+    "RoughRicciPolytopes.boundaryArea_pos",
+    "RoughRicciPolytopes.boundaryDiam_pos",
+    "RoughRicciPolytopes.halfInradius_pos",
+    "RoughRicciPolytopes.optimalRadius_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_1.lean:32:2: error: linarith failed to find a contradiction\nL : \u2115\nhL : 3 \u2264 L\na\u271d : 6 * L - 4 < 14\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 13328.75,
+      "lean_ms": 1930.8,
+      "tokens": 52,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4 :=\n  by\n  unfold mul\n  unfold sub\n  unfold add\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold",
+      "proof_body": "by\n  unfold mul\n  unfold sub\n  unfold add\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_2.lean:160:0: error: expected checkColGt",
+      "error_class": "other",
+      "latency_ms": 41683.79,
+      "lean_ms": 4343.01,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4 :=\n  by\n  unfold mul\n  unfold sub\n  unfold add\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold",
+      "proof_body": "by\n  unfold mul\n  unfold sub\n  unfold add\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold sub\n  unfold mul\n  unfold",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_3.lean:160:0: error: expected checkColGt",
+      "error_class": "other",
+      "latency_ms": 35331.09,
+      "lean_ms": 1950.52,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4 :=\n  by\n      linarith",
+      "proof_body": "by\n      linarith",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_4.lean:32:6: error: linarith failed to find a contradiction\nL : \u2115\nhL : 3 \u2264 L\na\u271d : 6 * L - 4 < 14\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 85539.57,
+      "lean_ms": 2003.71,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v3_antiprism_f_count_pos {L : \u2115} (hL : 3 \u2264 L) : 14 \u2264 6 * L - 4 :=\n  L : \u2115\n    hL : 3 \u2264 L\n    a\u271d : 6 * L - 4 < 14\n    \u22a2 False",
+      "proof_body": "L : \u2115\n    hL : 3 \u2264 L\n    a\u271d : 6 * L - 4 < 14\n    \u22a2 False",
+      "compiler_error": "/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_5.lean:31:2: error: Type mismatch\n  L\nhas type\n  \u2115\nof sort `Type` but is expected to have type\n  14 \u2264 6 * L - 4\nof sort `Prop`\n/Users/pablosuarez/Desktop/PositiveRoughRicci-Polytopes/.agents/gemma_scratch/RoughRicciPolytopes.v3_antiprism_f_count_pos_5.lean:31:4: error: unexpected token ':'; expected command",
+      "error_class": "type mismatch",
+      "latency_ms": 104724.35,
+      "lean_ms": 1999.93,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
