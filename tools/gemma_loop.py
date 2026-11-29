@@ -40,11 +40,16 @@ FORBIDDEN_TOKENS_RE = re.compile(
 TIER_COMMENT_RE = re.compile(r"--\s*tier\s*:\s*(T[012])\b", re.IGNORECASE)
 
 _HW_GUARDRAILS = ollama_lean4_client.ACTIVE_CONFIG.get("hardware_guardrails", {})
+_PROFILES = ollama_lean4_client.ACTIVE_CONFIG.get("parameter_profiles", {})
+_SVC_CFG = ollama_lean4_client.ACTIVE_CONFIG.get("service", {})
 MAX_PROMPT_CHARS = int(_HW_GUARDRAILS.get("max_prompt_chars", 24000))
 DEFAULT_NUM_CTX = int(_HW_GUARDRAILS.get("locked_num_ctx", 24576))
-TOP_K_PREMISES = int(_HW_GUARDRAILS.get("bm25_top_k_premises", 16))
-TOP_K_ACCEPTED = int(_HW_GUARDRAILS.get("bm25_top_k_accepted_proofs", 5))
-ADAPTIVE_THINK_ATTEMPT = int(_HW_GUARDRAILS.get("adaptive_think_from_attempt", 3))
+TOP_K_PREMISES = int(_HW_GUARDRAILS.get("bm25_top_k_premises", 10))
+TOP_K_ACCEPTED = int(_HW_GUARDRAILS.get("bm25_top_k_accepted_proofs", 3))
+ADAPTIVE_THINK_ATTEMPT = int(_HW_GUARDRAILS.get("adaptive_think_from_attempt", 4))
+PROVE_NUM_PREDICT = int(_PROFILES.get("prove", {}).get("num_predict", 640))
+PROVE_THINK_NUM_PREDICT = int(_PROFILES.get("prove_think", {}).get("num_predict", 1024))
+DEFAULT_OLLAMA_TIMEOUT = float(_SVC_CFG.get("request_timeout_seconds", 240.0))
 
 TACTIC_STARTERS = {
     "intro", "intros", "rintro", "exact", "refine", "apply", "rw", "rwa",
@@ -264,7 +269,7 @@ def build_prover_messages(
     if accepted_proofs:
         a_lines = []
         for i, a in enumerate(accepted_proofs[:TOP_K_ACCEPTED], 1):
-            a_lines.append(f"-- Example {i}: {a['name']} ({a.get('file', '')})\n{a['signature']} :=\n  {a['proof'][:1200]}")
+            a_lines.append(f"-- Example {i}: {a['name']} ({a.get('file', '')})\n{a['signature']} :=\n  {a['proof'][:800]}")
         parts.append("Top retrieved verified proofs:\n```lean4\n" + "\n\n".join(a_lines) + "\n```")
 
     target_preview = f"{decl.statement} := by\n  sorry" if decl.had_by_before_sorry else f"{decl.statement} :=\n  sorry"
@@ -584,7 +589,7 @@ def prove_declaration(
             "top_p": 0.95,
             "top_k": 64,
             "num_ctx": DEFAULT_NUM_CTX,
-            "num_predict": 2048 if think else 768,
+            "num_predict": PROVE_THINK_NUM_PREDICT if think else PROVE_NUM_PREDICT,
         }
 
         res = caller(
@@ -954,7 +959,7 @@ def main() -> int:
     parser.add_argument("--host", default=ollama_lean4_client.DEFAULT_OLLAMA_HOST, help="Ollama host URL")
     parser.add_argument("--model", default=ollama_lean4_client.PRIMARY_MODEL, help="Ollama model name")
     parser.add_argument("--lean-timeout", type=float, default=300.0, help="Lean check timeout in seconds (default 300)")
-    parser.add_argument("--ollama-timeout", type=float, default=180.0, help="Ollama request timeout in seconds")
+    parser.add_argument("--ollama-timeout", type=float, default=DEFAULT_OLLAMA_TIMEOUT, help="Ollama request timeout in seconds")
     parser.add_argument("--exclude", action="append", default=[], help="Comma-separated declarations to exclude from BM25")
     parser.add_argument("--dry-run", action="store_true", help="Mock Ollama calls for testing")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")

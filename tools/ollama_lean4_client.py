@@ -37,14 +37,14 @@ DEFAULT_PROFILES: Dict[str, Dict[str, Any]] = {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 768,
+        "num_predict": 640,
         "num_ctx": 24576,
     },
     "prove_think": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 64,
-        "num_predict": 2048,
+        "num_predict": 1024,
         "num_ctx": 24576,
     },
     "autoformalize": {
@@ -400,7 +400,8 @@ def query_ollama_chat(
     profiles = ACTIVE_CONFIG.get("parameter_profiles", DEFAULT_PROFILES)
     opts = dict(profiles.get(task_type, DEFAULT_PROFILES.get("prove", DEFAULT_PROFILES["autoformalize"])))
     if think:
-        opts["num_predict"] = max(int(opts.get("num_predict", 2048)), 2048)
+        think_default = int(profiles.get("prove_think", {}).get("num_predict", 1024))
+        opts["num_predict"] = max(int(opts.get("num_predict", think_default)), think_default)
     if options_override:
         opts.update(options_override)
 
