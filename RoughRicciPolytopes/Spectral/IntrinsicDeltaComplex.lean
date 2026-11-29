@@ -1847,6 +1847,24 @@ end IntrinsicDelaunay3
 
 end Delaunay3D
 
+export IntrinsicDeltaComplex
+  (deltaComplexExt baryWeight baryMeasure baryMean baryVar massForm dirichletEnergyP1 cotanWeight
+   maxEdgeLen)
+
+/-- Top-level export of `IntrinsicDeltaComplex.lem_lip_extension_slope_deltaComplex`
+(`lem:lip-extension-slope`, `AlexandrovSpectralPolytopes-2026.tex` L512–520). -/
+theorem lem_lip_extension_slope_deltaComplex {d : ℕ} {P : ConvexPolytope d}
+    (T : IntrinsicDeltaComplex P) (f : P.Vertex → ℝ) :
+    LipschitzWith (T.maxExtGradNorm f).toNNReal (T.deltaComplexExt f) ∧
+    (∀ (c : T.Cell), ∀ y ∈ (T.simplex c).openCarrier,
+      TauCeti.localLipschitzConstant (T.deltaComplexExt f) (T.chart c y) =
+        ENNReal.ofReal ‖affineExtGrad (T.simplex c) (f ∘ T.cellVertex c)‖) ∧
+    (∀ᵐ x ∂(boundaryMeasure P),
+      ∃ c : T.Cell, x ∈ T.openCell c ∧
+        (TauCeti.localLipschitzConstant (T.deltaComplexExt f) x).toReal =
+          ‖affineExtGrad (T.simplex c) (f ∘ T.cellVertex c)‖) :=
+  T.lem_lip_extension_slope_deltaComplex f
+
 end RoughRicciPolytopes
 
 end
