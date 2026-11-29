@@ -3074,6 +3074,281 @@ theorem thm_boundary_bishopGromov_vertex_cone {d : ℕ} (P : ConvexPolytope d) (
   rw [div_pow]
   field_simp [hs_pos.ne']
 
+/-- Normalized vertex solid-angle density
+$\theta_v := \mathcal{H}^{d - 2}(\Sigma_v(\partial P)) / \bigl((d - 1)\,\omega_{d - 1}\bigr)
+\in (0, 1]$ at a vertex `v : P.Vertex` (`3 ≤ d`). -/
+noncomputable def vertexSolidAngleDensity {d : ℕ} (P : ConvexPolytope d) (_hd : 3 ≤ d)
+    (v : P.Vertex) : ℝ :=
+  ((μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)).toReal /
+    (((d : ℝ) - 1) * unitBallVolume (d - 1))
+
+theorem unitBallVolume_mul_vertexSolidAngleDensity {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d)
+    (v : P.Vertex) :
+    unitBallVolume (d - 1) * vertexSolidAngleDensity P hd v =
+      ((μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)).toReal / ((d : ℝ) - 1) := by
+  have hd_pos : (d : ℝ) - 1 ≠ 0 := by
+    have : (3 : ℝ) ≤ d := by exact_mod_cast hd
+    linarith
+  have hω_ne : unitBallVolume (d - 1) ≠ 0 := (unitBallVolume_pos (d - 1)).ne'
+  unfold vertexSolidAngleDensity
+  field_simp [hd_pos, hω_ne]
+
+theorem vertexSolidAngleDensity_le_one {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d)
+    (v : P.Vertex) :
+    vertexSolidAngleDensity P hd v ≤ 1 := by
+  have hd_pos : 0 < (d : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ d := by exact_mod_cast hd
+    linarith
+  have hden_pos : 0 < ((d : ℝ) - 1) * unitBallVolume (d - 1) :=
+    mul_pos hd_pos (unitBallVolume_pos (d - 1))
+  unfold vertexSolidAngleDensity
+  exact (div_le_one hden_pos).mpr (sphericalVertexLink_euclideanHausdorffMeasure_toReal_le P hd v)
+
+private theorem conical_piece_measure_ge {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d)
+    (v : P.Vertex) {r_cone : ℝ}
+    (hcone : ∀ w : Euc d, ‖w‖ < r_cone →
+      ((v.1 + w ∈ P.carrier ↔ ∀ F ∈ activeFacets P v, ⟪facetNormal P F, w⟫ ≤ 0) ∧
+        ∀ G ∈ P.facets, G ∉ activeFacets P v → v.1 + w ∉ G.carrier))
+    {r : ℝ} (hr_pos : 0 < r) (hr_lt : r < r_cone)
+    (i : Fin (activeFacets P v).toList.length) :
+    ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+        (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) ≤
+      boundaryHausdorffMeasure P
+        {x : BoundaryPoint P |
+          x ∈ Metric.closedBall (vertexBoundaryPoint P (by omega) v) r ∧
+          x ≠ vertexBoundaryPoint P (by omega) v ∧
+          ‖x.val - v.1‖⁻¹ • (x.val - v.1) ∈ disjointLinkPieces P v i} := by
+  have hd1 : 1 ≤ d := by omega
+  have hd2 : 2 ≤ d := by omega
+  have hd_sub_pos : 0 < (d : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ d := by exact_mod_cast hd
+    linarith
+  obtain ⟨hD_meas, hD_sub, _, hD_union⟩ := disjointLinkPieces_props P hd1 v
+  let F := (activeFacets P v).toList.get i
+  have hFa : F ∈ activeFacets P v := Finset.mem_toList.mp (List.get_mem _ i)
+  have hvF : v.1 ∈ F.carrier := (mem_activeFacets_iff P v F).mp hFa
+  let v_bd := vertexBoundaryPoint P hd1 v
+  let Q_i : Set (BoundaryPoint P) :=
+    {x : BoundaryPoint P | x ∈ Metric.closedBall v_bd r ∧ x ≠ v_bd ∧
+      ‖x.val - v.1‖⁻¹ • (x.val - v.1) ∈ disjointLinkPieces P v i}
+  have hQ_facet : Q_i ⊆ facetSet P F := by
+    intro x ⟨_, hxv, hxi⟩
+    have hval_ne : x.val ≠ v.1 := fun h ↦ hxv (BoundaryPoint.ext h)
+    have hnorm_pos : 0 < ‖x.val - v.1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hval_ne)
+    have horth := (hD_sub i hxi).2
+    rw [inner_smul_right] at horth
+    have horth' : ⟪facetNormal P F, x.val - v.1⟫ = 0 :=
+      (mul_eq_zero.mp horth).resolve_left (inv_ne_zero hnorm_pos.ne')
+    have hv_eq := inner_facetNormal_eq_on_facet P F hvF
+    have hsub : x.val - boundaryCenter P = (v.1 - boundaryCenter P) + (x.val - v.1) := by abel
+    exact bg_mem_facet_of_inner_facetNormal_eq P F
+      (P.isClosed.frontier_subset x.mem_frontier)
+      (by rw [hsub, inner_add_right, hv_eq, horth', add_zero])
+  change ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+      (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) ≤
+    boundaryHausdorffMeasure P Q_i
+  rw [boundaryHausdorffMeasure_facet_subset_eq_euc P hd2 F hQ_facet]
+  set uF := facetNormal P F
+  have huF_norm : ‖uF‖ = 1 := norm_facetNormal P F
+  have huF_ne : uF ≠ 0 := fun h ↦ by simp [h] at huF_norm
+  set E_F := (ℝ ∙ uF)ᗮ
+  have hdim_EF : finrank ℝ E_F = d - 1 := by
+    have h1 := (ℝ ∙ uF).finrank_add_finrank_orthogonal
+    rw [finrank_span_singleton huF_ne, finrank_euclideanSpace_fin] at h1
+    change 1 + finrank ℝ E_F = d at h1
+    omega
+  let ψ_F : E_F → Euc d := fun y ↦ v.1 + (y : Euc d)
+  have hψ_iso : Isometry ψ_F := (isometry_add_left v.1).comp E_F.subtypeₗᵢ.isometry
+  set S_sph : Set (Metric.sphere (0 : E_F) 1) :=
+    (fun z : Metric.sphere (0 : E_F) 1 ↦ (z.1 : Euc d)) ⁻¹' disjointLinkPieces P v i
+  have hSsph_meas : MeasurableSet S_sph :=
+    (hD_meas i).preimage (continuous_subtype_val.comp continuous_subtype_val).measurable
+  have himg_sub : ψ_F '' (Ioo (0 : ℝ) r • (Subtype.val '' S_sph)) ⊆ BoundaryPoint.val '' Q_i := by
+    rintro _ ⟨_, ⟨t, ⟨ht_pos, ht_lt⟩, _, ⟨z, hz_S, rfl⟩, rfl⟩, rfl⟩
+    set u : Euc d := (z.1 : Euc d)
+    obtain ⟨hu_norm, hu_orth⟩ := hD_sub i hz_S
+    have hu_link : u ∈ sphericalVertexLink P v := hD_union ▸ Set.mem_iUnion_of_mem i hz_S
+    have hu_cone : u ∈ polytopeTangentCone P v := isClosed_closure.frontier_subset hu_link.1
+    rw [polytopeTangentCone_eq_halfspaces P hd1 v] at hu_cone
+    have htu_norm : ‖t • u‖ = t := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht_pos, hu_norm, mul_one]
+    have htu_lt : ‖t • u‖ < r_cone := htu_norm.trans_lt (ht_lt.trans hr_lt)
+    have hyP : v.1 + t • u ∈ P.carrier := by
+      refine (hcone (t • u) htu_lt).1.mpr fun G hG ↦ ?_
+      rw [inner_smul_right]
+      exact mul_nonpos_of_nonneg_of_nonpos ht_pos.le (hu_cone G hG)
+    have hyF : v.1 + t • u ∈ F.carrier := by
+      have hv_eq := inner_facetNormal_eq_on_facet P F hvF
+      have hsub : (v.1 + t • u) - boundaryCenter P = (v.1 - boundaryCenter P) + t • u := by abel
+      exact bg_mem_facet_of_inner_facetNormal_eq P F hyP
+        (by rw [hsub, inner_add_right, hv_eq, inner_smul_right, hu_orth, mul_zero, add_zero])
+    let x_pt : BoundaryPoint P := ⟨v.1 + t • u, F.subset_frontier hyF⟩
+    have hx_diff : x_pt.val - v.1 = t • u := add_sub_cancel_left v.1 (t • u)
+    have hx_dist : dist x_pt v_bd = t := by
+      have hd_eq := facet_segment_boundaryDist_eq_norm P hd2 F
+        (show x_pt.val ∈ F.carrier from hyF) (show v_bd.val ∈ F.carrier from hvF)
+      change dist x_pt v_bd = ‖x_pt.val - v.1‖ at hd_eq
+      rw [hd_eq, hx_diff, htu_norm]
+    have hx_ne : x_pt ≠ v_bd := fun heq ↦ by
+      rw [heq, dist_self] at hx_dist
+      exact ht_pos.ne hx_dist
+    have hx_dir : ‖x_pt.val - v.1‖⁻¹ • (x_pt.val - v.1) ∈ disjointLinkPieces P v i := by
+      rw [hx_diff, htu_norm, smul_smul, inv_mul_cancel₀ ht_pos.ne', one_smul]
+      exact hz_S
+    refine ⟨x_pt, ⟨Metric.mem_closedBall.mpr (hx_dist.trans_le ht_lt.le), hx_ne, hx_dir⟩, ?_⟩
+    dsimp only [x_pt, ψ_F, u]
+    rw [Submodule.coe_smul_of_tower]
+  have hcone_vol :
+      (μHE[d - 1] : Measure (Euc d)) (ψ_F '' (Ioo (0 : ℝ) r • (Subtype.val '' S_sph))) =
+        ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+          (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) := by
+    rw [hψ_iso.euclideanHausdorffMeasure_image, ← hdim_EF,
+      InnerProductSpace.euclideanHausdorffMeasure_eq_volume]
+    have hIoo : Ioo (0 : ℝ) r = r • Ioo (0 : ℝ) 1 := by
+      ext x
+      simp only [mem_Ioo, Set.mem_smul_set, smul_eq_mul]
+      constructor
+      · intro hx
+        exact ⟨r⁻¹ * x, ⟨mul_pos (inv_pos.mpr hr_pos) hx.1,
+          (inv_mul_lt_iff₀ hr_pos).mpr (by linarith [hx.2])⟩,
+          mul_inv_cancel_left₀ hr_pos.ne' x⟩
+      · rintro ⟨y, hy, rfl⟩
+        exact ⟨mul_pos hr_pos hy.1, by nlinarith [hy.2]⟩
+    have hdim_pos : 0 < finrank ℝ E_F := by omega
+    have : Nontrivial E_F := Module.nontrivial_of_finrank_pos hdim_pos
+    rw [hIoo, smul_assoc, Measure.addHaar_smul_of_nonneg volume hr_pos.le, hdim_EF]
+    have htoSph := Measure.toSphere_apply' (volume : Measure E_F) hSsph_meas
+    rw [hdim_EF] at htoSph
+    have hfin_ne0 : ((d - 1 : ℕ) : ℝ≥0∞) ≠ 0 := by exact_mod_cast (by omega : d - 1 ≠ 0)
+    have hfin_top : ((d - 1 : ℕ) : ℝ≥0∞) ≠ ∞ := ENNReal.natCast_ne_top _
+    have hvol_unit : (volume : Measure E_F) (Ioo (0 : ℝ) 1 • (Subtype.val '' S_sph)) =
+        ((d - 1 : ℕ) : ℝ≥0∞)⁻¹ * (volume : Measure E_F).toSphere S_sph := by
+      rw [htoSph, ← mul_assoc, ENNReal.inv_mul_cancel hfin_ne0 hfin_top, one_mul]
+    have hemb := MeasurableEmbedding.subtype_coe
+      (isClosed_sphere (x := (0 : E_F)) (ε := 1)).measurableSet
+    have hsub2 : finrank ℝ E_F - 1 = d - 2 := by omega
+    have htoSph_eq : (volume : Measure E_F).toSphere S_sph =
+        (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) := by
+      rw [TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure, hsub2,
+        hemb.comap_apply, ← E_F.subtypeₗᵢ.isometry.euclideanHausdorffMeasure_image]
+      congr 1
+      ext w
+      simp only [mem_image, S_sph, mem_preimage]
+      constructor
+      · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
+        exact hz
+      · intro hw
+        obtain ⟨hw_norm, hw_orth⟩ := hD_sub i hw
+        let y : E_F := ⟨w, Submodule.mem_orthogonal_singleton_iff_inner_right.mpr hw_orth⟩
+        exact ⟨y, ⟨⟨y, by
+          rw [Metric.mem_sphere, dist_zero_right, ← E_F.subtypeₗᵢ.norm_map]
+          exact hw_norm⟩, hw, rfl⟩, rfl⟩
+    have hcast_d : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by
+      rw [Nat.cast_sub hd1, Nat.cast_one]
+    have hfactor : ENNReal.ofReal (r ^ (d - 1)) * ((d - 1 : ℕ) : ℝ≥0∞)⁻¹ =
+        ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) := by
+      rw [div_eq_mul_inv, ENNReal.ofReal_mul (pow_nonneg hr_pos.le _),
+        ENNReal.ofReal_inv_of_pos hd_sub_pos, ← hcast_d, ENNReal.ofReal_natCast]
+    rw [hvol_unit, htoSph_eq, ← mul_assoc, hfactor]
+  exact hcone_vol ▸ measure_mono himg_sub
+
+/-- **Exact Small-Radius Conical Ball Volume Formula (`lem_exact_conical_ball`)**:
+for every full-dimensional compact convex $d$-polytope `P` (`3 ≤ d`) and every vertex
+`v : P.Vertex`, there exists `r_star > 0` such that for all `0 < r ≤ r_star`,
+$$\mathcal{H}^{d - 1}\bigl(B_{\partial P}(v, r)\bigr)
+  = \omega_{d - 1}\,\theta_v\,r^{d - 1}
+  = \frac{\mathcal{H}^{d - 2}(\Sigma_v(\partial P))}{d - 1}\,r^{d - 1}.$$ -/
+theorem lem_exact_conical_ball {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d) (v : P.Vertex) :
+    ∃ r_star : ℝ, 0 < r_star ∧ ∀ {r : ℝ}, 0 < r → r ≤ r_star →
+      (boundaryHausdorffMeasure P
+          (Metric.closedBall (vertexBoundaryPoint P (by omega) v) r)).toReal =
+        unitBallVolume (d - 1) * vertexSolidAngleDensity P hd v * r ^ (d - 1) := by
+  have hd1 : 1 ≤ d := by omega
+  have hd2 : 2 ≤ d := by omega
+  have hd_sub_pos : 0 < (d : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ d := by exact_mod_cast hd
+    linarith
+  obtain ⟨r_cone, hr_cone_pos, hcone⟩ := exists_vertex_cone_ball P hd1 v
+  refine ⟨r_cone / 2, half_pos hr_cone_pos, fun {r} hr_pos hr_le ↦ ?_⟩
+  rw [unitBallVolume_mul_vertexSolidAngleDensity P hd v]
+  apply le_antisymm (thm_boundary_bishopGromov_vertex_cone P hd v hr_pos).1
+  have hr_lt : r < r_cone := lt_of_le_of_lt hr_le (half_lt_self hr_cone_pos)
+  obtain ⟨hD_meas, _, hD_disj, hD_union⟩ := disjointLinkPieces_props P hd1 v
+  set L := (activeFacets P v).toList
+  set v_bd := vertexBoundaryPoint P hd1 v
+  let φ_dir : BoundaryPoint P → Euc d := fun x ↦ ‖x.val - v.1‖⁻¹ • (x.val - v.1)
+  have hφ_meas : Measurable φ_dir := by
+    have hdiff_cont : Continuous (fun x : BoundaryPoint P ↦ x.val - v.1) :=
+      (BoundaryPoint.lipschitzWith_one_val P).continuous.sub continuous_const
+    exact hdiff_cont.norm.measurable.inv.smul hdiff_cont.measurable
+  let Q : Fin L.length → Set (BoundaryPoint P) := fun i ↦
+    {x : BoundaryPoint P | x ∈ Metric.closedBall v_bd r ∧ x ≠ v_bd ∧
+      φ_dir x ∈ disjointLinkPieces P v i}
+  have hQ_meas : ∀ i : Fin L.length, MeasurableSet (Q i) := fun i ↦
+    measurableSet_closedBall.inter
+      (isOpen_compl_singleton.measurableSet.inter ((hD_meas i).preimage hφ_meas))
+  have hQ_disj : Pairwise (fun i j ↦ Disjoint (Q i) (Q j)) := by
+    intro i j hij
+    exact Set.disjoint_left.mpr fun x hxi hxj ↦
+      Set.disjoint_left.mp (hD_disj hij) hxi.2.2 hxj.2.2
+  have hQ_sub : (⋃ i : Fin L.length, Q i) ⊆ Metric.closedBall v_bd r :=
+    Set.iUnion_subset fun _ _ hx ↦ hx.1
+  have hlink_sum : (μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v) =
+      ∑ i : Fin L.length, (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) := by
+    rw [← hD_union, measure_iUnion hD_disj hD_meas, tsum_fintype]
+  have hmeas_ge : ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+        (μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v) ≤
+      boundaryHausdorffMeasure P (Metric.closedBall v_bd r) := by
+    calc ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+            (μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)
+        = ∑ i : Fin L.length, ENNReal.ofReal (r ^ (d - 1) / ((d : ℝ) - 1)) *
+            (μHE[d - 2] : Measure (Euc d)) (disjointLinkPieces P v i) := by
+          rw [hlink_sum, Finset.mul_sum]
+      _ ≤ ∑ i : Fin L.length, boundaryHausdorffMeasure P (Q i) :=
+          Finset.sum_le_sum fun i _ ↦ conical_piece_measure_ge P hd v hcone hr_pos hr_lt i
+      _ = boundaryHausdorffMeasure P (⋃ i : Fin L.length, Q i) := by
+          rw [measure_iUnion hQ_disj hQ_meas, tsum_fintype]
+      _ ≤ boundaryHausdorffMeasure P (Metric.closedBall v_bd r) := measure_mono hQ_sub
+  have hcb_fin : boundaryHausdorffMeasure P (Metric.closedBall v_bd r) ≠ ∞ :=
+    (lt_of_le_of_lt (measure_mono (subset_univ _)) (boundaryArea_lt_top P hd2)).ne
+  have hreal := ENNReal.toReal_mono hcb_fin hmeas_ge
+  rw [ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (div_nonneg (pow_nonneg hr_pos.le _) hd_sub_pos.le)] at hreal
+  exact (by ring :
+    ((μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)).toReal /
+      ((d : ℝ) - 1) * r ^ (d - 1) =
+    r ^ (d - 1) / ((d : ℝ) - 1) *
+      ((μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)).toReal).trans_le hreal
+
+/-- Link-measure form of `lem_exact_conical_ball` (`3 ≤ d`). -/
+theorem lem_exact_conical_ball_link {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d) (v : P.Vertex) :
+    ∃ r_star : ℝ, 0 < r_star ∧ ∀ {r : ℝ}, 0 < r → r ≤ r_star →
+      (boundaryHausdorffMeasure P
+          (Metric.closedBall (vertexBoundaryPoint P (by omega) v) r)).toReal =
+        ((μHE[d - 2] : Measure (Euc d)) (sphericalVertexLink P v)).toReal /
+          ((d : ℝ) - 1) * r ^ (d - 1) := by
+  obtain ⟨r_star, hr_star, heq⟩ := lem_exact_conical_ball P hd v
+  refine ⟨r_star, hr_star, fun {r} hr0 hr_le ↦ ?_⟩
+  rw [heq hr0 hr_le, unitBallVolume_mul_vertexSolidAngleDensity P hd v]
+
+theorem vertexSolidAngleDensity_pos {d : ℕ} (P : ConvexPolytope d) (hd : 3 ≤ d) (v : P.Vertex) :
+    0 < vertexSolidAngleDensity P hd v := by
+  have hd2 : 2 ≤ d := by omega
+  obtain ⟨r_star, hr_pos, heq⟩ := lem_exact_conical_ball P hd v
+  have hvol_eq := heq hr_pos le_rfl
+  have hm_pos : 0 < (boundaryMeasure P
+      (Metric.closedBall (vertexBoundaryPoint P (by omega) v) r_star)).toReal :=
+    boundaryMeasure_closedBall_pos P hd _ hr_pos
+  rw [boundaryMeasure, smul_apply, smul_eq_mul, ENNReal.toReal_mul, hvol_eq] at hm_pos
+  have hfac_pos : 0 < (boundaryArea P)⁻¹.toReal * unitBallVolume (d - 1) * r_star ^ (d - 1) :=
+    mul_pos (mul_pos (ENNReal.toReal_pos (ENNReal.inv_ne_zero.mpr (boundaryArea_lt_top P hd2).ne)
+      (ENNReal.inv_ne_top.mpr (boundaryArea_pos P hd2).ne')) (unitBallVolume_pos (d - 1)))
+      (pow_pos hr_pos _)
+  have hprod_pos : 0 < ((boundaryArea P)⁻¹.toReal * unitBallVolume (d - 1) * r_star ^ (d - 1)) *
+      vertexSolidAngleDensity P hd v := by
+    linarith
+  exact pos_of_mul_pos_right hprod_pos hfac_pos.le
+
 end CroftonProof
 
 end RoughRicciPolytopes
