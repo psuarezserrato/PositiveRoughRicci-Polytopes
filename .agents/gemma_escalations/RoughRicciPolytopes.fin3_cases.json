@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.fin3_cases",
+  "raw_name": "fin3_cases",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w4_bipyramid_t0.lean",
+  "milestone": "W4",
+  "tier": "T0",
+  "statement": "theorem fin3_cases : \u2200 i : Fin 3, i = 0 \u2228 i = 1 \u2228 i = 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T03:29:01Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.nextFin3",
+    "RoughRicciPolytopes.prevFin3",
+    "RoughRicciPolytopes.SphericalTriMesh.subTwin",
+    "RoughRicciPolytopes.SphericalTriMesh.triCone",
+    "RoughRicciPolytopes.SphericalTriMesh.subdivide_edge_unique",
+    "RoughRicciPolytopes.SphericalTriMesh.basic_props",
+    "RoughRicciPolytopes.SphericalTriMesh.subTriVert",
+    "RoughRicciPolytopes.SphericalTriMesh.subdivide_canon_and_pos",
+    "RoughRicciPolytopes.SphericalTriMesh.subdivide_vert_det_twin",
+    "RoughRicciPolytopes.icoPos0_canI1_aux"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem fin3_cases : \u2200 i : Fin 3, i = 0 \u2228 i = 1 \u2228 i = 2 :=\n  by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.or).ctor (And.ctor (And.left))\n  | 1 => exact (Or.or).ctor (And.ctor (And.left))\n  | 2 => exact (Or.or).ctor (And.ctor (And.right))",
+      "proof_body": "by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.or).ctor (And.ctor (And.left))\n  | 1 => exact (Or.or).ctor (And.ctor (And.left))\n  | 2 => exact (Or.or).ctor (And.ctor (And.right))",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.fin3_cases_1.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 48193.07,
+      "lean_ms": 5104.27,
+      "tokens": 118,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem fin3_cases : \u2200 i : Fin 3, i = 0 \u2228 i = 1 \u2228 i = 2 :=\n  by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.ctor \u27e8And.ctor (And.left)\u27e9)\n  | 1 => exact (Or.ctor \u27e8And.ctor (And.right)\u27e9)\n  | 2 => exact (Or.ctor \u27e8And.ctor (And.right)\u27e9)",
+      "proof_body": "by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.ctor \u27e8And.ctor (And.left)\u27e9)\n  | 1 => exact (Or.ctor \u27e8And.ctor (And.right)\u27e9)\n  | 2 => exact (Or.ctor \u27e8And.ctor (And.right)\u27e9)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.fin3_cases_2.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 47609.13,
+      "lean_ms": 1229.64,
+      "tokens": 121,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem fin3_cases : \u2200 i : Fin 3, i = 0 \u2228 i = 1 \u2228 i = 2 :=\n  by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.ctor (And.ctor (And.left)))\n  | 1 => exact (Or.ctor (And.ctor (And.right)))\n  | 2 => exact (Or.ctor (And.ctor (And.right)))",
+      "proof_body": "by\n  intro i\n  rcases (Fin.cases i) with\n  | 0 => exact (Or.ctor (And.ctor (And.left)))\n  | 1 => exact (Or.ctor (And.ctor (And.right)))\n  | 2 => exact (Or.ctor (And.ctor (And.right)))",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.fin3_cases_3.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 13359.34,
+      "lean_ms": 1210.47,
+      "tokens": 112,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 103364.72,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem fin3_cases : \u2200 i : Fin 3, i = 0 \u2228 i = 1 \u2228 i = 2 :=\n  case 0 : i = 0\n    case 1 : i = 1\n    case 2 : i = 2",
+      "proof_body": "case 0 : i = 0\n    case 1 : i = 1\n    case 2 : i = 2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.fin3_cases_5.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 98497.38,
+      "lean_ms": 5023.62,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

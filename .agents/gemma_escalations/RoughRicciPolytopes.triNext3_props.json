@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.triNext3_props",
+  "raw_name": "triNext3_props",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w4_bipyramid_t0.lean",
+  "milestone": "W4",
+  "tier": "T0",
+  "statement": "theorem triNext3_props (j : Fin 3) :\n    triNext3 (triPrev3 j) = j \u2227\n    triPrev3 (triNext3 j) = j \u2227\n    triNext3 (triNext3 j) = triPrev3 j \u2227\n    j \u2260 triNext3 j \u2227 j \u2260 triPrev3 j \u2227 triNext3 j \u2260 triPrev3 j",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T03:36:45Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.triPrev3",
+    "RoughRicciPolytopes.triNext3",
+    "RoughRicciPolytopes.antiprismTri",
+    "RoughRicciPolytopes.SphericalTriMesh.basic_props",
+    "RoughRicciPolytopes.canI1TriNormal_and_gauge_props",
+    "RoughRicciPolytopes.BipyramidTri",
+    "RoughRicciPolytopes.AntiprismTri",
+    "RoughRicciPolytopes.pullSimplices_basic_props",
+    "RoughRicciPolytopes.bipyramidTri",
+    "RoughRicciPolytopes.SphericalTriMesh.toEdgeCanon"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem triNext3_props (j : Fin 3) :\n    triNext3 (triPrev3 j) = j \u2227\n    triPrev3 (triNext3 j) = j \u2227\n    triNext3 (triNext3 j) = triPrev3 j \u2227\n    j \u2260 triNext3 j \u2227 j \u2260 triPrev3 j \u2227 triNext3 j \u2260 triPrev3 j :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 2) % 3 = 2\n      have h_prev := triPrev3 j\n      have h_next := triNext3 h_prev\n      simp [triPrev3, triNext3] at h_next\n      exact h_next\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 2\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 2\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 0\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1)",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 2) % 3 = 2\n      have h_prev := triPrev3 j\n      have h_next := triNext3 h_prev\n      simp [triPrev3, triNext3] at h_next\n      exact h_next\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 2\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 2\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 0\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 mut hasattr := (j.1 + 1) % 3 = 1\n      have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triNext3, triPrev3] at h_prev\n      exact h_prev\n    \u00b7 mut hasattr := (j.1 + 1)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.triNext3_props_1.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 79181.72,
+      "lean_ms": 4956.71,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem triNext3_props (j : Fin 3) :\n    triNext3 (triPrev3 j) = j \u2227\n    triPrev3 (triNext3 j) = j \u2227\n    triNext3 (triNext3 j) = triPrev3 j \u2227\n    j \u2260 triNext3 j \u2227 j \u2260 triPrev3 j \u2227 triNext3 j \u2260 triPrev3 j :=\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_prev := triPrev3 j\n      have h_next := triNext3 h_prev\n      simp [triPrev3, triNext3] at h_next\n      exact h_next\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3",
+      "proof_body": "constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_prev := triPrev3 j\n      have h_next := triNext3 h_prev\n      simp [triPrev3, triNext3] at h_next\n      exact h_next\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3, triNext3] at h_prev\n      exact h_prev\n  \u00b7 by_cases h_j : j.1 = 0\n    \u00b7 have h_next := triNext3 j\n      have h_prev := triPrev3 h_next\n      simp [triPrev3",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.triNext3_props_2.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 72788.11,
+      "lean_ms": 3514.56,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem triNext3_props (j : Fin 3) :\n    triNext3 (triPrev3 j) = j \u2227\n    triPrev3 (triNext3 j) = j \u2227\n    triNext3 (triNext3 j) = triPrev3 j \u2227\n    j \u2260 triNext3 j \u2227 j \u2260 triPrev3 j \u2227 triNext3 j \u2260 triPrev3 j :=\n  by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 have h1 := triPrev3 j\n      have h2 := triNext3 h1\n      simp [triPrev3, triNext3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2",
+      "proof_body": "by\n  constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 constructor\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 have h1 := triPrev3 j\n      have h2 := triNext3 h1\n      simp [triPrev3, triNext3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n  \u00b7 by_cases hj : j.1 = 0\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2\n    \u00b7 have h1 := triNext3 j\n      have h2 := triPrev3 h1\n      simp [triNext3, triPrev3] at h2\n      exact h2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.triNext3_props_3.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 70997.45,
+      "lean_ms": 1197.72,
+      "tokens": 405,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 117037.87,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 114308.43,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
