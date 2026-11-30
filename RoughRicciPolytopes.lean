@@ -40,6 +40,11 @@ public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
 public import RoughRicciPolytopes.Midsphere3.PlanarThreeConnected
 public import RoughRicciPolytopes.Midsphere3.PolarMidsphereAndBalancing
+public import RoughRicciPolytopes.Midsphere3.SphericalRingLemma
+public import RoughRicciPolytopes.Midsphere3.CanonicalI1Witness
+public import RoughRicciPolytopes.Midsphere3.DualCapsAndSandwich
+public import RoughRicciPolytopes.Midsphere3.BipyramidAndAntiprism
+public import RoughRicciPolytopes.Midsphere3.EquatorialSeparation
 public import RoughRicciPolytopes.Curvature.NonnegPolytopalGraphs
 public import RoughRicciPolytopes.Curvature.SphericalSkeletonAndFacets
 public import RoughRicciPolytopes.Main
