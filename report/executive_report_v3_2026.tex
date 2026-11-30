@@ -1,0 +1,284 @@
+\pdfminorversion=7
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{tikz}
+\definecolor{bpgreen}{HTML}{1CAC78}
+\definecolor{bpdef}{HTML}{B0ECA3}
+\definecolor{bpblue}{HTML}{1F5FD6}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{./}{report/}}
+
+\setlist{itemsep=1.1pt,topsep=2.2pt}
+\emergencystretch=3em
+\let\origus\_
+\renewcommand{\_}{\origus\allowbreak}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hCurv}{\operatorname{h\text{-}Curv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---- Verified V3 Repository & Audit Metrics ----
+\newcommand{\LeanToolchain}{leanprover/lean4:v4.36.0}
+\newcommand{\NModules}{49}
+\newcommand{\NLines}{136{,}806}
+\newcommand{\NTotalNodes}{50}
+\newcommand{\NProvedNodes}{41}
+\newcommand{\NDefNodes}{9}
+\newcommand{\NLeanDecls}{183}
+\newcommand{\NAuditDecls}{9{,}576}
+\newcommand{\NSorryAx}{0}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,def,structure,class,where,by,fun,let,have,exact,obtain,refine,import,namespace,end,variable,open,Nonempty,Fintype,Set,Metric,abbrev},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}, morestring=[b]"}
+\lstset{language=lean,basicstyle=\ttfamily\scriptsize,keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{gray},columns=fullflexible,keepspaces=true,frame=single,framerule=0.3pt,
+  xleftmargin=3pt,xrightmargin=3pt,breaklines=true,escapeinside={(*@}{@*)}}
+
+\title{\vspace{-2.0em}\textbf{Alexandrov Comparison and Spectral Geometry of Polytopal Graphs in Lean~4:\\Executive Audit, Main Theorems A--D, and Swarm Verification (V3, 2026)}}
+\author{Pablo Su\'arez-Serrato}
+\date{November 2026\vspace{-1.1em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present the complete machine-checked Lean~4 (\code{\LeanToolchain}) formalization of
+\emph{Alexandrov Comparison and Spectral Geometry of Polytopal Graphs}
+(\code{AlexandrovSpectralPolytopes-2026.tex}, extending \code{RoughRicciPolytopal-Nov26.tex}).
+Across \NModules{} Lean~4 modules (\NLines{} lines of code), \NTotalNodes{} blueprint dependency
+nodes, and \NLeanDecls{} tracked blueprint declarations (\NAuditDecls{} total audited repository
+declarations), the entire library and adversarial witness suite compile under
+\code{lake build -{-}wfail} with \textbf{\NSorryAx{} \code{sorryAx}}, \textbf{0 warnings}, and
+strict closure inside Lean's three standard axioms (\code{propext}, \code{Classical.choice},
+\code{Quot.sound}). All \NTotalNodes{} nodes in the \code{leanblueprint} graph are green
+(\NProvedNodes{} proved in \code{\#1CAC78}, \NDefNodes{} definitions in \code{\#B0ECA3}). We
+summarize MainTheorems~A--D, the unconditional continuum Pillars~S and~B, explicit
+\code{CanonicalMidsphere3} scoping with \code{HasEdgeSegmentTangency}, Gate~L7 concrete witnesses
+($P_{\mathrm{can}}(I_1)$, $I_2..I_4$, $I_{32}$, $\mathrm{Br}_{2q,M}$, $E_{2q}$, $Q_d$,
+$P_{\mathrm{trig}}(2q)$), and the 24\,GB-RAM multi-agent verification swarm.
+\end{abstract}
+
+\section{Executive Audit Verdict and Twelve-Gate Verification (L1--L12)}
+
+The V3 formalization on \code{feat/alexandrov-spectral-v3-2026} passes all twelve zero-trust gates
+(\code{L1}--\code{L12}) with zero defects. No \code{sorry}, \code{admit}, custom \code{axiom},
+\code{unsafe}, \code{implemented\_by}, \code{native\_decide}, \code{opaque}, or
+\code{maxHeartbeats} appears anywhere in the \NModules{} files, and every module respects the
+9-line AGPLv3 non-commercial header and 100-column width limit.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l l X r@{}}
+\toprule
+Gate / Component & Verification Command & Scope Audited & Result \\
+\midrule
+L1 Build \& Hygiene & \code{lake build -{-}wfail} & \NModules{} modules (\NLines{} LOC, 10{,}834 jobs) & \textbf{Pass} (0 warnings) \\
+L2 Axiom Census & \code{tools/collect\_axioms.sh} & All \NAuditDecls{} decls (\NLeanDecls{} blueprint decls) & \textbf{\NSorryAx{} \code{sorryAx}} \\
+L3 Kernel Replay & \code{lake env leanchecker} & Every concrete module sequentially & \textbf{Exit 0} (100\%) \\
+L4--L6 Guards/Wiring & \code{\#audit\_wiring} + binders & Positivity/support, 4 wiring chains, 0 hidden \code{[class]} & \textbf{Pass} (0 facades) \\
+L7 Concrete Checks & \code{Checks/AlexandrovSpectralChecks} & $P_{\mathrm{can}}(I_1)$, $I_{0..4}$, $I_{32}$, $\mathrm{Br}$, $E_{2q}$, $T_d$, $\beta_d$, $Q_d$, $B_q$, $A_L$, $P_{\mathrm{trig}}$ & \textbf{Pass} (0 \code{native\_decide}) \\
+L8--L9 Sources/\code{T0} & \code{shasum}; \code{check\_gemma\_provenance} & 4 read-only V3 inputs pinned; 104 acc.\ / 114 esc.\ \code{T0} & \textbf{Pass} (0 violations) \\
+L10--L11 Blueprint/PDF & \code{build\_dep\_graph}; \code{report\_tool} & \NTotalNodes{} nodes (60 labels, 0 cycles, 0 \code{plasTeX} errors) & \textbf{100\% Green} (\NProvedNodes{}+\NDefNodes{}) \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of automated verification gates L1--L12 across the V3 formalization.}
+\label{tab:audit}
+\end{table}
+
+\section{Mathematical Achievements: Main Theorems A--D and Realization Invariants}
+
+\begin{theorem}[Main Theorems A--D and Realization Invariants --- V3 Master Summary]\label{thm:main}
+Let $P \subset \R^d$ ($d \ge 3$) be a full-dimensional convex $d$-polytope with intrinsic boundary
+$(\partial P, d_{\partial P}, \mu)$, diameter $D_{\partial P}$, and Voronoi radius $R_{\partial P}$.
+\begin{enumerate}
+\item \textbf{Continuum Pillar B \& MainTheorem~A (\code{thm\_poincare\_spectral\_gap}).}
+  Unconditionally, $(\partial P, d_{\partial P}, \mu)$ satisfies $\mathrm{RCD}(0, d-1)$, Alexandrov
+  $\mathrm{CBB}(0)$, Bishop--Gromov comparison, and $\lambda_1(\partial P) \ge \pi^2 / D_{\partial P}^2$.
+  For every geodesic $\Delta$-complex $\mathcal{T}$ on $\partial P$, $\lambda_1^{P_1}(\mathcal{T})
+  \ge \lambda_1(\partial P)$ and $\lambda_1^{\mathrm{cot}}(\mathcal{T})$ obeys the sharp mass-lumping
+  lower bound (non-negative on 3D intrinsic Delaunay triangulations); pulling triangulations induce
+  strictly positive routed conductances on $G(P)$ with $\gamma(K_{\mathrm{std}}) \ge
+  \frac{\pi^2}{d(d^2-1)\nu_{\mathrm{route}}}(a_{\min}/D_{\partial P})^2$, refinement convergence
+  $\lambda_1^{P_1},\lambda_1^{\mathrm{cot}} \to \lambda_1(\partial P)$ (and $\to 2$ on inscribed
+  spherical polyhedra), Cheeger/mixing/Chung/quasi-uniform corollaries, and the explicit $\partial Q_d$
+  continuum sandwich $(8/9 + \pi^{-2})^{-1} \le \lambda_1(\partial Q_d) \le 12(d-1)/(d+2) < 12$
+  with $\Theta(d^5)$ Kuhn cut loss.
+\item \textbf{MainTheorem~B (\code{thm\_3d\_canonical\_spectral\_sandwich}).}
+  Given a $3$-polytope $P$ with explicit witness \code{CanonicalMidsphere3 P} and
+  \code{HasEdgeSegmentTangency}: $D_{\mathrm{can}} \le \pi R_{\mathrm{can}}$ (from universal
+  Cauchy planar slicing $D_{\partial Q} \le \pi R_{\mathrm{out}}$ for all $d \ge 3$);
+  $\gamma(K_{\mathrm{RW}}) \le 8\delta_{\max}/(3N_V)$ alongside canonical $P_1$/cotangent/$K_{\mathrm{std}}$
+  lower bounds and Spherical Ring-Lemma degree-$0$ conductance comparability; and pairwise disjoint
+  dual facet caps $\{D_F^\circ\}$ yield $\gamma(K_{\mathrm{std}}^{\mathrm{can}}), \gamma(K_{\mathrm{RW}})
+  = \Theta_{\delta_0, R_0, \tau_0}(N_V^{-1})$. Sharpness is witnessed by $P_{\mathrm{can}}(I_1)$
+  ($42$ vertices, $r_{\max}/r_{\mathrm{mid}} = \arccos(\varphi/\sqrt{3}) < \pi/8$), bipyramids $B_q$,
+  stacked antiprisms $A_L$, and fixed-$(K, N, D)$ equatorial cycles $E_{2q}$.
+\item \textbf{MainTheorem~C (\code{thm\_bishop\_gromov\_polytopal}).}
+  Voronoi and path-metric vertex balls satisfy $\rho_{\mathrm{vol}}$-free $(d-1)$-dimensional
+  doubling ($\le 5^{d-1}$ at $r_1 \ge 2 R_{\partial P}$); exact conical balls
+  $\mathcal{H}^{d-1}(B_{\partial P}(v, r)) = \omega_{d-1}\theta_v r^{d-1}$ ($\theta_v \in (0, 1]$)
+  yield vertex-ball cardinality bounds; and combinatorial balls obey $\rho_{\mathrm{vol}}$-weighted doubling.
+\item \textbf{MainTheorem~D (\code{thm\_calibrated\_rough\_curvature}) \& Sharp Calibration.}
+  Universal $K = 0$ thresholds are sharp at $D/(4\Lambda)$ (weak) and $D/2$ (strong), with
+  $\rho_{\mathrm{vol}} = 1$ connected broom graphs $\mathrm{Br}_{2q, M}$ refuting weak $h$-$CD(0, N)$
+  and $\hCurv \ge 0$ for every $0 < h < D/4$. Every polytope vertex space $(V, d_{\partial P}, m_V)$
+  satisfies weak $4 R_{\partial P}$-$CD(0, d-1)$ and strong $\sqrt{8 D_V R_{\partial P}}$-$CD^s(0, d-1)$,
+  strictly non-vacuous iff $16 R_{\partial P} < D_V$ and $32 R_{\partial P} < D_V$ (attained on $I_2..I_4$);
+  intermediate-scale dimension optimality refutes all $N \in [1, d-1)$ along $\eps_n$-nets and
+  concretely on finite $I_{32}$ at $N = 3/2 < 2$. Realization invariants
+  (\code{thm\_realization\_invariants}) establish $\Gamma_{\mathrm{std}}^*(\mathcal{L}(\beta_d)) = 1$,
+  $\Gamma_{\mathrm{std}}^*(\mathcal{L}(T_d)) = (d+1)/d$, and $\mathcal{C}_{\mathrm{spec}}^*(\mathcal{L}(C_4(2q)))
+  = O(q^2)$ via $P_{\mathrm{trig}}(2q)$ exterior-algebra altitude cancellation.
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}[caption={Master V3 headline theorem signatures exported in \code{MainAlexandrovSpectral2026.lean}.}]
+theorem thm_poincare_spectral_gap {d : (*@$\N$@*)} (P : ConvexPolytope d) (hd : 3 (*@$\le$@*) d) :
+    -- (1) (*@$\pi^2 / D_{\partial P}^2 \le \lambda_1(\partial P) \le \lambda_1^{P_1}(T)$@*), (2) lumped cotan + 3D Delaunay (*@$\ge 0$@*),
+    -- (3) altitude-routed (*@$\gamma(K_{\mathrm{std}}) \ge \frac{\pi^2}{d(d^2-1)\nu_{\mathrm{route}}}(a_{\min}/D_{\partial P})^2$@*), (4) refinement convergence
+
+theorem thm_3d_canonical_spectral_sandwich {P : ConvexPolytope 3}
+    (C : CanonicalMidsphere3 P) (hseg : C.HasEdgeSegmentTangency) :
+    -- (1) Cauchy (*@$D_{\partial Q} \le \pi R_{\mathrm{out}}$@*), (2) Spielman-Teng + Ring-Lemma bounds, (3) dual-cap (*@$\Theta(N_V^{-1})$@*)
+
+theorem thm_bishop_gromov_polytopal {d : (*@$\N$@*)} (P : ConvexPolytope d) (hd : 3 (*@$\le$@*) d) (v : P.Vertex) :
+    -- (1-2) (*@$\rho_{\mathrm{vol}}$@*)-free Voronoi & path doubling ((*@$\le 5^{d-1}$@*)), (3) exact cone & Crofton (*@$\theta_v \le 1$@*), (4) comb doubling
+
+theorem thm_calibrated_rough_curvature {d : (*@$\N$@*)} (P : ConvexPolytope d) (hd : 3 (*@$\le$@*) d) :
+    -- Weak 4R-CD(0, d-1), strong (*@$\sqrt{8 D_V R}$-$CD^s(0, d-1)$@*), (*@$\hCurv \ge 0$@*), (*@$\mathbb{D} \le R$@*), and sharp (*@$16R < D_V, 32R < D_V$@*)
+\end{lstlisting}
+
+\section{Architectural Synthesis: Unconditional Pillars vs.\ Explicit Witness Scope}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l c X@{}}
+\toprule
+Blueprint Chapter & Nodes & Principal Proved Achievements (\code{\#1CAC78} / \code{\#B0ECA3}) \\
+\midrule
+1--4.\ V1 Baseline & 25 (6 def, 19 thm) & Perturbed $W_2$, Bonciocat--Sturm stability, rough Bonnet--Myers, Pillar~S ($S^N$ $CD$), geometric Steinitz, Thm~1, Cor~2, Thm~3, V1 checks. \\
+5.\ Boundary Pillar B & 5 (1 def, 4 thm) & Unconditional $\mathrm{RCD}(0, d-1)$, $\mathrm{CBB}(0)$, Bishop--Gromov, Crofton link $\theta_v \le 1$, sharp $\pi^2 / D_{\partial P}^2$ Poincar\'e, Jung--Voronoi radius. \\
+6.\ Spectral \& Thm A & 5 (1 def, 4 thm) & \code{IntrinsicDeltaComplex}, \code{IntrinsicDelaunay3}, Dirichlet FEM, pulling triangulations, MainThm~A, Cheeger/mixing/Chung, $\partial Q_d$ $\Theta(d^5)$ loss. \\
+7.\ 3D Midspheres \& B & 5 (0 def, 5 thm) & $P_{\mathrm{can}}(I_1)$ over $\mathbb{Q}(\sqrt{5})$, Cauchy planar slice, Spherical Ring Lemma, disjoint dual caps, MainThm~B, $B_q$/$A_L$, equatorial $E_{2q}$ separation. \\
+8.\ Doubling \& Thm C/D & 7 (1 def, 6 thm) & MainThm~C, \code{RoughLambdaCD}, sharp $K=0$ thresholds \& $\mathrm{Br}_{2q,M}$, MainThm~D, $I_k$ acuteness, $I_{32}$ dimension optimality, graph transfer \& strip $L^2$ defect. \\
+9.\ Families \& Checks & 3 (0 def, 3 thm) & $T_d$, $\beta_d$, $C_d(n)$, $KM_d(\eps)$, $P_{\mathrm{trig}}(2q)$ exterior altitude identity ($\mathcal{H}^3 = \frac{1}{3}\|u_2\|\|u_1\wedge u_3\|$), realization invariants, Gate~L7 checks. \\
+\bottomrule
+\end{tabularx}
+\caption{Distribution of all \NTotalNodes{} blueprint nodes (\NProvedNodes{} proved dark green, \NDefNodes{} definition green) across 9 chapters.}
+\label{tab:layers}
+\end{table}
+
+\paragraph{1. Unconditional Geometric and Analytic Pillars.}
+Both continuum foundations are proved strictly from Mathlib and \code{TauCeti} with zero external
+geometric typeclasses (Gate~L6): \emph{Pillar~S} (\code{SphereCD/*}, 10{,}058 LOC) proves
+$CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on all round spheres $S^N(c, r)$; \emph{Pillar~B}
+(\code{BoundaryAlexandrov/*} + \code{SkeletonPathStretch.lean}, 25{,}571 LOC) constructs smooth
+strictly convex approximations $M_\beta \to \partial P$ with $\operatorname{Ric}_{M_\beta} > 0$,
+passes polar Jacobian comparison and cut-locus-free Andrews--Clutterbuck barriers to $\beta \to \infty$,
+and establishes $\mathrm{RCD}(0, d-1)$, $\mathrm{CBB}(0)$, Bishop--Gromov, and sharp $\pi^2 / D_{\partial P}^2$
+Poincar\'e unconditionally. MainTheorems~A, C, and~D, \code{thm\_sharp\_vacuity\_calibration},
+\code{prop\_bounded\_ratio\_calibration}, \code{prop\_dimension\_optimality\_nets},
+\code{prop\_hypercube\_d5\_loss}, and \code{thm\_realization\_invariants} carry zero geometric
+\code{[class]} binders.
+
+\paragraph{2. Explicit Midsphere Witness Scoping and Gate L7 Anti-Vacuity.}
+Koebe--Andreev--Thurston circle packing (constructing a canonical midsphere from an arbitrary abstract
+planar $3$-connected graph) remains deferred as future work; Theorem~1, Corollary~2, and MainTheorem~B
+accept an explicit \code{C : CanonicalMidsphere3 P} witness, paired in MainTheorem~B with the
+explicit segment-tangency predicate \code{C.HasEdgeSegmentTangency} ($p_e \in \operatorname{segment}(u, v)$,
+ruling out excircle-cap tangencies on extended edge lines). Every scoped structure is kernel-instantiated
+in \code{Checks/AlexandrovSpectralChecks.lean} (1{,}029 LOC, zero \code{native\_decide}):
+\code{Cube3}, $P_{\mathrm{can}}(I_1)$, and $B_q$ inhabit \code{CanonicalMidsphere3} and
+\code{HasEdgeSegmentTangency}; $P_{\mathrm{can}}(I_1)$ and $I_k$ inhabit \code{IntrinsicDelaunay3};
+$I_2..I_4$ and $I_{32}$ witness calibrated non-vacuity and $N = 3/2$ refutation; $\mathrm{Br}_{2q,M}$
+and $E_{2q}$ certify $\rho_{\mathrm{vol}} = 1$ sharp separation; and $T_3..T_5$, $\beta_3..\beta_4$,
+$Q_3..Q_4$, $B_q$, $A_L$, and $P_{\mathrm{trig}}(6)$ cross-check against SHA-256-pinned
+\code{benchmarks\_v3.json}.
+
+\section{Hardware-Constrained Multi-Agent Swarm and 24k \code{gemma4:12B} Workflow}
+
+\begin{figure}[!ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=3.8mm and 4.2mm, every node/.style={font=\scriptsize},
+  box/.style={draw,rounded corners,align=center,inner sep=3.0pt,minimum height=7.0mm,fill=gray!5},
+  gate/.style={draw,rounded corners,align=center,inner sep=3.0pt,minimum height=7.0mm,fill=bpgreen!15,
+               draw=bpgreen!70!black,thick},
+  arr/.style={-{Stealth[length=1.8mm]},semithick}]
+\node[box] (exp) {W0 Explorer\\\code{AlexandrovSpectral}\\+ \code{TauCeti} map};
+\node[box,right=of exp] (orch) {Coordinator Swarm\\Single-slot waves W1--W6\\+ swap/pause guard};
+\node[box,right=of orch] (sub) {5 Author Waves (\code{share})\\1 active Carbon slot\\+ 24k \code{gemma4:12B} \code{T0}};
+\node[gate,right=of sub] (ver) {2 Adversarial Verifiers\\Independent \code{leanchecker}\\+ \code{\#audit\_wiring} + L1--L9};
+\node[gate,right=of ver] (san) {W6 Release Gate\\\NTotalNodes{}-node 100\% Green DAG\\+ 5+1 report + \code{AUDIT\_V3}};
+\draw[arr] (exp)--(orch);
+\draw[arr] (orch)--(sub);
+\draw[arr] (sub)--(ver);
+\draw[arr] (ver)--(san);
+\draw[arr,dashed] (ver.north) to[bend right=18] node[above,font=\tiny]{adversarial check / discrepancy catch} (sub.north);
+\draw[arr,dashed] (san.south) to[bend left=16] node[below,font=\tiny]{strict 0-sorry / 0-facade gate} (orch.south);
+\end{tikzpicture}%
+}
+\caption{Hardware-constrained sequential wave swarm enforcing 24\,GB unified RAM limits and dual-verifier kernel replay.}
+\label{fig:pipeline}
+\end{figure}
+
+Execution ran across six sequential waves (\code{W0}--\code{W6}) in isolated \code{git worktree}
+branches synced via \code{tools/sync\_lake\_cache.sh}, with strictly one active frontier worker
+compiling via \code{LEAN\_NUM\_THREADS=2 lake build -{-}wfail} and peak swap kept below 2.1\,GB
+(far under the 10\,GB halt threshold). Discrete algebraic \code{-{-} tier: T0} helpers routed through
+headless local \code{gemma4:12B} (\code{tools/gemma\_loop.py}, tuned to 24{,}576-token MLX GPU search
+context, 10 BM25 premises, 3 verified proofs, and adaptive thinking from attempt~4), accumulating
+104 kernel-accepted local proofs and 114 five-retry escalations with zero Gate~L9 violations. Every
+wave underwent read-only adversarial verification by \code{verifier-analytic} and/or
+\code{verifier-geometric} before \code{-{-}no-ff} integration.
+
+\begin{thebibliography}{99}\footnotesize\sloppy
+\setlength{\itemsep}{1pt}
+\bibitem{AlexSpectral26} P.~Su\'arez-Serrato, Alexandrov comparison and spectral geometry of polytopal graphs, manuscript (\code{AlexandrovSpectralPolytopes-2026.tex}), 2026.
+\bibitem{Polytopes26} P.~Su\'arez-Serrato, Positive rough Ricci curvature on polytopal graphs, manuscript (\code{RoughRicciPolytopal-Nov26.tex}), Nov.\ 2026.
+\bibitem{BonciocatSturm} A.-I.~Bonciocat, K.-T.~Sturm, Mass transportation and rough curvature bounds for discrete spaces, \emph{J.\ Funct.\ Anal.} \textbf{256} (2009), 2944--2966.
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean~4 theorem prover and programming language, \emph{CADE-28}, LNCS \textbf{12699} (2021).
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Complete V3 Blueprint Dependency Graph}\label{app:graph}
+
+\begin{center}
+\vspace{0.2em}
+\includegraphics[angle=90,width=\linewidth,height=0.79\textheight,keepaspectratio]{blueprint_dep_graph_v3.pdf}
+\end{center}
+\vspace{0.3em}
+\noindent\footnotesize\sloppy
+\textbf{Figure A.1: Complete V3 \code{leanblueprint} Dependency Graph (Portrait View).}
+Generated from \code{blueprint/src/content.tex} via \code{build\_dep\_graph.py full}
+(interactive HTML version at \code{blueprint/web/dep\_graph\_document.html}).
+Arrows point from each foundational definition or lemma to downstream theorems.
+\textbf{Rectangles (\NDefNodes{} nodes, green \code{\#B0ECA3}):} Formalized definitions.
+\textbf{Ellipses (\NProvedNodes{} nodes, dark green \code{\#1CAC78}):} Machine-checked theorems,
+lemmas, propositions, corollaries, and checks with \code{0 sorryAx} and only standard Lean~4 axioms.
+\textbf{Unproved nodes:} $0$ light green (\code{\#9CEC8B}), $0$ light blue (\code{\#A3D6FF}).\par
+
+\end{document}

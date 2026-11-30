@@ -12,6 +12,7 @@ module
 public import RoughRicciPolytopes
 public import Checks.GeoTransportChecks
 public import Checks.PolytopeChecks
+public import Checks.AlexandrovSpectralChecks
 
 public section
 

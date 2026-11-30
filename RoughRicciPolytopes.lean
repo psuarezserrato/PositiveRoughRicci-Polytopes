@@ -30,6 +30,7 @@ public import RoughRicciPolytopes.Spectral.IntrinsicDeltaComplex
 public import RoughRicciPolytopes.Spectral.PullingTriangulation
 public import RoughRicciPolytopes.Spectral.TheoremA
 public import RoughRicciPolytopes.Spectral.CheegerMixingAndChung
+public import RoughRicciPolytopes.Spectral.HypercubeSpectralLoss
 public import RoughRicciPolytopes.BoundaryRoughCD.JungVoronoi
 public import RoughRicciPolytopes.BoundaryRoughCD.TheoremD
 public import RoughRicciPolytopes.BoundaryRoughCD.IcosahedronAndNets
@@ -47,7 +48,11 @@ public import RoughRicciPolytopes.Midsphere3.BipyramidAndAntiprism
 public import RoughRicciPolytopes.Midsphere3.EquatorialSeparation
 public import RoughRicciPolytopes.Curvature.NonnegPolytopalGraphs
 public import RoughRicciPolytopes.Curvature.SphericalSkeletonAndFacets
+public import RoughRicciPolytopes.Families.AnalyticalFamilies
+public import RoughRicciPolytopes.Families.Trigonometric4Polytope
+public import RoughRicciPolytopes.Families.RealizationInvariants
 public import RoughRicciPolytopes.Main
+public import RoughRicciPolytopes.MainAlexandrovSpectral2026
 
 public section
 

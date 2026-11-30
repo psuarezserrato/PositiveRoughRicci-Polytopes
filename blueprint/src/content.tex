@@ -12,16 +12,20 @@
 \label{chap_status}
 
 This blueprint tracks the Lean~4 formalization of P.~Su\'arez-Serrato, \emph{Positive rough
-Ricci curvature on polytopal graphs} (\texttt{RoughRicciPolytopal-Nov26.tex}, November~2026),
-built on Lean~\texttt{v4.36.0}, Mathlib4, and \texttt{TauCeti v4.36.0}. All nodes marked with
-\texttt{\textbackslash leanok} are proved unconditionally in Lean with zero \texttt{sorry}, zero
-custom axioms, and zero uninstantiated geometric typeclasses, depending strictly on
-\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Both external pillars
-invoked in the paper---(Pillar~S) synthetic $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on
-round spheres $S^N(c, r)$ for all $N \ge 1$ and $r > 0$, and (Pillar~K) the geometric direction of
-Steinitz's theorem ($3$-polytope $\implies$ planar and $3$-connected)---are proved unconditionally,
-while canonical midsphere realizations on Theorem~1 and Corollary~2 are passed via the explicit
-geometric witness structure \texttt{CanonicalMidsphere3}.
+Ricci curvature on polytopal graphs} (\texttt{RoughRicciPolytopal-Nov26.tex}, Chapters~1--4) and
+its V3 extension \emph{Alexandrov Comparison and Spectral Geometry of Polytopal Graphs}
+(\texttt{AlexandrovSpectralPolytopes-2026.tex}, Chapters~5--9), built on Lean~\texttt{v4.36.0},
+Mathlib4, and \texttt{TauCeti v4.36.0}. All nodes marked with \texttt{\textbackslash leanok} are
+proved unconditionally in Lean with zero \texttt{sorry}, zero custom axioms, and zero
+uninstantiated geometric typeclasses, depending strictly on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. Both external pillars---(Pillar~S) synthetic
+$CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on round spheres $S^N(c, r)$ and (Pillar~B)
+Alexandrov $\mathrm{RCD}(0, d-1)$, Bishop--Gromov, and sharp $\pi^2 / D_{\partial P}^2$
+Poincar\'e inequalities on polytope boundaries $\partial P$---as well as geometric Steinitz
+($3$-polytope $\implies$ planar and $3$-connected) are proved unconditionally, while canonical
+midsphere realizations in Theorem~1, Corollary~2, and MainTheorem~B are passed explicitly via
+\texttt{CanonicalMidsphere3} (with \texttt{HasEdgeSegmentTangency} where edge-segment tangency
+enters).
 
 % =========================================================================
 \chapter{Shared Interfaces and Rough Optimal Transport}
@@ -436,4 +440,486 @@ fail $\mathbb{D}$-convergence.
 \begin{proof}\leanok
 All six check theorems are verified by direct kernel evaluation in \texttt{Checks/GeoTransportChecks.lean}
 and \texttt{Checks/PolytopeChecks.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Intrinsic Polytope Boundary and Continuum Pillar B}
+\label{chap_boundary_alexandrov}
+
+\begin{definition}[Intrinsic boundary metric-measure space $(\partial P, d_{\partial P}, \mu)$]
+\label{def_intrinsic_boundary_mms}
+\lean{RoughRicciPolytopes.BoundaryPoint, RoughRicciPolytopes.BoundaryPolytopeMMS,
+  RoughRicciPolytopes.boundaryDiam, RoughRicciPolytopes.boundaryStretchFactor}
+\leanok
+\uses{lem_polytope_skeleton_faces}
+For any convex $d$-polytope $P$ ($d \ge 3$), the boundary $\partial P$ is equipped with its
+intrinsic geodesic path metric $d_{\partial P}$, normalized $(d-1)$-Hausdorff probability measure
+$\mu$, intrinsic diameter $D_{\partial P}$, and boundary-to-skeleton stretch factor
+$\varsigma_{\partial P} \ge 1$.
+\end{definition}
+
+\begin{theorem}[Continuum Pillar B: $\mathrm{RCD}(0, d-1)$, Alexandrov $\mathrm{CBB}(0)$, and non-branching]
+\label{thm_boundary_alexandrov_cd}
+\lean{RoughRicciPolytopes.thm_boundary_curvatureDimension_zero,
+  RoughRicciPolytopes.thm_boundary_rcd_zero,
+  RoughRicciPolytopes.thm_boundary_alexandrov_cd,
+  RoughRicciPolytopes.thm_boundary_isCBBZeroSpace,
+  RoughRicciPolytopes.thm_boundary_essentiallyNonbranching}
+\leanok
+\uses{def_intrinsic_boundary_mms}
+For every convex $d$-polytope $P$ ($d \ge 3$), the intrinsic boundary $(\partial P, d_{\partial P}, \mu)$
+satisfies $\mathrm{CD}(0, d-1)$, infinitesimal Hilbertianity, $\mathrm{RCD}(0, d-1)$, Alexandrov
+$\mathrm{CBB}(0)$, and essential geodesic non-branching unconditionally.
+\end{theorem}
+\begin{proof}\leanok
+Approximate $P$ by smooth strictly convex bodies $K_\beta \to P$ with strictly positive Ricci
+curvature on $M_\beta = \partial K_\beta$, prove $CD(0, d-1)$ on $(M_\beta, g_\beta)$, pass
+$\beta \to \infty$ via $\mathbb{D}$-stability, and combine with flat facet quadratic Cheeger energy.
+\end{proof}
+
+\begin{theorem}[Boundary Bishop--Gromov, spherical Crofton link, and exact conical balls]
+\label{thm_boundary_bishopGromov}
+\lean{RoughRicciPolytopes.thm_boundary_bishopGromov,
+  RoughRicciPolytopes.thm_tangentCone_crofton_link,
+  RoughRicciPolytopes.lem_exact_conical_ball}
+\leanok
+\uses{thm_boundary_alexandrov_cd}
+On $(\partial P, d_{\partial P}, \mu)$, balls satisfy relative and absolute Bishop--Gromov volume
+comparison in dimension $d - 1$; every vertex link has normalized solid-angle density
+$\theta_v \in (0, 1]$ by spherical Crofton integration; and small balls around $v$ obey
+$\mathcal{H}^{d-1}(B_{\partial P}(v, r)) = \omega_{d-1} \theta_v r^{d-1}$.
+\end{theorem}
+\begin{proof}\leanok
+Pass smooth polar Jacobian comparison on $M_\beta$ to $\beta \to \infty$, integrate great-circle
+intersection counts over $O(d)$ for $\theta_v \le 1$, and identify small star balls with Euclidean cones.
+\end{proof}
+
+\begin{theorem}[Sharp boundary Poincar\'e inequality $\lambda_1(\partial P) \ge \pi^2 / D_{\partial P}^2$]
+\label{thm_boundary_poincare_pi_sq}
+\lean{RoughRicciPolytopes.thm_boundary_poincare_pi_sq,
+  RoughRicciPolytopes.thm_boundary_poincare_pi_sq_zero_mean}
+\leanok
+\uses{thm_boundary_alexandrov_cd}
+Every Lipschitz function $f$ on $(\partial P, d_{\partial P}, \mu)$ satisfies
+$\int_{\partial P} |\nabla f|^2 \, d\mu \ge (\pi^2 / D_{\partial P}^2)\,\mathrm{Var}_\mu(f)$.
+\end{theorem}
+\begin{proof}\leanok
+Establish the sharp $\pi^2 / D_\beta^2$ eigenvalue bound on smooth strictly convex approximations
+$M_\beta$ via the cut-locus-free Andrews--Clutterbuck two-point barrier and pass $\beta \to \infty$.
+\end{proof}
+
+\begin{lemma}[Jung enclosing radius and intrinsic Voronoi discretization]
+\label{lem_jung_voronoi_radius}
+\lean{RoughRicciPolytopes.thm_Jung_enclosing_radius,
+  RoughRicciPolytopes.boundaryVoronoiRadius,
+  RoughRicciPolytopes.boundaryVertexMMS,
+  RoughRicciPolytopes.lem_jung_voronoi_radius}
+\leanok
+\uses{def_intrinsic_boundary_mms, def_voronoi_discretization}
+The intrinsic vertex Voronoi discretization $(V, d_{\partial P}, m_V)$ of $\partial P$ has full
+support and Voronoi radius bounded by Jung's constant $\sqrt{(d-1)/(2d)}$ times maximal facet
+diameter (with exact equality on equilateral triangles).
+\end{lemma}
+\begin{proof}\leanok
+Combine Jung's Euclidean enclosing-ball theorem in $\R^{d-1}$ with facet convexity and tie-broken
+Voronoi cell support positivity in \texttt{BoundaryRoughCD/JungVoronoi.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Geodesic $\Delta$-Complex FEM, MainTheorem A, and Hypercube Loss}
+\label{chap_spectral_thmA}
+
+\begin{definition}[Intrinsic $\Delta$-complexes, pulling triangulations, and 3D Delaunay]
+\label{def_intrinsic_delta_complex}
+\lean{RoughRicciPolytopes.IntrinsicDeltaComplex,
+  RoughRicciPolytopes.IntrinsicDelaunay3,
+  RoughRicciPolytopes.PullingTriangulation}
+\leanok
+\uses{def_intrinsic_boundary_mms}
+An \texttt{IntrinsicDeltaComplex P} covers $\partial P$ by local Euclidean $(d-1)$-simplices
+allowing parallel edges and self-loops; \texttt{IntrinsicDelaunay3 P} adds the Bobenko--Springborn
+opposite-angle condition $\theta_e^+ + \theta_e^- \le \pi$ guaranteeing $w_e^{\mathrm{Del}} \ge 0$;
+and \texttt{PullingTriangulation P} records a vertex-preserving facet-refining triangulation.
+\end{definition}
+
+\begin{lemma}[Simplex FEM mass-gradient identities, $\Delta$-complex extension, and pulling existence]
+\label{lem_simplex_fem_and_lip}
+\lean{RoughRicciPolytopes.lem_simplex_fem_mass_grad,
+  RoughRicciPolytopes.lem_lip_extension_slope_deltaComplex,
+  RoughRicciPolytopes.exists_pullingTriangulation}
+\leanok
+\uses{def_intrinsic_delta_complex}
+Barycentric integrals on a $(d-1)$-simplex obey exact mass-lumping, cotangent stiffness, and
+altitude gradient bounds via Dirichlet moments; piecewise affine extensions on any
+\texttt{IntrinsicDeltaComplex} preserve a.e.\ local slope with self-loops vanishing; and every
+convex $d$-polytope ($d \ge 3$) admits a pulling triangulation.
+\end{lemma}
+\begin{proof}\leanok
+Evaluate barycentric moments via \texttt{TauCeti.Probability.dirichletMeasure}, glue affine charts
+across codimension-$1$ faces, and construct pulling cones by strong induction on face dimension.
+\end{proof}
+
+\begin{theorem}[MainTheorem A: Polytopal Poincar\'e spectral gaps, convergence, and orbit averaging]
+\label{thm_poincare_spectral_gap}
+\lean{RoughRicciPolytopes.thm_poincare_spectral_gap,
+  RoughRicciPolytopes.prop_spectral_convergence,
+  RoughRicciPolytopes.rem_orbit_averaging_pulling,
+  RoughRicciPolytopes.mainTheoremA}
+\leanok
+\uses{thm_boundary_poincare_pi_sq, lem_simplex_fem_and_lip}
+For every convex $d$-polytope $P$ ($d \ge 3$): (1) $\lambda_1^{P_1}(\mathcal{T}) \ge
+\lambda_1(\partial P) \ge \pi^2 / D_{\partial P}^2$; (2) lumped cotangent gap satisfies both
+$\lambda_1(\partial P)/(d+1)$ and the lossless $L_{\mathcal{T}} \to 0$ factor, with non-negative
+weights on 3D intrinsic Delaunay triangulations; (3) altitude-routed conductances on $G(P)$ give
+$\gamma(K_{\mathrm{std}}) \ge \frac{\pi^2}{d(d^2-1)\nu_{\mathrm{route}}}(a_{\min}/D_{\partial P})^2$;
+and (4) shape-regular refinements converge $\lambda_1^{P_1}, \lambda_1^{\mathrm{cot}} \to
+\lambda_1(\partial P)$ (and to $\lambda_1(S^2) = 2$ on inscribed polyhedra).
+\end{theorem}
+\begin{proof}\leanok
+Combine \texttt{thm\_boundary\_poincare\_pi\_sq} with \texttt{lem\_simplex\_fem\_mass\_grad},
+\texttt{lem\_lip\_extension\_slope\_deltaComplex}, \texttt{exists\_pullingTriangulation},
+spherical Legendre cylindrical Poincar\'e estimates, and $\mathrm{Aut}(P)$-orbit averaging.
+\end{proof}
+
+\begin{corollary}[Cheeger conductance, $\ell^2$ mixing time, Chung diameter, and quasi-uniform scaling]
+\label{cor_cheeger_mixing_chung_scaling}
+\lean{RoughRicciPolytopes.cor_cheeger_conductance,
+  RoughRicciPolytopes.cor_mixing_time,
+  RoughRicciPolytopes.cor_chung_diameter,
+  RoughRicciPolytopes.cor_quasi_uniform_scaling}
+\leanok
+\uses{thm_poincare_spectral_gap, thm_boundary_bishopGromov}
+MainTheorem~A implies Cheeger conductance bounds $\Phi(K_{\mathrm{std}}) \ge \frac{1}{2}\gamma$,
+reversible lazy mixing-time bounds via the Hermitian spectral theorem, Chung diameter bounds
+$\Delta \le 1 + (2/\gamma)\log(1/m_{\min})$, and two-sided $\Theta_d(\varepsilon^2)$ /
+$\Omega_d(\Delta^{-2})$ scaling on quasi-uniform $\varepsilon$-net polytopes.
+\end{corollary}
+\begin{proof}\leanok
+Apply indicator Rayleigh tests, \texttt{Matrix.IsHermitian.spectral\_theorem} on
+$D^{1/2} K_{\mathrm{lazy}} D^{-1/2}$, walk support vanishing at $t = \Delta - 1$, and
+Bishop--Gromov ball counts in \texttt{Spectral/CheegerMixingAndChung.lean}.
+\end{proof}
+
+\begin{proposition}[Hypercube $\partial Q_d$ continuum gap sandwich and $\Theta(d^5)$ cut loss]
+\label{prop_hypercube_d5_loss}
+\lean{RoughRicciPolytopes.unitHypercube,
+  RoughRicciPolytopes.thm_hypercube_boundary_lambda1_sandwich,
+  RoughRicciPolytopes.prop_hypercube_d5_loss,
+  RoughRicciPolytopes.mainHypercubeSpectralLoss}
+\leanok
+\uses{thm_poincare_spectral_gap, cor_cheeger_mixing_chung_scaling}
+For all $d \ge 3$, $(8/9 + \pi^{-2})^{-1} \le \lambda_1(\partial Q_d) \le 12(d-1)/(d+2) < 12$;
+moreover, on the $\mathrm{Aut}(Q_d)$-averaged Kuhn pulling triangulation, $\lambda_1 = 2(d-1)(d^2-1)/3$,
+$M_{\mathrm{deg}} = d(d-1)(d^2-1)/3$, $\gamma(K_{\mathrm{std}}) = 2/d$, and the Cheeger cut bound
+incurs a sharp $\Theta(d^5)$ loss ratio $2(d-1)(d^2-1)(d+1)(d+2)/(3\pi^2)$.
+\end{proposition}
+\begin{proof}\leanok
+Combine $u(x) = x_1 - 1/2$ upper bounds, Efron--Stein plus ridge-trace Cauchy--Schwarz across
+$K_{2d} \setminus M_d$, Boolean-cube Poincar\'e, and edge isoperimetry in
+\texttt{Spectral/HypercubeSpectralLoss.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{3D Canonical Midspheres, MainTheorem B, and Equatorial Separation}
+\label{chap_canonical_3d_thmB}
+
+\begin{proposition}[Closed-form 42-vertex canonical witness $P_{\mathrm{can}}(I_1)$]
+\label{prop_canonical_I1_witness}
+\lean{RoughRicciPolytopes.canonicalIcosahedronI1,
+  RoughRicciPolytopes.canonicalIcosahedronI1_midsphere,
+  RoughRicciPolytopes.canonicalIcosahedronI1_delaunay3,
+  RoughRicciPolytopes.prop_canonical_I1_witness}
+\leanok
+\uses{thm_Steinitz, def_intrinsic_delta_complex}
+Over $\mathbb{Q}(\sqrt{5})$ with nested radicals ($R_2 = \sec(\pi/10)$, $R_1 = \sec(\alpha - \pi/10)$,
+$\tan\alpha = \varphi^{-1}$), $P_{\mathrm{can}}(I_1)$ has $42$ vertices, $120$ edges tangent to
+$S^2(0, 1)$ in their open interiors with Springborn centroid $0$, $80$ strictly acute triangular
+facets (instantiating \texttt{IntrinsicDelaunay3}), and $r_{\max}/r_{\mathrm{mid}} =
+\arccos(\varphi/\sqrt{3}) < \pi/8$.
+\end{proposition}
+\begin{proof}\leanok
+Verified in exact real-radical arithmetic without \texttt{native\_decide} in
+\texttt{Midsphere3/CanonicalI1Witness.lean}.
+\end{proof}
+
+\begin{theorem}[Cauchy planar-slice diameter, Spherical Ring Lemma, and disjoint dual caps]
+\label{thm_spherical_ring_lemma}
+\lean{RoughRicciPolytopes.lem_cauchy_planar_slice_diam,
+  RoughRicciPolytopes.CanonicalMidsphere3.HasEdgeSegmentTangency,
+  RoughRicciPolytopes.thm_spherical_ring_lemma,
+  RoughRicciPolytopes.lem_dual_facet_caps_disjoint}
+\leanok
+\uses{thm_Steinitz, def_intrinsic_boundary_mms}
+Every convex $d$-polytope ($d \ge 3$) inscribed in $B^d(x_0, R_{\mathrm{out}})$ obeys
+$D_{\partial P} \le \pi R_{\mathrm{out}}$. On any canonical $3$-polytope satisfying
+\texttt{HasEdgeSegmentTangency} with $\delta_{\max} \le \delta_0$ and $R_{\mathrm{can}} \le R_0$,
+stereographic projection yields $\max_{uv \in E} t_u/t_v \le \kappa_{\mathrm{ring}}(\delta_0, R_0)$
+and uniform degree-$0$ conductance comparability; moreover, the open dual facet caps
+$\{D_F^\circ\}$ on $S^2(c, r_{\mathrm{mid}})$ are pairwise disjoint.
+\end{theorem}
+\begin{proof}\leanok
+Slice $P$ by a $2$-plane through $x, y, x_0$; project tangent caps stereographically from
+$-v/\|v\|$ to a Euclidean disk flower; and separate dual caps via unique boundary exit points.
+\end{proof}
+
+\begin{theorem}[MainTheorem B: 3D canonical midsphere spectral sandwich]
+\label{thm_3d_canonical_spectral_sandwich}
+\lean{RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich,
+  RoughRicciPolytopes.mainTheoremB}
+\leanok
+\uses{thm_spherical_ring_lemma, thm_poincare_spectral_gap}
+For any convex $3$-polytope $P$ with explicit witness \texttt{CanonicalMidsphere3 P} and
+\texttt{HasEdgeSegmentTangency}: (1) $D_{\mathrm{can}} \le \pi R_{\mathrm{can}}$;
+(2) $\gamma(K_{\mathrm{RW}}) \le 8\delta_{\max}/(3 N_V)$ alongside canonical $P_1$, cotangent,
+and $K_{\mathrm{std}}$ lower bounds and Ring-Lemma conductance comparability; and (3) disjoint
+dual caps imply $\sum t_v^2 = \Theta_{\delta_0, R_0}(1)$ and
+$\gamma(K_{\mathrm{std}}^{\mathrm{can}}), \gamma(K_{\mathrm{RW}}) = \Theta_{\delta_0, R_0, \tau_0}(N_V^{-1})$.
+\end{theorem}
+\begin{proof}\leanok
+Combine \texttt{lem\_cauchy\_planar\_slice\_diam}, \texttt{thm\_spherical\_ring\_lemma},
+\texttt{lem\_dual\_facet\_caps\_disjoint}, centered coordinate Rayleigh tests, and MainTheorem~A.
+\end{proof}
+
+\begin{proposition}[Canonical bipyramids $B_q$ and stacked antiprisms $A_L$]
+\label{prop_bipyramid_antiprism}
+\lean{RoughRicciPolytopes.canonicalBipyramid,
+  RoughRicciPolytopes.canonicalBipyramid_spectrum,
+  RoughRicciPolytopes.canonicalBipyramid_p1_gap_theta,
+  RoughRicciPolytopes.stackedAntiprism,
+  RoughRicciPolytopes.stackedAntiprism_rw_gap_theta}
+\leanok
+\uses{thm_3d_canonical_spectral_sandwich}
+Canonical bipyramids $B_q$ ($q \ge 4$) have exact $K_{\mathrm{RW}}$ spectrum
+$\{1, 0, -1/2, \frac{1}{2}\cos(2\pi r/q)\}$ ($\gamma > 1/2$) while $\lambda_1^{P_1,\mathrm{can}}(B_q)
+= \Theta(q^{-2})$; stacked antiprisms $A_L$ ($L \ge 3$, $\delta_{\max} = 6$) satisfy
+$\gamma(K_{\mathrm{RW}}(A_L)) = \Theta(N_V^{-2})$ matching the universal resistance lower bound
+$\gamma(K_{\mathrm{RW}}(G)) \ge 1/(|E|\Delta) \ge 2/(\delta_{\max} N_V^2)$.
+\end{proposition}
+\begin{proof}\leanok
+Explicit discrete Fourier eigenvectors on $B_q$, Rayleigh test $f(v_{\ell, j}) = \ell - (L-1)/2$ on
+$A_L$, and canonical path resistance in \texttt{Midsphere3/BipyramidAndAntiprism.lean}.
+\end{proof}
+
+\begin{proposition}[Sharp midsphere thresholds and fixed-$(K, N, D)$ equatorial separation]
+\label{prop_equatorial_fixedKND_separation}
+\lean{RoughRicciPolytopes.prop_pos_roughBS_3polyhedra_sharp,
+  RoughRicciPolytopes.thm_midsphere3_card_thresholds,
+  RoughRicciPolytopes.equatorialCycle,
+  RoughRicciPolytopes.prop_equatorial_fixedKND_separation}
+\leanok
+\uses{thm_pos_roughBS_3polyhedra, prop_canonical_I1_witness}
+Midsphere Voronoi discretizations satisfy sharp $\varepsilon = 0$ weak/strong rough $CD(1/r_{\mathrm{mid}}^2, 2)$
+requiring $N_V \ge 7$ (weak) and $N_V \ge 27$ (strong, attained by $P_{\mathrm{can}}(I_1)$). At
+fixed $(K = 1/r_{\mathrm{mid}}^2, N = 2, D = \pi r_{\mathrm{mid}}, \rho_{\mathrm{vol}} = 1)$,
+equatorial cycles $E_{2q} \subset S^1 \subset S^2$ fail strong and weak rough $CD(K, 2)$ uniformly
+below positive thresholds and rule out any vanishing scale $h_q \to 0$.
+\end{proposition}
+\begin{proof}\leanok
+Area-packing cap counts on $S^2$, explicit Cauchy--Schwarz transport refutations across all
+$q \ge 1$, and \texttt{thm\_BS\_Stability} contradiction against $S^1$ failing $CD(K, \infty)$.
+\end{proof}
+
+% =========================================================================
+\chapter{MainTheorem C, Sharp Calibration, and MainTheorem D}
+\label{chap_doubling_calibration_thmCD}
+
+\begin{theorem}[MainTheorem C: Polytopal Bishop--Gromov volume doubling]
+\label{thm_bishop_gromov_polytopal}
+\lean{RoughRicciPolytopes.thm_bishop_gromov_polytopal,
+  RoughRicciPolytopes.rem_bonciocat_bm_comparison,
+  RoughRicciPolytopes.mainTheoremC}
+\leanok
+\uses{thm_boundary_bishopGromov, lem_jung_voronoi_radius, thm_Bonciocat_BM}
+For every convex $d$-polytope $P$ ($d \ge 3$): (1--2) Voronoi and path-metric vertex balls satisfy
+$\rho_{\mathrm{vol}}$-free $(d-1)$-dimensional doubling (ratio $\le 5^{d-1}$ at $r_1 \ge 2 R_{\partial P}$);
+(3) exact conical balls yield explicit vertex-ball cardinality upper bounds via $\theta_v/\theta_{\min}$;
+and (4) combinatorial balls satisfy $\rho_{\mathrm{vol}}$-dependent doubling.
+\end{theorem}
+\begin{proof}\leanok
+Sandwich Voronoi cell unions between metric balls on $\partial P$ and apply
+\texttt{thm\_boundary\_bishopGromov}, \texttt{lem\_exact\_conical\_ball}, and
+\texttt{thm\_tangentCone\_crofton\_link} in \texttt{Doubling/TheoremC.lean}.
+\end{proof}
+
+\begin{definition}[Multiplicative $(\Lambda, h)$-rough curvature-dimension]
+\label{def_rough_lambda_cd}
+\lean{RoughRicciPolytopes.RoughLambdaCD,
+  RoughRicciPolytopes.RoughLambdaCDs,
+  RoughRicciPolytopes.roughLambdaCDs_implies_roughLambdaCD_same_scale}
+\leanok
+\uses{def_h_CDs_KN}
+Weak $(\Lambda, h)$-$CD(0, N)$ and strong $(\Lambda, h)$-$CD^s(0, N)$ allow a multiplicative metric
+distortion $\Lambda \ge 1$ alongside additive scale $h \ge 0$; at $\Lambda = 1$, strong implies
+weak at the exact same scale $h$.
+\end{definition}
+
+\begin{theorem}[Sharp $K = 0$ vacuity calibration and unit-ratio broom separation]
+\label{thm_sharp_vacuity_calibration}
+\lean{RoughRicciPolytopes.thm_sharp_vacuity_calibration,
+  RoughRicciPolytopes.broomGraph,
+  RoughRicciPolytopes.prop_bounded_ratio_calibration,
+  RoughRicciPolytopes.mainSharpVacuityCalibration}
+\leanok
+\uses{def_rough_lambda_cd, thm_Bonciocat_BM}
+Every bounded metric-measure space of support diameter $D > 0$ satisfies weak $(\Lambda, h)$-$CD(0, N)$
+for $h \ge D/(4\Lambda)$ and strong $h$-$CD^s(0, N)$ for $h \ge D/2$, both sharp on $X_2$/$X_{2,\varepsilon}$.
+Within unit mass ratio ($\rho_{\mathrm{vol}} = 1$), the uniform $2$-point threshold is
+$\kappa_{\mathrm{unif}}^{(2)} = (\sqrt{2}-1)/2$, while connected uniform broom graphs
+$\mathrm{Br}_{2q, M}$ refute both $\hCurv \ge 0$ and weak $h$-$CD(0, N)$ for every $0 < h < D/4$.
+\end{theorem}
+\begin{proof}\leanok
+Convex mixture curves yield the universal thresholds; explicit two-point and broom-bristle
+R\'enyi/Boltzmann entropy contradictions establish sharpness in
+\texttt{RoughTransport/SharpCalibration.lean}.
+\end{proof}
+
+\begin{theorem}[MainTheorem D: Calibrated boundary rough curvature-dimension]
+\label{thm_calibrated_rough_curvature}
+\lean{RoughRicciPolytopes.thm_calibrated_rough_curvature,
+  RoughRicciPolytopes.cor_combinatorial_nonvacuity,
+  RoughRicciPolytopes.mainTheoremD}
+\leanok
+\uses{thm_boundary_alexandrov_cd, thm_BS_Stability, lem_jung_voronoi_radius, thm_sharp_vacuity_calibration}
+For every convex $d$-polytope $P$ ($d \ge 3$), $(V, d_{\partial P}, m_V)$ satisfies weak
+$4 R_{\partial P}$-$CD(0, d-1)$, strong $\sqrt{8 D_V R_{\partial P}}$-$CD^s(0, d-1)$,
+$\hCurv \ge 0$ for all $h \ge 4 R_{\partial P}$, and $\mathbb{D}((V, d_{\partial P}, m_V),
+(\partial P, d_{\partial P}, \mu)) \le R_{\partial P}$, strictly non-vacuous iff $16 R_{\partial P} < D_V$
+(weak) and $32 R_{\partial P} < D_V$ (strong).
+\end{theorem}
+\begin{proof}\leanok
+Combine \texttt{thm\_boundary\_curvatureDimension\_zero}, \texttt{roughCD\_of\_voronoiDiscretization},
+\texttt{lem\_jung\_voronoi\_radius}, and \texttt{thm\_sharp\_vacuity\_calibration}.
+\end{proof}
+
+\begin{lemma}[Geodesic icosahedra $I_k$ acuteness, half-chord table, and asymptotic vanishing]
+\label{lem_geodesic_icosahedron_acuteness}
+\lean{RoughRicciPolytopes.geodesicIcosahedron,
+  RoughRicciPolytopes.lem_geodesic_icosahedron_acuteness,
+  RoughRicciPolytopes.geodesicIcosahedron_delaunay3,
+  RoughRicciPolytopes.thm_icosahedron_half_chord_table,
+  RoughRicciPolytopes.prop_asymptotic_vanishing}
+\leanok
+\uses{thm_calibrated_rough_curvature, def_intrinsic_delta_complex}
+Dyadic spherical midpoint subdivisions $I_k$ ($k \ge 0$) have $10\cdot 4^k + 2$ vertices,
+$20 \cdot 4^k$ acute triangular facets ($\ell_{\max}/\ell_{\min} < 4/3$, $\cos\theta > 1/12$,
+instantiating \texttt{IntrinsicDelaunay3}), certified $j = 0..4$ half-chord bounds attaining strict
+calibrated non-vacuity on $I_2..I_4$, and $O(2^{-k})$ / $\varepsilon_n \to 0$ vanishing ratios.
+\end{lemma}
+\begin{proof}\leanok
+Inductive spherical mesh gauge convexity and certified rational-radical interval recurrence in
+\texttt{BoundaryRoughCD/IcosahedronAndNets.lean}.
+\end{proof}
+
+\begin{proposition}[Intermediate-scale dimension optimality and concrete $I_{32}$ witness]
+\label{prop_dimension_optimality_nets}
+\lean{RoughRicciPolytopes.HasIntermediateEuclideanBallGrowth,
+  RoughRicciPolytopes.prop_dimension_optimality_nets,
+  RoughRicciPolytopes.prop_epsNet_satisfies_dimension_optimality,
+  RoughRicciPolytopes.thm_I32_dimension_optimality_witness,
+  RoughRicciPolytopes.mainI32DimensionOptimality}
+\leanok
+\uses{lem_geodesic_icosahedron_acuteness, thm_boundary_bishopGromov}
+Any polytope with $(d-1)$-dimensional intermediate-scale ball growth and sufficiently small
+$R_{\partial P}/\rho_1$ fails weak $4 R_{\partial P}$-$CD(0, N)$ for every $1 \le N < d - 1$;
+this holds unconditionally along spherical $\varepsilon_n$-nets and concretely on the finite
+polytope $I_{32}$ ($\rho_{\mathrm{vol}} < 8.2$), refuting $N \in [1, 3/2]$ while $N = 2$ holds.
+\end{proposition}
+\begin{proof}\leanok
+Cut-ball transport test with explicit radial Jacobian sandwich
+$c_{32}^3 \sin^2(c_{32} r/2) \le \mu_{32}(B(x_0, r)) \le c_{32}^{-4} \sin^2(r/(2 c_{32}))$ in
+\texttt{BoundaryRoughCD/DimensionOptimality.lean}.
+\end{proof}
+
+\begin{corollary}[Multiplicative graph transfer and sharpened $L^2$ strip defect]
+\label{cor_graph_multiplicative_rough_cd}
+\lean{RoughRicciPolytopes.cor_graph_multiplicative_rough_cd,
+  RoughRicciPolytopes.lem_strip_sturm_defect_const}
+\leanok
+\uses{thm_calibrated_rough_curvature, def_rough_lambda_cd, rem_transversal_strip_motivation}
+Bi-Lipschitz transfer transports calibrated boundary rough $CD(0, d-1)$ to $(V, d_G^{\mathrm{path}}, m_V)$
+and $(V, d_G, m_V)$ with explicit distortion $\Lambda_G = (\ell_{\max}/\ell_{\min})\varsigma_{\partial P}$;
+transversal strips on $[0, 1]^2$ satisfy the sharpened $L^2$ defect $\tau_{\mathrm{strip}} =
+(3/2 - \sqrt{2})/256 > 0$.
+\end{corollary}
+\begin{proof}\leanok
+Apply \texttt{roughLambdaCD\_of\_equiv\_bilipschitz} and a direct $L^2$ transport lower bound in
+\texttt{BoundaryRoughCD/GraphTransfer.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Analytical Families, Realization Invariants, and V3 Certified Checks}
+\label{chap_families_invariants_checks}
+
+\begin{proposition}[Analytical polytope families and $P_{\mathrm{trig}}(2q)$ exterior-algebra identity]
+\label{prop_analytical_families}
+\lean{RoughRicciPolytopes.regularSimplex,
+  RoughRicciPolytopes.crossPolytope,
+  RoughRicciPolytopes.cyclicPolytope,
+  RoughRicciPolytopes.kleeMintyCube,
+  RoughRicciPolytopes.trigonometric4Polytope,
+  RoughRicciPolytopes.lem_ptrig_exterior_altitude_identity}
+\leanok
+\uses{thm_poincare_spectral_gap, prop_hypercube_d5_loss}
+Explicit \texttt{ConvexPolytope} constructions establish exact metric and spectral invariants for
+$T_d$, $\beta_d$, $C_d(n)$, $KM_d(\varepsilon)$, and the trigonometric $4$-polytope $P_{\mathrm{trig}}(2q)$
+($q \ge 3$), including the exact altitude-cancellation identity with $\mathcal{H}^3(\sigma) =
+\frac{1}{3}\|u_2\|_2 \|u_1 \wedge u_3\|_2$, $\mathcal{H}^3(\partial P_{\mathrm{trig}}(2q)) \ge 8/9$
+($= 9$ at $q = 3$), and $M_{\mathrm{deg}} < 102 q^2$.
+\end{proposition}
+\begin{proof}\leanok
+Verified across \texttt{Families/AnalyticalFamilies.lean} and
+\texttt{Families/Trigonometric4Polytope.lean}.
+\end{proof}
+
+\begin{theorem}[Realization invariants across combinatorial polytope lattices]
+\label{thm_realization_invariants}
+\lean{RoughRicciPolytopes.roughRatioInf,
+  RoughRicciPolytopes.stretchInf,
+  RoughRicciPolytopes.gammaStdSup,
+  RoughRicciPolytopes.cSpecInf,
+  RoughRicciPolytopes.thm_realization_invariants,
+  RoughRicciPolytopes.mainRealizationInvariants}
+\leanok
+\uses{prop_analytical_families, prop_hypercube_d5_loss}
+The invariants $\rho_{\mathrm{rough}}$, $\varsigma_\partial^*$, $\Gamma_{\mathrm{std}}^*$, and
+$\mathcal{C}_{\mathrm{spec}}^*$ are Euclidean similarity-invariant, with universal $\Gamma_{\mathrm{std}}^* \le 1$
+and $\mathcal{C}_{\mathrm{spec}}^* \ge \pi^2/(d+1)$ whenever $\Delta \ge 2$, exact cross-polytope
+$\Gamma_{\mathrm{std}}^*(\mathcal{L}(\beta_d)) = 1$, exact regular-simplex extremum
+$\Gamma_{\mathrm{std}}^*(\mathcal{L}(T_d)) = (d+1)/d$, symmetric cube $\Gamma_{\mathrm{std}}^{\mathrm{sym}} = 2/d$,
+and $\mathcal{C}_{\mathrm{spec}}^*(\mathcal{L}(C_4(2q))) = O(q^2)$.
+\end{theorem}
+\begin{proof}\leanok
+Combine similarity scaling, trace spectral bounds $\operatorname{tr}(I - K_{\mathrm{std}}) = N_V \ge
+(N_V - 1)\gamma$, and the $P_{\mathrm{trig}}(2q)$ realization in
+\texttt{Families/RealizationInvariants.lean}.
+\end{proof}
+
+\begin{proposition}[V3 Gate L7 anti-vacuity witnesses and certified benchmark suite]
+\label{prop_alexandrov_spectral_checks}
+\lean{Checks.cube3CanonicalMidsphere_hasEdgeSegmentTangency,
+  Checks.check_cube3_canonical_spectral_sandwich,
+  Checks.check_canonicalI1_midsphere_delaunay_and_sandwich,
+  Checks.check_geodesicIcosahedron_calibrated_nonvacuity,
+  Checks.check_I32_dimension_optimality,
+  Checks.check_broom_and_equatorial_sharp_separation,
+  Checks.check_regularSimplex_benchmarks_T3_T4_T5,
+  Checks.check_crossPolytope_benchmarks_beta3_beta4,
+  Checks.check_hypercube_benchmarks_Q3_Q4,
+  Checks.check_bipyramid_benchmarks_q4_6_10_20_50,
+  Checks.check_antiprism_and_ptrig6_benchmarks}
+\leanok
+\uses{thm_3d_canonical_spectral_sandwich, prop_bipyramid_antiprism,
+  prop_equatorial_fixedKND_separation, thm_bishop_gromov_polytopal,
+  prop_dimension_optimality_nets, cor_graph_multiplicative_rough_cd,
+  thm_realization_invariants, prop_adversarial_checks}
+Kernel-checked concrete witnesses instantiate every V3 theorem and scoped structure without
+\texttt{native\_decide}: \texttt{Cube3} and $P_{\mathrm{can}}(I_1)$ inhabit \texttt{CanonicalMidsphere3},
+\texttt{HasEdgeSegmentTangency}, \texttt{IntrinsicDelaunay3}, MainTheorem~B, and strict strong
+midsphere non-vacuity; $I_2..I_4$ and $I_{32}$ instantiate calibrated non-vacuity and $N = 3/2$
+refutation; $\mathrm{Br}_{2q, M}$ and $E_{2q}$ witness $\rho_{\mathrm{vol}} = 1$ separation; and
+$T_3..T_5$, $\beta_3..\beta_4$, $Q_3..Q_4$, $B_q$, $A_L$, and $P_{\mathrm{trig}}(6)$ match the
+SHA-256-pinned \texttt{benchmarks\_v3.json} dataset.
+\end{proposition}
+\begin{proof}\leanok
+Verified directly by Lean~4 kernel evaluation in \texttt{Checks/AlexandrovSpectralChecks.lean}.
 \end{proof}

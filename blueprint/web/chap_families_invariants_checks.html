@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analytical Families, Realization Invariants, and V3 Certified Checks</title>
+<link rel="prev" href="chap_doubling_calibration_thmCD.html" title="MainTheorem C, Sharp Calibration, and MainTheorem D" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li class="">
+  <a href="chap_boundary_alexandrov.html"><span class="toc_ref">6</span> <span class="toc_entry">Intrinsic Polytope Boundary and Continuum Pillar B</span></a>
+ </li>
+<li class="">
+  <a href="chap_spectral_thmA.html"><span class="toc_ref">7</span> <span class="toc_entry">Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</span></a>
+ </li>
+<li class="">
+  <a href="chap_canonical_3d_thmB.html"><span class="toc_ref">8</span> <span class="toc_entry">3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</span></a>
+ </li>
+<li class="">
+  <a href="chap_doubling_calibration_thmCD.html"><span class="toc_ref">9</span> <span class="toc_entry">MainTheorem C, Sharp Calibration, and MainTheorem D</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_families_invariants_checks.html"><span class="toc_ref">10</span> <span class="toc_entry">Analytical Families, Realization Invariants, and V3 Certified Checks</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_families_invariants_checks">10 Analytical Families, Realization Invariants, and V3 Certified Checks</h1>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_analytical_families">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">10.1</span>
+    <span class="proposition_thmtitle">Analytical polytope families and \(P_{\mathrm{trig}}(2q)\) exterior-algebra identity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_families_invariants_checks.html#prop_analytical_families">#</a>
+    
+    <a class="icon proof" href="chap_families_invariants_checks.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_spectral_thmA.html#thm_poincare_spectral_gap">Theorem 7.3</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#prop_hypercube_d5_loss">Proposition 7.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.regularSimplex" class="lean_decl">RoughRicciPolytopes.regularSimplex</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.crossPolytope" class="lean_decl">RoughRicciPolytopes.crossPolytope</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cyclicPolytope" class="lean_decl">RoughRicciPolytopes.cyclicPolytope</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.kleeMintyCube" class="lean_decl">RoughRicciPolytopes.kleeMintyCube</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.trigonometric4Polytope" class="lean_decl">RoughRicciPolytopes.trigonometric4Polytope</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_ptrig_exterior_altitude_identity" class="lean_decl">RoughRicciPolytopes.lem_ptrig_exterior_altitude_identity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Explicit <span class="ttfamily">ConvexPolytope</span> constructions establish exact metric and spectral invariants for \(T_d\), \(\beta _d\), \(C_d(n)\), \(KM_d(\varepsilon )\), and the trigonometric \(4\)-polytope \(P_{\mathrm{trig}}(2q)\) (\(q \ge 3\)), including the exact altitude-cancellation identity with \(\mathcal{H}^3(\sigma ) = \frac{1}{3}\| u_2\| _2 \| u_1 \wedge u_3\| _2\), \(\mathcal{H}^3(\partial P_{\mathrm{trig}}(2q)) \ge 8/9\) (\(= 9\) at \(q = 3\)), and \(M_{\mathrm{deg}} {\lt} 102 q^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified across <span class="ttfamily">Families/AnalyticalFamilies.lean</span> and <span class="ttfamily">Families/Trigonometric4Polytope.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_realization_invariants">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">10.2</span>
+    <span class="theorem_thmtitle">Realization invariants across combinatorial polytope lattices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_families_invariants_checks.html#thm_realization_invariants">#</a>
+    
+    <a class="icon proof" href="chap_families_invariants_checks.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_families_invariants_checks.html#prop_analytical_families">Proposition 10.1</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#prop_hypercube_d5_loss">Proposition 7.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughRatioInf" class="lean_decl">RoughRicciPolytopes.roughRatioInf</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.stretchInf" class="lean_decl">RoughRicciPolytopes.stretchInf</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.gammaStdSup" class="lean_decl">RoughRicciPolytopes.gammaStdSup</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cSpecInf" class="lean_decl">RoughRicciPolytopes.cSpecInf</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_realization_invariants" class="lean_decl">RoughRicciPolytopes.thm_realization_invariants</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainRealizationInvariants" class="lean_decl">RoughRicciPolytopes.mainRealizationInvariants</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    The invariants \(\rho _{\mathrm{rough}}\), \(\varsigma _\partial ^*\), \(\Gamma _{\mathrm{std}}^*\), and \(\mathcal{C}_{\mathrm{spec}}^*\) are Euclidean similarity-invariant, with universal \(\Gamma _{\mathrm{std}}^* \le 1\) and \(\mathcal{C}_{\mathrm{spec}}^* \ge \pi ^2/(d+1)\) whenever \(\Delta \ge 2\), exact cross-polytope \(\Gamma _{\mathrm{std}}^*(\mathcal{L}(\beta _d)) = 1\), exact regular-simplex extremum \(\Gamma _{\mathrm{std}}^*(\mathcal{L}(T_d)) = (d+1)/d\), symmetric cube \(\Gamma _{\mathrm{std}}^{\mathrm{sym}} = 2/d\), and \(\mathcal{C}_{\mathrm{spec}}^*(\mathcal{L}(C_4(2q))) = O(q^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000041">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine similarity scaling, trace spectral bounds \(\operatorname {tr}(I - K_{\mathrm{std}}) = N_V \ge (N_V - 1)\gamma \), and the \(P_{\mathrm{trig}}(2q)\) realization in <span class="ttfamily">Families/RealizationInvariants.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_alexandrov_spectral_checks">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">10.3</span>
+    <span class="proposition_thmtitle">V3 Gate L7 anti-vacuity witnesses and certified benchmark suite</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_families_invariants_checks.html#prop_alexandrov_spectral_checks">#</a>
+    
+    <a class="icon proof" href="chap_families_invariants_checks.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_canonical_3d_thmB.html#thm_3d_canonical_spectral_sandwich">Theorem 8.3</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_bipyramid_antiprism">Proposition 8.4</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_equatorial_fixedKND_separation">Proposition 8.5</a></li>
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#thm_bishop_gromov_polytopal">Theorem 9.1</a></li>
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#prop_dimension_optimality_nets">Proposition 9.6</a></li>
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#cor_graph_multiplicative_rough_cd">Corollary 9.7</a></li>
+          
+          <li><a href="chap_families_invariants_checks.html#thm_realization_invariants">Theorem 10.2</a></li>
+          
+          <li><a href="chap_main_results.html#prop_adversarial_checks">Proposition 5.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.cube3CanonicalMidsphere_hasEdgeSegmentTangency" class="lean_decl">Checks.cube3CanonicalMidsphere_hasEdgeSegmentTangency</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_cube3_canonical_spectral_sandwich" class="lean_decl">Checks.check_cube3_canonical_spectral_sandwich</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_canonicalI1_midsphere_delaunay_and_sandwich" class="lean_decl">Checks.check_canonicalI1_midsphere_delaunay_and_sandwich</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_geodesicIcosahedron_calibrated_nonvacuity" class="lean_decl">Checks.check_geodesicIcosahedron_calibrated_nonvacuity</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_I32_dimension_optimality" class="lean_decl">Checks.check_I32_dimension_optimality</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_broom_and_equatorial_sharp_separation" class="lean_decl">Checks.check_broom_and_equatorial_sharp_separation</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_regularSimplex_benchmarks_T3_T4_T5" class="lean_decl">Checks.check_regularSimplex_benchmarks_T3_T4_T5</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_crossPolytope_benchmarks_beta3_beta4" class="lean_decl">Checks.check_crossPolytope_benchmarks_beta3_beta4</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_hypercube_benchmarks_Q3_Q4" class="lean_decl">Checks.check_hypercube_benchmarks_Q3_Q4</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_bipyramid_benchmarks_q4_6_10_20_50" class="lean_decl">Checks.check_bipyramid_benchmarks_q4_6_10_20_50</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_antiprism_and_ptrig6_benchmarks" class="lean_decl">Checks.check_antiprism_and_ptrig6_benchmarks</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Kernel-checked concrete witnesses instantiate every V3 theorem and scoped structure without <span class="ttfamily">native_decide</span>: <span class="ttfamily">Cube3</span> and \(P_{\mathrm{can}}(I_1)\) inhabit <span class="ttfamily">CanonicalMidsphere3</span>, <span class="ttfamily">HasEdgeSegmentTangency</span>, <span class="ttfamily">IntrinsicDelaunay3</span>, MainTheorem&#160;B, and strict strong midsphere non-vacuity; \(I_2..I_4\) and \(I_{32}\) instantiate calibrated non-vacuity and \(N = 3/2\) refutation; \(\mathrm{Br}_{2q, M}\) and \(E_{2q}\) witness \(\rho _{\mathrm{vol}} = 1\) separation; and \(T_3..T_5\), \(\beta _3..\beta _4\), \(Q_3..Q_4\), \(B_q\), \(A_L\), and \(P_{\mathrm{trig}}(6)\) match the SHA-256-pinned <span class="ttfamily">benchmarks_v3.json</span> dataset. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified directly by Lean&#160;4 kernel evaluation in <span class="ttfamily">Checks/AlexandrovSpectralChecks.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_doubling_calibration_thmCD.html" title="MainTheorem C, Sharp Calibration, and MainTheorem D"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</title>
+<link rel="next" href="chap_canonical_3d_thmB.html" title="3D Canonical Midspheres, MainTheorem B, and Equatorial Separation" />
+<link rel="prev" href="chap_boundary_alexandrov.html" title="Intrinsic Polytope Boundary and Continuum Pillar B" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li class="">
+  <a href="chap_boundary_alexandrov.html"><span class="toc_ref">6</span> <span class="toc_entry">Intrinsic Polytope Boundary and Continuum Pillar B</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_spectral_thmA.html"><span class="toc_ref">7</span> <span class="toc_entry">Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</span></a>
+ </li>
+<li class="">
+  <a href="chap_canonical_3d_thmB.html"><span class="toc_ref">8</span> <span class="toc_entry">3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</span></a>
+ </li>
+<li class="">
+  <a href="chap_doubling_calibration_thmCD.html"><span class="toc_ref">9</span> <span class="toc_entry">MainTheorem C, Sharp Calibration, and MainTheorem D</span></a>
+ </li>
+<li class="">
+  <a href="chap_families_invariants_checks.html"><span class="toc_ref">10</span> <span class="toc_entry">Analytical Families, Realization Invariants, and V3 Certified Checks</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_spectral_thmA">7 Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</h1>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def_intrinsic_delta_complex">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">7.1</span>
+    <span class="definition_thmtitle">Intrinsic \(\Delta \)-complexes, pulling triangulations, and 3D Delaunay</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_spectral_thmA.html#def_intrinsic_delta_complex">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_boundary_alexandrov.html#def_intrinsic_boundary_mms">Definition 6.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IntrinsicDeltaComplex" class="lean_decl">RoughRicciPolytopes.IntrinsicDeltaComplex</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.IntrinsicDelaunay3" class="lean_decl">RoughRicciPolytopes.IntrinsicDelaunay3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.PullingTriangulation" class="lean_decl">RoughRicciPolytopes.PullingTriangulation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    An <span class="ttfamily">IntrinsicDeltaComplex P</span> covers \(\partial P\) by local Euclidean \((d-1)\)-simplices allowing parallel edges and self-loops; <span class="ttfamily">IntrinsicDelaunay3 P</span> adds the Bobenko–Springborn opposite-angle condition \(\theta _e^+ + \theta _e^- \le \pi \) guaranteeing \(w_e^{\mathrm{Del}} \ge 0\); and <span class="ttfamily">PullingTriangulation P</span> records a vertex-preserving facet-refining triangulation. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_simplex_fem_and_lip">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.2</span>
+    <span class="lemma_thmtitle">Simplex FEM mass-gradient identities, \(\Delta \)-complex extension, and pulling existence</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_spectral_thmA.html#lem_simplex_fem_and_lip">#</a>
+    
+    <a class="icon proof" href="chap_spectral_thmA.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_spectral_thmA.html#def_intrinsic_delta_complex">Definition 7.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_simplex_fem_mass_grad" class="lean_decl">RoughRicciPolytopes.lem_simplex_fem_mass_grad</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_lip_extension_slope_deltaComplex" class="lean_decl">RoughRicciPolytopes.lem_lip_extension_slope_deltaComplex</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.exists_pullingTriangulation" class="lean_decl">RoughRicciPolytopes.exists_pullingTriangulation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Barycentric integrals on a \((d-1)\)-simplex obey exact mass-lumping, cotangent stiffness, and altitude gradient bounds via Dirichlet moments; piecewise affine extensions on any <span class="ttfamily">IntrinsicDeltaComplex</span> preserve a.e. local slope with self-loops vanishing; and every convex \(d\)-polytope (\(d \ge 3\)) admits a pulling triangulation. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000025">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Evaluate barycentric moments via <span class="ttfamily">TauCeti.Probability.dirichletMeasure</span>, glue affine charts across codimension-\(1\) faces, and construct pulling cones by strong induction on face dimension. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_poincare_spectral_gap">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">7.3</span>
+    <span class="theorem_thmtitle">MainTheorem A: Polytopal Poincaré spectral gaps, convergence, and orbit averaging</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_spectral_thmA.html#thm_poincare_spectral_gap">#</a>
+    
+    <a class="icon proof" href="chap_spectral_thmA.html#a0000000026"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_boundary_alexandrov.html#thm_boundary_poincare_pi_sq">Theorem 6.4</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#lem_simplex_fem_and_lip">Lemma 7.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_poincare_spectral_gap" class="lean_decl">RoughRicciPolytopes.thm_poincare_spectral_gap</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_spectral_convergence" class="lean_decl">RoughRicciPolytopes.prop_spectral_convergence</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_orbit_averaging_pulling" class="lean_decl">RoughRicciPolytopes.rem_orbit_averaging_pulling</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainTheoremA" class="lean_decl">RoughRicciPolytopes.mainTheoremA</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every convex \(d\)-polytope \(P\) (\(d \ge 3\)): (1) \(\lambda _1^{P_1}(\mathcal{T}) \ge \lambda _1(\partial P) \ge \pi ^2 / D_{\partial P}^2\); (2) lumped cotangent gap satisfies both \(\lambda _1(\partial P)/(d+1)\) and the lossless \(L_{\mathcal{T}} \to 0\) factor, with non-negative weights on 3D intrinsic Delaunay triangulations; (3) altitude-routed conductances on \(G(P)\) give \(\gamma (K_{\mathrm{std}}) \ge \frac{\pi ^2}{d(d^2-1)\nu _{\mathrm{route}}}(a_{\min }/D_{\partial P})^2\); and (4) shape-regular refinements converge \(\lambda _1^{P_1}, \lambda _1^{\mathrm{cot}} \to \lambda _1(\partial P)\) (and to \(\lambda _1(S^2) = 2\) on inscribed polyhedra). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000026">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine <span class="ttfamily">thm_boundary_poincare_pi_sq</span> with <span class="ttfamily">lem_simplex_fem_mass_grad</span>, <span class="ttfamily">lem_lip_extension_slope_deltaComplex</span>, <span class="ttfamily">exists_pullingTriangulation</span>, spherical Legendre cylindrical Poincaré estimates, and \(\mathrm{Aut}(P)\)-orbit averaging. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor_cheeger_mixing_chung_scaling">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">7.4</span>
+    <span class="corollary_thmtitle">Cheeger conductance, \(\ell ^2\) mixing time, Chung diameter, and quasi-uniform scaling</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_spectral_thmA.html#cor_cheeger_mixing_chung_scaling">#</a>
+    
+    <a class="icon proof" href="chap_spectral_thmA.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_spectral_thmA.html#thm_poincare_spectral_gap">Theorem 7.3</a></li>
+          
+          <li><a href="chap_boundary_alexandrov.html#thm_boundary_bishopGromov">Theorem 6.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_cheeger_conductance" class="lean_decl">RoughRicciPolytopes.cor_cheeger_conductance</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_mixing_time" class="lean_decl">RoughRicciPolytopes.cor_mixing_time</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_chung_diameter" class="lean_decl">RoughRicciPolytopes.cor_chung_diameter</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_quasi_uniform_scaling" class="lean_decl">RoughRicciPolytopes.cor_quasi_uniform_scaling</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    MainTheorem&#160;A implies Cheeger conductance bounds \(\Phi (K_{\mathrm{std}}) \ge \frac{1}{2}\gamma \), reversible lazy mixing-time bounds via the Hermitian spectral theorem, Chung diameter bounds \(\Delta \le 1 + (2/\gamma )\log (1/m_{\min })\), and two-sided \(\Theta _d(\varepsilon ^2)\) / \(\Omega _d(\Delta ^{-2})\) scaling on quasi-uniform \(\varepsilon \)-net polytopes. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000027">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Apply indicator Rayleigh tests, <span class="ttfamily">Matrix.IsHermitian.spectral_theorem</span> on \(D^{1/2} K_{\mathrm{lazy}} D^{-1/2}\), walk support vanishing at \(t = \Delta - 1\), and Bishop–Gromov ball counts in <span class="ttfamily">Spectral/CheegerMixingAndChung.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_hypercube_d5_loss">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">7.5</span>
+    <span class="proposition_thmtitle">Hypercube \(\partial Q_d\) continuum gap sandwich and \(\Theta (d^5)\) cut loss</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_spectral_thmA.html#prop_hypercube_d5_loss">#</a>
+    
+    <a class="icon proof" href="chap_spectral_thmA.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_spectral_thmA.html#thm_poincare_spectral_gap">Theorem 7.3</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#cor_cheeger_mixing_chung_scaling">Corollary 7.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.unitHypercube" class="lean_decl">RoughRicciPolytopes.unitHypercube</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_hypercube_boundary_lambda1_sandwich" class="lean_decl">RoughRicciPolytopes.thm_hypercube_boundary_lambda1_sandwich</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_hypercube_d5_loss" class="lean_decl">RoughRicciPolytopes.prop_hypercube_d5_loss</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainHypercubeSpectralLoss" class="lean_decl">RoughRicciPolytopes.mainHypercubeSpectralLoss</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For all \(d \ge 3\), \((8/9 + \pi ^{-2})^{-1} \le \lambda _1(\partial Q_d) \le 12(d-1)/(d+2) {\lt} 12\); moreover, on the \(\mathrm{Aut}(Q_d)\)-averaged Kuhn pulling triangulation, \(\lambda _1 = 2(d-1)(d^2-1)/3\), \(M_{\mathrm{deg}} = d(d-1)(d^2-1)/3\), \(\gamma (K_{\mathrm{std}}) = 2/d\), and the Cheeger cut bound incurs a sharp \(\Theta (d^5)\) loss ratio \(2(d-1)(d^2-1)(d+1)(d+2)/(3\pi ^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine \(u(x) = x_1 - 1/2\) upper bounds, Efron–Stein plus ridge-trace Cauchy–Schwarz across \(K_{2d} \setminus M_d\), Boolean-cube Poincaré, and edge isoperimetry in <span class="ttfamily">Spectral/HypercubeSpectralLoss.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_boundary_alexandrov.html" title="Intrinsic Polytope Boundary and Continuum Pillar B"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_canonical_3d_thmB.html" title="3D Canonical Midspheres, MainTheorem B, and Equatorial Separation"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

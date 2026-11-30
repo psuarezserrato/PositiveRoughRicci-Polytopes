@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</title>
+<link rel="next" href="chap_doubling_calibration_thmCD.html" title="MainTheorem C, Sharp Calibration, and MainTheorem D" />
+<link rel="prev" href="chap_spectral_thmA.html" title="Geodesic Δ-Complex FEM, MainTheorem A, and Hypercube Loss" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li class="">
+  <a href="chap_boundary_alexandrov.html"><span class="toc_ref">6</span> <span class="toc_entry">Intrinsic Polytope Boundary and Continuum Pillar B</span></a>
+ </li>
+<li class="">
+  <a href="chap_spectral_thmA.html"><span class="toc_ref">7</span> <span class="toc_entry">Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_canonical_3d_thmB.html"><span class="toc_ref">8</span> <span class="toc_entry">3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</span></a>
+ </li>
+<li class="">
+  <a href="chap_doubling_calibration_thmCD.html"><span class="toc_ref">9</span> <span class="toc_entry">MainTheorem C, Sharp Calibration, and MainTheorem D</span></a>
+ </li>
+<li class="">
+  <a href="chap_families_invariants_checks.html"><span class="toc_ref">10</span> <span class="toc_entry">Analytical Families, Realization Invariants, and V3 Certified Checks</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_canonical_3d_thmB">8 3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</h1>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_canonical_I1_witness">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">8.1</span>
+    <span class="proposition_thmtitle">Closed-form 42-vertex canonical witness \(P_{\mathrm{can}}(I_1)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#prop_canonical_I1_witness">#</a>
+    
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_pillars.html#thm_Steinitz">Theorem 4.2</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#def_intrinsic_delta_complex">Definition 7.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalIcosahedronI1" class="lean_decl">RoughRicciPolytopes.canonicalIcosahedronI1</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalIcosahedronI1_midsphere" class="lean_decl">RoughRicciPolytopes.canonicalIcosahedronI1_midsphere</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalIcosahedronI1_delaunay3" class="lean_decl">RoughRicciPolytopes.canonicalIcosahedronI1_delaunay3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_canonical_I1_witness" class="lean_decl">RoughRicciPolytopes.prop_canonical_I1_witness</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Over \(\mathbb {Q}(\sqrt{5})\) with nested radicals (\(R_2 = \sec (\pi /10)\), \(R_1 = \sec (\alpha - \pi /10)\), \(\tan \alpha = \varphi ^{-1}\)), \(P_{\mathrm{can}}(I_1)\) has \(42\) vertices, \(120\) edges tangent to \(S^2(0, 1)\) in their open interiors with Springborn centroid \(0\), \(80\) strictly acute triangular facets (instantiating <span class="ttfamily">IntrinsicDelaunay3</span>), and \(r_{\max }/r_{\mathrm{mid}} = \arccos (\varphi /\sqrt{3}) {\lt} \pi /8\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified in exact real-radical arithmetic without <span class="ttfamily">native_decide</span> in <span class="ttfamily">Midsphere3/CanonicalI1Witness.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_spherical_ring_lemma">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">8.2</span>
+    <span class="theorem_thmtitle">Cauchy planar-slice diameter, Spherical Ring Lemma, and disjoint dual caps</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#thm_spherical_ring_lemma">#</a>
+    
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_pillars.html#thm_Steinitz">Theorem 4.2</a></li>
+          
+          <li><a href="chap_boundary_alexandrov.html#def_intrinsic_boundary_mms">Definition 6.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_cauchy_planar_slice_diam" class="lean_decl">RoughRicciPolytopes.lem_cauchy_planar_slice_diam</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.CanonicalMidsphere3.HasEdgeSegmentTangency" class="lean_decl">RoughRicciPolytopes.CanonicalMidsphere3.HasEdgeSegmentTangency</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_spherical_ring_lemma" class="lean_decl">RoughRicciPolytopes.thm_spherical_ring_lemma</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_dual_facet_caps_disjoint" class="lean_decl">RoughRicciPolytopes.lem_dual_facet_caps_disjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Every convex \(d\)-polytope (\(d \ge 3\)) inscribed in \(B^d(x_0, R_{\mathrm{out}})\) obeys \(D_{\partial P} \le \pi R_{\mathrm{out}}\). On any canonical \(3\)-polytope satisfying <span class="ttfamily">HasEdgeSegmentTangency</span> with \(\delta _{\max } \le \delta _0\) and \(R_{\mathrm{can}} \le R_0\), stereographic projection yields \(\max _{uv \in E} t_u/t_v \le \kappa _{\mathrm{ring}}(\delta _0, R_0)\) and uniform degree-\(0\) conductance comparability; moreover, the open dual facet caps \(\{ D_F^\circ \} \) on \(S^2(c, r_{\mathrm{mid}})\) are pairwise disjoint. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Slice \(P\) by a \(2\)-plane through \(x, y, x_0\); project tangent caps stereographically from \(-v/\| v\| \) to a Euclidean disk flower; and separate dual caps via unique boundary exit points. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_3d_canonical_spectral_sandwich">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">8.3</span>
+    <span class="theorem_thmtitle">MainTheorem B: 3D canonical midsphere spectral sandwich</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#thm_3d_canonical_spectral_sandwich">#</a>
+    
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_canonical_3d_thmB.html#thm_spherical_ring_lemma">Theorem 8.2</a></li>
+          
+          <li><a href="chap_spectral_thmA.html#thm_poincare_spectral_gap">Theorem 7.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich" class="lean_decl">RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainTheoremB" class="lean_decl">RoughRicciPolytopes.mainTheoremB</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For any convex \(3\)-polytope \(P\) with explicit witness <span class="ttfamily">CanonicalMidsphere3 P</span> and <span class="ttfamily">HasEdgeSegmentTangency</span>: (1) \(D_{\mathrm{can}} \le \pi R_{\mathrm{can}}\); (2) \(\gamma (K_{\mathrm{RW}}) \le 8\delta _{\max }/(3 N_V)\) alongside canonical \(P_1\), cotangent, and \(K_{\mathrm{std}}\) lower bounds and Ring-Lemma conductance comparability; and (3) disjoint dual caps imply \(\sum t_v^2 = \Theta _{\delta _0, R_0}(1)\) and \(\gamma (K_{\mathrm{std}}^{\mathrm{can}}), \gamma (K_{\mathrm{RW}}) = \Theta _{\delta _0, R_0, \tau _0}(N_V^{-1})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine <span class="ttfamily">lem_cauchy_planar_slice_diam</span>, <span class="ttfamily">thm_spherical_ring_lemma</span>, <span class="ttfamily">lem_dual_facet_caps_disjoint</span>, centered coordinate Rayleigh tests, and MainTheorem&#160;A. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_bipyramid_antiprism">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">8.4</span>
+    <span class="proposition_thmtitle">Canonical bipyramids \(B_q\) and stacked antiprisms \(A_L\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#prop_bipyramid_antiprism">#</a>
+    
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_canonical_3d_thmB.html#thm_3d_canonical_spectral_sandwich">Theorem 8.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalBipyramid" class="lean_decl">RoughRicciPolytopes.canonicalBipyramid</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalBipyramid_spectrum" class="lean_decl">RoughRicciPolytopes.canonicalBipyramid_spectrum</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalBipyramid_p1_gap_theta" class="lean_decl">RoughRicciPolytopes.canonicalBipyramid_p1_gap_theta</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.stackedAntiprism" class="lean_decl">RoughRicciPolytopes.stackedAntiprism</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.stackedAntiprism_rw_gap_theta" class="lean_decl">RoughRicciPolytopes.stackedAntiprism_rw_gap_theta</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Canonical bipyramids \(B_q\) (\(q \ge 4\)) have exact \(K_{\mathrm{RW}}\) spectrum \(\{ 1, 0, -1/2, \frac{1}{2}\cos (2\pi r/q)\} \) (\(\gamma {\gt} 1/2\)) while \(\lambda _1^{P_1,\mathrm{can}}(B_q) = \Theta (q^{-2})\); stacked antiprisms \(A_L\) (\(L \ge 3\), \(\delta _{\max } = 6\)) satisfy \(\gamma (K_{\mathrm{RW}}(A_L)) = \Theta (N_V^{-2})\) matching the universal resistance lower bound \(\gamma (K_{\mathrm{RW}}(G)) \ge 1/(|E|\Delta ) \ge 2/(\delta _{\max } N_V^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000032">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Explicit discrete Fourier eigenvectors on \(B_q\), Rayleigh test \(f(v_{\ell , j}) = \ell - (L-1)/2\) on \(A_L\), and canonical path resistance in <span class="ttfamily">Midsphere3/BipyramidAndAntiprism.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_equatorial_fixedKND_separation">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">8.5</span>
+    <span class="proposition_thmtitle">Sharp midsphere thresholds and fixed-\((K, N, D)\) equatorial separation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#prop_equatorial_fixedKND_separation">#</a>
+    
+    <a class="icon proof" href="chap_canonical_3d_thmB.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_main_results.html#thm_pos_roughBS_3polyhedra">Theorem 5.4</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_canonical_I1_witness">Proposition 8.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_pos_roughBS_3polyhedra_sharp" class="lean_decl">RoughRicciPolytopes.prop_pos_roughBS_3polyhedra_sharp</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_midsphere3_card_thresholds" class="lean_decl">RoughRicciPolytopes.thm_midsphere3_card_thresholds</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.equatorialCycle" class="lean_decl">RoughRicciPolytopes.equatorialCycle</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_equatorial_fixedKND_separation" class="lean_decl">RoughRicciPolytopes.prop_equatorial_fixedKND_separation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Midsphere Voronoi discretizations satisfy sharp \(\varepsilon = 0\) weak/strong rough \(CD(1/r_{\mathrm{mid}}^2, 2)\) requiring \(N_V \ge 7\) (weak) and \(N_V \ge 27\) (strong, attained by \(P_{\mathrm{can}}(I_1)\)). At fixed \((K = 1/r_{\mathrm{mid}}^2, N = 2, D = \pi r_{\mathrm{mid}}, \rho _{\mathrm{vol}} = 1)\), equatorial cycles \(E_{2q} \subset S^1 \subset S^2\) fail strong and weak rough \(CD(K, 2)\) uniformly below positive thresholds and rule out any vanishing scale \(h_q \to 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000033">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Area-packing cap counts on \(S^2\), explicit Cauchy–Schwarz transport refutations across all \(q \ge 1\), and <span class="ttfamily">thm_BS_Stability</span> contradiction against \(S^1\) failing \(CD(K, \infty )\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_spectral_thmA.html" title="Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap_doubling_calibration_thmCD.html" title="MainTheorem C, Sharp Calibration, and MainTheorem D"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
