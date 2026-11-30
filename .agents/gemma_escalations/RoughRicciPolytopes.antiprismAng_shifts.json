@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.antiprismAng_shifts",
+  "raw_name": "antiprismAng_shifts",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w4_bipyramid_t0.lean",
+  "milestone": "W4",
+  "tier": "T0",
+  "statement": "theorem antiprismAng_shifts (m : \u2115) (j : Fin 3) :\n    antiprismAng m (triNext3 j) = \u27e8((antiprismAng m j).1 + 2) % 6, by omega\u27e9 \u2227\n    antiprismAng m (triPrev3 j) = \u27e8((antiprismAng m j).1 + 4) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) j = \u27e8((antiprismAng m j).1 + 5) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triNext3 j) = \u27e8((antiprismAng m j).1 + 1) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triPrev3 j) = \u27e8((antiprismAng m j).1 + 3) % 6, by omega\u27e9",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T03:43:54Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.triPrev3",
+    "RoughRicciPolytopes.triNext3",
+    "RoughRicciPolytopes.antiprismAng",
+    "RoughRicciPolytopes.antiprismTri",
+    "RoughRicciPolytopes.antiprismPos",
+    "RoughRicciPolytopes.AntiprismTri",
+    "RoughRicciPolytopes.bipyramidTri",
+    "RoughRicciPolytopes.BipyramidTri",
+    "RoughRicciPolytopes.antiprismSupportData",
+    "RoughRicciPolytopes.antiprismNormal"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem antiprismAng_shifts (m : \u2115) (j : Fin 3) :\n    antiprismAng m (triNext3 j) = \u27e8((antiprismAng m j).1 + 2) % 6, by omega\u27e9 \u2227\n    antiprismAng m (triPrev3 j) = \u27e8((antiprismAng m j).1 + 4) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) j = \u27e8((antiprismAng m j).1 + 5) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triNext3 j) = \u27e8((antiprismAng m j).1 + 1) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triPrev3 j) = \u27e8((antiprismAng m j).1 + 3) % 6, by omega\u27e9 :=\n  by\n  let val := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * (triNext3 j).1 + 6 - m % 6) % 6 = (2 * ((j.1 + 1) % 3) + 6 - m % 6) % 6 := by rw [triNext3]\n        calc (2 * (j.1 + 1) + 6 - m % 6) % 6 = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 +",
+      "proof_body": "by\n  let val := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * (triNext3 j).1 + 6 - m % 6) % 6 = (2 * ((j.1 + 1) % 3) + 6 - m % 6) % 6 := by rw [triNext3]\n        calc (2 * (j.1 + 1) + 6 - m % 6) % 6 = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 + 2 % 6 := by rfl\n        _ = (2 * j.1 + 6 - m % 6) % 6 +",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.antiprismAng_shifts_1.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 74486.34,
+      "lean_ms": 1426.61,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem antiprismAng_shifts (m : \u2115) (j : Fin 3) :\n    antiprismAng m (triNext3 j) = \u27e8((antiprismAng m j).1 + 2) % 6, by omega\u27e9 \u2227\n    antiprismAng m (triPrev3 j) = \u27e8((antiprismAng m j).1 + 4) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) j = \u27e8((antiprismAng m j).1 + 5) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triNext3 j) = \u27e8((antiprismAng m j).1 + 1) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triPrev3 j) = \u27e8((antiprismAng m j).1 + 3) % 6, by omega\u27e9 :=\n  by\n  let a := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * ((j.1 + 1) % 3) + 6 - m % 6) % 6 = (2 * (j.1 + 1) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (a + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n    \u00b7 rw [antiprismAng, triPrev3]\n      calc (2 * ((j.1 + 2) % 3) + 6 - m % 6) % 6 = (2 * (j.1 + 2) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 4 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 4) % 6 := by ring\n          refine (mod_add (by",
+      "proof_body": "by\n  let a := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * ((j.1 + 1) % 3) + 6 - m % 6) % 6 = (2 * (j.1 + 1) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (a + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n    \u00b7 rw [antiprismAng, triPrev3]\n      calc (2 * ((j.1 + 2) % 3) + 6 - m % 6) % 6 = (2 * (j.1 + 2) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 4 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 4) % 6 := by ring\n          refine (mod_add (by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.antiprismAng_shifts_2.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 74787.61,
+      "lean_ms": 4715.74,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem antiprismAng_shifts (m : \u2115) (j : Fin 3) :\n    antiprismAng m (triNext3 j) = \u27e8((antiprismAng m j).1 + 2) % 6, by omega\u27e9 \u2227\n    antiprismAng m (triPrev3 j) = \u27e8((antiprismAng m j).1 + 4) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) j = \u27e8((antiprismAng m j).1 + 5) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triNext3 j) = \u27e8((antiprismAng m j).1 + 1) % 6, by omega\u27e9 \u2227\n    antiprismAng (m + 1) (triPrev3 j) = \u27e8((antiprismAng m j).1 + 3) % 6, by omega\u27e9 :=\n  by\n  let a := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * (j.1 + 1) % 3 + 6 - m % 6) % 6 = (2 * (j.1 + 1) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (a + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n    \u00b7 rw [antiprismAng, triPrev3]\n      calc (2 * (j.1 + 2) % 3 + 6 - m % 6) % 6 = (2 * (j.1 + 2) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 4 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 4) % 6 := by ring\n          refine (mod_add (by omega)",
+      "proof_body": "by\n  let a := (antiprismAng m j).1\n  constructor\n  \u00b7 constructor\n    \u00b7 rw [antiprismAng, triNext3]\n      calc (2 * (j.1 + 1) % 3 + 6 - m % 6) % 6 = (2 * (j.1 + 1) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 2 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (a + 2) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n    \u00b7 rw [antiprismAng, triPrev3]\n      calc (2 * (j.1 + 2) % 3 + 6 - m % 6) % 6 = (2 * (j.1 + 2) + 6 - m % 6) % 6 := by rw [Fin.add_mod, Fin.mul_mod, Fin.sub_mod]\n        _ = (2 * j.1 + 4 + 6 - m % 6) % 6 := by ring\n          refine (mod_add (by omega) (by omega)) ; rfl\n        _ = (2 * j.1 + 6 - m % 6 + 4) % 6 := by ring\n          refine (mod_add (by omega)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.agents/gemma_scratch/RoughRicciPolytopes.antiprismAng_shifts_3.lean:1:0: error: object file '/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical-3d-v3-4766fc21/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Omega.olean' of module Mathlib.Tactic.Omega does not exist",
+      "error_class": "other",
+      "latency_ms": 50190.29,
+      "lean_ms": 4699.08,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 110698.43,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 107555.66,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
