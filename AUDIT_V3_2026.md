@@ -29,13 +29,13 @@
 
 ## 2. Complete Module Inventory (`49` Lean 4 Files, `136,806` LOC)
 
-### 2.1 Baseline V1 Modules (`18` files, `21,655` LOC, `main` `9174d02` + barrel updates)
+### 2.1 Baseline V1 Modules (`18` files, `21,653` LOC, `main` `9174d02` + barrel updates)
 - Root barrels: `RoughRicciPolytopes.lean` (`59`), `Checks.lean` (`19`)
 - Core & Rough Transport: `Interfaces.lean` (`523`), `PerturbedWasserstein.lean` (`538`), `DiscretizationStability.lean` (`1,259`), `RoughBonnetMyers.lean` (`169`)
 - Polytopes & Pillar S & V1 Main: `SkeletonAndFaces.lean` (`1,007`), `RadialAndSchlegel.lean` (`2,680`), `SphericalMetricMeasure.lean` (`2,752`), `CircleCD.lean` (`960`), `McCannSphereCD.lean` (`6,346`), `PlanarThreeConnected.lean` (`568`), `PolarMidsphereAndBalancing.lean` (`514`), `NonnegPolytopalGraphs.lean` (`1,224`), `SphericalSkeletonAndFacets.lean` (`541`), `Main.lean` (`1,941`)
 - V1 Checks: `Checks/GeoTransportChecks.lean` (`196`), `Checks/PolytopeChecks.lean` (`357`)
 
-### 2.2 V2/V3 Pre-V3 & Wave `W1`–`W6` Modules (`31` files, `115,151` LOC)
+### 2.2 V2/V3 Pre-V3 & Wave `W1`–`W6` Modules (`31` files, `115,153` LOC)
 
 | Wave | Module | Lines | Key Verified Declarations |
 | :--- | :--- | ---: | :--- |
@@ -120,4 +120,5 @@
 - **Wave `W4`** (`Midsphere3/{SphericalRingLemma,CanonicalI1Witness,DualCapsAndSandwich,BipyramidAndAntiprism,EquatorialSeparation}`): `@verifier-geometric` (`board #83`) — **PASS** (`1,543/1,543` constants, `leanchecker` exit `0`).
 - **Wave `W5` Part 1** (`Spectral/HypercubeSpectralLoss`): `@verifier-analytic` (`board #91`) — **PASS** (`546/546` constants, `leanchecker` exit `0`).
 - **Wave `W5` Part 2** (`Families/{AnalyticalFamilies,Trigonometric4Polytope,RealizationInvariants}`, `Checks/AlexandrovSpectralChecks`): `@verifier-geometric` (`board #93`) — **PASS** (`1,187/1,187` constants, `leanchecker` exit `0`).
-- **Wave `W6` Final Sign-Off** (`MainAlexandrovSpectral2026`, Gates `L1`–`L12`, Blueprint DAG & 5+1 Report): pending final confirmation from `@verifier-analytic` and `@verifier-geometric`.
+- **Wave `W6` Final Sign-Off (Part 1 — Release Barrels, Gates `L1`–`L3`, `L5`, `L10` Blueprint & `L11` Executive Report)**: `@verifier-analytic` (`board #95`) — **PASS** (`9,576/9,576` decls, `4/4` pruned `#audit_wiring` chains, `50/50` green nodes, `183/183` blueprint decls, `4/6`-page PDF `0` overfull hboxes).
+- **Wave `W6` Final Sign-Off (Part 2 — Gates `L3`, `L6`–`L9`, `L12`, Concrete `leanchecker`, Provenance Bank & History Leak Scan)**: `@verifier-geometric` (`board #97`) — **PASS** (`0` custom geometric `[class]` across all `9,576` decls, `leanchecker` exit `0` on `MainAlexandrovSpectral2026` & `AlexandrovSpectralChecks`, `4/4` Gate `L8` SHA-256 matches, `0` manuscript leaks across `70` commits, `104` accepted + `114` escalated `T0` proofs with `0` violations).
