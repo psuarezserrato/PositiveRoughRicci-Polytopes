@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.crossSign_mul_eq_one_iff",
+  "raw_name": "crossSign_mul_eq_one_iff",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w5_t0.lean",
+  "milestone": "V3-W5-T0",
+  "tier": "T0",
+  "statement": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T13:48:16Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.crossSign",
+    "RoughRicciPolytopes.mem_crossFacet_iff",
+    "RoughRicciPolytopes.crossVert",
+    "RoughRicciPolytopes.crossVert_apply",
+    "RoughRicciPolytopes.crossPolytope_adj_iff",
+    "RoughRicciPolytopes.crossFacet",
+    "RoughRicciPolytopes.norm_crossVert",
+    "RoughRicciPolytopes.crossVertexEquiv",
+    "RoughRicciPolytopes.crossFacetEquiv",
+    "RoughRicciPolytopes.l1_norm_crossVert"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b :=\n  by\n  rcases a with\n  | true := constructor\n    \u00b7 intro h\n      rcases b with\n      | true := mutt\n      | false := rw [crossSign] at h; rfin\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt\n  | false := constructor\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt",
+      "proof_body": "by\n  rcases a with\n  | true := constructor\n    \u00b7 intro h\n      rcases b with\n      | true := mutt\n      | false := rw [crossSign] at h; rfin\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt\n  | false := constructor\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt\n    \u00b7 intro h\n      rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := mutt",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_1.lean:43:15: error: unexpected token '|'; expected rcasesPat",
+      "error_class": "syntax",
+      "latency_ms": 37135.01,
+      "lean_ms": 7464.11,
+      "tokens": 191,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b :=\n  by\n  constructor\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rcase h with h' => exact h'\n    | false => rcases b with\n      | true => rcase h with h' => exact h'\n      | false => exact h\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rcase h with h' => exact h'\n    | false => rcases b with\n      | true => rcase h with h' => exact h'\n      | false => exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rcase h with h' => exact h'\n    | false => rcases b with\n      | true => rcase h with h' => exact h'\n      | false => exact h\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rcase h with h' => exact h'\n    | false => rcases b with\n      | true => rcase h with h' => exact h'\n      | false => exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_2.lean:45:17: error: unexpected token '|'; expected rcasesPat\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_2.lean:45:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_2.lean:42:2: error: unsolved goals\ncase mpr\na b : Bool\n\u22a2 a = b \u2192 crossSign a * crossSign b = 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 27346.86,
+      "lean_ms": 2976.49,
+      "tokens": 190,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b :=\n  by\n  constructor\n  \u00b7 intro h\n    rcases a with\n    | true := rcases b with\n      | true := exact h\n      | false := rw [crossSign] at h; rfin\n    | false := rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := exact h\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rw [crossSign] at h; rfin\n    | false => rcases b with\n      | true => rw [crossSign] at h; rfin\n      | false => exact h",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    rcases a with\n    | true := rcases b with\n      | true := exact h\n      | false := rw [crossSign] at h; rfin\n    | false := rcases b with\n      | true := rw [crossSign] at h; rfin\n      | false := exact h\n  \u00b7 intro h\n    rcases a with\n    | true => rcases b with\n      | true => exact h\n      | false => rw [crossSign] at h; rfin\n    | false => rcases b with\n      | true => rw [crossSign] at h; rfin\n      | false => exact h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_3.lean:45:17: error: unexpected token '|'; expected rcasesPat\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_3.lean:45:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_3.lean:42:2: error: unsolved goals\ncase mpr\na b : Bool\n\u22a2 a = b \u2192 crossSign a * crossSign b = 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 20478.51,
+      "lean_ms": 2580.26,
+      "tokens": 190,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b :=\n  by\n      rcases a with\n      | true := rcases b with\n        | true := rling (by rw [crossSign]; rling) -- wait, 1*1=1 is true.\n        | false := rlinarith -- 1*-1=-1 != 1.\n      | false := rcases b with\n        | true := rlinarith -- -1*1=-1 != 1.\n        | false := rling (by rw [crossSign]; rling) -- -1*-1=1.",
+      "proof_body": "by\n      rcases a with\n      | true := rcases b with\n        | true := rling (by rw [crossSign]; rling) -- wait, 1*1=1 is true.\n        | false := rlinarith -- 1*-1=-1 != 1.\n      | false := rcases b with\n        | true := rlinarith -- -1*1=-1 != 1.\n        | false := rling (by rw [crossSign]; rling) -- -1*-1=1.",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_4.lean:43:19: error: unexpected token '|'; expected rcasesPat",
+      "error_class": "syntax",
+      "latency_ms": 99706.02,
+      "lean_ms": 4314.03,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem crossSign_mul_eq_one_iff (a b : Bool) : crossSign a * crossSign b = 1 \u2194 a = b :=\n  by\n  constructor\n      \u00b7 intro h\n        rcases a with\n        | true => rcases b with\n          | true => exact h\n          | false => rw [crossSign] at h; rfin\n        | false => rcases b with\n          | true => rw [crossSign] at h; rfin\n          | false => exact h\n      \u00b7 intro h\n        rcases a with\n        | true => rcases b with\n          | true => rw [crossSign] at h; rfin\n          | false => rw [crossSign] at h; rfin -- wait, this logic is slightly wrong",
+      "proof_body": "by\n  constructor\n      \u00b7 intro h\n        rcases a with\n        | true => rcases b with\n          | true => exact h\n          | false => rw [crossSign] at h; rfin\n        | false => rcases b with\n          | true => rw [crossSign] at h; rfin\n          | false => exact h\n      \u00b7 intro h\n        rcases a with\n        | true => rcases b with\n          | true => rw [crossSign] at h; rfin\n          | false => rw [crossSign] at h; rfin -- wait, this logic is slightly wrong",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_5.lean:42:2: error: unsolved goals\ncase mp\na b : Bool\n\u22a2 crossSign a * crossSign b = 1 \u2192 a = b\ncase mpr\na b : Bool\n\u22a2 a = b \u2192 crossSign a * crossSign b = 1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.crossSign_mul_eq_one_iff_5.lean:44:6: error: unexpected token '\u00b7'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 89961.72,
+      "lean_ms": 2594.72,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
