@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_ptrig_c1_lt",
+  "raw_name": "v3_ptrig_c1_lt",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w5_t0.lean",
+  "milestone": "V3-W5-T0",
+  "tier": "T0",
+  "statement": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T14:12:42Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le",
+    "RoughRicciPolytopes.icoSMin",
+    "RoughRicciPolytopes.v3_strip_l2_sq_sum_ge",
+    "RoughRicciPolytopes.cube_three_diam_lt",
+    "RoughRicciPolytopes.icoSMax",
+    "RoughRicciPolytopes.v3_strip_sturm_tau_pos",
+    "RoughRicciPolytopes.canI1_trig_identities",
+    "RoughRicciPolytopes.v3_ring_conductance_upper_bound",
+    "RoughRicciPolytopes.canI1TanW",
+    "RoughRicciPolytopes.canI1R2"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08 :=\n  by\n  norm_num",
+      "proof_body": "by\n  norm_num",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_1.lean:49:2: error: unsolved goals\n\u22a2 (10 * \u221a17 + 4) / 3 < 377 / 25",
+      "error_class": "unsolved goals",
+      "latency_ms": 27811.89,
+      "lean_ms": 2544.41,
+      "tokens": 52,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08 :=\n  by\n  norm_num\n  linarith",
+      "proof_body": "by\n  norm_num\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_2.lean:51:2: error: linarith failed to find a contradiction\na\u271d : 377 / 25 \u2264 (10 * \u221a17 + 4) / 3\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 35409.49,
+      "lean_ms": 3737.14,
+      "tokens": 56,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08 :=\n  by\n  norm_num\n  linarith",
+      "proof_body": "by\n  norm_num\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_3.lean:51:2: error: linarith failed to find a contradiction\na\u271d : 377 / 25 \u2264 (10 * \u221a17 + 4) / 3\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 6571.21,
+      "lean_ms": 2972.83,
+      "tokens": 56,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08 :=\n  by\n      norm_num\n      linarith",
+      "proof_body": "by\n      norm_num\n      linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_4.lean:51:6: error: linarith failed to find a contradiction\na\u271d : 377 / 25 \u2264 (10 * \u221a17 + 4) / 3\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 99632.18,
+      "lean_ms": 2701.91,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v3_ptrig_c1_lt : ((10 * Real.sqrt 17 + 4) / 3 : \u211d) < 15.08 :=\n  by\n      let x := (10 * Real.sqrt 17 + 4) / 3\n      have h1 : Real.sqrt 17 < 4.124 := Real.sqrt_lt (by norm_",
+      "proof_body": "by\n      let x := (10 * Real.sqrt 17 + 4) / 3\n      have h1 : Real.sqrt 17 < 4.124 := Real.sqrt_lt (by norm_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_5.lean:51:58: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_5.lean:51:40: error: Type mismatch\n  Real.sqrt_lt ?m.57\nhas type\n  0 \u2264 ?m.56 \u2192 (\u221a?m.55 < ?m.56 \u2194 ?m.55 < ?m.56 ^ 2)\nbut is expected to have type\n  \u221a17 < 4.124\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLT \u21a6 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_c1_lt_5.lean:51:54: error: unsolved goals\nx : \u211d := (10 * \u221a17 + 4) / 3\n\u22a2 0 \u2264 ?m.55",
+      "error_class": "type mismatch",
+      "latency_ms": 86399.09,
+      "lean_ms": 2739.54,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
