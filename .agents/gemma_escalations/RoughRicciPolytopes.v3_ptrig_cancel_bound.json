@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v3_ptrig_cancel_bound",
+  "raw_name": "v3_ptrig_cancel_bound",
+  "spec_file": ".agents/gemma_scratch/specs/v3_w5_t0.lean",
+  "milestone": "V3-W5-T0",
+  "tier": "T0",
+  "statement": "theorem v3_ptrig_cancel_bound {s\u03b7 s\u03c8 u\u2082 u\u2081\u2083 s\u2081\u2083 : \u211d}\n    (hs\u03b7 : 0 < s\u03b7) (hs\u03c8 : 0 < s\u03c8)\n    (hu\u2082_lo : 2 * s\u03b7 * s\u03c8 \u2264 u\u2082) (hu\u2082_hi : u\u2082 \u2264 2 * Real.sqrt 17 * s\u03b7 * s\u03c8)\n    (hu\u2081\u2083_lo : (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3 \u2264 u\u2081\u2083) (hu\u2081\u2083_hi : u\u2081\u2083 \u2264 8 * s\u03b7 * s\u03c8 ^ 3)\n    (hs\u2081\u2083_hi : s\u2081\u2083 \u2264 (80 / 3 : \u211d) * s\u03c8 ^ 2) :\n    u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) + u\u2081\u2083 / (3 * u\u2082) \u2264 (10 * Real.sqrt 17 + 4) / 3",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T14:29:09Z",
+  "retrieved_premises": [
+    "TauCeti.contMDiff_rectangleTrans",
+    "RoughRicciPolytopes.v3_hypercube_cspec_d3",
+    "ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen",
+    "TauCeti.rectangleIntegral_rectangleTrans",
+    "v3_hypercube_cspec_d3",
+    "prod_mem_hausdorffEntourage_entourageProd",
+    "RoughRicciPolytopes.CanonicalMidsphere3.closedPrimalCap_card_le_two",
+    "RoughRicciPolytopes.projected_edges_inter_subset_shared_vertices",
+    "RoughRicciPolytopes.v3_icosahedron_f_count_1",
+    "RoughRicciPolytopes.lem_G_hyperplane_embedding"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_cancel_bound {s\u03b7 s\u03c8 u\u2082 u\u2081\u2083 s\u2081\u2083 : \u211d}\n    (hs\u03b7 : 0 < s\u03b7) (hs\u03c8 : 0 < s\u03c8)\n    (hu\u2082_lo : 2 * s\u03b7 * s\u03c8 \u2264 u\u2082) (hu\u2082_hi : u\u2082 \u2264 2 * Real.sqrt 17 * s\u03b7 * s\u03c8)\n    (hu\u2081\u2083_lo : (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3 \u2264 u\u2081\u2083) (hu\u2081\u2083_hi : u\u2081\u2083 \u2264 8 * s\u03b7 * s\u03c8 ^ 3)\n    (hs\u2081\u2083_hi : s\u2081\u2083 \u2264 (80 / 3 : \u211d) * s\u03c8 ^ 2) :\n    u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) + u\u2081\u2083 / (3 * u\u2082) \u2264 (10 * Real.sqrt 17 + 4) / 3 :=\n  by\n  have h1 : u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) \u2264 (2 * Real.sqrt 17 * s\u03b7 * s\u03c8) * ((80 / 3 : \u211d) * s\u03c8 ^ 2) / (3 * (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.symm.mp * (hs\u2081\u2083_hi.symm.mp) / (3 * hu\u2081\u2083_lo.mp)) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.symm.mp) (hs\u2081\u2083_hi.symm.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.symm.mp) (hs\u2081\u2083_hi.symm.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : u\u2081\u2083 / (3 * u\u2082) \u2264 (8 * s\u03b7 * s\u03c8 ^ 3) / (3 * (2 * s\u03b7 * s\u03c8)) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp / (3 * hu\u2082_lo.mp)) := by\n      simp [div_le_div_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (3 : \u211d)\n      \u00b7 exact mul_le_mul_right (2 : \u211d)",
+      "proof_body": "by\n  have h1 : u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) \u2264 (2 * Real.sqrt 17 * s\u03b7 * s\u03c8) * ((80 / 3 : \u211d) * s\u03c8 ^ 2) / (3 * (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.symm.mp * (hs\u2081\u2083_hi.symm.mp) / (3 * hu\u2081\u2083_lo.mp)) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.symm.mp) (hs\u2081\u2083_hi.symm.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.symm.mp) (hs\u2081\u2083_hi.symm.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : u\u2081\u2083 / (3 * u\u2082) \u2264 (8 * s\u03b7 * s\u03c8 ^ 3) / (3 * (2 * s\u03b7 * s\u03c8)) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp / (3 * hu\u2082_lo.mp)) := by\n      simp [div_le_div_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (3 : \u211d)\n      \u00b7 exact mul_le_mul_right (2 : \u211d)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_1.lean:60:39: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_1.lean:59:35: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hu\u2082_hi\nhas type\n  Real.instLE.1 u\u2082 (2 * \u221a17 * s\u03b7 * s\u03c8)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_1.lean:59:53: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\u2081\u2083_hi\nhas type\n  Real.instLE.1 s\u2081\u2083 (80 / 3 * s\u03c8 ^ 2)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_1.lean:59:77: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "error_class": "unknown identifier",
+      "latency_ms": 94090.5,
+      "lean_ms": 4465.57,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_cancel_bound {s\u03b7 s\u03c8 u\u2082 u\u2081\u2083 s\u2081\u2083 : \u211d}\n    (hs\u03b7 : 0 < s\u03b7) (hs\u03c8 : 0 < s\u03c8)\n    (hu\u2082_lo : 2 * s\u03b7 * s\u03c8 \u2264 u\u2082) (hu\u2082_hi : u\u2082 \u2264 2 * Real.sqrt 17 * s\u03b7 * s\u03c8)\n    (hu\u2081\u2083_lo : (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3 \u2264 u\u2081\u2083) (hu\u2081\u2083_hi : u\u2081\u2083 \u2264 8 * s\u03b7 * s\u03c8 ^ 3)\n    (hs\u2081\u2083_hi : s\u2081\u2083 \u2264 (80 / 3 : \u211d) * s\u03c8 ^ 2) :\n    u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) + u\u2081\u2083 / (3 * u\u2082) \u2264 (10 * Real.sqrt 17 + 4) / 3 :=\n  by\n  have h1 : u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) \u2264 (2 * Real.sqrt 17 * s\u03b7 * s\u03c8) * ((80 / 3 : \u211d) * s\u03c8 ^ 2) / (3 * (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.mp * (hs\u2081\u2083_hi.mp) / (3 * (hu\u2081\u2083_lo.mp))) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : u\u2081\u2083 / (3 * u\u2082) \u2264 (8 * s\u03b7 * s\u03c8 ^ 3) / (3 * (2 * s\u03b7 * s\u03c8)) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp / (3 * (hu\u2082_lo.mp))) := by\n      simp [div_le_div_right, mul_le_mul_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (1 : \u211d)\n      \u00b7 exact mul_le_mul_right (1 : \u211d) (hu\u2082_lo.mp)",
+      "proof_body": "by\n  have h1 : u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) \u2264 (2 * Real.sqrt 17 * s\u03b7 * s\u03c8) * ((80 / 3 : \u211d) * s\u03c8 ^ 2) / (3 * (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.mp * (hs\u2081\u2083_hi.mp) / (3 * (hu\u2081\u2083_lo.mp))) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : u\u2081\u2083 / (3 * u\u2082) \u2264 (8 * s\u03b7 * s\u03c8 ^ 3) / (3 * (2 * s\u03b7 * s\u03c8)) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp / (3 * (hu\u2082_lo.mp))) := by\n      simp [div_le_div_right, mul_le_mul_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (1 : \u211d)\n      \u00b7 exact mul_le_mul_right (1 : \u211d) (hu\u2082_lo.mp)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_2.lean:60:39: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_2.lean:59:35: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hu\u2082_hi\nhas type\n  Real.instLE.1 u\u2082 (2 * \u221a17 * s\u03b7 * s\u03c8)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_2.lean:59:48: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\u2081\u2083_hi\nhas type\n  Real.instLE.1 s\u2081\u2083 (80 / 3 * s\u03c8 ^ 2)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_2.lean:59:68: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "error_class": "unknown identifier",
+      "latency_ms": 99170.85,
+      "lean_ms": 4674.23,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v3_ptrig_cancel_bound {s\u03b7 s\u03c8 u\u2082 u\u2081\u2083 s\u2081\u2083 : \u211d}\n    (hs\u03b7 : 0 < s\u03b7) (hs\u03c8 : 0 < s\u03c8)\n    (hu\u2082_lo : 2 * s\u03b7 * s\u03c8 \u2264 u\u2082) (hu\u2082_hi : u\u2082 \u2264 2 * Real.sqrt 17 * s\u03b7 * s\u03c8)\n    (hu\u2081\u2083_lo : (16 / 3 : \u211d) * s\u03b7 * s\u03c8 ^ 3 \u2264 u\u2081\u2083) (hu\u2081\u2083_hi : u\u2081\u2083 \u2264 8 * s\u03b7 * s\u03c8 ^ 3)\n    (hs\u2081\u2083_hi : s\u2081\u2083 \u2264 (80 / 3 : \u211d) * s\u03c8 ^ 2) :\n    u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083) + u\u2081\u2083 / (3 * u\u2082) \u2264 (10 * Real.sqrt 17 + 4) / 3 :=\n  by\n  let term1 := (u\u2082 * s\u2081\u2083) / (3 * u\u2081\u2083)\n  let term2 := u\u2081\u2083 / (3 * u\u2082)\n  have h1 : term1 \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 * hu\u2081\u2083_lo.mp) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 * hu\u2081\u2083_lo.mp) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : term2 \u2264 (hu\u2081\u2083_hi.mp) / (3 * hu\u2082_lo.mp) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp) / (3 * hu\u2082_lo.mp) := by\n      simp [div_le_div_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (3 : \u211d)\n      \u00b7 exact mul_le_mul_right (2 : \u211d)\n  have h_sum : term1 + term2 \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 *",
+      "proof_body": "by\n  let term1 := (u\u2082 * s\u2081\u2083) / (3 * u\u2081\u2083)\n  let term2 := u\u2081\u2083 / (3 * u\u2082)\n  have h1 : term1 \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 * hu\u2081\u2083_lo.mp) := by\n    calc (u\u2082 * s\u2081\u2083 / (3 * u\u2081\u2083)) \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 * hu\u2081\u2083_lo.mp) := by\n      simp [mul_div, div_lt_self_right]\n      \u00b7 exact mul_le_mul_right (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp)\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_lo.mp) (3 : \u211d)\n      \u00b7 exact div_le_div_right (3 : \u211d) (3 : \u211d)\n    \u00b7 exact mul_div_le_mul_div (hu\u2082_hi.mp) (hs\u2081\u2083_hi.mp) (hu\u2081\u2083_lo.mp) (3 : \u211d)\n  have h2 : term2 \u2264 (hu\u2081\u2083_hi.mp) / (3 * hu\u2082_lo.mp) := by\n    calc (u\u2081\u2083 / (3 * u\u2082)) \u2264 (hu\u2081\u2083_hi.mp) / (3 * hu\u2082_lo.mp) := by\n      simp [div_le_div_right]\n      \u00b7 exact div_le_div_right (hu\u2081\u2083_hi.mp) (3 : \u211d)\n      \u00b7 exact mul_le_mul_right (2 : \u211d)\n  have h_sum : term1 + term2 \u2264 (hu\u2082_hi.mp * hs\u2081\u2083_hi.mp) / (3 *",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_3.lean:62:39: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_3.lean:60:21: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hu\u2082_hi\nhas type\n  Real.instLE.1 u\u2082 (2 * \u221a17 * s\u03b7 * s\u03c8)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_3.lean:60:33: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\u2081\u2083_hi\nhas type\n  Real.instLE.1 s\u2081\u2083 (80 / 3 * s\u03c8 ^ 2)\nwhich does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.v3_ptrig_cancel_bound_3.lean:60:52: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+      "error_class": "unknown identifier",
+      "latency_ms": 66489.18,
+      "lean_ms": 4289.04,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 131647.65,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 121082.55,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

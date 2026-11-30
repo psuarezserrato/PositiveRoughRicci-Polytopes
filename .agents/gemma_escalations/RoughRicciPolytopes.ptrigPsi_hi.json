@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.ptrigPsi_hi",
+  "raw_name": "ptrigPsi_hi",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/7f1d1b8a-0f4c-4507-b9a2-7ac45f2719ec/scratch/w5_t0_rem.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem ptrigPsi_hi {q m : \u2115} (hq : 3 \u2264 q) (hm_hi : m \u2264 q) :\n    (m : \u211d) * ptrigEta q \u2264 Real.pi / 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-11-30T20:42:58Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.optimalDiscretizationScale",
+    "RoughRicciPolytopes.near_regular_simplex_stiffness_bounds",
+    "RoughRicciPolytopes.canonicalBipyramid",
+    "RoughRicciPolytopes.bipyramidTangencyRaw",
+    "RoughRicciPolytopes.diam_support_broomMMS",
+    "RoughRicciPolytopes.bipyramidNormal",
+    "RoughRicciPolytopes.bipyramidZq",
+    "RoughRicciPolytopes.bipyramidReq",
+    "RoughRicciPolytopes.canonicalBipyramid_midsphere_props",
+    "RoughRicciPolytopes.four_mul_lt_four_pi"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem ptrigPsi_hi {q m : \u2115} (hq : 3 \u2264 q) (hm_hi : m \u2264 q) :\n    (m : \u211d) * ptrigEta q \u2264 Real.pi / 2 :=\n  by\n  unfold ptrigEta\n  have hq_pos : 0 < q := by\n    linarith\n  have h_eq : (q : \u211d) > 0 := by\n    linarith\n  have h_le : (m : \u211d) * (q : \u211d) \u2264 q * (q : \u211d) := by\n    linarith\n  have h_frac : q / (2 * (q : \u211d)) \u2264 1/2 := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_final : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 q * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_bound : q / (2 * (q : \u211d)) \u2264 q / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_mult : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_lt_pi : (q : \u211d) / (2 * (q : \u211d)) < (Real.pi / 2) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_sum : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_final_2 : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h",
+      "proof_body": "by\n  unfold ptrigEta\n  have hq_pos : 0 < q := by\n    linarith\n  have h_eq : (q : \u211d) > 0 := by\n    linarith\n  have h_le : (m : \u211d) * (q : \u211d) \u2264 q * (q : \u211d) := by\n    linarith\n  have h_frac : q / (2 * (q : \u211d)) \u2264 1/2 := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_final : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 q * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_bound : q / (2 * (q : \u211d)) \u2264 q / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_mult : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_lt_pi : (q : \u211d) / (2 * (q : \u211d)) < (Real.pi / 2) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_sum : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h_pos]\n    linarith\n  have h_final_2 : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_pos : (q : \u211d) > 0 := by\n      linarith\n    field_simp [h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_1.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_1.lean:64:17: error: unexpected token 'end'; expected ']'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_1.lean:28:4: error: linarith failed to find a contradiction\nq m : \u2115\nhq : 3 \u2264 q\nhm_hi : m \u2264 q\nhq_pos : 0 < q\na\u271d : \u2191q \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_1.lean:30:4: error: linarith failed to find a contradiction\nq m : \u2115",
+      "error_class": "unknown identifier",
+      "latency_ms": 63065.2,
+      "lean_ms": 5110.88,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem ptrigPsi_hi {q m : \u2115} (hq : 3 \u2264 q) (hm_hi : m \u2264 q) :\n    (m : \u211d) * ptrigEta q \u2264 Real.pi / 2 :=\n  by\n  unfold ptrigEta\n  have hq_pos : 0 < q := by\n    linarith\n  have h_pos : (q : \u211d) > 0 := by\n    linarith\n  have h_m_pos : (m : \u211d) \u2265 0 := by\n    linarith\n  have h_m_le_q : (m : \u211d) \u2264 (q : \u211d) := by\n    linarith\n  have h_frac : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  have h_prod : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_m_le_q_pos : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_mul_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_m_le_q_pos h_mul_pos\n  have h_bound : (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    field_simp [hq_pos]\n    linarith\n  have h_lt_pi : (q : \u211d) / (2 * (q : \u211d)) < (Real.pi / 2) := by\n    have h_lt_q : (q : \u211d) < (Real.pi / 2) * (q : \u211d) := by\n      field_simp [hq_pos]\n      linarith\n    field_simp [hq_pos]\n    linarith\n  have h_final : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_m_le_q_pos : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_mul_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_m_le_q_pos h_mul_pos\n  have h_frac_le : (",
+      "proof_body": "by\n  unfold ptrigEta\n  have hq_pos : 0 < q := by\n    linarith\n  have h_pos : (q : \u211d) > 0 := by\n    linarith\n  have h_m_pos : (m : \u211d) \u2265 0 := by\n    linarith\n  have h_m_le_q : (m : \u211d) \u2264 (q : \u211d) := by\n    linarith\n  have h_frac : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  have h_prod : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_m_le_q_pos : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_mul_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_m_le_q_pos h_mul_pos\n  have h_bound : (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    field_simp [hq_pos]\n    linarith\n  have h_lt_pi : (q : \u211d) / (2 * (q : \u211d)) < (Real.pi / 2) := by\n    have h_lt_q : (q : \u211d) < (Real.pi / 2) * (q : \u211d) := by\n      field_simp [hq_pos]\n      linarith\n    field_simp [hq_pos]\n    linarith\n  have h_final : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_m_le_q_pos : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_mul_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_m_le_q_pos h_mul_pos\n  have h_frac_le : (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_2.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_2.lean:57:20: error: unexpected token 'end'; expected ')', '_', '\u2191', '\u21a5', '\u21d1', identifier or term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_2.lean:28:4: error: linarith failed to find a contradiction\nq m : \u2115\nhq : 3 \u2264 q\nhm_hi : m \u2264 q\nhq_pos : 0 < q\na\u271d : \u2191q \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_2.lean:32:4: error: linarith failed to find a contradiction\nq m : \u2115",
+      "error_class": "type mismatch",
+      "latency_ms": 79259.96,
+      "lean_ms": 8780.27,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem ptrigPsi_hi {q m : \u2115} (hq : 3 \u2264 q) (hm_hi : m \u2264 q) :\n    (m : \u211d) * ptrigEta q \u2264 Real.pi / 2 :=\n  by\n  unfold ptrigEta\n  have hq_pos : 0 < (q : \u211d) := by\n    linarith\n  have h_m_pos : 0 \u2264 (m : \u211d) := by\n    linarith\n  have h_m_le_q : (m : \u211d) \u2264 (q : \u211d) := by\n    linarith\n  have h_frac : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  have h_prod : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_le : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_le h_pos\n  have h_final : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  exact (mul_le_mul_right (h_m_le_q) (h_frac.le)).trans h_final",
+      "proof_body": "by\n  unfold ptrigEta\n  have hq_pos : 0 < (q : \u211d) := by\n    linarith\n  have h_m_pos : 0 \u2264 (m : \u211d) := by\n    linarith\n  have h_m_le_q : (m : \u211d) \u2264 (q : \u211d) := by\n    linarith\n  have h_frac : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  have h_prod : (m : \u211d) * (q : \u211d) / (2 * (q : \u211d)) \u2264 (q : \u211d) * (q : \u211d) / (2 * (q : \u211d)) := by\n    have h_le : (m : \u211d) \u2264 (q : \u211d) := h_m_le_q\n    have h_pos : (q : \u211d) / (2 * (q : \u211d)) \u2265 0 := by\n      field_simp [hq_pos]\n      linarith\n    exact mul_le_mul_right h_le h_pos\n  have h_final : (q : \u211d) / (2 * (q : \u211d)) \u2264 1/2 := by\n    field_simp [hq_pos]\n    linarith\n  exact (mul_le_mul_right (h_m_le_q) (h_frac.le)).trans h_final",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_3.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_3.lean:26:4: error: linarith failed to find a contradiction\nq m : \u2115\nhq : 3 \u2264 q\nhm_hi : m \u2264 q\na\u271d : \u2191q \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-families-v3-6c21c94d/.agents/gemma_scratch/RoughRicciPolytopes.ptrigPsi_hi_3.lean:30:4: error: linarith failed to find a contradiction\nq m : \u2115\nhq : 3 \u2264 q\nhm_hi : m \u2264 q",
+      "error_class": "type mismatch",
+      "latency_ms": 67481.49,
+      "lean_ms": 7740.89,
+      "tokens": 385,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 110006.33,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 99946.91,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
