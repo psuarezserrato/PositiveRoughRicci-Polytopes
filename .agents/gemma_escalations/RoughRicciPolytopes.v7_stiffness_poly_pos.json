@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_stiffness_poly_pos",
+  "raw_name": "v7_stiffness_poly_pos",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_tau_tentacles_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_stiffness_poly_pos {a b : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b) :\n    ((1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2) ^ 2 *\n        (1 + a + b) ^ 2 \u2264\n      12 * (1 + (1 + a) + (1 + a + b)) * (1 + a) * (1 + a + b) * ((1 + a + b) ^ 2 + 1) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T03:59:15Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_radialBiLipUpper_div_pos",
+    "RoughRicciPolytopes.exact_stiffness_identity",
+    "RoughRicciPolytopes.altitude_stiffness_bound",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_stiffness_poly_pos {a b : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b) :\n    ((1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2) ^ 2 *\n        (1 + a + b) ^ 2 \u2264\n      12 * (1 + (1 + a) + (1 + a + b)) * (1 + a) * (1 + a + b) * ((1 + a + b) ^ 2 + 1) ^ 2 :=\n  by\n  nth_repeat mut : 3\n  have h1 : (1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2 \u2264 (1 + (1 + a) + (1 + a + b)) ^ 2 := by\n    rw [pow_add]\n    apply sum_le_sum\n    \u00b7 rw [plus_comm]\n      apply sum_le_sum\n      \u00b7 rw [plus_comm]\n        apply sum_le_sum\n        \u00b7 rw [plus_comm]\n          apply sum_le_sum\n          \u00b7 rw [plus_comm]\n            apply sum_le_sum\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring",
+      "proof_body": "by\n  nth_repeat mut : 3\n  have h1 : (1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2 \u2264 (1 + (1 + a) + (1 + a + b)) ^ 2 := by\n    rw [pow_add]\n    apply sum_le_sum\n    \u00b7 rw [plus_comm]\n      apply sum_le_sum\n      \u00b7 rw [plus_comm]\n        apply sum_le_sum\n        \u00b7 rw [plus_comm]\n          apply sum_le_sum\n          \u00b7 rw [plus_comm]\n            apply sum_le_sum\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring\n            \u00b7 mut_rewrite; ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_1.lean:18:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_1.lean:17:2: error: unsolved goals\na b : \u211d\nha : 0 \u2264 a\nhb : 0 \u2264 b\n\u22a2 ((1 + (1 + a)) ^ 2 + (1 + a + (1 + a + b)) ^ 2 + (1 + a + b + 1) ^ 2) ^ 2 * (1 + a + b) ^ 2 \u2264\n    12 * (1 + (1 + a) + (1 + a + b)) * (1 + a) * (1 + a + b) * ((1 + a + b) ^ 2 + 1) ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 60939.47,
+      "lean_ms": 7851.93,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_stiffness_poly_pos {a b : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b) :\n    ((1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2) ^ 2 *\n        (1 + a + b) ^ 2 \u2264\n      12 * (1 + (1 + a) + (1 + a + b)) * (1 + a) * (1 + a + b) * ((1 + a + b) ^ 2 + 1) ^ 2 :=\n  by\n  let x1 := 1 + (1 + a)\n  let x2 := (1 + a) + (1 + a + b)\n  let x3 := (1 + a + b) + 1\n  let S := x1^2 + x2^2 + x3^2\n  let sum_x := x1 + x2 + x3\n  let common_term := (1 + a) * (1 + a + b)\n  \n  have h_sum : sum_x = 3 * (1 + a + b) := by\n    unfold x1 x2 x3\n    simp [plus_comm]\n    ring\n  \n  have h_S_bound : S \u2264 (sum_x)^2 := by\n    have h_sum_sq : sum_x^2 = (x1 + x2 + x3)^2 := by rw [pow_add]\n    have h_pos : x1^2 + x2^2 + x3^2 \u2264 (x1 + x2 + x3)^2 := by\n      apply sum_le_sum\n      \u00b7 rw [plus_comm]; apply sum_le_sum\n        \u00b7 rw [plus_comm]; apply sum_le_sum\n          \u00b7 rw [plus_comm]; apply sum_le_sum\n            \u00b7 rw [plus_comm]; apply sum_le_sum\n              \u00b7 rw [plus_comm]; apply sum_le_sum\n                \u00b7 rw [plus_comm]; apply sum_le_sum\n                  \u00b7 rw [plus_comm]; apply sum_le_sum\n                    \u00b7 rw [plus_comm]; apply sum_le_sum\n                      \u00b7 rw [plus_comm]; apply sum_le_sum\n                        \u00b7 rw [plus_comm]; apply sum_le_sum\n                          \u00b7 rw [plus_comm]; apply sum_le_sum\n                            \u00b7 rw [plus_comm]; apply sum_le_sum\n                              \u00b7 rw [plus_comm]; apply sum_le_sum\n                                \u00b7 rw [plus_comm]; apply sum_le_sum\n                                  \u00b7 rw [plus_comm]; apply sum_le_sum\n                                    \u00b7 rw [plus_comm]; apply sum",
+      "proof_body": "by\n  let x1 := 1 + (1 + a)\n  let x2 := (1 + a) + (1 + a + b)\n  let x3 := (1 + a + b) + 1\n  let S := x1^2 + x2^2 + x3^2\n  let sum_x := x1 + x2 + x3\n  let common_term := (1 + a) * (1 + a + b)\n  \n  have h_sum : sum_x = 3 * (1 + a + b) := by\n    unfold x1 x2 x3\n    simp [plus_comm]\n    ring\n  \n  have h_S_bound : S \u2264 (sum_x)^2 := by\n    have h_sum_sq : sum_x^2 = (x1 + x2 + x3)^2 := by rw [pow_add]\n    have h_pos : x1^2 + x2^2 + x3^2 \u2264 (x1 + x2 + x3)^2 := by\n      apply sum_le_sum\n      \u00b7 rw [plus_comm]; apply sum_le_sum\n        \u00b7 rw [plus_comm]; apply sum_le_sum\n          \u00b7 rw [plus_comm]; apply sum_le_sum\n            \u00b7 rw [plus_comm]; apply sum_le_sum\n              \u00b7 rw [plus_comm]; apply sum_le_sum\n                \u00b7 rw [plus_comm]; apply sum_le_sum\n                  \u00b7 rw [plus_comm]; apply sum_le_sum\n                    \u00b7 rw [plus_comm]; apply sum_le_sum\n                      \u00b7 rw [plus_comm]; apply sum_le_sum\n                        \u00b7 rw [plus_comm]; apply sum_le_sum\n                          \u00b7 rw [plus_comm]; apply sum_le_sum\n                            \u00b7 rw [plus_comm]; apply sum_le_sum\n                              \u00b7 rw [plus_comm]; apply sum_le_sum\n                                \u00b7 rw [plus_comm]; apply sum_le_sum\n                                  \u00b7 rw [plus_comm]; apply sum_le_sum\n                                    \u00b7 rw [plus_comm]; apply sum",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_2.lean:26:11: error: Tactic `unfold` failed to unfold `x1` in\n  sum_x = 3 * (1 + a + b)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_2.lean:31:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a ^ (?m + ?n)\nin the target expression\n  sum_x ^ 2 = (x1 + x2 + x3) ^ 2\na b : \u211d\nha : 0 \u2264 a\nhb : 0 \u2264 b\nx1 : \u211d := 1 + (1 + a)\nx2 : \u211d := 1 + a + (1 + a + b)\nx3 : \u211d := 1 + a + b + 1",
+      "error_class": "unknown identifier",
+      "latency_ms": 74888.66,
+      "lean_ms": 9071.57,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_stiffness_poly_pos {a b : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b) :\n    ((1 + (1 + a)) ^ 2 + ((1 + a) + (1 + a + b)) ^ 2 + ((1 + a + b) + 1) ^ 2) ^ 2 *\n        (1 + a + b) ^ 2 \u2264\n      12 * (1 + (1 + a) + (1 + a + b)) * (1 + a) * (1 + a + b) * ((1 + a + b) ^ 2 + 1) ^ 2 :=\n  by\n  let x1 := 1 + (1 + a)\n  let x2 := (1 + a) + (1 + a + b)\n  let x3 := (1 + a + b) + 1\n  let S := x1 ^ 2 + x2 ^ 2 + x3 ^ 2\n  let sum_x := x1 + x2 + x3\n  \n  have h_sum : sum_x = 3 * (1 + a + b) := by\n    unfold x1 x2 x3\n    simp\n    ring\n    \n  have h_S_le_sum_sq : S \u2264 sum_x ^ 2 := by\n    have h_nonneg : x1 \u2265 0 := by rw [x1]; linarith\n    have h_nonneg2 : x2 \u2265 0 := by rw [x2]; linarith\n    have h_nonneg3 : x3 \u2265 0 := by rw [x3]; linarith\n    apply sum_le_sum\n    \u00b7 rw [x1]; exact h_nonneg\n    \u00b7 rw [x2]; exact h_nonneg2\n    \u00b7 rw [x3]; exact h_nonneg3\n\n  have h_S_le_sum_sq_sq : S ^ 2 \u2264 (sum_x ^ 2) ^ 2 := by\n    apply bounded_lt_le\n    \u00b7 exact h_S_le_sum_sq\n    \u00b7 exact h_S_le_sum_sq",
+      "proof_body": "by\n  let x1 := 1 + (1 + a)\n  let x2 := (1 + a) + (1 + a + b)\n  let x3 := (1 + a + b) + 1\n  let S := x1 ^ 2 + x2 ^ 2 + x3 ^ 2\n  let sum_x := x1 + x2 + x3\n  \n  have h_sum : sum_x = 3 * (1 + a + b) := by\n    unfold x1 x2 x3\n    simp\n    ring\n    \n  have h_S_le_sum_sq : S \u2264 sum_x ^ 2 := by\n    have h_nonneg : x1 \u2265 0 := by rw [x1]; linarith\n    have h_nonneg2 : x2 \u2265 0 := by rw [x2]; linarith\n    have h_nonneg3 : x3 \u2265 0 := by rw [x3]; linarith\n    apply sum_le_sum\n    \u00b7 rw [x1]; exact h_nonneg\n    \u00b7 rw [x2]; exact h_nonneg2\n    \u00b7 rw [x3]; exact h_nonneg3\n\n  have h_S_le_sum_sq_sq : S ^ 2 \u2264 (sum_x ^ 2) ^ 2 := by\n    apply bounded_lt_le\n    \u00b7 exact h_S_le_sum_sq\n    \u00b7 exact h_S_le_sum_sq",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:25:11: error: Tactic `unfold` failed to unfold `x1` in\n  sum_x = 3 * (1 + a + b)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:30:37: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `x1` is a value of type\n  \u211d\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:31:38: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `x2` is a value of type\n  \u211d\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:32:38: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `x3` is a value of type\n  \u211d\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:33:10: error(lean.unknownIdentifier): Unknown identifier `sum_le_sum`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:34:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:39:10: error(lean.unknownIdentifier): Unknown identifier `bounded_lt_le`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_stiffness_poly_pos_3.lean:40:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 57262.55,
+      "lean_ms": 8900.77,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 110721.33,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 94290.73,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

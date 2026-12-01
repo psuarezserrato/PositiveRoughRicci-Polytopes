@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub",
+  "raw_name": "v7_vertex_cap_tmin_sq_ub",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_tau_tentacles_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_vertex_cap_tmin_sq_ub {N : \u211d} (hN : 4 \u2264 N) :\n    4 * (N - 1) / (N - 2) ^ 2 \u2264 12 / N",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T03:52:11Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.CanonicalMidsphere3.sum_canTangentLen_sq_bounds",
+    "RoughRicciPolytopes.CanonicalMidsphere3.vertexStarCap_iUnion_eq_univ",
+    "RoughRicciPolytopes.CanonicalMidsphere3.vertexStarCap",
+    "RoughRicciPolytopes.CanonicalMidsphere3.primalVertexClosedCap",
+    "RoughRicciPolytopes.CanonicalMidsphere3.primalVertexOpenCap",
+    "RoughRicciPolytopes.CanonicalMidsphere3.canCapAngle",
+    "RoughRicciPolytopes.CanonicalMidsphere3.primalVertexOpenCap_pairwiseDisjoint",
+    "RoughRicciPolytopes.ConvexPolytope.Vertex",
+    "RoughRicciPolytopes.CanonicalMidsphere3.mem_primalVertexOpenCap_iff_dist_lt"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_vertex_cap_tmin_sq_ub {N : \u211d} (hN : 4 \u2264 N) :\n    4 * (N - 1) / (N - 2) ^ 2 \u2264 12 / N :=\n  by\n  unfold N\n  linarith",
+      "proof_body": "by\n  unfold N\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub_1.lean:13:9: error: Tactic `unfold` failed: Local variable `N` has no definition",
+      "error_class": "other",
+      "latency_ms": 49379.73,
+      "lean_ms": 10330.97,
+      "tokens": 72,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_vertex_cap_tmin_sq_ub {N : \u211d} (hN : 4 \u2264 N) :\n    4 * (N - 1) / (N - 2) ^ 2 \u2264 12 / N :=\n  by\n  nlinarith",
+      "proof_body": "by\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub_2.lean:13:2: error: linarith failed to find a contradiction\nN : \u211d\nhN : 4 \u2264 N\na\u271d : 12 / N < 4 * (N - 1) / (N - 2) ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 46903.87,
+      "lean_ms": 2777.29,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_vertex_cap_tmin_sq_ub {N : \u211d} (hN : 4 \u2264 N) :\n    4 * (N - 1) / (N - 2) ^ 2 \u2264 12 / N :=\n  by\n  nlinarith",
+      "proof_body": "by\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub_3.lean:13:2: error: linarith failed to find a contradiction\nN : \u211d\nhN : 4 \u2264 N\na\u271d : 12 / N < 4 * (N - 1) / (N - 2) ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 8093.67,
+      "lean_ms": 2651.26,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 88332.64,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 86144.57,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

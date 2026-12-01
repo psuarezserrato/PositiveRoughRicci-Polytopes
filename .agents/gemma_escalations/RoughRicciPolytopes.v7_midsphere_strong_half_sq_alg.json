@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg",
+  "raw_name": "v7_midsphere_strong_half_sq_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_midsphere_consequences_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_midsphere_strong_half_sq_alg {r_mid r_max : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < Real.pi / 32) :\n    8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T02:46:01Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.midsphere_strong_threshold_lt",
+    "RoughRicciPolytopes.midsphere_strong_ratio_lt",
+    "RoughRicciPolytopes.midsphere_weak_threshold_lt",
+    "midsphere_strong_ratio_lt",
+    "RoughRicciPolytopes.maxVoronoiRadius_lt_half_pi_mul_r_mid",
+    "RoughRicciPolytopes.thm_midsphere3_card_thresholds",
+    "midsphere_weak_threshold_lt",
+    "RoughRicciPolytopes.maxVoronoiRadius_lt_pi_mul_r_mid",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.equatorialCycle_all_not_roughCDs_and_roughCD"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_strong_half_sq_alg {r_mid r_max : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < Real.pi / 32) :\n    8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2 :=\n  by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg_1.lean:30:2: error: linarith failed to find a contradiction\nr_mid r_max : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < Real.pi / 32\na\u271d : Real.pi * r_mid \u2264 8 * r_max * 2 ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 32007.49,
+      "lean_ms": 2973.83,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_strong_half_sq_alg {r_mid r_max : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < Real.pi / 32) :\n    8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2 :=\n  by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg_2.lean:30:2: error: linarith failed to find a contradiction\nr_mid r_max : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < Real.pi / 32\na\u271d : Real.pi * r_mid \u2264 8 * r_max * 2 ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 29822.77,
+      "lean_ms": 4697.92,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_strong_half_sq_alg {r_mid r_max : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < Real.pi / 32) :\n    8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2 :=\n  by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  nlinarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg_3.lean:30:2: error: linarith failed to find a contradiction\nr_mid r_max : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < Real.pi / 32\na\u271d : Real.pi * r_mid \u2264 8 * r_max * 2 ^ 2\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 9574.36,
+      "lean_ms": 2972.98,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 80645.16,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "*   Target Theorem: `v7_midsphere_strong_half_sq_alg`\n    *   Premises:\n        *   `r_mid`, `r_max` are real numbers.\n        *   `hmid : 0 < r_mid`\n        *   `hrat : r_max / r_mid < Real.pi / 32`\n    *   Conclusion: `8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2`\n\n    *   `8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2`\n    *   Expand the right-hand side: `(Real.pi * r_mid / 2) ^ 2 = (Real.pi^2 * r_mid^2) / 4`.\n    *   So the goal is: `8 * Real.pi * r_mid * r_max < (Real.pi^2 * r_mid^2) / 4`.\n    *   Multiply both sides by 4: `32 * Real.pi * r_mid * r_max < Real.pi^2 * r_mid^2`.\n    *   Divide by `Real.pi * r_mid^2`: `32 * r_max / r_mid < Real.pi`.\n    *   Or, rearrange: `r_max / r_mid < (Real.pi / 32)`.\n\n    *   Given: `hrat : r_max / r_mid < Real.pi / 32`.\n    *   Does `r_max / r_mid < Real.pi / 32` imply `8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2`?\n    *   Let's check:\n        *   `r_max / r_mid < Real.pi / 32`\n        *   Multiply by `8 * Real.pi * r_mid^2`: `8 * Real.pi * r_max * r_mid < (Real.pi / 32) * 8 * Real.pi * r_mid^2`\n        *   `8 * Real.pi * r_max * r_mid < (Real.pi^2 * r_mid^2) / 4`\n        *   `8 * Real.pi * r_max * r_mid < (Real.pi * r_mid / 2) ^ 2`\n    *   Yes, it does.\n\n    *   `hmid : 0 < r_mid` is used to ensure division by `r_mid` is valid.\n    *   `hrat : r_max / r_mid < Real.pi / 32`\n    *   Apply `field_simp [hmid]` to `hrat`.\n    *   Then apply `nlinarith` or `linarith`.\n\n    Wait, `field_simp` only works if the expression is `r_max / r_mid`.\n    The goal is `8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2`.\n    Let's manipulate the goal first.\n\n    Goal: `8 * Real.pi * r_mid * r_max < (Real.pi * r_mid / 2) ^ 2`\n    Using `linarith`:\n    `8 * Real.pi * r_mid * r_max < (Real.pi^2 * r_mid^2) / 4`\n    Multiply by 4:\n    `32 * Real.pi * r_mid * r_max < Real.pi^2 * r_mid^2`\n    Divide by `Real.pi * r_mid^2`:\n    `32 * r_max / r_mid < Real.pi`\n    Divide by 32:\n    `r_max / r_mid < Real.pi / 32`\n\n    Since `r_mid > 0`, `r_max / r_mid < Real.pi / 32` is indeed the desired condition.\n\n    Let's try `linarith` on the goal.\n\n    ```lean4\n    theorem v7_midsphere_strong_half_sq_alg {r_mid r_max : \u211d} (hmid : 0 < r_mid)\n        (hrat : r_max /",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 76265.84,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

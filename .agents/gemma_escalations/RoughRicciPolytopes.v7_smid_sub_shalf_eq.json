@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_smid_sub_shalf_eq",
+  "raw_name": "v7_smid_sub_shalf_eq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_midsphere_consequences_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n    (hcc : 1 + cc \u2260 0) :\n    ((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n      (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T03:12:45Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.icoRec_step_scalar",
+    "RoughRicciPolytopes.v7_radialBiLipRatio_eq",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n    (hcc : 1 + cc \u2260 0) :\n    ((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n      (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb) :=\n  by\n  field_simp\n  rw [pow_two]\n  have h1 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca - cb) ^ 2 := rfl\n  have h2 : (ca - cb) ^ 2 = ca ^ 2 - 2 * ca * cb + cb ^ 2 := by ring\n  have h3 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca ^ 2 - 2 * ca * cb + cb ^ 2) := rw [h2]\n  have h4 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl\n  have h5 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl",
+      "proof_body": "by\n  field_simp\n  rw [pow_two]\n  have h1 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca - cb) ^ 2 := rfl\n  have h2 : (ca - cb) ^ 2 = ca ^ 2 - 2 * ca * cb + cb ^ 2 := by ring\n  have h3 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca ^ 2 - 2 * ca * cb + cb ^ 2) := rw [h2]\n  have h4 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl\n  have h5 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_1.lean:38:89: error(lean.unknownIdentifier): Unknown identifier `rw`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_1.lean:33:2: error: unsolved goals\nca cb cc : \u211d\nhca : ca \u2260 0\nhcb : cb \u2260 0\nhcc : 1 + cc \u2260 0\nh1 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca - cb) ^ 2\nh2 : (ca - cb) ^ 2 = ca ^ 2 - 2 * ca * cb + cb ^ 2\nh3 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca ^ 2 - 2 * ca * cb + cb ^ 2)\nh4 h5 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc))\n\u22a2 (1 - cc * cc - (ca - cb) ^ 2) * 2 * (1 + cc) - (1 - cc * cc) * ca * cb * 4 =\n    2 * (1 + cc) * (1 - ca ^ 2 - cb ^ 2 - cc * cc + cc * ca * cb * 2)",
+      "error_class": "unknown identifier",
+      "latency_ms": 66835.28,
+      "lean_ms": 6370.86,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n    (hcc : 1 + cc \u2260 0) :\n    ((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n      (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb) :=\n  by\n    clear-impl\n    have h1 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca - cb) ^ 2 := rfl\n    have h2 : (ca - cb) ^ 2 = ca ^ 2 - 2 * ca * cb + cb ^ 2 := by ring\n    have h3 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca ^ 2 - 2 * ca * cb + cb ^ 2) := rw [h2]\n    have h4 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl\n    have h5 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl",
+      "proof_body": "by\n    clear-impl\n    have h1 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca - cb) ^ 2 := rfl\n    have h2 : (ca - cb) ^ 2 = ca ^ 2 - 2 * ca * cb + cb ^ 2 := by ring\n    have h3 : 1 - cc ^ 2 - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca ^ 2 - 2 * ca * cb + cb ^ 2) := rw [h2]\n    have h4 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl\n    have h5 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc ^ 2) / (2 * (1 + cc)) := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_2.lean:34:9: error: unexpected token at this precedence level; consider parenthesizing the term; expected '*'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_2.lean:33:2: error: unsolved goals\nca cb cc : \u211d\n\u22a2 (1 - cc ^ 2 - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n    (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb)",
+      "error_class": "unsolved goals",
+      "latency_ms": 73960.78,
+      "lean_ms": 5548.45,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n    (hcc : 1 + cc \u2260 0) :\n    ((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n      (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb) :=\n  by\n  have h1 : (1 - cc ^ 2) / (1 + cc) = 1 - cc := by\n    field_simp\n    ring\n  have h2 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc) / 2 := by\n    field_simp\n    rw [h1]\n  have h3 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca^2 - 2 * ca * cb + cb^2) := by\n    ring\n  have h4 : (1 - cc ^ 2 - (ca - cb) ^ 2) / (4 * ca * cb) = (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) := by\n    field_simp\n    rw [h3]\n  have h5 : (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - ca^2 - cb^2 - cc^2 + 2 * ca * cb - 2 * cc + 2 * ca * cb) / (4 * ca * cb) := by\n    field_simp\n    calc (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (2 * (1 - cc) * (2 * ca * cb)) / (4 * ca * cb)\n    \u00b7 mut_rewrite\n    \u00b7 rfl\n    \u00b7 ring\n    \u00b7 rfl\n  have h6 : (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - ca^2 - cb^2 - cc^2 + 2 * ca * cb -",
+      "proof_body": "by\n  have h1 : (1 - cc ^ 2) / (1 + cc) = 1 - cc := by\n    field_simp\n    ring\n  have h2 : (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc) / 2 := by\n    field_simp\n    rw [h1]\n  have h3 : (1 - cc ^ 2) - (ca - cb) ^ 2 = 1 - cc ^ 2 - (ca^2 - 2 * ca * cb + cb^2) := by\n    ring\n  have h4 : (1 - cc ^ 2 - (ca - cb) ^ 2) / (4 * ca * cb) = (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) := by\n    field_simp\n    rw [h3]\n  have h5 : (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - ca^2 - cb^2 - cc^2 + 2 * ca * cb - 2 * cc + 2 * ca * cb) / (4 * ca * cb) := by\n    field_simp\n    calc (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (2 * (1 - cc) * (2 * ca * cb)) / (4 * ca * cb)\n    \u00b7 mut_rewrite\n    \u00b7 rfl\n    \u00b7 ring\n    \u00b7 rfl\n  have h6 : (1 - cc ^ 2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) / 2 = (1 - ca^2 - cb^2 - cc^2 + 2 * ca * cb -",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_3.lean:48:17: error: unexpected token '\u00b7'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_3.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (1 - cc ^ 2) / (1 + cc)\nin the target expression\n  1 - cc ^ 2 = (1 + cc) * (1 - cc)\nca cb cc : \u211d\nhca : ca \u2260 0\nhcb : cb \u2260 0\nhcc : 1 + cc \u2260 0\nh1 : (1 - cc ^ 2) / (1 + cc) = 1 - cc\n\u22a2 1 - cc ^ 2 = (1 + cc) * (1 - cc)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_smid_sub_shalf_eq_3.lean:42:119: error: unsolved goals",
+      "error_class": "unsolved goals",
+      "latency_ms": 54416.21,
+      "lean_ms": 8945.86,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n            (hcc : 1 + cc \u2260 0) :\n            ((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) =\n              (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb)",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 114209.33,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "*   The goal is to prove:\n        `((1 - cc ^ 2) - (ca - cb) ^ 2) / (4 * ca * cb) - (1 - cc ^ 2) / (2 * (1 + cc)) = (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) / (4 * ca * cb)`\n    *   Conditions: `ca \u2260 0`, `cb \u2260 0`, `1 + cc \u2260 0`.\n    *   The term `(1 - cc ^ 2) / (2 * (1 + cc))` can be simplified because `1 - cc^2 = (1 - cc)(1 + cc)`.\n    *   Thus, `(1 - cc ^ 2) / (2 * (1 + cc)) = (1 - cc) / 2`.\n    *   The expression `(1 - cc ^ 2) - (ca - cb) ^ 2` expands to `(1 - cc^2) - (ca^2 - 2*ca*cb + cb^2)`.\n    *   The left-hand side (LHS) becomes:\n        `((1 - cc^2) - (ca^2 - 2*ca*cb + cb^2)) / (4 * ca * cb) - (1 - cc) / 2`\n        `= (1 - cc^2 - ca^2 + 2*ca*cb - cb^2) / (4 * ca * cb) - (1 - cc) * (2 * ca * cb) / (2 * (2 * ca * cb))`\n        `= (1 - cc^2 - ca^2 + 2*ca*cb - cb^2 - (1 - cc)(2 * ca * cb)) / (4 * ca * cb)`\n        `= (1 - cc^2 - ca^2 + 2*ca*cb - cb^2 - 2*ca*cb + 2*ca*cb*cc) / (4 * ca * cb)`\n        `= (1 - cc^2 - ca^2 - cb^2 + 2*ca*cb*cc) / (4 * ca * cb)`\n    *   Comparing this to the right-hand side (RHS):\n        `RHS = (1 - ca^2 - cb^2 - cc^2 + 2 * ca * cb * cc) / (4 * ca * cb)`\n    *   The results match.\n\n    *   Rewrite `(1 - cc^2) / (2 * (1 + cc))` as `(1 - cc) / 2`.\n    *   Expand `(ca - cb)^2`.\n    *   Combine the fractions.\n\n    LHS:\n    `((1 - cc^2) - (ca - cb)^2) / (4 * ca * cb) - (1 - cc) / 2`\n    `= (1 - cc^2 - (ca^2 - 2 * ca * cb + cb^2)) / (4 * ca * cb) - (1 - cc) / 2`\n    `= (1 - cc^2 - ca^2 + 2 * ca * cb - cb^2) / (4 * ca * cb) - (1 - cc) * (2 * ca * cb) / (2 * (2 * ca * cb))`\n    `= (1 - cc^2 - ca^2 + 2 * ca * cb - cb^2 - (2 * ca * cb) * (1 - cc)) / (4 * ca * cb)`\n    `= (1 - cc^2 - ca^2 + 2 * ca * cb - cb^2 - 2 * ca * cb + 2 * ca * cb * cc) / (4 * ca * cb)`\n    `= (1 - cc^2 - ca^2 - cb^2 + 2 * ca * cb * cc) / (4 * ca * cb)`\n\n    *   Simplify `(1 - cc^2) / (2 * (1 + cc))` to `(1 - cc) / 2` using `field_simp` and `ring`.\n    *   Express the full subtraction over a common denominator `(4 * ca * cb)`.\n\n    ```lean4\n    theorem v7_smid_sub_shalf_eq {ca cb cc : \u211d} (hca : ca \u2260 0) (hcb : cb \u2260 0)\n        (hcc : 1 + cc \u2260 0) :\n        ((1",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 105800.2,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

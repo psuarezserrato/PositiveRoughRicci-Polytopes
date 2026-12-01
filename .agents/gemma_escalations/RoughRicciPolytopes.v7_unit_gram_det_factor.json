@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_unit_gram_det_factor",
+  "raw_name": "v7_unit_gram_det_factor",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_midsphere_consequences_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_unit_gram_det_factor (ca cb cc : \u211d) :\n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) -\n        (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 =\n      4 * (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) *\n        (ca ^ 2 + cb ^ 2 + cc ^ 2 + 2 * ca * cb * cc - 1)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T03:05:29Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.smoothSecondForm_det_ge_gram",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_unit_gram_det_factor (ca cb cc : \u211d) :\n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) -\n        (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 =\n      4 * (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) *\n        (ca ^ 2 + cb ^ 2 + cc ^ 2 + 2 * ca * cb * cc - 1) :=\n  by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have h1 : 1 + 2 * x * y * z - x^2 - y^2 - z^2 = 4 * (1 - (x+1)/2 - (y+1)/2 - (z+1)/2 + (x+1)/2 * (y+1)/2 * (z+1)/2) * ... := impossible\n  -- Simplified expansion of the left hand side:\n  -- LHS = 1 + 2xyz - x^2 - y^2 - z^2\n  -- Since x = 2ca^2-1, y = 2cb^2-1, z = 2cc^2-1\n  -- Note: The expression is a variant of the Cayley-Menger/Gram determinant form.\n  -- Let's compute directly:\n  have h_lhs : 1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 = \n    1 + 2 * (2*cc^2-1)*(2*ca^2-1)*(2*cb^2-1) - (2*cc^2-1)^2 - (2*ca^2-1)^2 - (2*cb^2-1)^2 := rfl",
+      "proof_body": "by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have h1 : 1 + 2 * x * y * z - x^2 - y^2 - z^2 = 4 * (1 - (x+1)/2 - (y+1)/2 - (z+1)/2 + (x+1)/2 * (y+1)/2 * (z+1)/2) * ... := impossible\n  -- Simplified expansion of the left hand side:\n  -- LHS = 1 + 2xyz - x^2 - y^2 - z^2\n  -- Since x = 2ca^2-1, y = 2cb^2-1, z = 2cc^2-1\n  -- Note: The expression is a variant of the Cayley-Menger/Gram determinant form.\n  -- Let's compute directly:\n  have h_lhs : 1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 = \n    1 + 2 * (2*cc^2-1)*(2*ca^2-1)*(2*cb^2-1) - (2*cc^2-1)^2 - (2*ca^2-1)^2 - (2*cb^2-1)^2 := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_unit_gram_det_factor_1.lean:37:119: error: unexpected token '...'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_unit_gram_det_factor_1.lean:33:2: error: unsolved goals\ncase h1\nca cb cc : \u211d\nx : \u211d := 2 * ca ^ 2 - 1\ny : \u211d := 2 * cb ^ 2 - 1\nz : \u211d := 2 * cc ^ 2 - 1\n\u22a2 1 + 2 * x * y * z - x ^ 2 - y ^ 2 - z ^ 2 =\n    4 * (1 - (x + 1) / 2 - (y + 1) / 2 - (z + 1) / 2 + (x + 1) / 2 * (y + 1) / 2 * (z + 1) / 2) * sorry\nca cb cc : \u211d\nx : \u211d := 2 * ca ^ 2 - 1\ny : \u211d := 2 * cb ^ 2 - 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 71987.07,
+      "lean_ms": 10969.89,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_unit_gram_det_factor (ca cb cc : \u211d) :\n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) -\n        (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 =\n      4 * (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) *\n        (ca ^ 2 + cb ^ 2 + cc ^ 2 + 2 * ca * cb * cc - 1) :=\n  by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have hx : x = 2 * ca ^ 2 - 1 := rfl\n  have hy : y = 2 * cb ^ 2 - 1 := rfl\n  have hz : z = 2 * cc ^ 2 - 1 := rfl\n  -- Rewrite LHS in terms of x, y, z\n  have h_lhs : 1 + 2 * x * y * z - x ^ 2 - y ^ 2 - z ^ 2 = \n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 := by\n    rw [hx, hy, hz]",
+      "proof_body": "by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have hx : x = 2 * ca ^ 2 - 1 := rfl\n  have hy : y = 2 * cb ^ 2 - 1 := rfl\n  have hz : z = 2 * cc ^ 2 - 1 := rfl\n  -- Rewrite LHS in terms of x, y, z\n  have h_lhs : 1 + 2 * x * y * z - x ^ 2 - y ^ 2 - z ^ 2 = \n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 := by\n    rw [hx, hy, hz]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_unit_gram_det_factor_2.lean:42:139: error: unsolved goals\nca cb cc : \u211d\nx : \u211d := 2 * ca ^ 2 - 1\ny : \u211d := 2 * cb ^ 2 - 1\nz : \u211d := 2 * cc ^ 2 - 1\nhx : x = 2 * ca ^ 2 - 1\nhy : y = 2 * cb ^ 2 - 1\nhz : z = 2 * cc ^ 2 - 1\n\u22a2 1 + 2 * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) * (2 * cc ^ 2 - 1) - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 -\n      (2 * cc ^ 2 - 1) ^ 2 =\n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 -\n      (2 * cb ^ 2 - 1) ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 79591.12,
+      "lean_ms": 6403.18,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_unit_gram_det_factor (ca cb cc : \u211d) :\n    1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) -\n        (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 - (2 * cb ^ 2 - 1) ^ 2 =\n      4 * (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) *\n        (ca ^ 2 + cb ^ 2 + cc ^ 2 + 2 * ca * cb * cc - 1) :=\n  by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have hx : x = 2 * ca ^ 2 - 1 := rfl\n  have hy : y = 2 * cb ^ 2 - 1 := rfl\n  have hz : z = 2 * cc ^ 2 - 1 := rfl",
+      "proof_body": "by\n  let x := 2 * ca ^ 2 - 1\n  let y := 2 * cb ^ 2 - 1\n  let z := 2 * cc ^ 2 - 1\n  have hx : x = 2 * ca ^ 2 - 1 := rfl\n  have hy : y = 2 * cb ^ 2 - 1 := rfl\n  have hz : z = 2 * cc ^ 2 - 1 := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_unit_gram_det_factor_3.lean:33:2: error: unsolved goals\nca cb cc : \u211d\nx : \u211d := 2 * ca ^ 2 - 1\ny : \u211d := 2 * cb ^ 2 - 1\nz : \u211d := 2 * cc ^ 2 - 1\nhx : x = 2 * ca ^ 2 - 1\nhy : y = 2 * cb ^ 2 - 1\nhz : z = 2 * cc ^ 2 - 1\n\u22a2 1 + 2 * (2 * cc ^ 2 - 1) * (2 * ca ^ 2 - 1) * (2 * cb ^ 2 - 1) - (2 * cc ^ 2 - 1) ^ 2 - (2 * ca ^ 2 - 1) ^ 2 -\n      (2 * cb ^ 2 - 1) ^ 2 =\n    4 * (1 - ca ^ 2 - cb ^ 2 - cc ^ 2 + 2 * ca * cb * cc) * (ca ^ 2 + cb ^ 2 + cc ^ 2 + 2 * ca * cb * cc - 1)",
+      "error_class": "unsolved goals",
+      "latency_ms": 60730.33,
+      "lean_ms": 5859.44,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 104283.03,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 107048.46,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
