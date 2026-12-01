@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_radialBiLipRatio_eq",
+  "raw_name": "v7_radialBiLipRatio_eq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_spec.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_radialBiLipRatio_eq {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (h\u03c1 : 0 < \u03c1) :\n    (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T00:15:12Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_radialBiLipLower_le_upper",
+    "RoughRicciPolytopes.v7_radialBiLipUpper_div_pos",
+    "RoughRicciPolytopes.radialBiLipUpper_pos",
+    "RoughRicciPolytopes.radialBiLipLower_le_upper",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.radialBiLipUpper",
+    "RoughRicciPolytopes.lem_radial_bilipschitz",
+    "RoughRicciPolytopes.radialBiLipLower_pos",
+    "RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere",
+    "RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere_dim"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipRatio_eq {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (h\u03c1 : 0 < \u03c1) :\n    (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 :=\n  by\n  field_simp\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  field_simp\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipRatio_eq_1.lean:25:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 33361.38,
+      "lean_ms": 21392.32,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipRatio_eq {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (h\u03c1 : 0 < \u03c1) :\n    (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 :=\n  by\n  field_simp\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  field_simp\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipRatio_eq_2.lean:25:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 29509.13,
+      "lean_ms": 14131.51,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipRatio_eq {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (h\u03c1 : 0 < \u03c1) :\n    (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 :=\n  by\n  field_simp\n  field_simp\n  ring",
+      "proof_body": "by\n  field_simp\n  field_simp\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipRatio_eq_3.lean:25:2: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 29151.7,
+      "lean_ms": 12313.54,
+      "tokens": 100,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 88103.78,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v7_radialBiLipRatio_eq {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (h\u03c1 : 0 < \u03c1) :\n    (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 :=\n  by\n      field_simp\n      field_simp\n      ring",
+      "proof_body": "by\n      field_simp\n      field_simp\n      ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipRatio_eq_5.lean:25:6: error: No goals to be solved",
+      "error_class": "other",
+      "latency_ms": 93800.89,
+      "lean_ms": 20103.94,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

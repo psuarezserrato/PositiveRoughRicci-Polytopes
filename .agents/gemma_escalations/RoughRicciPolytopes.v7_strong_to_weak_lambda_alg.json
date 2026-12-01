@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+  "raw_name": "v7_strong_to_weak_lambda_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_rem_alg.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_strong_to_weak_lambda_alg {t h w a b \u039b : \u211d}\n    (ht0 : 0 \u2264 t) (hh : 0 \u2264 h) (h\u039b : 1 \u2264 \u039b) (hw : 0 \u2264 w) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2) :\n    a \u2264 t * \u039b * w + (h + Real.sqrt (\u039b ^ 2 - 1) / 2 * w)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T00:41:36Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.roughScaleRatioStrong_eq_sqrt_two_mul_weak",
+    "RoughRicciPolytopes.roughLambdaCDGen_dist_lt_of_atoms",
+    "RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le",
+    "RoughRicciPolytopes.strong_scale_ratio_eq_sqrt",
+    "RoughRicciPolytopes.roughLambdaCDGen_diam_lt_of_fintype"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_strong_to_weak_lambda_alg {t h w a b \u039b : \u211d}\n    (ht0 : 0 \u2264 t) (hh : 0 \u2264 h) (h\u039b : 1 \u2264 \u039b) (hw : 0 \u2264 w) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2) :\n    a \u2264 t * \u039b * w + (h + Real.sqrt (\u039b ^ 2 - 1) / 2 * w) :=\n  by\n  have hab_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  have hid : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have hstep : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 \u2264 t * (1 - t) * w ^ 2 + (1 - t) * b ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := hab_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_",
+      "proof_body": "by\n  have hab_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  have hid : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have hstep : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 \u2264 t * (1 - t) * w ^ 2 + (1 - t) * b ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := hab_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_1.lean:28:52: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_1.lean:28:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_1.lean:20:2: error: unsolved goals\nt h w a b \u039b : \u211d\nht0 : 0 \u2264 t\nhh : 0 \u2264 h\nh\u039b : 1 \u2264 \u039b\nhw : 0 \u2264 w\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2\nhab_sq : (w - a) ^ 2 \u2264 b ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 68054.29,
+      "lean_ms": 13079.27,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_strong_to_weak_lambda_alg {t h w a b \u039b : \u211d}\n    (ht0 : 0 \u2264 t) (hh : 0 \u2264 h) (h\u039b : 1 \u2264 \u039b) (hw : 0 \u2264 w) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2) :\n    a \u2264 t * \u039b * w + (h + Real.sqrt (\u039b ^ 2 - 1) / 2 * w) :=\n  by\n  have hab_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  have hid : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have h_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := hab_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_",
+      "proof_body": "by\n  have hab_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  have hid : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have h_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := hab_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_compr (by norm_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_2.lean:28:52: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_2.lean:28:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_2.lean:20:2: error: unsolved goals\nt h w a b \u039b : \u211d\nht0 : 0 \u2264 t\nhh : 0 \u2264 h\nh\u039b : 1 \u2264 \u039b\nhw : 0 \u2264 w\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2\nhab_sq : (w - a) ^ 2 \u2264 b ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 77371.75,
+      "lean_ms": 11872.49,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_strong_to_weak_lambda_alg {t h w a b \u039b : \u211d}\n    (ht0 : 0 \u2264 t) (hh : 0 \u2264 h) (h\u039b : 1 \u2264 \u039b) (hw : 0 \u2264 w) (hab : |w - a| \u2264 b)\n    (hquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2) :\n    a \u2264 t * \u039b * w + (h + Real.sqrt (\u039b ^ 2 - 1) / 2 * w) :=\n  by\n  let h_abs_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  let h_id : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have h_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := h_abs_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm",
+      "proof_body": "by\n  let h_abs_sq : (w - a) ^ 2 \u2264 b ^ 2 := by\n    have h1 := sq_abs (w - a)\n    nlinarith [abs_nonneg (w - a)]\n  let h_id : (a - t * w) ^ 2 + t * (1 - t) * w ^ 2 = (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    ring\n  have h_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 (1 - t) * a ^ 2 + t * (w - a) ^ 2 := by\n    have h_rel : (w - a) ^ 2 \u2264 b ^ 2 := h_abs_sq\n    nlinarith [mul_le_mul_of_nonneg_left h_rel (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm_compress (by norm",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_3.lean:28:52: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_3.lean:28:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_to_weak_lambda_alg_3.lean:20:2: error: unsolved goals\nt h w a b \u039b : \u211d\nht0 : 0 \u2264 t\nhh : 0 \u2264 h\nh\u039b : 1 \u2264 \u039b\nhw : 0 \u2264 w\nhab : |w - a| \u2264 b\nhquad : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w ^ 2 + h ^ 2\nh_abs_sq : (w - a) ^ 2 \u2264 b ^ 2 :=",
+      "error_class": "unsolved goals",
+      "latency_ms": 78784.2,
+      "lean_ms": 11634.25,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 120734.33,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 105013.97,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+  "raw_name": "v7_lambda_theta_scale_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_rem_alg.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_lambda_theta_scale_le {\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d} (h\u03b1 : 0 < \u03b1) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) (hh : 0 \u2264 h)\n    (hd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081) :\n    (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T00:24:51Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.roughLambdaCDs_implies_roughLambdaCD_same_scale",
+    "RoughRicciPolytopes.thetaLambda_one",
+    "RoughRicciPolytopes.thetaLambda_of_neg",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.thetaLambda_one_zero",
+    "RoughRicciPolytopes.graphLambdaScale",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.canonicalBipyramid_p1_gap_theta"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_lambda_theta_scale_le {\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d} (h\u03b1 : 0 < \u03b1) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) (hh : 0 \u2264 h)\n    (hd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081) :\n    (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h) :=\n  by\n  unfold \u207b\u00b9\n  have h_abs : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nonzero : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nonzero).mp (by rw [\u2190 h_nonzero]; ring)",
+      "proof_body": "by\n  unfold \u207b\u00b9\n  have h_abs : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nonzero : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nonzero).mp (by rw [\u2190 h_nonzero]; ring)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_1.lean:16:8: error: unexpected token '\u207b\u00b9'; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 74977.16,
+      "lean_ms": 12423.57,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_lambda_theta_scale_le {\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d} (h\u03b1 : 0 < \u03b1) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) (hh : 0 \u2264 h)\n    (hd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081) :\n    (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h) :=\n  by\n  -- The expression (\u03b2 / \u03b1)\u207b\u00b9 is (\u03b1 / \u03b2).\n  -- We want to show: (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h)\n  -- Multiply both sides by \u03b2 (which is \u2265 \u03b1 > 0, hence > 0):\n  -- \u03b1 * d\u2082 - \u03b2 * h * \u03b2 \u2264 \u03b1 * \u03b2 * (d\u2081 - h)\n  -- \u03b1 * d\u2082 - \u03b2 * h \u2264 \u03b1 * \u03b2 * d\u2081 - \u03b1 * \u03b2 * h\n  -- This is not quite right. Let's simplify the target directly.\n  -- Target: (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h\n  -- Rearrange: (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 \u03b2 * h - \u03b1 * h\n  -- (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 (\u03b2 - \u03b1) * h\n  -- Since d\u2082 \u2264 \u03b2 * d\u2081, (\u03b1 / \u03b2) * d\u2082 \u2264 \u03b1 * d\u2081.\n  -- Since \u03b2 - \u03b1 \u2265 0 and h \u2265 0, (\u03b2 - \u03b1) * h \u2265 0.\n  -- Thus (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 0 \u2264 (\u03b2 - \u03b1) * h.\n  \n  have h_pos : 0 < \u03b2 := by\n    have h_nonneg : 0 < \u03b1 := h\u03b1\n    have h_le : \u03b1 \u2264 \u03b2 := h\u03b1\u03b2\n    linarith\n  \n  have h_frac : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nz : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nz).mp (by rw [\u2190 h_nz]; ring)\n    \n  rw [h_frac]",
+      "proof_body": "by\n  -- The expression (\u03b2 / \u03b1)\u207b\u00b9 is (\u03b1 / \u03b2).\n  -- We want to show: (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h)\n  -- Multiply both sides by \u03b2 (which is \u2265 \u03b1 > 0, hence > 0):\n  -- \u03b1 * d\u2082 - \u03b2 * h * \u03b2 \u2264 \u03b1 * \u03b2 * (d\u2081 - h)\n  -- \u03b1 * d\u2082 - \u03b2 * h \u2264 \u03b1 * \u03b2 * d\u2081 - \u03b1 * \u03b2 * h\n  -- This is not quite right. Let's simplify the target directly.\n  -- Target: (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h\n  -- Rearrange: (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 \u03b2 * h - \u03b1 * h\n  -- (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 (\u03b2 - \u03b1) * h\n  -- Since d\u2082 \u2264 \u03b2 * d\u2081, (\u03b1 / \u03b2) * d\u2082 \u2264 \u03b1 * d\u2081.\n  -- Since \u03b2 - \u03b1 \u2265 0 and h \u2265 0, (\u03b2 - \u03b1) * h \u2265 0.\n  -- Thus (\u03b1 / \u03b2) * d\u2082 - \u03b1 * d\u2081 \u2264 0 \u2264 (\u03b2 - \u03b1) * h.\n  \n  have h_pos : 0 < \u03b2 := by\n    have h_nonneg : 0 < \u03b1 := h\u03b1\n    have h_le : \u03b1 \u2264 \u03b2 := h\u03b1\u03b2\n    linarith\n  \n  have h_frac : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nz : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nz).mp (by rw [\u2190 h_nz]; ring)\n    \n  rw [h_frac]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_2.lean:36:12: error(lean.unknownIdentifier): Unknown identifier `ne_nz`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_2.lean:37:6: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_2.lean:39:11: error(lean.unknownIdentifier): Unknown identifier `mul_inv_add_over_mul_right`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_2.lean:15:2: error: unsolved goals\n\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d\nh\u03b1 : 0 < \u03b1\nh\u03b1\u03b2 : \u03b1 \u2264 \u03b2\nhh : 0 \u2264 h\nhd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081\nh_pos : 0 < \u03b2\nh_frac : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2\n\u22a2 \u03b1 / \u03b2 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h)",
+      "error_class": "unknown identifier",
+      "latency_ms": 67560.36,
+      "lean_ms": 7051.22,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_lambda_theta_scale_le {\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d} (h\u03b1 : 0 < \u03b1) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) (hh : 0 \u2264 h)\n    (hd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081) :\n    (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h) :=\n  by\n  have h_pos : 0 < \u03b2 := by\n    linarith [h\u03b1, h\u03b1\u03b2]\n  have h_inv : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nz : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nz).mp (by rw [\u2190 h_nz]; ring)\n  rw [h_inv]\n  have h_lhs_bound : (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h := by\n    apply rw [hd\u2082]\n    tauto\n  have h_rhs_bound : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h := by\n    ring\n  have h_final : \u03b1 * d\u2081 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n    have h_inner : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b2 * h := by\n      have : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) = \u03b1 * d\u2081 := by ring\n      exact this\n    linarith [hh]\n  -- Alternative approach to avoid complex dependencies:\n  -- (\u03b1/\u03b2) * d\u2082 - \u03b2 * h \u2264 (\u03b1/\u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h\n  -- Since (\u03b1/\u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h is true if \u03b2 * h \u2265 \u03b1 * h\n  -- which is (\u03b2 - \u03b1) * h \u2265 0.\n  have h_diff : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n    have h_step1 : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) = \u03b1 * d\u2081 := by ring\n    have h_step2 : \u03b1 * d\u2081 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n      have : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h := by ring\n      linarith [hh,",
+      "proof_body": "by\n  have h_pos : 0 < \u03b2 := by\n    linarith [h\u03b1, h\u03b1\u03b2]\n  have h_inv : (\u03b2 / \u03b1)\u207b\u00b9 = \u03b1 / \u03b2 := by\n    have h_nz : \u03b2 / \u03b1 \u2260 0 := by\n      apply ne_nz\n      specialize (mul_ne_zero_left (\u03b2 / \u03b1).mp h\u03b1)\n      exact this\n    exact (mul_inv_add_over_mul_right (\u03b2 / \u03b1).mp h_nz).mp (by rw [\u2190 h_nz]; ring)\n  rw [h_inv]\n  have h_lhs_bound : (\u03b1 / \u03b2) * d\u2082 - \u03b2 * h \u2264 (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h := by\n    apply rw [hd\u2082]\n    tauto\n  have h_rhs_bound : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h := by\n    ring\n  have h_final : \u03b1 * d\u2081 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n    have h_inner : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b2 * h := by\n      have : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) = \u03b1 * d\u2081 := by ring\n      exact this\n    linarith [hh]\n  -- Alternative approach to avoid complex dependencies:\n  -- (\u03b1/\u03b2) * d\u2082 - \u03b2 * h \u2264 (\u03b1/\u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h\n  -- Since (\u03b1/\u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h is true if \u03b2 * h \u2265 \u03b1 * h\n  -- which is (\u03b2 - \u03b1) * h \u2265 0.\n  have h_diff : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n    have h_step1 : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) = \u03b1 * d\u2081 := by ring\n    have h_step2 : \u03b1 * d\u2081 - \u03b2 * h \u2264 \u03b1 * d\u2081 - \u03b1 * h := by\n      have : (\u03b1 / \u03b2) * (\u03b2 * d\u2081) - \u03b2 * h = \u03b1 * d\u2081 - \u03b2 * h := by ring\n      linarith [hh,",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:43:19: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:20:12: error(lean.unknownIdentifier): Unknown identifier `ne_nz`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:21:6: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:23:11: error(lean.unknownIdentifier): Unknown identifier `mul_inv_add_over_mul_right`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:26:10: error(lean.unknownIdentifier): Unknown identifier `rw`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:27:4: error: No goals to be solved\nTry this:\n  [apply] ring_nf\n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_3.lean:28:68: error: unsolved goals\n\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d",
+      "error_class": "unknown identifier",
+      "latency_ms": 91662.88,
+      "lean_ms": 12445.45,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 113750.4,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem v7_lambda_theta_scale_le {\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d} (h\u03b1 : 0 < \u03b1) (h\u03b1\u03b2 : \u03b1 \u2264 \u03b2) (hh : 0 \u2264 h)\n    (hd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081) :\n    (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h) := by",
+      "proof_body": "by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_lambda_theta_scale_le_5.lean:14:45: error: unsolved goals\n\u03b1 \u03b2 h d\u2081 d\u2082 : \u211d\nh\u03b1 : 0 < \u03b1\nh\u03b1\u03b2 : \u03b1 \u2264 \u03b2\nhh : 0 \u2264 h\nhd\u2082 : d\u2082 \u2264 \u03b2 * d\u2081\n\u22a2 (\u03b2 / \u03b1)\u207b\u00b9 * d\u2082 - \u03b2 * h \u2264 \u03b1 * (d\u2081 - h)",
+      "error_class": "unsolved goals",
+      "latency_ms": 103666.06,
+      "lean_ms": 12931.58,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

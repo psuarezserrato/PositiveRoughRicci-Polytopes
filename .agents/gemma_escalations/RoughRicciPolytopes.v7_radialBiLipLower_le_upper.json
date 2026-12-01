@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_radialBiLipLower_le_upper",
+  "raw_name": "v7_radialBiLipLower_le_upper",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_spec.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_radialBiLipLower_le_upper {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (hrR : r_in \u2264 R_out)\n    (h\u03c1 : 0 < \u03c1) :\n    r_in / \u03c1 \u2264 R_out ^ 2 / (\u03c1 * r_in)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T00:09:30Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.radialBiLipLower_le_upper",
+    "RoughRicciPolytopes.v7_radialBiLipUpper_div_pos",
+    "RoughRicciPolytopes.radialBiLipUpper_pos",
+    "RoughRicciPolytopes.v7_radialBiLipRatio_eq",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.radialBiLipUpper",
+    "RoughRicciPolytopes.lem_radial_bilipschitz",
+    "RoughRicciPolytopes.radialBiLipLower_pos",
+    "RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere",
+    "RoughRicciPolytopes.lipschitz_linear_pullback_sphere"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipLower_le_upper {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (hrR : r_in \u2264 R_out)\n    (h\u03c1 : 0 < \u03c1) :\n    r_in / \u03c1 \u2264 R_out ^ 2 / (\u03c1 * r_in) :=\n  by\n  unfold radialBiLipLower\n  unfold radialBiLipUpper\n  exact radialBiLipLower_le_upper hr hrR h\u03c1",
+      "proof_body": "by\n  unfold radialBiLipLower\n  unfold radialBiLipUpper\n  exact radialBiLipLower_le_upper hr hrR h\u03c1",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipLower_le_upper_1.lean:24:9: error(lean.unknownIdentifier): Unknown identifier `radialBiLipLower`",
+      "error_class": "unknown identifier",
+      "latency_ms": 29799.53,
+      "lean_ms": 20004.48,
+      "tokens": 119,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipLower_le_upper {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (hrR : r_in \u2264 R_out)\n    (h\u03c1 : 0 < \u03c1) :\n    r_in / \u03c1 \u2264 R_out ^ 2 / (\u03c1 * r_in) :=\n  by\n  unfold radialBiLipUpper\n  have h1 : 0 < r_in / \u03c1 := v7_radialBiLipLower_div_pos hr h\u03c1\n  have h2 : 0 < R_out ^ 2 / (\u03c1 * r_in) := v7_radialBiLipUpper_div_pos hr (hr.trans_le hrR) h\u03c1\n  have h3 : (r_in / \u03c1) / (r_in / \u03c1) = 1 := by\n    unfold radialBiLipUpper\n    -- This is just 1 = 1, but let's ensure it's handled.\n    rfl\n  -- We want to show r_in/\u03c1 \u2264 R_out^2 / (\u03c1 * r_in)\n  -- Multiply both sides by (\u03c1 * r_in) / (r_in / \u03c1) which is \u03c1^2\n  -- Or more simply:\n  -- (r_in / \u03c1) * (r_in / \u03c1) * (r_in / \u03c1) ... No.\n  -- Let's use the property: (R_out/r_in)^2 = (R_out^2/r_in^2)\n  -- Actually, (R_out^2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in)^2\n  -- So R_out^2 / (\u03c1 * r_in) = (R_out / r_in)^2 * (r_in / \u03c1)\n  -- Since R_out >= r_in, (R_out / r_in)^2 >= 1.\n  -- Since r_in/\u03c1 > 0, we have R_out^2 / (\u03c1 * r_in) >= r_in / \u03c1.\n  have h_ratio : (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 := v7_radialBiLipRatio_eq hr h\u03c1\n  have h_ge : (R_out / r_in) ^ 2 \u2265 1 := by\n    have h_le : r_in \u2264 R_out := hrR\n    have h_pos : 0 < r_in := hr\n    rfl",
+      "proof_body": "by\n  unfold radialBiLipUpper\n  have h1 : 0 < r_in / \u03c1 := v7_radialBiLipLower_div_pos hr h\u03c1\n  have h2 : 0 < R_out ^ 2 / (\u03c1 * r_in) := v7_radialBiLipUpper_div_pos hr (hr.trans_le hrR) h\u03c1\n  have h3 : (r_in / \u03c1) / (r_in / \u03c1) = 1 := by\n    unfold radialBiLipUpper\n    -- This is just 1 = 1, but let's ensure it's handled.\n    rfl\n  -- We want to show r_in/\u03c1 \u2264 R_out^2 / (\u03c1 * r_in)\n  -- Multiply both sides by (\u03c1 * r_in) / (r_in / \u03c1) which is \u03c1^2\n  -- Or more simply:\n  -- (r_in / \u03c1) * (r_in / \u03c1) * (r_in / \u03c1) ... No.\n  -- Let's use the property: (R_out/r_in)^2 = (R_out^2/r_in^2)\n  -- Actually, (R_out^2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in)^2\n  -- So R_out^2 / (\u03c1 * r_in) = (R_out / r_in)^2 * (r_in / \u03c1)\n  -- Since R_out >= r_in, (R_out / r_in)^2 >= 1.\n  -- Since r_in/\u03c1 > 0, we have R_out^2 / (\u03c1 * r_in) >= r_in / \u03c1.\n  have h_ratio : (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 := v7_radialBiLipRatio_eq hr h\u03c1\n  have h_ge : (R_out / r_in) ^ 2 \u2265 1 := by\n    have h_le : r_in \u2264 R_out := hrR\n    have h_pos : 0 < r_in := hr\n    rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipLower_le_upper_2.lean:24:9: error(lean.unknownIdentifier): Unknown identifier `radialBiLipUpper`",
+      "error_class": "unknown identifier",
+      "latency_ms": 68680.24,
+      "lean_ms": 17207.39,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_radialBiLipLower_le_upper {r_in R_out \u03c1 : \u211d} (hr : 0 < r_in) (hrR : r_in \u2264 R_out)\n    (h\u03c1 : 0 < \u03c1) :\n    r_in / \u03c1 \u2264 R_out ^ 2 / (\u03c1 * r_in) :=\n  by\n  have h1 : 0 < r_in / \u03c1 := v7_radialBiLipLower_div_pos hr h\u03c1\n  have h2 : 0 < R_out ^ 2 / (\u03c1 * r_in) := v7_radialBiLipUpper_div_pos hr (hr.trans_le hrR) h\u03c1\n  unfold radialBiLipUpper\n  have h3 : (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 := v7_radialBiLipRatio_eq hr h\u03c1\n  calc (r_in / \u03c1) * (R_out / r_in) ^ 2 = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    simp [radialBiLipUpper]\n  _ = (R_out / r_in) ^ 2 * (r_in / \u03c1) := by\n    simp [v7_radialBiLipRatio_eq]\n  _ = (R_out / r_in) ^ 2 * (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in))",
+      "proof_body": "by\n  have h1 : 0 < r_in / \u03c1 := v7_radialBiLipLower_div_pos hr h\u03c1\n  have h2 : 0 < R_out ^ 2 / (\u03c1 * r_in) := v7_radialBiLipUpper_div_pos hr (hr.trans_le hrR) h\u03c1\n  unfold radialBiLipUpper\n  have h3 : (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) = (R_out / r_in) ^ 2 := v7_radialBiLipRatio_eq hr h\u03c1\n  calc (r_in / \u03c1) * (R_out / r_in) ^ 2 = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    simp [radialBiLipUpper]\n  _ = (R_out / r_in) ^ 2 * (r_in / \u03c1) := by\n    simp [v7_radialBiLipRatio_eq]\n  _ = (R_out / r_in) ^ 2 * (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in)) / (r_in / \u03c1) := by\n    field_simp\n  _ = (r_in / \u03c1) * (R_out ^ 2 / (\u03c1 * r_in))",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipLower_le_upper_3.lean:29:27: error: unexpected token '_'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_radialBiLipLower_le_upper_3.lean:25:42: error(lean.unknownIdentifier): Unknown identifier `v7_radialBiLipUpper_div_pos`",
+      "error_class": "unknown identifier",
+      "latency_ms": 65129.21,
+      "lean_ms": 17949.98,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 99450.86,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 101013.54,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+  "raw_name": "v7_strong_bilip_sq_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_rem_alg.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_strong_bilip_sq_le {t a b w aY bY wY \u03b2 \u03b1 h : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) (haY : 0 \u2264 aY) (hbY : 0 \u2264 bY)\n    (haY_le : aY \u2264 \u03b2 * a) (hbY_le : bY \u2264 \u03b2 * b) (hw_le : w \u2264 \u03b1\u207b\u00b9 * wY)\n    (hstrong : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (\u03b2 / \u03b1) ^ 2 * t * (1 - t) * wY ^ 2 + (\u03b2 * h) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T00:33:29Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero",
+    "RoughRicciPolytopes.ball_coord_mem_Icc_of_lt",
+    "RoughRicciPolytopes.vacuity_strong_rough_bound",
+    "RoughRicciPolytopes.strong_rough_linear_comb",
+    "RoughRicciPolytopes.rough_scale_strong_sq_eq",
+    "RoughRicciPolytopes.unitMidpoint_halfChord_sq_formulas",
+    "rough_scale_strong_sq_eq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_strong_bilip_sq_le {t a b w aY bY wY \u03b2 \u03b1 h : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) (haY : 0 \u2264 aY) (hbY : 0 \u2264 bY)\n    (haY_le : aY \u2264 \u03b2 * a) (hbY_le : bY \u2264 \u03b2 * b) (hw_le : w \u2264 \u03b1\u207b\u00b9 * wY)\n    (hstrong : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (\u03b2 / \u03b1) ^ 2 * t * (1 - t) * wY ^ 2 + (\u03b2 * h) ^ 2 :=\n  by\n  have h_t_nonneg : 0 \u2264 t := ht0\n  have h_t_pos : 0 \u2264 (1 - t) := by\n    have : 1 - t \u2265 0 := by\n      nlinarith [ht1]\n    exact this\n  have h_pos : 0 \u2264 (1 - t) * (1 - t) := by\n    have : (1 - t) \u2265 0 := by\n      nlinarith [ht1]\n    exact this\n  have h_pos2 : 0 \u2264 t * (1 - t) := by\n    have : t \u2265 0 := ht0\n    have : (1 - t) \u2265 0 := by nlinarith [ht1]\n    exact mul_nonneg_nonneg (by exact ht0) (by nlinarith [ht1])\n  \n  have h1 : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have : (1 - t) \u2265 0 := by nlinarith [ht1]\n    have : (\u03b2^2) \u2265 0 := sq_nonneg (\u03b2^2)\n    nlinarith [haY_le, ht0, hbY_le, hb_sq_nonneg]\n  next hb_sq_nonneg : (b^2) \u2265 0 := sq_nonneg (b^2)\n  \n  have h2 : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have : t \u2265 0 := ht0\n    have : (\u03b2^2) \u2265 0 := sq_nonneg (\u03b2^2)\n    nlinarith [hbY_le, ht0, hb_sq_nonneg]\n  next hb_sq_nonneg2 : (b^2",
+      "proof_body": "by\n  have h_t_nonneg : 0 \u2264 t := ht0\n  have h_t_pos : 0 \u2264 (1 - t) := by\n    have : 1 - t \u2265 0 := by\n      nlinarith [ht1]\n    exact this\n  have h_pos : 0 \u2264 (1 - t) * (1 - t) := by\n    have : (1 - t) \u2265 0 := by\n      nlinarith [ht1]\n    exact this\n  have h_pos2 : 0 \u2264 t * (1 - t) := by\n    have : t \u2265 0 := ht0\n    have : (1 - t) \u2265 0 := by nlinarith [ht1]\n    exact mul_nonneg_nonneg (by exact ht0) (by nlinarith [ht1])\n  \n  have h1 : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have : (1 - t) \u2265 0 := by nlinarith [ht1]\n    have : (\u03b2^2) \u2265 0 := sq_nonneg (\u03b2^2)\n    nlinarith [haY_le, ht0, hbY_le, hb_sq_nonneg]\n  next hb_sq_nonneg : (b^2) \u2265 0 := sq_nonneg (b^2)\n  \n  have h2 : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have : t \u2265 0 := ht0\n    have : (\u03b2^2) \u2265 0 := sq_nonneg (\u03b2^2)\n    nlinarith [hbY_le, ht0, hb_sq_nonneg]\n  next hb_sq_nonneg2 : (b^2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_1.lean:39:19: error: unexpected token ':'; expected '=>'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_1.lean:29:4: error: Type mismatch\n  this\nhas type\n  1 - t \u2265 0\nbut is expected to have type\n  0 \u2264 (1 - t) * (1 - t)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_1.lean:33:10: error(lean.unknownIdentifier): Unknown identifier `mul_nonneg_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_1.lean:37:24: error: Type mismatch\n  sq_nonneg (\u03b2 ^ 2)\nhas type\n  0 \u2264 (\u03b2 ^ 2) ^ 2",
+      "error_class": "unknown identifier",
+      "latency_ms": 73748.65,
+      "lean_ms": 10951.56,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_strong_bilip_sq_le {t a b w aY bY wY \u03b2 \u03b1 h : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) (haY : 0 \u2264 aY) (hbY : 0 \u2264 bY)\n    (haY_le : aY \u2264 \u03b2 * a) (hbY_le : bY \u2264 \u03b2 * b) (hw_le : w \u2264 \u03b1\u207b\u00b9 * wY)\n    (hstrong : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (\u03b2 / \u03b1) ^ 2 * t * (1 - t) * wY ^ 2 + (\u03b2 * h) ^ 2 :=\n  by\n  have h_pos_t := by nlinarith [ht0, ht1]\n  have h_pos_1t := by nlinarith [ht0, ht1]\n  have h_pos_prod := mul_nonneg_nonneg h_pos_t h_pos_1t\n  \n  have h_aY_le_sq : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have h_coeff : 0 \u2264 (1 - t) := h_pos_1t\n    have h_coeff_sq : 0 \u2264 (1 - t) * (1 - t) := mul_nonneg_nonneg h_coeff h_coeff\n    nlinarith [haY_le, h_coeff_sq]\n    \n  have h_bY_le_sq : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have h_coeff : 0 \u2264 t := h_pos_t\n    have h_coeff_sq : 0 \u2264 t * (1 - t) := h_pos_prod\n    nlinarith [hbY_le, h_coeff_sq]\n    \n  have h_sum_le := add_le_add_le h_aY_le_sq h_bY_le_sq\n  \n  have h_a_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hstrong\n  \n  have h_rhs_le := by\n    have h_w_le_sq : w ^ 2 \u2264 (\u03b1\u207b\u00b9 * wY) ^ 2 := by\n      have h_pos_w : 0 \u2264 \u03b1\u207b",
+      "proof_body": "by\n  have h_pos_t := by nlinarith [ht0, ht1]\n  have h_pos_1t := by nlinarith [ht0, ht1]\n  have h_pos_prod := mul_nonneg_nonneg h_pos_t h_pos_1t\n  \n  have h_aY_le_sq : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have h_coeff : 0 \u2264 (1 - t) := h_pos_1t\n    have h_coeff_sq : 0 \u2264 (1 - t) * (1 - t) := mul_nonneg_nonneg h_coeff h_coeff\n    nlinarith [haY_le, h_coeff_sq]\n    \n  have h_bY_le_sq : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have h_coeff : 0 \u2264 t := h_pos_t\n    have h_coeff_sq : 0 \u2264 t * (1 - t) := h_pos_prod\n    nlinarith [hbY_le, h_coeff_sq]\n    \n  have h_sum_le := add_le_add_le h_aY_le_sq h_bY_le_sq\n  \n  have h_a_sq_le : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2 := hstrong\n  \n  have h_rhs_le := by\n    have h_w_le_sq : w ^ 2 \u2264 (\u03b1\u207b\u00b9 * wY) ^ 2 := by\n      have h_pos_w : 0 \u2264 \u03b1\u207b",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_2.lean:41:27: error: unexpected token 'end'; expected ':=' or '|'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_2.lean:21:21: error: linarith failed to find a contradiction\nt a b w aY bY wY \u03b2 \u03b1 h : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhw : 0 \u2264 w\nhaY : 0 \u2264 aY\nhbY : 0 \u2264 bY\nhaY_le : aY \u2264 \u03b2 * a\nhbY_le : bY \u2264 \u03b2 * b\nhw_le : w \u2264 \u03b1\u207b\u00b9 * wY\nhstrong : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 86214.59,
+      "lean_ms": 12467.94,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_strong_bilip_sq_le {t a b w aY bY wY \u03b2 \u03b1 h : \u211d}\n    (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) (haY : 0 \u2264 aY) (hbY : 0 \u2264 bY)\n    (haY_le : aY \u2264 \u03b2 * a) (hbY_le : bY \u2264 \u03b2 * b) (hw_le : w \u2264 \u03b1\u207b\u00b9 * wY)\n    (hstrong : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h ^ 2) :\n    (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (\u03b2 / \u03b1) ^ 2 * t * (1 - t) * wY ^ 2 + (\u03b2 * h) ^ 2 :=\n  by\n  have h_t_nonneg : 0 \u2264 t := ht0\n  have h_t1_nonneg : 0 \u2264 (1 - t) := by\n    nlinarith [ht1]\n  have h_pos_t1 : 0 \u2264 (1 - t) * (1 - t) := mul_nonneg_nonneg (by nlinarith [ht1]) (by nlinarith [ht1])\n  have h_pos_t : 0 \u2264 t * (1 - t) := mul_nonneg_nonneg (by nlinarith [ht0]) (by nlinarith [ht1])\n  \n  have h_aY_sq : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have h_coeff : 0 \u2264 (1 - t) := by nlinarith [ht1]\n    nlinarith [haY_le, h_coeff, h_pos_t1]\n  \n  have h_bY_sq : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have h_coeff : 0 \u2264 t := ht0\n    nlinarith [hbY_le, h_coeff, h_pos_t]\n    \n  have h_sum_sq : (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 + t * (\u03b2 * b) ^ 2 := \n    add_le_add_le h_aY_sq h_bY_sq\n    \n  have h_a_sq_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h",
+      "proof_body": "by\n  have h_t_nonneg : 0 \u2264 t := ht0\n  have h_t1_nonneg : 0 \u2264 (1 - t) := by\n    nlinarith [ht1]\n  have h_pos_t1 : 0 \u2264 (1 - t) * (1 - t) := mul_nonneg_nonneg (by nlinarith [ht1]) (by nlinarith [ht1])\n  have h_pos_t : 0 \u2264 t * (1 - t) := mul_nonneg_nonneg (by nlinarith [ht0]) (by nlinarith [ht1])\n  \n  have h_aY_sq : (1 - t) * aY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 := by\n    have h_coeff : 0 \u2264 (1 - t) := by nlinarith [ht1]\n    nlinarith [haY_le, h_coeff, h_pos_t1]\n  \n  have h_bY_sq : t * bY ^ 2 \u2264 t * (\u03b2 * b) ^ 2 := by\n    have h_coeff : 0 \u2264 t := ht0\n    nlinarith [hbY_le, h_coeff, h_pos_t]\n    \n  have h_sum_sq : (1 - t) * aY ^ 2 + t * bY ^ 2 \u2264 (1 - t) * (\u03b2 * a) ^ 2 + t * (\u03b2 * b) ^ 2 := \n    add_le_add_le h_aY_sq h_bY_sq\n    \n  have h_a_sq_bound : (1 - t) * a ^ 2 + t * b ^ 2 \u2264 t * (1 - t) * w ^ 2 + h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_3.lean:38:75: error: unexpected token 'end'; expected ':=' or '|'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_3.lean:24:43: error(lean.unknownIdentifier): Unknown identifier `mul_nonneg_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_3.lean:25:36: error(lean.unknownIdentifier): Unknown identifier `mul_nonneg_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_strong_bilip_sq_le_3.lean:29:4: error: linarith failed to find a contradiction\nt a b w aY bY wY \u03b2 \u03b1 h : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhw : 0 \u2264 w\nhaY : 0 \u2264 aY\nhbY : 0 \u2264 bY\nhaY_le : aY \u2264 \u03b2 * a\nhbY_le : bY \u2264 \u03b2 * b",
+      "error_class": "unknown identifier",
+      "latency_ms": 91136.87,
+      "lean_ms": 14079.21,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 119292.79,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 110382.72,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
