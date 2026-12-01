@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg",
+  "raw_name": "v7_tentacle_rayleigh_ub_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e9f0ad1a-9abd-469a-938a-606b95308ce2/scratch/v7_w2_tentacle_thm_t0.lean",
+  "milestone": "V7-W2",
+  "tier": "T0",
+  "statement": "theorem v7_tentacle_rayleigh_ub_alg {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) \u2264\n      64 / (3 * (4 * n ^ 2 + 2 + 3 * s))",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T12:32:59Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_tentacle_rw_denom_bound",
+    "RoughRicciPolytopes.antiprismTentacle",
+    "RoughRicciPolytopes.tentacleClosedData",
+    "RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg",
+    "RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg",
+    "RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub",
+    "RoughRicciPolytopes.antiprismTentacle_card_and_maxDegree",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v3_bipyramid_rayleigh_trig_alg",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rayleigh_ub_alg {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) \u2264\n      64 / (3 * (4 * n ^ 2 + 2 + 3 * s)) :=\n  by\n  have hn_pos : 0 < n := by linarith\n  have h_denom_pos : 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 > 0 := by\n    nlinarith\n  have h_denom_2_pos : 3 * (4 * n ^ 2 + 2 + 3 * s) > 0 := by\n    nlinarith",
+      "proof_body": "by\n  have hn_pos : 0 < n := by linarith\n  have h_denom_pos : 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 > 0 := by\n    nlinarith\n  have h_denom_2_pos : 3 * (4 * n ^ 2 + 2 + 3 * s) > 0 := by\n    nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_1.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_1.lean:14:2: error: unsolved goals\nn s : \u211d\nhs : 2 \u2264 s\nhsn : s \u2264 n\nhn_pos : 0 < n\nh_denom_pos : 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 > 0\nh_denom_2_pos : 3 * (4 * n ^ 2 + 2 + 3 * s) > 0\n\u22a2 (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) \u2264 64 / (3 * (4 * n ^ 2 + 2 + 3 * s))",
+      "error_class": "unsolved goals",
+      "latency_ms": 63480.16,
+      "lean_ms": 10319.98,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rayleigh_ub_alg {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) \u2264\n      64 / (3 * (4 * n ^ 2 + 2 + 3 * s)) :=\n  by\n  have hn_pos : 0 < n := by linarith\n  have h_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 := by nlinarith\n  have h_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s) := by\n    nlinarith\n  have h_le : (16 * n ^ 2 + 7) * (3 * (4 * n ^ 2 + 2 + 3 * s)) \u2264 64 * (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) := by\n    unfold (mul_div_eq_mul_inv)",
+      "proof_body": "by\n  have hn_pos : 0 < n := by linarith\n  have h_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 := by nlinarith\n  have h_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s) := by\n    nlinarith\n  have h_le : (16 * n ^ 2 + 7) * (3 * (4 * n ^ 2 + 2 + 3 * s)) \u2264 64 * (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) := by\n    unfold (mul_div_eq_mul_inv)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_2.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_2.lean:20:10: error: unexpected token '('; expected identifier\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_2.lean:14:2: error: unsolved goals\nn s : \u211d\nhs : 2 \u2264 s\nhsn : s \u2264 n\nhn_pos : 0 < n\nh_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2\nh_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s)\nh_le : (16 * n ^ 2 + 7) * (3 * (4 * n ^ 2 + 2 + 3 * s)) \u2264 64 * (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 70120.64,
+      "lean_ms": 5125.51,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rayleigh_ub_alg {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) \u2264\n      64 / (3 * (4 * n ^ 2 + 2 + 3 * s)) :=\n  by\n  have h_pos : 0 < n := by linarith\n  have h_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 := by nlinarith\n  have h_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s) := by nlinarith\n  let lhs := (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2)\n  let rhs := 64 / (3 * (4 * n ^ 2 + 2 + 3 * s))\n  have h_le : (16 * n ^ 2 + 7) * (3 * (4 * n ^ 2 + 2 + 3 * s)) \u2264 64 * (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) := by",
+      "proof_body": "by\n  have h_pos : 0 < n := by linarith\n  have h_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2 := by nlinarith\n  have h_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s) := by nlinarith\n  let lhs := (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2)\n  let rhs := 64 / (3 * (4 * n ^ 2 + 2 + 3 * s))\n  have h_le : (16 * n ^ 2 + 7) * (3 * (4 * n ^ 2 + 2 + 3 * s)) \u2264 64 * (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2) := by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_3.lean:1:0: warning: \n'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\nimport Mathlib.Basic.Real.Basic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7b-bbc61b3e/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rayleigh_ub_alg_3.lean:20:121: error: unsolved goals\nn s : \u211d\nhs : 2 \u2264 s\nhsn : s \u2264 n\nh_pos : 0 < n\nh_denom1 : 0 < 8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2\nh_denom2 : 0 < 3 * (4 * n ^ 2 + 2 + 3 * s)\nlhs : \u211d := (16 * n ^ 2 + 7) / (8 * n ^ 2 * (n + 1) + 6 * n ^ 2 * (n - 1) ^ 2)\nrhs : \u211d := 64 / (3 * (4 * n ^ 2 + 2 + 3 * s))",
+      "error_class": "unsolved goals",
+      "latency_ms": 44637.74,
+      "lean_ms": 5324.02,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 100919.07,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 92559.4,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -8383,6 +8383,13 @@ def octTri (n : ℕ) (hn : 2 ≤ n) (t : OctSubTri n) (i : Fin 3) : OctSubVert n
         Int.abs_natCast, Int.abs_natCast, Int.abs_natCast]
       exact_mod_cast hs)
 
+-- tier: T1
+private lemma octXYZ_octTri {n : ℕ} (hn : 2 ≤ n) (t : OctSubTri n) (i : Fin 3) :
+    octX (octTri n hn t i) = octSgn t.1.1 * ((octUnsigned n t i).1 : ℤ) ∧
+    octY (octTri n hn t i) = octSgn t.1.2.1 * ((octUnsigned n t i).2.1 : ℤ) ∧
+    octZ (octTri n hn t i) = octSgn t.1.2.2 * ((octUnsigned n t i).2.2 : ℤ) := by
+  dsimp [octTri]; exact octXYZ_mkOctVert n _ _ _ _
+
 /-- Outward supporting normal `octNormal n t` with `⟪octNormal n t, octPos n (octTri t i)⟫ = 1`. -/
 def octNormal (n : ℕ) (t : OctSubTri n) : Euc 3 :=
   let a := t.2.1.1
@@ -8590,12 +8597,12 @@ theorem octSub_tri_combinatorics {n : ℕ} (hn : 2 ≤ n) :
         · let t' : OctSubTri n := ((sx, sy, !sz), (a, b))
           have hne_t : t' ≠ ((sx, sy, sz), (a, b)) := by
             intro h; have h1 := congrArg (fun q ↦ q.1.2.2) h; cases sz <;> simp [t'] at h1
+          have hc0 : n - 1 - a.1 - b.1 = 0 := by omega
           refine ⟨t', 0, 1, hne_t,
             octVert_ext ?_ ?_ ?_, octVert_ext ?_ ?_ ?_⟩
-          all_goals {
-            simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t']
-            first | rfl | { dsimp; rw [show n - 1 - a.1 - b.1 = 0 by omega]; simp }
-          }
+          (all_goals simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t',
+            Matrix.cons_val_zero, vec3_val_one])
+          all_goals simp only [hc0, Nat.cast_zero, mul_zero]
       · by_cases hA : 1 ≤ a.1
         · let t' : OctSubTri n :=
             ((sx, sy, sz), (⟨n - a.1, by omega⟩, ⟨n - 1 - b.1, by omega⟩))
@@ -8609,12 +8616,12 @@ theorem octSub_tri_combinatorics {n : ℕ} (hn : 2 ≤ n) :
         · let t' : OctSubTri n := ((!sx, sy, sz), (a, b))
           have hne_t : t' ≠ ((sx, sy, sz), (a, b)) := by
             intro h; have h1 := congrArg (fun q ↦ q.1.1) h; cases sx <;> simp [t'] at h1
+          have ha0 : a.1 = 0 := by omega
           refine ⟨t', 1, 2, hne_t,
             octVert_ext ?_ ?_ ?_, octVert_ext ?_ ?_ ?_⟩
-          all_goals {
-            simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t']
-            first | rfl | { dsimp; rw [show a.1 = 0 by omega]; simp }
-          }
+          (all_goals simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t',
+            vec3_val_one, vec3_val_two])
+          all_goals simp only [ha0, Nat.cast_zero, mul_zero]
       · by_cases hB : 1 ≤ b.1
         · let t' : OctSubTri n :=
             ((sx, sy, sz), (⟨n - 1 - a.1, by omega⟩, ⟨n - b.1, by omega⟩))
@@ -8628,12 +8635,12 @@ theorem octSub_tri_combinatorics {n : ℕ} (hn : 2 ≤ n) :
         · let t' : OctSubTri n := ((sx, !sy, sz), (a, b))
           have hne_t : t' ≠ ((sx, sy, sz), (a, b)) := by
             intro h; have h1 := congrArg (fun q ↦ q.1.2.1) h; cases sy <;> simp [t'] at h1
+          have hb0 : b.1 = 0 := by omega
           refine ⟨t', 0, 2, hne_t,
             octVert_ext ?_ ?_ ?_, octVert_ext ?_ ?_ ?_⟩
-          all_goals {
-            simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t']
-            first | rfl | { dsimp; rw [show b.1 = 0 by omega]; simp }
-          }
+          (all_goals simp only [hxyz_tri, octUnsigned, hlt, ↓reduceIte, t',
+            Matrix.cons_val_zero, vec3_val_two])
+          all_goals simp only [hb0, Nat.cast_zero, mul_zero]
     · -- Down triangle `(A, B, C) = (n - 1 - a.1, n - 1 - b.1, a.1 + b.1 - n)`:
       refine ⟨?_, ?_, ?_⟩
       · let t' : OctSubTri n :=
@@ -8787,11 +8794,11 @@ theorem octSub_zero_mem_interior {n : ℕ} (hn : 2 ≤ n) :
       octPos n v_zn = WithLp.toLp 2 ![0, 0, -R_ax] := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
       (ext r; fin_cases r <;>
-        simp [octPos, octRho, octIntVec, v_xp, v_xn, v_yp, v_yn, v_zp, v_zn, R_ax] <;> ring)
+        simp [octPos, octRho, octIntVec, v_xp, v_xn, v_yp, v_yn, v_zp, v_zn, R_ax])
   set C_set := convexHull ℝ (Set.range (octPos n))
   have h0_mem : (0 : Euc 3) ∈ C_set := by
     have hmid : (0 : Euc 3) = (1 / 2 : ℝ) • octPos n v_xp + (1 / 2 : ℝ) • octPos n v_xn := by
-      rw [hax_pos.1, hax_pos.2.1]; ext r; fin_cases r <;> simp <;> ring
+      rw [hax_pos.1, hax_pos.2.1]; ext r; fin_cases r <;> simp
     rw [hmid]
     exact convex_convexHull ℝ (Set.range (octPos n))
       (subset_convexHull ℝ _ ⟨v_xp, rfl⟩) (subset_convexHull ℝ _ ⟨v_xn, rfl⟩)
@@ -8831,17 +8838,17 @@ theorem octSub_zero_mem_interior {n : ℕ} (hn : 2 ≤ n) :
       dsimp [p_x]; split_ifs with h0
       · rw [hax_pos.1, abs_of_nonneg h0]; ext r; fin_cases r <;> simp [hR_pos.ne']
       · rw [hax_pos.2.1, abs_of_neg (not_le.mp h0)]
-        ext r; fin_cases r <;> simp <;> field_simp [hR_pos.ne']
+        ext r; (fin_cases r <;> simp); field_simp [hR_pos.ne']
     have h1_eq : (|x 1| / R_ax) • p_y = WithLp.toLp 2 ![0, x 1, 0] := by
       dsimp [p_y]; split_ifs with h1
       · rw [hax_pos.2.2.1, abs_of_nonneg h1]; ext r; fin_cases r <;> simp [hR_pos.ne']
       · rw [hax_pos.2.2.2.1, abs_of_neg (not_le.mp h1)]
-        ext r; fin_cases r <;> simp <;> field_simp [hR_pos.ne']
+        ext r; (fin_cases r <;> simp); field_simp [hR_pos.ne']
     have h2_eq : (|x 2| / R_ax) • p_z = WithLp.toLp 2 ![0, 0, x 2] := by
       dsimp [p_z]; split_ifs with h2
       · rw [hax_pos.2.2.2.2.1, abs_of_nonneg h2]; ext r; fin_cases r <;> simp [hR_pos.ne']
       · rw [hax_pos.2.2.2.2.2, abs_of_neg (not_le.mp h2)]
-        ext r; fin_cases r <;> simp <;> field_simp [hR_pos.ne']
+        ext r; (fin_cases r <;> simp); field_simp [hR_pos.ne']
     dsimp only [w, pts4, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
     change (|x 0| / R_ax) • p_x + (|x 1| / R_ax) • p_y + (|x 2| / R_ax) • p_z +
       (1 - (|x 0| + |x 1| + |x 2|) / R_ax) • (0 : Euc 3) = x
@@ -8861,6 +8868,22 @@ theorem octSub_zero_mem_interior {n : ℕ} (hn : 2 ≤ n) :
     · exact hpy_mem
     · exact hpz_mem
     · exact h0_mem
+
+-- tier: T1
+private lemma octUnsigned_diff_sq_eq_one {n : ℕ} (t : OctSubTri n) (i : Fin 3) :
+    let α_z : ℤ :=
+      if t.2.1.1 + t.2.2.1 < n then (t.2.1.1 : ℤ) else ((n - 1 - t.2.1.1 : ℕ) : ℤ) + 1
+    let β_z : ℤ :=
+      if t.2.1.1 + t.2.2.1 < n then (t.2.2.1 : ℤ) else ((n - 1 - t.2.2.1 : ℕ) : ℤ) + 1
+    let γ_z : ℤ :=
+      if t.2.1.1 + t.2.2.1 < n then ((n - 1 - t.2.1.1 - t.2.2.1 : ℕ) : ℤ)
+      else ((t.2.1.1 + t.2.2.1 - n : ℕ) : ℤ) + 1
+    (((octUnsigned n t i).1 : ℤ) - α_z) ^ 2 +
+      (((octUnsigned n t i).2.1 : ℤ) - β_z) ^ 2 +
+      (((octUnsigned n t i).2.2 : ℤ) - γ_z) ^ 2 = 1 := by
+  rcases t with ⟨_, ⟨⟨a, _⟩, ⟨b, _⟩⟩⟩
+  dsimp only [octUnsigned]
+  split_ifs with hlt <;> fin_cases i <;> (dsimp; ring)
 
 -- tier: T2
 theorem octSub_normal_master {n : ℕ} (hn : 2 ≤ n)
@@ -9149,53 +9172,18 @@ theorem octSub_normal_master {n : ℕ} (hn : 2 ≤ n)
           (octSgn_props _).2.2.1, one_mul, sub_self])
     have hsq1 : ((X_z - α_z : ℤ) : ℝ) ^ 2 + ((Y_z - β_z : ℤ) : ℝ) ^ 2 +
         ((Z_z - γ_z : ℤ) : ℝ) ^ 2 = 1 := by
+      have hx_abs : X_z = ((octUnsigned n t i).1 : ℤ) := by
+        dsimp [X_z]; rw [hxyz.1, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
+      have hy_abs : Y_z = ((octUnsigned n t i).2.1 : ℤ) := by
+        dsimp [Y_z]; rw [hxyz.2.1, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
+      have hz_abs : Z_z = ((octUnsigned n t i).2.2 : ℤ) := by
+        dsimp [Z_z]; rw [hxyz.2.2, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
       have hsq_z : (X_z - α_z) ^ 2 + (Y_z - β_z) ^ 2 + (Z_z - γ_z) ^ 2 = 1 := by
-        have hx_abs : X_z = ((octUnsigned n t i).1 : ℤ) := by
-          dsimp [X_z]; rw [hxyz.1, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
-        have hy_abs : Y_z = ((octUnsigned n t i).2.1 : ℤ) := by
-          dsimp [Y_z]; rw [hxyz.2.1, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
-        have hz_abs : Z_z = ((octUnsigned n t i).2.2 : ℤ) := by
-          dsimp [Z_z]; rw [hxyz.2.2, abs_mul, (octSgn_props _).2.1, one_mul, Int.abs_natCast]
         rw [hx_abs, hy_abs, hz_abs]
-        dsimp only [α_z, β_z, γ_z]
-        by_cases hlt : t.2.1.1 + t.2.2.1 < n
-        · simp only [octUnsigned, hlt, ↓reduceIte]
-          fin_cases i
-          · dsimp only [Matrix.cons_val_zero]
-            have h1 : (((t.2.1.1 + 1 : ℕ) : ℤ) - (t.2.1.1 : ℤ)) = 1 := by omega
-            rw [h1, sub_self, sub_self]; norm_num
-          · dsimp only [vec3_val_one]
-            have h2 : (((t.2.2.1 + 1 : ℕ) : ℤ) - (t.2.2.1 : ℤ)) = 1 := by omega
-            rw [sub_self, h2, sub_self]; norm_num
-          · dsimp only [vec3_val_two]
-            have h3 : (((n - t.2.1.1 - t.2.2.1 : ℕ) : ℤ) -
-                ((n - 1 - t.2.1.1 - t.2.2.1 : ℕ) : ℤ)) = 1 := by omega
-            rw [sub_self, sub_self, h3]; norm_num
-        · simp only [octUnsigned, hlt, ↓reduceIte]
-          fin_cases i
-          · dsimp only [Matrix.cons_val_zero]
-            have h1 : ((n - t.2.1.1 : ℕ) : ℤ) - (((n - 1 - t.2.1.1 : ℕ) : ℤ) + 1) = 0 := by omega
-            have h2 : ((n - t.2.2.1 : ℕ) : ℤ) - (((n - 1 - t.2.2.1 : ℕ) : ℤ) + 1) = 0 := by omega
-            have h3 : ((t.2.1.1 + t.2.2.1 - n : ℕ) : ℤ) -
-                (((t.2.1.1 + t.2.2.1 - n : ℕ) : ℤ) + 1) = -1 := by omega
-            rw [h1, h2, h3]; norm_num
-          · dsimp only [vec3_val_one]
-            have h1 : ((n - t.2.1.1 : ℕ) : ℤ) - (((n - 1 - t.2.1.1 : ℕ) : ℤ) + 1) = 0 := by omega
-            have h2 : ((n - 1 - t.2.2.1 : ℕ) : ℤ) -
-                (((n - 1 - t.2.2.1 : ℕ) : ℤ) + 1) = -1 := by omega
-            have h3 : ((t.2.1.1 + t.2.2.1 + 1 - n : ℕ) : ℤ) -
-                (((t.2.1.1 + t.2.2.1 - n : ℕ) : ℤ) + 1) = 0 := by omega
-            rw [h1, h2, h3]; norm_num
-          · dsimp only [vec3_val_two]
-            have h1 : ((n - 1 - t.2.1.1 : ℕ) : ℤ) -
-                (((n - 1 - t.2.1.1 : ℕ) : ℤ) + 1) = -1 := by omega
-            have h2 : ((n - t.2.2.1 : ℕ) : ℤ) - (((n - 1 - t.2.2.1 : ℕ) : ℤ) + 1) = 0 := by omega
-            have h3 : ((t.2.1.1 + t.2.2.1 + 1 - n : ℕ) : ℤ) -
-                (((t.2.1.1 + t.2.2.1 - n : ℕ) : ℤ) + 1) = 0 := by omega
-            rw [h1, h2, h3]; norm_num
+        exact octUnsigned_diff_sq_eq_one t i
       exact_mod_cast hsq_z
     rw [hpos_inner, hres_id, hd_zero.1, hd_zero.2.1, hd_zero.2.2, hsq1]
-    ring
+    simp only [Int.cast_zero, zero_mul, sub_self, mul_zero, add_zero, sub_zero]
 
 -- tier: T2
 theorem octSub_cross_ne_zero {n : ℕ} (hn : 2 ≤ n) (t : OctSubTri n) :
@@ -9340,165 +9328,95 @@ theorem octSub_card_vert {n : ℕ} (hn : 2 ≤ n) :
     simp only [Fintype.card_prod, Fintype.card_bool, Fintype.card_fin]
     ring
   let P0 := (octSubClosedData n hn).toSupportTriData3.toPolytope
-  have heuler := (simplicial_polytope3_euler P0 hSimp).2
+  obtain ⟨h4, heuler, _⟩ := simplicial_polytope3_euler P0 hSimp
   have hF_univ : P0.facets.card = Fintype.card P0.Facet := Finset.card_univ
-  rw [hF_univ, hcardF, hcardTri, hcardV] at heuler
+  rw [hcardV] at h4 heuler
+  rw [hF_univ, hcardF, hcardTri] at heuler
   omega
 
--- tier: T2
-theorem octSub_incTri_card {n : ℕ} (hn : 2 ≤ n) (q : OctSubVert n) :
-    (Finset.univ.filter (fun t : OctSubTri n ↦ ∃ i : Fin 3, octTri n hn t i = q)).card =
-      if |octX q| = (n : ℤ) ∨ |octY q| = (n : ℤ) ∨ |octZ q| = (n : ℤ) then 4 else 6 := by
-  -- Factor incident triangles into octant-sign choices × grid pairs:
-  set X := (octX q).natAbs
-  set Y := (octY q).natAbs
-  set Z := (octZ q).natAbs
-  have hsum_int := octVert_abs_sum q
-  have hXYZ : X + Y + Z = n := by
-    have hcast : ((X + Y + Z : ℕ) : ℤ) = (n : ℤ) := by
-      simp only [Nat.cast_add, X, Y, Z, Int.natCast_natAbs]
-      exact hsum_int
-    exact Int.ofNat.inj hcast
-  let S_sgn : Finset (Bool × Bool × Bool) :=
-    Finset.univ.filter fun s ↦
-      octSgn s.1 * (X : ℤ) = octX q ∧
-      octSgn s.2.1 * (Y : ℤ) = octY q ∧
-      octSgn s.2.2 * (Z : ℤ) = octZ q
-  let S_grid : Finset (Fin n × Fin n) :=
-    Finset.univ.filter fun ab ↦ ∃ i : Fin 3, octUnsignedGrid n ab i = (X, Y, Z)
-  have hprod_eq :
-      Finset.univ.filter (fun t : OctSubTri n ↦ ∃ i : Fin 3, octTri n hn t i = q) =
-        S_sgn ×ˢ S_grid := by
-    ext ⟨s, ab⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_product, S_sgn, S_grid]
-    constructor
-    · rintro ⟨i, hi⟩
-      have hx := congrArg octX hi
-      have hy := congrArg octY hi
-      have hz := congrArg octZ hi
-      dsimp [octTri] at hx hy hz
-      rw [(octXYZ_mkOctVert n _ _ _ _).1] at hx
-      rw [(octXYZ_mkOctVert n _ _ _ _).2.1] at hy
-      rw [(octXYZ_mkOctVert n _ _ _ _).2.2] at hz
-      set u := octUnsigned n (s, ab) i
-      have huX : u.1 = X := by
-        have habs := congrArg Int.natAbs hx
-        rwa [Int.natAbs_mul, (by cases s.1 <;> decide : (octSgn s.1).natAbs = 1), one_mul,
-          Int.natAbs_natCast] at habs
-      have huY : u.2.1 = Y := by
-        have habs := congrArg Int.natAbs hy
-        rwa [Int.natAbs_mul, (by cases s.2.1 <;> decide : (octSgn s.2.1).natAbs = 1), one_mul,
-          Int.natAbs_natCast] at habs
-      have huZ : u.2.2 = Z := by
-        have habs := congrArg Int.natAbs hz
-        rwa [Int.natAbs_mul, (by cases s.2.2 <;> decide : (octSgn s.2.2).natAbs = 1), one_mul,
-          Int.natAbs_natCast] at habs
-      refine ⟨⟨huX ▸ hx, huY ▸ hy, huZ ▸ hz⟩, ⟨i, ?_⟩⟩
-      change u = (X, Y, Z)
-      exact Prod.ext huX (Prod.ext huY huZ)
-    · rintro ⟨⟨hsx, hsy, hsz⟩, ⟨i, hi⟩⟩
-      refine ⟨i, octVert_ext ?_ ?_ ?_⟩
-      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).1]
-        have h1 : (octUnsigned n (s, ab) i).1 = X := congrArg Prod.fst hi
-        rw [h1, hsx]
-      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).2.1]
-        have h1 : (octUnsigned n (s, ab) i).2.1 = Y := congrArg (fun p ↦ p.2.1) hi
-        rw [h1, hsy]
-      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).2.2]
-        have h1 : (octUnsigned n (s, ab) i).2.2 = Z := congrArg (fun p ↦ p.2.2) hi
-        rw [h1, hsz]
-  rw [hprod_eq, Finset.card_product]
-  -- Cardinality of `S_sgn`:
-  have h1d_card : ∀ (w : ℤ),
-      (Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w)).card =
-        if w.natAbs = 0 then 2 else 1 := by
-    intro w
-    by_cases h0 : w.natAbs = 0
-    · have hw0 : w = 0 := Int.natAbs_eq_zero.mp h0
-      subst hw0; decide
-    · simp only [h0, ↓reduceIte]
-      rcases le_or_gt 0 w with hp | hn_w
-      · have hw_pos : 0 < w := lt_of_le_of_ne hp (Ne.symm (mt Int.natAbs_eq_zero.mpr h0))
-        have heq_f : Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w) =
-            {true} := by
-          ext b; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-          rw [Int.natCast_natAbs, abs_of_pos hw_pos]
-          cases b <;> dsimp [octSgn]
-          · simp only [Bool.false_eq_true, iff_false]; omega
-          · simp only [one_mul, iff_true]
-        rw [heq_f, Finset.card_singleton]
-      · have heq_f : Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w) =
-            {false} := by
-          ext b; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-          rw [Int.natCast_natAbs, abs_of_neg hn_w]
-          cases b <;> dsimp [octSgn]
-          · simp only [iff_true]; omega
-          · simp only [one_mul, Bool.true_eq_false, iff_false]; omega
-        rw [heq_f, Finset.card_singleton]
-  have hSsgn_card : S_sgn.card =
-      (if X = 0 then 2 else 1) * (if Y = 0 then 2 else 1) * (if Z = 0 then 2 else 1) := by
-    let Fx := Finset.univ.filter (fun b : Bool ↦ octSgn b * (X : ℤ) = octX q)
-    let Fy := Finset.univ.filter (fun b : Bool ↦ octSgn b * (Y : ℤ) = octY q)
-    let Fz := Finset.univ.filter (fun b : Bool ↦ octSgn b * (Z : ℤ) = octZ q)
-    have hprod_s : S_sgn = Fx ×ˢ (Fy ×ˢ Fz) := by
-      ext ⟨bx, by_, bz⟩
-      simp [S_sgn, Fx, Fy, Fz]
-    rw [hprod_s, Finset.card_product, Finset.card_product,
-      h1d_card (octX q), h1d_card (octY q), h1d_card (octZ q), mul_assoc]
-  rw [hSsgn_card]
-  -- Equivalence between `|octX q| = n ∨ |octY q| = n ∨ |octZ q| = n` and `X = n ∨ Y = n ∨ Z = n`:
-  have hax_iff : (|octX q| = (n : ℤ) ∨ |octY q| = (n : ℤ) ∨ |octZ q| = (n : ℤ)) ↔
-      (X = n ∨ Y = n ∨ Z = n) := by
-    simp only [← Int.natCast_natAbs, Nat.cast_inj, X, Y, Z]
-  rw [if_congr hax_iff rfl rfl]
-  -- Characterize `ab ∈ S_grid`:
-  have hmem_grid : ∀ ab : Fin n × Fin n, ab ∈ S_grid ↔
+-- tier: T1
+private lemma octSub_grid_card_interior {n x0 y0 z0 : ℕ}
+    (hXYZ : x0 + y0 + z0 = n) (hX0 : x0 ≠ 0) (hY0 : y0 ≠ 0) (hZ0 : z0 ≠ 0)
+    (Sg : Finset (Fin n × Fin n))
+    (hmem_grid : ∀ ab : Fin n × Fin n, ab ∈ Sg ↔
       (ab.1.1 + ab.2.1 < n ∧
-        ((ab.1.1 + 1 = X ∧ ab.2.1 = Y) ∨
-         (ab.1.1 = X ∧ ab.2.1 + 1 = Y) ∨
-         (ab.1.1 = X ∧ ab.2.1 = Y))) ∨
+        ((ab.1.1 + 1 = x0 ∧ ab.2.1 = y0) ∨
+         (ab.1.1 = x0 ∧ ab.2.1 + 1 = y0) ∨
+         (ab.1.1 = x0 ∧ ab.2.1 = y0))) ∨
       (n ≤ ab.1.1 + ab.2.1 ∧
-        ((n - ab.1.1 = X ∧ n - ab.2.1 = Y) ∨
-         (n - ab.1.1 = X ∧ n - 1 - ab.2.1 = Y) ∨
-         (n - 1 - ab.1.1 = X ∧ n - ab.2.1 = Y))) := by
-    intro ⟨a, b⟩
+        ((n - ab.1.1 = x0 ∧ n - ab.2.1 = y0) ∨
+         (n - ab.1.1 = x0 ∧ n - 1 - ab.2.1 = y0) ∨
+         (n - 1 - ab.1.1 = x0 ∧ n - ab.2.1 = y0)))) :
+    Sg.card = 6 := by
+  let u1 : Fin n × Fin n := (⟨x0 - 1, by omega⟩, ⟨y0, by omega⟩)
+  let u2 : Fin n × Fin n := (⟨x0, by omega⟩, ⟨y0 - 1, by omega⟩)
+  let u3 : Fin n × Fin n := (⟨x0, by omega⟩, ⟨y0, by omega⟩)
+  let d1 : Fin n × Fin n := (⟨n - x0, by omega⟩, ⟨n - y0, by omega⟩)
+  let d2 : Fin n × Fin n := (⟨n - x0, by omega⟩, ⟨n - 1 - y0, by omega⟩)
+  let d3 : Fin n × Fin n := (⟨n - 1 - x0, by omega⟩, ⟨n - y0, by omega⟩)
+  let S_up : Finset (Fin n × Fin n) := {u1, u2, u3}
+  let S_dn : Finset (Fin n × Fin n) := {d1, d2, d3}
+  have hup_lt : ∀ p ∈ S_up, p.1.1 + p.2.1 < n := by
+    intro p hp
+    rcases Finset.mem_insert.mp hp with rfl | hp
+    · dsimp [u1]; omega
+    · rcases Finset.mem_insert.mp hp with rfl | hp
+      · dsimp [u2]; omega
+      · rw [Finset.mem_singleton.mp hp]; dsimp [u3]; omega
+  have hdn_ge : ∀ p ∈ S_dn, n ≤ p.1.1 + p.2.1 := by
+    intro p hp
+    rcases Finset.mem_insert.mp hp with rfl | hp
+    · dsimp [d1]; omega
+    · rcases Finset.mem_insert.mp hp with rfl | hp
+      · dsimp [d2]; omega
+      · rw [Finset.mem_singleton.mp hp]; dsimp [d3]; omega
+  have hdisj : Disjoint S_up S_dn :=
+    Finset.disjoint_left.mpr fun p h1 h2 ↦ Nat.not_le_of_gt (hup_lt p h1) (hdn_ge p h2)
+  have hSg : Sg = S_up ∪ S_dn := by
+    ext ⟨a, b⟩
+    rw [Finset.mem_union, hmem_grid]
     have ha := a.2; have hb := b.2
-    simp only [S_grid, Finset.mem_filter, Finset.mem_univ, true_and, octUnsignedGrid, octUnsigned]
     by_cases hlt : a.1 + b.1 < n
-    · simp only [hlt, ↓reduceIte, not_le.mpr hlt, false_and, or_false, true_and]
-      constructor
-      · rintro ⟨i, hi⟩
-        fin_cases i <;> {
-          dsimp at hi
-          injection hi with h1 h23
-          injection h23 with h2 h3
-          omega
-        }
-      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩)
-        · exact ⟨0, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
-        · exact ⟨1, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
-        · exact ⟨2, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+    · have hnot_dn : (a, b) ∉ S_dn := fun hm ↦ Nat.not_le_of_gt hlt (hdn_ge _ hm)
+      simp only [hlt, not_le.mpr hlt, true_and, false_and, or_false, hnot_dn]
+      dsimp only [S_up, u1, u2, u3]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff]
+      omega
     · have hge : n ≤ a.1 + b.1 := Nat.le_of_not_lt hlt
-      simp only [hlt, ↓reduceIte, hge, false_and, true_and, false_or]
-      constructor
-      · rintro ⟨i, hi⟩
-        fin_cases i <;> {
-          dsimp at hi
-          injection hi with h1 h23
-          injection h23 with h2 h3
-          omega
-        }
-      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩)
-        · exact ⟨0, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
-        · exact ⟨1, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
-        · exact ⟨2, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
-  -- Generalize `S_grid, X, Y, Z` and clear `q` so `X, Y, Z : ℕ` have zero `whnf` overhead:
-  generalize hSg_def : S_grid = Sg at hmem_grid ⊢
-  generalize hX_def : X = x0 at hXYZ hmem_grid ⊢
-  generalize hY_def : Y = y0 at hXYZ hmem_grid ⊢
-  generalize hZ_def : Z = z0 at hXYZ hmem_grid ⊢
-  clear hSg_def hX_def hY_def hZ_def hax_iff hSsgn_card h1d_card hprod_eq S_grid S_sgn
-    X Y Z hsum_int q
+      have hnot_up : (a, b) ∉ S_up := fun hm ↦ hlt (hup_lt _ hm)
+      simp only [hlt, hge, false_and, true_and, false_or, hnot_up]
+      dsimp only [S_dn, d1, d2, d3]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff]
+      omega
+  have hc_up : S_up.card = 3 := by
+    dsimp [S_up]
+    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+    · simp only [Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff, u2, u3]; omega
+    · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff,
+        u1, u2, u3]; omega
+  have hc_dn : S_dn.card = 3 := by
+    dsimp [S_dn]
+    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+    · simp only [Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff, d2, d3]; omega
+    · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff,
+        d1, d2, d3]; omega
+  rw [hSg, Finset.card_union_of_disjoint hdisj, hc_up, hc_dn]
+
+-- tier: T1
+private lemma octSub_grid_card {n x0 y0 z0 : ℕ} (hn : 2 ≤ n) (hXYZ : x0 + y0 + z0 = n)
+    (Sg : Finset (Fin n × Fin n))
+    (hmem_grid : ∀ ab : Fin n × Fin n, ab ∈ Sg ↔
+      (ab.1.1 + ab.2.1 < n ∧
+        ((ab.1.1 + 1 = x0 ∧ ab.2.1 = y0) ∨
+         (ab.1.1 = x0 ∧ ab.2.1 + 1 = y0) ∨
+         (ab.1.1 = x0 ∧ ab.2.1 = y0))) ∨
+      (n ≤ ab.1.1 + ab.2.1 ∧
+        ((n - ab.1.1 = x0 ∧ n - ab.2.1 = y0) ∨
+         (n - ab.1.1 = x0 ∧ n - 1 - ab.2.1 = y0) ∨
+         (n - 1 - ab.1.1 = x0 ∧ n - ab.2.1 = y0)))) :
+    (if x0 = 0 then 2 else 1) * (if y0 = 0 then 2 else 1) * (if z0 = 0 then 2 else 1) *
+      Sg.card =
+    if x0 = n ∨ y0 = n ∨ z0 = n then 4 else 6 := by
   by_cases hax : x0 = n ∨ y0 = n ∨ z0 = n
   · simp only [hax, ↓reduceIte]
     rcases hax with hXn | hYn | hZn
@@ -9581,61 +9499,157 @@ theorem octSub_incTri_card {n : ℕ} (hn : 2 ≤ n) (q : OctSubVert n) :
             · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff,
                 p1, p2, p3]; omega
           rw [hSg, hcard3]; simp only [hX0, hY0, hZ0, ↓reduceIte]
-        · -- Interior octant vertex (`x0 ≥ 1, y0 ≥ 1, z0 ≥ 1`): `3` Up + `3` Down = `6` triangles:
-          let u1 : Fin n × Fin n := (⟨x0 - 1, by omega⟩, ⟨y0, by omega⟩)
-          let u2 : Fin n × Fin n := (⟨x0, by omega⟩, ⟨y0 - 1, by omega⟩)
-          let u3 : Fin n × Fin n := (⟨x0, by omega⟩, ⟨y0, by omega⟩)
-          let d1 : Fin n × Fin n := (⟨n - x0, by omega⟩, ⟨n - y0, by omega⟩)
-          let d2 : Fin n × Fin n := (⟨n - x0, by omega⟩, ⟨n - 1 - y0, by omega⟩)
-          let d3 : Fin n × Fin n := (⟨n - 1 - x0, by omega⟩, ⟨n - y0, by omega⟩)
-          let S_up : Finset (Fin n × Fin n) := {u1, u2, u3}
-          let S_dn : Finset (Fin n × Fin n) := {d1, d2, d3}
-          have hup_lt : ∀ p ∈ S_up, p.1.1 + p.2.1 < n := by
-            intro p hp
-            rcases Finset.mem_insert.mp hp with rfl | hp
-            · dsimp [u1]; omega
-            · rcases Finset.mem_insert.mp hp with rfl | hp
-              · dsimp [u2]; omega
-              · rw [Finset.mem_singleton.mp hp]; dsimp [u3]; omega
-          have hdn_ge : ∀ p ∈ S_dn, n ≤ p.1.1 + p.2.1 := by
-            intro p hp
-            rcases Finset.mem_insert.mp hp with rfl | hp
-            · dsimp [d1]; omega
-            · rcases Finset.mem_insert.mp hp with rfl | hp
-              · dsimp [d2]; omega
-              · rw [Finset.mem_singleton.mp hp]; dsimp [d3]; omega
-          have hdisj : Disjoint S_up S_dn :=
-            Finset.disjoint_left.mpr fun p h1 h2 ↦ Nat.not_le_of_gt (hup_lt p h1) (hdn_ge p h2)
-          have hSg : Sg = S_up ∪ S_dn := by
-            ext ⟨a, b⟩
-            rw [Finset.mem_union, hmem_grid]
-            have ha := a.2; have hb := b.2
-            by_cases hlt : a.1 + b.1 < n
-            · have hnot_dn : (a, b) ∉ S_dn := fun hm ↦ Nat.not_le_of_gt hlt (hdn_ge _ hm)
-              simp only [hlt, not_le.mpr hlt, true_and, false_and, or_false, hnot_dn]
-              dsimp only [S_up, u1, u2, u3]
-              simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff]
-              omega
-            · have hge : n ≤ a.1 + b.1 := Nat.le_of_not_lt hlt
-              have hnot_up : (a, b) ∉ S_up := fun hm ↦ hlt (hup_lt _ hm)
-              simp only [hlt, hge, false_and, true_and, false_or, hnot_up]
-              dsimp only [S_dn, d1, d2, d3]
-              simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff]
-              omega
-          have hc_up : S_up.card = 3 := by
-            dsimp [S_up]
-            rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
-            · simp only [Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff, u2, u3]; omega
-            · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff,
-                u1, u2, u3]; omega
-          have hc_dn : S_dn.card = 3 := by
-            dsimp [S_dn]
-            rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
-            · simp only [Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff, d2, d3]; omega
-            · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Fin.ext_iff,
-                d1, d2, d3]; omega
-          rw [hSg, Finset.card_union_of_disjoint hdisj, hc_up, hc_dn]
+        · rw [octSub_grid_card_interior hXYZ hX0 hY0 hZ0 Sg hmem_grid]
           simp only [hX0, hY0, hZ0, ↓reduceIte]
+
+-- tier: T2
+theorem octSub_incTri_card {n : ℕ} (hn : 2 ≤ n) (q : OctSubVert n) :
+    (Finset.univ.filter (fun t : OctSubTri n ↦ ∃ i : Fin 3, octTri n hn t i = q)).card =
+      if |octX q| = (n : ℤ) ∨ |octY q| = (n : ℤ) ∨ |octZ q| = (n : ℤ) then 4 else 6 := by
+  -- Factor incident triangles into octant-sign choices × grid pairs:
+  set X := (octX q).natAbs
+  set Y := (octY q).natAbs
+  set Z := (octZ q).natAbs
+  have hsum_int := octVert_abs_sum q
+  have hXYZ : X + Y + Z = n := by
+    have hcast : ((X + Y + Z : ℕ) : ℤ) = (n : ℤ) := by
+      simp only [Nat.cast_add, X, Y, Z, Int.natCast_natAbs]
+      exact hsum_int
+    exact Int.ofNat.inj hcast
+  let S_sgn : Finset (Bool × Bool × Bool) :=
+    Finset.univ.filter fun s ↦
+      octSgn s.1 * (X : ℤ) = octX q ∧
+      octSgn s.2.1 * (Y : ℤ) = octY q ∧
+      octSgn s.2.2 * (Z : ℤ) = octZ q
+  let S_grid : Finset (Fin n × Fin n) :=
+    Finset.univ.filter fun ab ↦ ∃ i : Fin 3, octUnsignedGrid n ab i = (X, Y, Z)
+  have hprod_eq :
+      Finset.univ.filter (fun t : OctSubTri n ↦ ∃ i : Fin 3, octTri n hn t i = q) =
+        S_sgn ×ˢ S_grid := by
+    ext ⟨s, ab⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_product, S_sgn, S_grid]
+    constructor
+    · rintro ⟨i, hi⟩
+      have hx := congrArg octX hi
+      have hy := congrArg octY hi
+      have hz := congrArg octZ hi
+      dsimp [octTri] at hx hy hz
+      rw [(octXYZ_mkOctVert n _ _ _ _).1] at hx
+      rw [(octXYZ_mkOctVert n _ _ _ _).2.1] at hy
+      rw [(octXYZ_mkOctVert n _ _ _ _).2.2] at hz
+      set u := octUnsigned n (s, ab) i
+      have huX : u.1 = X := by
+        have habs := congrArg Int.natAbs hx
+        rwa [Int.natAbs_mul, (by cases s.1 <;> decide : (octSgn s.1).natAbs = 1), one_mul,
+          Int.natAbs_natCast] at habs
+      have huY : u.2.1 = Y := by
+        have habs := congrArg Int.natAbs hy
+        rwa [Int.natAbs_mul, (by cases s.2.1 <;> decide : (octSgn s.2.1).natAbs = 1), one_mul,
+          Int.natAbs_natCast] at habs
+      have huZ : u.2.2 = Z := by
+        have habs := congrArg Int.natAbs hz
+        rwa [Int.natAbs_mul, (by cases s.2.2 <;> decide : (octSgn s.2.2).natAbs = 1), one_mul,
+          Int.natAbs_natCast] at habs
+      refine ⟨⟨huX ▸ hx, huY ▸ hy, huZ ▸ hz⟩, ⟨i, ?_⟩⟩
+      change u = (X, Y, Z)
+      exact Prod.ext huX (Prod.ext huY huZ)
+    · rintro ⟨⟨hsx, hsy, hsz⟩, ⟨i, hi⟩⟩
+      refine ⟨i, octVert_ext ?_ ?_ ?_⟩
+      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).1]
+        have h1 : (octUnsigned n (s, ab) i).1 = X := congrArg Prod.fst hi
+        rw [h1, hsx]
+      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).2.1]
+        have h1 : (octUnsigned n (s, ab) i).2.1 = Y := congrArg (fun p ↦ p.2.1) hi
+        rw [h1, hsy]
+      · dsimp [octTri]; rw [(octXYZ_mkOctVert n _ _ _ _).2.2]
+        have h1 : (octUnsigned n (s, ab) i).2.2 = Z := congrArg (fun p ↦ p.2.2) hi
+        rw [h1, hsz]
+  rw [hprod_eq, Finset.card_product]
+  -- Cardinality of `S_sgn`:
+  have h1d_card : ∀ (w : ℤ),
+      (Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w)).card =
+        if w.natAbs = 0 then 2 else 1 := by
+    intro w
+    by_cases h0 : w.natAbs = 0
+    · have hw0 : w = 0 := Int.natAbs_eq_zero.mp h0
+      subst hw0; decide
+    · simp only [h0, ↓reduceIte]
+      rcases le_or_gt 0 w with hp | hn_w
+      · have hw_pos : 0 < w := lt_of_le_of_ne hp (Ne.symm (mt Int.natAbs_eq_zero.mpr h0))
+        have heq_f : Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w) =
+            {true} := by
+          ext b; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+          rw [Int.natCast_natAbs, abs_of_pos hw_pos]
+          cases b <;> dsimp [octSgn]
+          · simp only [Bool.false_eq_true, iff_false]; omega
+          · simp only [one_mul]
+        rw [heq_f, Finset.card_singleton]
+      · have heq_f : Finset.univ.filter (fun b : Bool ↦ octSgn b * (w.natAbs : ℤ) = w) =
+            {false} := by
+          ext b; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+          rw [Int.natCast_natAbs, abs_of_neg hn_w]
+          cases b <;> dsimp [octSgn]
+          · simp only [iff_true]; omega
+          · simp only [one_mul, Bool.true_eq_false, iff_false]; omega
+        rw [heq_f, Finset.card_singleton]
+  have hSsgn_card : S_sgn.card =
+      (if X = 0 then 2 else 1) * (if Y = 0 then 2 else 1) * (if Z = 0 then 2 else 1) := by
+    let Fx := Finset.univ.filter (fun b : Bool ↦ octSgn b * (X : ℤ) = octX q)
+    let Fy := Finset.univ.filter (fun b : Bool ↦ octSgn b * (Y : ℤ) = octY q)
+    let Fz := Finset.univ.filter (fun b : Bool ↦ octSgn b * (Z : ℤ) = octZ q)
+    have hprod_s : S_sgn = Fx ×ˢ (Fy ×ˢ Fz) := by
+      ext ⟨bx, by_, bz⟩
+      simp [S_sgn, Fx, Fy, Fz]
+    rw [hprod_s, Finset.card_product, Finset.card_product,
+      h1d_card (octX q), h1d_card (octY q), h1d_card (octZ q), mul_assoc]
+  rw [hSsgn_card]
+  -- Equivalence between `|octX q| = n ∨ |octY q| = n ∨ |octZ q| = n` and `X = n ∨ Y = n ∨ Z = n`:
+  have hax_iff : (|octX q| = (n : ℤ) ∨ |octY q| = (n : ℤ) ∨ |octZ q| = (n : ℤ)) ↔
+      (X = n ∨ Y = n ∨ Z = n) := by
+    simp only [← Int.natCast_natAbs, Nat.cast_inj, X, Y, Z]
+  rw [if_congr hax_iff rfl rfl]
+  -- Characterize `ab ∈ S_grid`:
+  have hmem_grid : ∀ ab : Fin n × Fin n, ab ∈ S_grid ↔
+      (ab.1.1 + ab.2.1 < n ∧
+        ((ab.1.1 + 1 = X ∧ ab.2.1 = Y) ∨
+         (ab.1.1 = X ∧ ab.2.1 + 1 = Y) ∨
+         (ab.1.1 = X ∧ ab.2.1 = Y))) ∨
+      (n ≤ ab.1.1 + ab.2.1 ∧
+        ((n - ab.1.1 = X ∧ n - ab.2.1 = Y) ∨
+         (n - ab.1.1 = X ∧ n - 1 - ab.2.1 = Y) ∨
+         (n - 1 - ab.1.1 = X ∧ n - ab.2.1 = Y))) := by
+    intro ⟨a, b⟩
+    have ha := a.2; have hb := b.2
+    simp only [S_grid, Finset.mem_filter, Finset.mem_univ, true_and, octUnsignedGrid, octUnsigned]
+    by_cases hlt : a.1 + b.1 < n
+    · simp only [hlt, ↓reduceIte, not_le.mpr hlt, false_and, or_false, true_and]
+      constructor
+      · rintro ⟨i, hi⟩
+        fin_cases i <;> {
+          dsimp at hi
+          injection hi with h1 h23
+          injection h23 with h2 h3
+          omega
+        }
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+        · exact ⟨0, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+        · exact ⟨1, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+        · exact ⟨2, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+    · have hge : n ≤ a.1 + b.1 := Nat.le_of_not_lt hlt
+      simp only [hlt, ↓reduceIte, hge, false_and, true_and, false_or]
+      constructor
+      · rintro ⟨i, hi⟩
+        fin_cases i <;> {
+          dsimp at hi
+          injection hi with h1 h23
+          injection h23 with h2 h3
+          omega
+        }
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+        · exact ⟨0, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+        · exact ⟨1, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+        · exact ⟨2, Prod.ext (by dsimp; omega) (Prod.ext (by dsimp; omega) (by dsimp; omega))⟩
+  exact octSub_grid_card hn hXYZ S_grid hmem_grid
 
 -- tier: T2
 theorem octSub_card_and_incTri {n : ℕ} (hn : 2 ≤ n) :
@@ -9659,21 +9673,19 @@ def octBaseVert (n : ℕ) (hn : 2 ≤ n) (j : Fin 3) : OctSubVert n :=
 abbrev TentacleVert (n s : ℕ) : Type := OctSubVert n ⊕ (Fin s × Fin 3)
 
 /-- Unmodified base triangles of $H_n$ (`8 n^2 - 1` triangles). -/
-def TentacleBaseTri (n : ℕ) (hn : 2 ≤ n) : Type :=
+abbrev TentacleBaseTri (n : ℕ) (hn : 2 ≤ n) : Type :=
   {t : OctSubTri n // t ≠ octSpliceTri n hn}
-
-instance (n : ℕ) (hn : 2 ≤ n) : DecidableEq (TentacleBaseTri n hn) :=
-  inferInstanceAs (DecidableEq {_t // _})
-instance (n : ℕ) (hn : 2 ≤ n) : Fintype (TentacleBaseTri n hn) := Subtype.fintype _
 
 /-- Side and tip-cap triangles of the $s$-layer tentacle (`6 s + 1` triangles, obtained from
 `AntiprismTri (s + 1)` by omitting the bottom cap `Sum.inr false`). -/
-def TentacleSubTri (s : ℕ) : Type :=
+abbrev TentacleSubTri (s : ℕ) : Type :=
   {t : AntiprismTri (s + 1) // t ≠ Sum.inr false}
 
-instance (s : ℕ) : DecidableEq (TentacleSubTri s) :=
-  inferInstanceAs (DecidableEq {_t // _})
-instance (s : ℕ) : Fintype (TentacleSubTri s) := Subtype.fintype _
+instance (n : ℕ) (hn : 2 ≤ n) : DecidableEq (TentacleBaseTri n hn) := fun a b ↦
+  Subtype.instDecidableEq a b
+
+instance (s : ℕ) : DecidableEq (TentacleSubTri s) := fun a b ↦
+  Subtype.instDecidableEq a b
 
 /-- Triangle index type of $H_{n, s}$ (`8 n^2 + 6 s` triangles). -/
 abbrev TentacleTri (n s : ℕ) (hn : 2 ≤ n) : Type :=
@@ -9801,10 +9813,12 @@ theorem tentacle_biorthogonal_props {n : ℕ} (hn : 2 ≤ n) :
         octY (octBaseVert n hn j) = ((octUnsigned n (octSpliceTri n hn) j).2.1 : ℤ) ∧
         octZ (octBaseVert n hn j) = ((octUnsigned n (octSpliceTri n hn) j).2.2 : ℤ) := by
       intro j
-      dsimp [octBaseVert, octTri]
-      obtain ⟨hx, hy, hz⟩ := octXYZ_mkOctVert n _ _ _ _
-      simp only [octSgn, one_mul] at hx hy hz
-      exact ⟨hx, hy, hz⟩
+      refine ⟨((octXYZ_octTri hn (octSpliceTri n hn) j).1).trans ?_,
+        ((octXYZ_octTri hn (octSpliceTri n hn) j).2.1).trans ?_,
+        ((octXYZ_octTri hn (octSpliceTri n hn) j).2.2).trans ?_⟩ <;> {
+        dsimp [octSpliceTri, octSgn]
+        exact one_mul _
+      }
     refine ⟨?_, ?_, ?_⟩
     · ext r; fin_cases r <;> {
         dsimp [octIntVec, u0]
@@ -9938,14 +9952,8 @@ theorem tentacle_biorthogonal_props {n : ℕ} (hn : 2 ≤ n) :
     intro j
     dsimp [tentaclePhi, tentacleCentroid, tentacleLp, antiprismPos, antiprismR, antiprismZ,
       antiprismAng]
-    fin_cases j <;> {
-      ext r
-      fin_cases r <;> {
-        dsimp [hexVec]
-        field_simp [hs3_ne]
-        try ring
-      }
-    }
+    (fin_cases j <;> ext r <;> fin_cases r <;> dsimp [hexVec] <;> field_simp [hs3_ne])
+    all_goals ring
   -- 9. Exact affine-dual identity:
   have hphi_dual : ∀ ν X : Euc 3,
       let η := tentacleEta n
@@ -9974,7 +9982,6 @@ theorem tentacle_biorthogonal_props {n : ℕ} (hn : 2 ≤ n) :
 
 -- tier: T2
 theorem tentacle_combinatorial_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
-    let hL : 3 ≤ s + 1 := by omega
     Function.Injective (tentacleEmbedVert n s hn) ∧
     (∀ v : AntiprismVert (s + 1),
       tentaclePos n s hn (tentacleEmbedVert n s hn v) =
@@ -10179,6 +10186,403 @@ theorem tentacle_combinatorial_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
   exact ⟨hemb_inj, hpos_emb, htri_inj, htri_set_inj, hvert_surj, hedge_twin⟩
 
 -- tier: T2
+private lemma tentacle_ap_norm_and_hex {s : ℕ} (hs : 2 ≤ s) :
+    (∀ m : ℕ, 1 ≤ m → antiprismR m ≤ 1 / 4 ∧ 0 < antiprismR m) ∧
+    (∀ φ : Fin 6, |(hexVec φ) 0| ≤ 1 ∧ |(hexVec φ) 1| ≤ 1 ∧
+      (1 / 3 : ℝ) * |(hexVec φ) 0| + (1 / Real.sqrt 3) * |(hexVec φ) 1| ≤ 2 / 3) ∧
+    (∀ t : TentacleSubTri s,
+      let ν := antiprismNormal (s + 1) t.1
+      1 / 2 ≤ ν 2 ∧ |ν 0| + |ν 1| ≤ 8 * ν 2) := by
+  have hs3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs3_pos : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hr_le_quarter : ∀ m : ℕ, 1 ≤ m → antiprismR m ≤ 1 / 4 ∧ 0 < antiprismR m := by
+    intro m hm
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
+    refine ⟨?_, by dsimp [antiprismR]; positivity⟩
+    dsimp [antiprismR]
+    rw [pow_add, pow_one]
+    have hk1 : (1 / 4 : ℝ) ^ k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+    linarith
+  have hhex_le1 : ∀ φ : Fin 6, |(hexVec φ) 0| ≤ 1 ∧ |(hexVec φ) 1| ≤ 1 ∧
+      (1 / 3 : ℝ) * |(hexVec φ) 0| + (1 / Real.sqrt 3) * |(hexVec φ) 1| ≤ 2 / 3 := by
+    intro φ
+    have hs3_le : (3 / 2 : ℝ) ≤ Real.sqrt 3 := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)]
+      exact Real.sqrt_le_sqrt (by norm_num)
+    have hinv_s3 : 1 / Real.sqrt 3 ≤ 2 / 3 := by
+      rw [div_le_div_iff₀ hs3_pos (by norm_num)]; linarith
+    fin_cases φ <;> dsimp [hexVec]
+    · norm_num
+    · refine ⟨by norm_num, ?_, ?_⟩
+      · rw [abs_of_pos (by positivity)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
+      · rw [abs_of_pos (by positivity), abs_of_pos (by positivity)]
+        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
+        linarith
+    · refine ⟨by norm_num, ?_, ?_⟩
+      · rw [abs_of_pos (by positivity)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
+      · rw [abs_of_neg (by norm_num), abs_of_pos (by positivity)]
+        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
+        linarith
+    · norm_num
+    · refine ⟨by norm_num, ?_, ?_⟩
+      · rw [abs_of_neg (by linarith)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
+      · rw [abs_of_neg (by norm_num), abs_of_neg (by linarith)]
+        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
+        linarith
+    · refine ⟨by norm_num, ?_, ?_⟩
+      · rw [abs_of_neg (by linarith)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
+      · rw [abs_of_pos (by norm_num), abs_of_neg (by linarith)]
+        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
+        linarith
+  refine ⟨hr_le_quarter, hhex_le1, ?_⟩
+  rintro ⟨(⟨ℓ, j, b⟩ | b), ht_ne⟩
+  · have hr0_pos : 0 < antiprismR ℓ.1 := by dsimp [antiprismR]; positivity
+    have hr0_le1 : antiprismR ℓ.1 ≤ 1 := by
+      dsimp [antiprismR]; exact pow_le_one₀ (by norm_num) (by norm_num)
+    have hr1_eq : antiprismR (ℓ.1 + 1) = (1 / 4 : ℝ) * antiprismR ℓ.1 := by
+      dsimp [antiprismR]; rw [pow_succ]; ring
+    cases b
+    · dsimp only [antiprismNormal]
+      set s_dn := 14 / (15 * antiprismR ℓ.1)
+      set D_dn := antiprismR ℓ.1 + s_dn * antiprismZ ℓ.1
+      have hs_ge : 14 / 15 ≤ s_dn := by
+        dsimp [s_dn]; rw [le_div_iff₀ (by positivity)]; linarith
+      have hD_pos : 0 < D_dn := by
+        dsimp [D_dn, s_dn, antiprismZ]; field_simp [hr0_pos.ne']; nlinarith
+      have hD_le : D_dn ≤ 2 * s_dn := by
+        have hz_le : antiprismZ ℓ.1 ≤ 1 / 2 := by
+          dsimp [antiprismZ]; linarith [sq_nonneg (antiprismR ℓ.1)]
+        have h1 : s_dn * antiprismZ ℓ.1 ≤ s_dn * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hz_le (by linarith)
+        linarith
+      simp only [PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
+      refine ⟨?_, ?_⟩
+      · rw [← div_eq_inv_mul, le_div_iff₀ hD_pos]; linarith
+      · rw [abs_mul, abs_mul, abs_of_pos (inv_pos.mpr hD_pos)]
+        obtain ⟨hh0, hh1, _⟩ := hhex_le1 (antiprismAng ℓ.1 j)
+        have hsum2 : D_dn⁻¹ * |(hexVec (antiprismAng ℓ.1 j)) 0| +
+            D_dn⁻¹ * |(hexVec (antiprismAng ℓ.1 j)) 1| ≤ 2 * D_dn⁻¹ := by
+          nlinarith [inv_pos.mpr hD_pos]
+        have h8 : 2 ≤ 8 * s_dn := by linarith
+        nlinarith [inv_pos.mpr hD_pos]
+    · dsimp only [antiprismNormal]
+      set s_up := 4 / (15 * antiprismR ℓ.1)
+      set D_up := antiprismR (ℓ.1 + 1) + s_up * antiprismZ (ℓ.1 + 1)
+      have hs_ge : 4 / 15 ≤ s_up := by
+        dsimp [s_up]; rw [le_div_iff₀ (by positivity)]; linarith
+      have hz1_pos : 0 < antiprismZ (ℓ.1 + 1) := by
+        dsimp [antiprismZ]; rw [hr1_eq]; nlinarith
+      have hz1_le : antiprismZ (ℓ.1 + 1) ≤ 1 / 2 := by
+        dsimp [antiprismZ]; linarith [sq_nonneg (antiprismR (ℓ.1 + 1))]
+      have hs_pos : 0 < s_up := by linarith
+      have hD_pos : 0 < D_up :=
+        add_pos (by rw [hr1_eq]; positivity) (mul_pos hs_pos hz1_pos)
+      have hD_le : D_up ≤ 2 * s_up := by
+        have hr1_le : antiprismR (ℓ.1 + 1) ≤ (15 / 16 : ℝ) * s_up := by
+          rw [hr1_eq]
+          have hrew : (15 / 16 : ℝ) * s_up = 1 / (4 * antiprismR ℓ.1) := by
+            dsimp [s_up]; field_simp [hr0_pos.ne']; ring
+          rw [hrew, le_div_iff₀ (by positivity)]
+          nlinarith
+        have h1 : s_up * antiprismZ (ℓ.1 + 1) ≤ s_up * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hz1_le hs_pos.le
+        dsimp [D_up]; linarith
+      simp only [PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
+      refine ⟨?_, ?_⟩
+      · rw [← div_eq_inv_mul, le_div_iff₀ hD_pos]; linarith
+      · rw [abs_mul, abs_mul, abs_of_pos (inv_pos.mpr hD_pos)]
+        obtain ⟨hh0, hh1, _⟩ := hhex_le1 (antiprismAng (ℓ.1 + 1) (triNext3 j))
+        have hsum2 : D_up⁻¹ * |(hexVec (antiprismAng (ℓ.1 + 1) (triNext3 j))) 0| +
+            D_up⁻¹ * |(hexVec (antiprismAng (ℓ.1 + 1) (triNext3 j))) 1| ≤ 2 * D_up⁻¹ := by
+          nlinarith [inv_pos.mpr hD_pos]
+        have h8 : 2 ≤ 8 * s_up := by linarith
+        nlinarith [inv_pos.mpr hD_pos]
+  · cases b
+    · exact (ht_ne rfl).elim
+    · dsimp only [antiprismNormal]
+      simp only [Matrix.cons_val_zero, vec3_val_one, vec3_val_two, abs_zero, add_zero]
+      obtain ⟨hr_hi, hr_lo⟩ := hr_le_quarter s (by omega)
+      have hzs_pos : 0 < antiprismZ ((s + 1) - 1) := by
+        change 0 < antiprismZ s; dsimp [antiprismZ]; nlinarith
+      have hzs_le : antiprismZ ((s + 1) - 1) ≤ 1 / 2 := by
+        change antiprismZ s ≤ 1 / 2; dsimp [antiprismZ]; nlinarith
+      have hge2 : 2 ≤ (antiprismZ ((s + 1) - 1))⁻¹ := by
+        have h := inv_anti₀ hzs_pos hzs_le; norm_num at h; exact h
+      exact ⟨by linarith, by linarith⟩
+
+-- tier: T2
+private lemma tentacle_inner_off_base {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n)
+    (t : TentacleBaseTri n hn) (v : TentacleVert n s)
+    (hoff : ∀ i : Fin 3, tentacleTri n s hs hn (Sum.inl t) i ≠ v) :
+    ⟪tentacleNormal n s hn (Sum.inl t), tentaclePos n s hn v⟫ < 1 := by
+  have hn_ge2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hη_pos : 0 < tentacleEta n := by dsimp [tentacleEta]; positivity
+  have hs3_pos : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  obtain ⟨hr_le_quarter, hhex_le1, _⟩ := tentacle_ap_norm_and_hex hs
+  rcases t with ⟨t, ht⟩
+  rcases v with q | ⟨r, j⟩
+  · have hne_q : ∀ i : Fin 3, octTri n hn t i ≠ q :=
+      fun i h ↦ hoff i (congrArg Sum.inl h)
+    exact ((octSub_geometric_props hn).2.2.2.2.1 t q hne_q).trans_lt
+      (sub_lt_self 1 (by positivity))
+  · dsimp [tentacleNormal, tentaclePos, tentaclePhi]
+    set m := r.1 + 1
+    set φ := antiprismAng m j
+    obtain ⟨hr_hi, hr_lo⟩ := hr_le_quarter m (by omega)
+    obtain ⟨_, _, hcomb_le⟩ := hhex_le1 φ
+    set hx0 := (hexVec φ) 0; set hx1 := (hexVec φ) 1
+    let α0 : ℝ := 1 / 3 + (2 / 3) * antiprismR m * hx0
+    let α1 : ℝ := 1 / 3 - (1 / 3) * antiprismR m * hx0 + (1 / Real.sqrt 3) * antiprismR m * hx1
+    let α2 : ℝ := 1 / 3 - (1 / 3) * antiprismR m * hx0 - (1 / Real.sqrt 3) * antiprismR m * hx1
+    have hα_sum : α0 + α1 + α2 = 1 := by dsimp [α0, α1, α2]; ring
+    have hα0_ge : 1 / 6 ≤ α0 := by
+      have h1 : |(2 / 3) * antiprismR m * hx0| ≤ 1 / 6 := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_pos hr_lo]
+        nlinarith [(hhex_le1 φ).1]
+      dsimp [α0]; linarith only [h1, neg_abs_le ((2 / 3) * antiprismR m * hx0)]
+    have hα12_bd : |(1 / 3) * antiprismR m * hx0| +
+        |(1 / Real.sqrt 3) * antiprismR m * hx1| ≤ 1 / 6 := by
+      rw [abs_mul, abs_mul, abs_mul, abs_mul,
+        abs_of_pos (by norm_num : (0 : ℝ) < 1 / 3),
+        abs_of_pos (div_pos one_pos hs3_pos), abs_of_pos hr_lo]
+      have hfac : (1 / 3) * antiprismR m * |hx0| + (1 / Real.sqrt 3) * antiprismR m * |hx1| =
+          antiprismR m * ((1 / 3) * |hx0| + (1 / Real.sqrt 3) * |hx1|) := by ring
+      rw [hfac]
+      calc antiprismR m * ((1 / 3) * |hx0| + (1 / Real.sqrt 3) * |hx1|)
+          ≤ (1 / 4) * (2 / 3) := mul_le_mul hr_hi hcomb_le (by positivity) (by norm_num)
+        _ = 1 / 6 := by norm_num
+    have hα1_ge : 1 / 6 ≤ α1 := by
+      dsimp [α1]
+      linarith only [hα12_bd, le_abs_self ((1 / 3) * antiprismR m * hx0),
+        neg_abs_le ((1 / Real.sqrt 3) * antiprismR m * hx1)]
+    have hα2_ge : 1 / 6 ≤ α2 := by
+      dsimp [α2]
+      linarith only [hα12_bd, le_abs_self ((1 / 3) * antiprismR m * hx0),
+        le_abs_self ((1 / Real.sqrt 3) * antiprismR m * hx1)]
+    have hslice_eq : tentacleCentroid n hn +
+        tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1]) =
+        α0 • octPos n (octBaseVert n hn 0) + α1 • octPos n (octBaseVert n hn 1) +
+          α2 • octPos n (octBaseVert n hn 2) := by
+      dsimp [tentacleCentroid, tentacleLp, α0, α1, α2]
+      ext k; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+      field_simp [hs3_pos.ne']; ring
+    have hex_off : ∃ j_s : Fin 3, ∀ i : Fin 3, octTri n hn t i ≠ octBaseVert n hn j_s := by
+      by_contra hall_in; push Not at hall_in
+      exact ht (((octSub_tri_combinatorics hn).2.1 hall_in).symm)
+    obtain ⟨j_s, hj_s⟩ := hex_off
+    have hin_le1 : ∀ k : Fin 3, ⟪octNormal n t, octPos n (octBaseVert n hn k)⟫ ≤ 1 := by
+      intro k
+      by_cases hk : ∃ i : Fin 3, octTri n hn t i = octBaseVert n hn k
+      · exact ((octSub_normal_master hn t _).2 hk).le
+      · push Not at hk
+        exact ((octSub_normal_master hn t _).1 hk).trans (by
+          have hgp : 0 < 1 / (64 * (n : ℝ) ^ 4) := by positivity
+          linarith only [hgp])
+    have hin_js : ⟪octNormal n t, octPos n (octBaseVert n hn j_s)⟫ ≤
+        1 - 1 / (64 * (n : ℝ) ^ 4) :=
+      (octSub_normal_master hn t _).1 hj_s
+    have hin_slice : ⟪octNormal n t, tentacleCentroid n hn +
+        tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])⟫ ≤
+        1 - 1 / (384 * (n : ℝ) ^ 4) := by
+      rw [hslice_eq, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+        inner_smul_right]
+      have hgap_pos : 0 < 1 / (64 * (n : ℝ) ^ 4) := by positivity
+      fin_cases j_s
+      · dsimp at hin_js
+        have h0 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα0_ge] : 0 ≤ α0)
+        have h1 := mul_le_mul_of_nonneg_left (hin_le1 1) (by linarith only [hα1_ge] : 0 ≤ α1)
+        have h2 := mul_le_mul_of_nonneg_left (hin_le1 2) (by linarith only [hα2_ge] : 0 ≤ α2)
+        have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α0 * (1 / (64 * (n : ℝ) ^ 4)) := by
+          have hm := mul_le_mul_of_nonneg_right hα0_ge hgap_pos.le
+          have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
+            1 / (384 * (n : ℝ) ^ 4) := by ring
+          linarith only [hm, hrw]
+        linarith only [h0, h1, h2, hsub, hα_sum]
+      · dsimp at hin_js
+        have h0 := mul_le_mul_of_nonneg_left (hin_le1 0) (by linarith only [hα0_ge] : 0 ≤ α0)
+        have h1 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα1_ge] : 0 ≤ α1)
+        have h2 := mul_le_mul_of_nonneg_left (hin_le1 2) (by linarith only [hα2_ge] : 0 ≤ α2)
+        have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α1 * (1 / (64 * (n : ℝ) ^ 4)) := by
+          have hm := mul_le_mul_of_nonneg_right hα1_ge hgap_pos.le
+          have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
+            1 / (384 * (n : ℝ) ^ 4) := by ring
+          linarith only [hm, hrw]
+        linarith only [h0, h1, h2, hsub, hα_sum]
+      · dsimp at hin_js
+        have h0 := mul_le_mul_of_nonneg_left (hin_le1 0) (by linarith only [hα0_ge] : 0 ≤ α0)
+        have h1 := mul_le_mul_of_nonneg_left (hin_le1 1) (by linarith only [hα1_ge] : 0 ≤ α1)
+        have h2 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα2_ge] : 0 ≤ α2)
+        have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α2 * (1 / (64 * (n : ℝ) ^ 4)) := by
+          have hm := mul_le_mul_of_nonneg_right hα2_ge hgap_pos.le
+          have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
+            1 / (384 * (n : ℝ) ^ 4) := by ring
+          linarith only [hm, hrw]
+        linarith only [h0, h1, h2, hsub, hα_sum]
+    have hin_b0 : ⟪octNormal n t, tentacleCentroid n hn⟫ ≤ 1 := by
+      dsimp [tentacleCentroid]
+      rw [inner_smul_right, inner_add_right, inner_add_right]
+      have h0 := hin_le1 0; have h1 := hin_le1 1; have h2 := hin_le1 2
+      linarith only [h0, h1, h2]
+    have hdecomp : (1 + tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn +
+        tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1]) =
+        (tentacleCentroid n hn +
+          tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])) +
+        (tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn := by
+      module
+    dsimp only [antiprismPos, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
+    change ⟪octNormal n t,
+      (1 + tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn +
+        tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])⟫ < 1
+    rw [hdecomp, inner_add_right, inner_smul_right]
+    have hz_01 : 0 ≤ antiprismZ m + 1 / 2 ∧ antiprismZ m + 1 / 2 ≤ 1 := by
+      dsimp [antiprismZ]; constructor <;> nlinarith only [hr_hi, hr_lo]
+    have hη_term : (tentacleEta n * (antiprismZ m + 1 / 2)) *
+        ⟪octNormal n t, tentacleCentroid n hn⟫ ≤ tentacleEta n := by
+      have h1 := mul_le_mul_of_nonneg_left hin_b0 (mul_nonneg hη_pos.le hz_01.1)
+      have h2 := mul_le_mul_of_nonneg_left hz_01.2 hη_pos.le
+      linarith only [h1, h2]
+    have hη_lt : tentacleEta n < 1 / (384 * (n : ℝ) ^ 4) := by
+      dsimp [tentacleEta]
+      rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+      have hn4_pos : 0 < (n : ℝ) ^ 4 := by positivity
+      have hn2_ge1 : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith only [hn_ge2]
+      have hpow := mul_le_mul_of_nonneg_left hn2_ge1 hn4_pos.le
+      have hpow_eq : (n : ℝ) ^ 4 * (n : ℝ) ^ 2 = (n : ℝ) ^ 6 := by ring
+      linarith only [hn4_pos, hpow, hpow_eq]
+    linarith only [hin_slice, hη_term, hη_lt]
+
+-- tier: T2
+private lemma tentacle_inner_off_sub {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n)
+    (t : TentacleSubTri s) (v : TentacleVert n s)
+    (hoff : ∀ i : Fin 3, tentacleTri n s hs hn (Sum.inr t) i ≠ v) :
+    ⟪tentacleNormal n s hn (Sum.inr t), tentaclePos n s hn v⟫ < 1 := by
+  have hL : 3 ≤ s + 1 := by omega
+  have hn_pos : 0 < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hη_pos : 0 < tentacleEta n := by dsimp [tentacleEta]; positivity
+  obtain ⟨_, _, hdual_norm, _, _, _, _, _, hphi_dual⟩ := tentacle_biorthogonal_props hn
+  obtain ⟨_, hpos_emb, _, _, _, _⟩ := tentacle_combinatorial_props hs hn
+  obtain ⟨_, _, hap_norm_spec⟩ := tentacle_ap_norm_and_hex hs
+  set D_ap := antiprismSupportData (s + 1) hL
+  rcases t with ⟨t, ht⟩
+  have hpos_inv : 0 < (tentacleEta n)⁻¹ + 1 / 2 := by positivity
+  rcases v with q | ⟨r, j⟩
+  · by_cases hq_sp : ∃ j₀ : Fin 3, octBaseVert n hn j₀ = q
+    · obtain ⟨j₀, rfl⟩ := hq_sp
+      have hemb0 : tentacleEmbedVert n s hn (⟨0, by omega⟩, j₀) =
+          Sum.inl (octBaseVert n hn j₀) := rfl
+      rw [← hemb0, hpos_emb]
+      obtain ⟨hν2, _⟩ := hap_norm_spec ⟨t, ht⟩
+      have hν2_pos : 0 < (antiprismNormal (s + 1) t) 2 := by dsimp at hν2; linarith only [hν2]
+      have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) :=
+        add_pos zero_lt_one (mul_pos hν2_pos hpos_inv)
+      have hoff_ap : ∀ i : Fin 3, antiprismTri (s + 1) hL t i ≠ (⟨0, by omega⟩, j₀) :=
+        fun i h ↦ hoff i (by dsimp only [tentacleTri]; rw [h]; exact hemb0)
+      have hdiff := hphi_dual (antiprismNormal (s + 1) t)
+        (antiprismPos (s + 1) (⟨0, by omega⟩, j₀)) hΛ_pos
+      have hlt_ap :
+          ⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨0, by omega⟩, j₀)⟫ < 1 :=
+        D_ap.inner_lt_off_tri t (⟨0, by omega⟩, j₀) hoff_ap
+      have hneg : (1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2))⁻¹ *
+          (⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨0, by omega⟩, j₀)⟫ - 1) < 0 :=
+        mul_neg_of_pos_of_neg (inv_pos.mpr hΛ_pos) (sub_neg.mpr hlt_ap)
+      dsimp only [tentacleNormal]; linarith only [hdiff, hneg]
+    · push Not at hq_sp
+      have hin_N0 :
+          ⟪octNormal n (octSpliceTri n hn), octPos n q⟫ ≤ 1 - 1 / (64 * (n : ℝ) ^ 4) :=
+        (octSub_normal_master hn (octSpliceTri n hn) q).1 hq_sp
+      have hq_n1 : ‖octPos n q‖ ≤ 1 := ((octSub_rho_and_inj hn).2 q).2.2.2
+      let ν := antiprismNormal (s + 1) t
+      obtain ⟨hν2, hν01⟩ := hap_norm_spec ⟨t, ht⟩
+      have hν2_pos : 0 < ν 2 := by dsimp [ν] at hν2 ⊢; linarith only [hν2]
+      let η := tentacleEta n
+      let Λ := 1 + ν 2 * (η⁻¹ + 1 / 2)
+      have hΛ_pos : 0 < Λ := add_pos zero_lt_one (mul_pos hν2_pos hpos_inv)
+      have hLpd_norm : ‖tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1])‖ ≤
+          (|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2) := by
+        dsimp [tentacleLpDual]
+        let b_a := tentacleDual n hn 0 -
+          (1 / 2 : ℝ) • (tentacleDual n hn 1 + tentacleDual n hn 2)
+        let b_b := tentacleDual n hn 1 - tentacleDual n hn 2
+        have hba : ‖b_a‖ ≤ 64 * (n : ℝ) ^ 2 := by
+          calc ‖b_a‖
+              ≤ ‖tentacleDual n hn 0‖ +
+                  ‖(1 / 2 : ℝ) • (tentacleDual n hn 1 + tentacleDual n hn 2)‖ :=
+                norm_sub_le _ _
+            _ ≤ 32 * (n : ℝ) ^ 2 +
+                  (1 / 2) * (‖tentacleDual n hn 1‖ + ‖tentacleDual n hn 2‖) := by
+                rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]
+                have h0 := hdual_norm 0
+                have h12 := norm_add_le (tentacleDual n hn 1) (tentacleDual n hn 2)
+                linarith only [h0, h12]
+            _ ≤ 64 * (n : ℝ) ^ 2 := by
+                have h1 := hdual_norm 1; have h2 := hdual_norm 2
+                linarith only [h1, h2]
+        have hbb : (Real.sqrt 3 / 2) * ‖b_b‖ ≤ 64 * (n : ℝ) ^ 2 := by
+          have hs3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+          have hs3_2 : Real.sqrt 3 / 2 ≤ 1 := by
+            nlinarith [Real.sqrt_nonneg 3, hs3_sq]
+          have h1 : ‖b_b‖ ≤ 64 * (n : ℝ) ^ 2 :=
+            (norm_sub_le _ _).trans (by
+              have hd1 := hdual_norm 1; have hd2 := hdual_norm 2
+              linarith only [hd1, hd2])
+          have hnn := norm_nonneg b_b
+          nlinarith only [hs3_2, h1, hnn]
+        calc ‖(WithLp.toLp 2 ![ν 0, ν 1] : Euc 2) 0 • b_a +
+                ((Real.sqrt 3 / 2) * (WithLp.toLp 2 ![ν 0, ν 1] : Euc 2) 1) • b_b‖
+            ≤ |ν 0| * ‖b_a‖ + |ν 1| * ((Real.sqrt 3 / 2) * ‖b_b‖) := by
+              refine (norm_add_le _ _).trans (le_of_eq ?_)
+              rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
+                abs_of_pos (show (0 : ℝ) < Real.sqrt 3 / 2 by positivity)]
+              dsimp; ring
+          _ ≤ |ν 0| * (64 * (n : ℝ) ^ 2) + |ν 1| * (64 * (n : ℝ) ^ 2) :=
+              add_le_add (mul_le_mul_of_nonneg_left hba (abs_nonneg _))
+                (mul_le_mul_of_nonneg_left hbb (abs_nonneg _))
+          _ = (|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2) := by ring
+      have hin_Lpd : ⟪tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1]), octPos n q⟫ ≤
+          512 * (n : ℝ) ^ 2 * ν 2 := by
+        have hn2_nn : 0 ≤ 64 * (n : ℝ) ^ 2 := by positivity
+        have hν01' : |ν 0| + |ν 1| ≤ 8 * ν 2 := hν01
+        calc ⟪tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1]), octPos n q⟫
+            ≤ ‖tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1])‖ * ‖octPos n q‖ :=
+              real_inner_le_norm _ _
+          _ ≤ ((|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2)) * 1 :=
+              mul_le_mul hLpd_norm hq_n1 (norm_nonneg _) (by positivity)
+          _ ≤ (8 * ν 2) * (64 * (n : ℝ) ^ 2) := by nlinarith only [hν01', hn2_nn]
+          _ = 512 * (n : ℝ) ^ 2 * ν 2 := by ring
+      dsimp only [tentacleNormal, tentaclePos, tentaclePhiDual]
+      rw [real_inner_smul_left, inner_add_left, real_inner_smul_left]
+      rw [← div_eq_inv_mul, div_lt_one hΛ_pos]
+      have h1 : (ν 2 / η) * ⟪octNormal n (octSpliceTri n hn), octPos n q⟫ ≤
+          (ν 2 / η) * (1 - 1 / (64 * (n : ℝ) ^ 4)) :=
+        mul_le_mul_of_nonneg_left hin_N0 (div_pos hν2_pos hη_pos).le
+      have hcmp : 512 * (n : ℝ) ^ 2 * ν 2 < (ν 2 / η) * (1 / (64 * (n : ℝ) ^ 4)) := by
+        dsimp [η, tentacleEta]
+        have hrew : (ν 2 / (1 / (65536 * (n : ℝ) ^ 6))) * (1 / (64 * (n : ℝ) ^ 4)) =
+            1024 * (n : ℝ) ^ 2 * ν 2 := by field_simp [hn_pos.ne']; ring
+        have hn2_pos : 0 < (n : ℝ) ^ 2 := by positivity
+        rw [hrew]; nlinarith only [hν2_pos, hn2_pos]
+      have hΛ_ge : ν 2 / η < Λ := by
+        dsimp [Λ]; rw [div_eq_mul_inv]; nlinarith only [hν2_pos]
+      linarith only [hin_Lpd, h1, hcmp, hΛ_ge]
+  · have hemb_r : tentacleEmbedVert n s hn (⟨r.1 + 1, by omega⟩, j) = Sum.inr (r, j) := rfl
+    rw [← hemb_r, hpos_emb]
+    obtain ⟨hν2, _⟩ := hap_norm_spec ⟨t, ht⟩
+    have hν2_pos : 0 < (antiprismNormal (s + 1) t) 2 := by dsimp at hν2; linarith only [hν2]
+    have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) :=
+      add_pos zero_lt_one (mul_pos hν2_pos hpos_inv)
+    have hoff_ap : ∀ i : Fin 3, antiprismTri (s + 1) hL t i ≠ (⟨r.1 + 1, by omega⟩, j) :=
+      fun i h ↦ hoff i (by dsimp only [tentacleTri]; rw [h]; exact hemb_r)
+    have hdiff := hphi_dual (antiprismNormal (s + 1) t)
+      (antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)) hΛ_pos
+    have hlt_ap :
+        ⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)⟫ < 1 :=
+      D_ap.inner_lt_off_tri t (⟨r.1 + 1, by omega⟩, j) hoff_ap
+    have hneg : (1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2))⁻¹ *
+        (⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)⟫ - 1) < 0 :=
+      mul_neg_of_pos_of_neg (inv_pos.mpr hΛ_pos) (sub_neg.mpr hlt_ap)
+    dsimp only [tentacleNormal]; linarith only [hdiff, hneg]
+
+-- tier: T2
 theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
     Function.Injective (tentaclePos n s hn) ∧
     (0 : Euc 3) ∈ interior (convexHull ℝ (Set.range (tentaclePos n s hn))) ∧
@@ -10194,17 +10598,13 @@ theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
         (tentaclePos n s hn (tentacleTri n s hs hn t 2) -
           tentaclePos n s hn (tentacleTri n s hs hn t 0)) ≠ 0) := by
   have hL : 3 ≤ s + 1 := by omega
-  have hn_pos : 0 < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
-  have hn_ge2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   have hη_pos : 0 < tentacleEta n := by dsimp [tentacleEta]; positivity
-  have hs3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hs3_pos : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-  obtain ⟨_, _, hdual_norm, hN0_b0, hN0_Lp, hLpd_b0, hLpd_Lp, _, hphi_dual⟩ :=
+  obtain ⟨_, _, _, hN0_b0, hN0_Lp, hLpd_b0, hLpd_Lp, _, hphi_dual⟩ :=
     tentacle_biorthogonal_props hn
-  obtain ⟨hemb_inj, hpos_emb, _, _, _, _⟩ := tentacle_combinatorial_props hs hn
+  obtain ⟨_, hpos_emb, _, _, _, _⟩ := tentacle_combinatorial_props hs hn
+  obtain ⟨hr_le_quarter, _, hap_norm_spec⟩ := tentacle_ap_norm_and_hex hs
   set D_ap := antiprismSupportData (s + 1) hL
   set N0 := octNormal n (octSpliceTri n hn)
-  -- Helper: `tentaclePhi` is globally injective via linear left-inverse:
   let A_lin (X : Euc 3) : Euc 3 :=
     (tentacleEta n * X 2) • tentacleCentroid n hn +
       tentacleLp n hn (WithLp.toLp 2 ![X 0, X 1])
@@ -10232,16 +10632,6 @@ theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
       rw [inner_zero_right, inner_add_right, inner_smul_right, hLpd_b0, hLpd_Lp] at hin
       dsimp at hin; linarith
     ext r; fin_cases r <;> simp [hx, hy, hz]
-  -- Helper: `r_m ≤ 1 / 4` and `antiprismZ m > -1 / 2` for `1 ≤ m`:
-  have hr_le_quarter : ∀ m : ℕ, 1 ≤ m → antiprismR m ≤ 1 / 4 ∧ 0 < antiprismR m := by
-    intro m hm
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
-    refine ⟨?_, by dsimp [antiprismR]; positivity⟩
-    dsimp [antiprismR]
-    rw [pow_add, pow_one]
-    have hk1 : (1 / 4 : ℝ) ^ k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    linarith
-  -- 1. `pos_inj`:
   have hpos_inj : Function.Injective (tentaclePos n s hn) := by
     rintro (q₁ | ⟨r₁, j₁⟩) (q₂ | ⟨r₂, j₂⟩) heq
     · exact congrArg Sum.inl ((octSub_geometric_props hn).1 heq)
@@ -10288,124 +10678,10 @@ theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
         have h := congrArg (fun p : AntiprismVert (s + 1) ↦ p.1.1) hv_eq; dsimp at h; omega)
       have hj_eq : j₁ = j₂ := congrArg (Prod.snd : AntiprismVert (s + 1) → Fin 3) hv_eq
       exact congrArg Sum.inr (Prod.ext hr_eq hj_eq)
-  -- 2. `0 ∈ interior`:
   have h0_int : (0 : Euc 3) ∈ interior (convexHull ℝ (Set.range (tentaclePos n s hn))) := by
     have hsub : Set.range (octPos n) ⊆ Set.range (tentaclePos n s hn) := by
       rintro _ ⟨q, rfl⟩; exact ⟨Sum.inl q, rfl⟩
     exact interior_mono (convexHull_mono hsub) (octSub_zero_mem_interior hn)
-  -- Helper: bounds on `antiprismNormal (s + 1) t` for `t ≠ Sum.inr false`:
-  have hhex_le1 : ∀ φ : Fin 6, |(hexVec φ) 0| ≤ 1 ∧ |(hexVec φ) 1| ≤ 1 ∧
-      (1 / 3 : ℝ) * |(hexVec φ) 0| + (1 / Real.sqrt 3) * |(hexVec φ) 1| ≤ 2 / 3 := by
-    intro φ
-    have hs3_le : (3 / 2 : ℝ) ≤ Real.sqrt 3 := by
-      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)]
-      exact Real.sqrt_le_sqrt (by norm_num)
-    have hinv_s3 : 1 / Real.sqrt 3 ≤ 2 / 3 := by
-      rw [div_le_div_iff₀ hs3_pos (by norm_num)]; linarith
-    fin_cases φ <;> dsimp [hexVec]
-    · norm_num
-    · refine ⟨by norm_num, ?_, ?_⟩
-      · rw [abs_of_pos (by positivity)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
-      · rw [abs_of_pos (by positivity), abs_of_pos (by positivity)]
-        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
-        linarith
-    · refine ⟨by norm_num, ?_, ?_⟩
-      · rw [abs_of_pos (by positivity)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
-      · rw [abs_of_neg (by norm_num), abs_of_pos (by positivity)]
-        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
-        linarith
-    · norm_num
-    · refine ⟨by norm_num, ?_, ?_⟩
-      · rw [abs_of_neg (by linarith)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
-      · rw [abs_of_neg (by norm_num), abs_of_neg (by linarith)]
-        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
-        linarith
-    · refine ⟨by norm_num, ?_, ?_⟩
-      · rw [abs_of_neg (by linarith)]; nlinarith [Real.sqrt_le_sqrt (by norm_num : (3 : ℝ) ≤ 4)]
-      · rw [abs_of_pos (by norm_num), abs_of_neg (by linarith)]
-        have : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by field_simp [hs3_pos.ne']
-        linarith
-  have hap_norm_spec : ∀ t : TentacleSubTri s,
-      let ν := antiprismNormal (s + 1) t.1
-      1 / 2 ≤ ν 2 ∧ |ν 0| + |ν 1| ≤ 8 * ν 2 := by
-    rintro ⟨(⟨ℓ, j, b⟩ | b), ht_ne⟩
-    · have hr0_pos : 0 < antiprismR ℓ.1 := by dsimp [antiprismR]; positivity
-      have hr0_le1 : antiprismR ℓ.1 ≤ 1 := by
-        dsimp [antiprismR]; exact pow_le_one₀ (by norm_num) (by norm_num)
-      have hr1_eq : antiprismR (ℓ.1 + 1) = (1 / 4 : ℝ) * antiprismR ℓ.1 := by
-        dsimp [antiprismR]; rw [pow_succ]; ring
-      cases b
-      · -- `T_dn(ℓ, j)`:
-        dsimp only [antiprismNormal]
-        set s_dn := 14 / (15 * antiprismR ℓ.1)
-        set D_dn := antiprismR ℓ.1 + s_dn * antiprismZ ℓ.1
-        have hs_ge : 14 / 15 ≤ s_dn := by
-          dsimp [s_dn]; rw [le_div_iff₀ (by positivity)]; linarith
-        have hD_pos : 0 < D_dn := by
-          dsimp [D_dn, s_dn, antiprismZ]; field_simp [hr0_pos.ne']; nlinarith
-        have hD_le : D_dn ≤ 2 * s_dn := by
-          have hz_le : antiprismZ ℓ.1 ≤ 1 / 2 := by
-            dsimp [antiprismZ]; linarith [sq_nonneg (antiprismR ℓ.1)]
-          have h1 : s_dn * antiprismZ ℓ.1 ≤ s_dn * (1 / 2) :=
-            mul_le_mul_of_nonneg_left hz_le (by linarith)
-          linarith
-        simp only [PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
-        refine ⟨?_, ?_⟩
-        · rw [← div_eq_inv_mul, le_div_iff₀ hD_pos]; linarith
-        · rw [abs_mul, abs_mul, abs_of_pos (inv_pos.mpr hD_pos)]
-          obtain ⟨hh0, hh1, _⟩ := hhex_le1 (antiprismAng ℓ.1 j)
-          have hsum2 : D_dn⁻¹ * |(hexVec (antiprismAng ℓ.1 j)) 0| +
-              D_dn⁻¹ * |(hexVec (antiprismAng ℓ.1 j)) 1| ≤ 2 * D_dn⁻¹ := by
-            nlinarith [inv_pos.mpr hD_pos]
-          have h8 : 2 ≤ 8 * s_dn := by linarith
-          nlinarith [inv_pos.mpr hD_pos]
-      · -- `T_up(ℓ, j)`:
-        dsimp only [antiprismNormal]
-        set s_up := 4 / (15 * antiprismR ℓ.1)
-        set D_up := antiprismR (ℓ.1 + 1) + s_up * antiprismZ (ℓ.1 + 1)
-        have hs_ge : 4 / 15 ≤ s_up := by
-          dsimp [s_up]; rw [le_div_iff₀ (by positivity)]; linarith
-        have hz1_pos : 0 < antiprismZ (ℓ.1 + 1) := by
-          dsimp [antiprismZ]; rw [hr1_eq]; nlinarith
-        have hz1_le : antiprismZ (ℓ.1 + 1) ≤ 1 / 2 := by
-          dsimp [antiprismZ]; linarith [sq_nonneg (antiprismR (ℓ.1 + 1))]
-        have hs_pos : 0 < s_up := by linarith
-        have hD_pos : 0 < D_up :=
-          add_pos (by rw [hr1_eq]; positivity) (mul_pos hs_pos hz1_pos)
-        have hD_le : D_up ≤ 2 * s_up := by
-          have hr1_le : antiprismR (ℓ.1 + 1) ≤ (15 / 16 : ℝ) * s_up := by
-            rw [hr1_eq]
-            have hrew : (15 / 16 : ℝ) * s_up = 1 / (4 * antiprismR ℓ.1) := by
-              dsimp [s_up]; field_simp [hr0_pos.ne']; ring
-            rw [hrew, le_div_iff₀ (by positivity)]
-            nlinarith
-          have h1 : s_up * antiprismZ (ℓ.1 + 1) ≤ s_up * (1 / 2) :=
-            mul_le_mul_of_nonneg_left hz1_le hs_pos.le
-          dsimp [D_up]; linarith
-        simp only [PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
-        refine ⟨?_, ?_⟩
-        · rw [← div_eq_inv_mul, le_div_iff₀ hD_pos]; linarith
-        · rw [abs_mul, abs_mul, abs_of_pos (inv_pos.mpr hD_pos)]
-          obtain ⟨hh0, hh1, _⟩ := hhex_le1 (antiprismAng (ℓ.1 + 1) (triNext3 j))
-          have hsum2 : D_up⁻¹ * |(hexVec (antiprismAng (ℓ.1 + 1) (triNext3 j))) 0| +
-              D_up⁻¹ * |(hexVec (antiprismAng (ℓ.1 + 1) (triNext3 j))) 1| ≤ 2 * D_up⁻¹ := by
-            nlinarith [inv_pos.mpr hD_pos]
-          have h8 : 2 ≤ 8 * s_up := by linarith
-          nlinarith [inv_pos.mpr hD_pos]
-    · -- End cap `b = true` (`b = false` excluded by `ht_ne`):
-      cases b
-      · exact (ht_ne rfl).elim
-      · dsimp only [antiprismNormal]
-        simp only [Matrix.cons_val_zero, vec3_val_one, vec3_val_two, abs_zero, add_zero]
-        obtain ⟨hr_hi, hr_lo⟩ := hr_le_quarter s (by omega)
-        have hzs_pos : 0 < antiprismZ ((s + 1) - 1) := by
-          change 0 < antiprismZ s; dsimp [antiprismZ]; nlinarith
-        have hzs_le : antiprismZ ((s + 1) - 1) ≤ 1 / 2 := by
-          change antiprismZ s ≤ 1 / 2; dsimp [antiprismZ]; nlinarith
-        have hge2 : 2 ≤ (antiprismZ ((s + 1) - 1))⁻¹ := by
-          have h := inv_anti₀ hzs_pos hzs_le; norm_num at h; exact h
-        exact ⟨by linarith, by linarith⟩
-  -- 3. `inner_on_tri`:
   have hin_on : ∀ (t : TentacleTri n s hn) (i : Fin 3),
       ⟪tentacleNormal n s hn t, tentaclePos n s hn (tentacleTri n s hs hn t i)⟫ = 1 := by
     rintro (⟨t, _⟩ | ⟨t, ht⟩) i
@@ -10413,275 +10689,22 @@ theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
     · dsimp only [tentacleNormal, tentacleTri]
       rw [hpos_emb]
       obtain ⟨hν2, _⟩ := hap_norm_spec ⟨t, ht⟩
-      have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) := by
-        have hpos_inv : 0 < (tentacleEta n)⁻¹ + 1 / 2 := by positivity
-        nlinarith only [hν2, hpos_inv]
+      have hν2_pos : 0 < (antiprismNormal (s + 1) t) 2 := by dsimp at hν2; linarith only [hν2]
+      have hpos_inv : 0 < (tentacleEta n)⁻¹ + 1 / 2 := by positivity
+      have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) :=
+        add_pos zero_lt_one (mul_pos hν2_pos hpos_inv)
       have hdiff := hphi_dual (antiprismNormal (s + 1) t)
         (antiprismPos (s + 1) (antiprismTri (s + 1) hL t i)) hΛ_pos
       have hon_ap : ⟪antiprismNormal (s + 1) t,
           antiprismPos (s + 1) (antiprismTri (s + 1) hL t i)⟫ = 1 := D_ap.inner_on_tri t i
       rw [hon_ap, sub_self, mul_zero] at hdiff
       linarith only [hdiff]
-  -- 4. `inner_lt_off_tri`:
   have hin_off : ∀ (t : TentacleTri n s hn) (v : TentacleVert n s),
       (∀ i : Fin 3, tentacleTri n s hs hn t i ≠ v) →
       ⟪tentacleNormal n s hn t, tentaclePos n s hn v⟫ < 1 := by
-    rintro (⟨t, ht⟩ | ⟨t, ht⟩) (q | ⟨r, j⟩) hoff
-    · -- Base triangle vs base vertex:
-      have hne_q : ∀ i : Fin 3, octTri n hn t i ≠ q :=
-        fun i h ↦ hoff i (congrArg Sum.inl h)
-      exact ((octSub_geometric_props hn).2.2.2.2.1 t q hne_q).trans_lt
-        (sub_lt_self 1 (by positivity))
-    · -- Base triangle `t ≠ octSpliceTri` vs tentacle vertex `(r, j)` (`m = r.1 + 1 ≥ 1`):
-      dsimp [tentacleNormal, tentaclePos, tentaclePhi]
-      set m := r.1 + 1
-      set φ := antiprismAng m j
-      obtain ⟨hr_hi, hr_lo⟩ := hr_le_quarter m (by omega)
-      obtain ⟨_, _, hcomb_le⟩ := hhex_le1 φ
-      set hx0 := (hexVec φ) 0; set hx1 := (hexVec φ) 1
-      let α0 : ℝ := 1 / 3 + (2 / 3) * antiprismR m * hx0
-      let α1 : ℝ := 1 / 3 - (1 / 3) * antiprismR m * hx0 + (1 / Real.sqrt 3) * antiprismR m * hx1
-      let α2 : ℝ := 1 / 3 - (1 / 3) * antiprismR m * hx0 - (1 / Real.sqrt 3) * antiprismR m * hx1
-      have hα_sum : α0 + α1 + α2 = 1 := by dsimp [α0, α1, α2]; ring
-      have hα0_ge : 1 / 6 ≤ α0 := by
-        have h1 : |(2 / 3) * antiprismR m * hx0| ≤ 1 / 6 := by
-          rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_pos hr_lo]
-          nlinarith [(hhex_le1 φ).1]
-        dsimp [α0]; linarith only [h1, neg_abs_le ((2 / 3) * antiprismR m * hx0)]
-      have hα12_bd : |(1 / 3) * antiprismR m * hx0| +
-          |(1 / Real.sqrt 3) * antiprismR m * hx1| ≤ 1 / 6 := by
-        rw [abs_mul, abs_mul, abs_mul, abs_mul,
-          abs_of_pos (by norm_num : (0 : ℝ) < 1 / 3),
-          abs_of_pos (div_pos one_pos hs3_pos), abs_of_pos hr_lo]
-        have hfac : (1 / 3) * antiprismR m * |hx0| + (1 / Real.sqrt 3) * antiprismR m * |hx1| =
-            antiprismR m * ((1 / 3) * |hx0| + (1 / Real.sqrt 3) * |hx1|) := by ring
-        rw [hfac]
-        calc antiprismR m * ((1 / 3) * |hx0| + (1 / Real.sqrt 3) * |hx1|)
-            ≤ (1 / 4) * (2 / 3) := mul_le_mul hr_hi hcomb_le (by positivity) (by norm_num)
-          _ = 1 / 6 := by norm_num
-      have hα1_ge : 1 / 6 ≤ α1 := by
-        dsimp [α1]
-        linarith only [hα12_bd, le_abs_self ((1 / 3) * antiprismR m * hx0),
-          neg_abs_le ((1 / Real.sqrt 3) * antiprismR m * hx1)]
-      have hα2_ge : 1 / 6 ≤ α2 := by
-        dsimp [α2]
-        linarith only [hα12_bd, le_abs_self ((1 / 3) * antiprismR m * hx0),
-          le_abs_self ((1 / Real.sqrt 3) * antiprismR m * hx1)]
-      have hslice_eq : tentacleCentroid n hn +
-          tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1]) =
-          α0 • octPos n (octBaseVert n hn 0) + α1 • octPos n (octBaseVert n hn 1) +
-            α2 • octPos n (octBaseVert n hn 2) := by
-        dsimp [tentacleCentroid, tentacleLp, α0, α1, α2]
-        ext k; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        field_simp [hs3_pos.ne']; ring
-      -- Not all 3 splice vertices lie on `t` (`t ≠ octSpliceTri n hn`):
-      have hex_off : ∃ j_s : Fin 3, ∀ i : Fin 3, octTri n hn t i ≠ octBaseVert n hn j_s := by
-        by_contra hall_in; push Not at hall_in
-        exact ht (((octSub_tri_combinatorics hn).2.1 hall_in).symm)
-      obtain ⟨j_s, hj_s⟩ := hex_off
-      have hin_le1 : ∀ k : Fin 3, ⟪octNormal n t, octPos n (octBaseVert n hn k)⟫ ≤ 1 := by
-        intro k
-        by_cases hk : ∃ i : Fin 3, octTri n hn t i = octBaseVert n hn k
-        · exact ((octSub_normal_master hn t _).2 hk).le
-        · push Not at hk
-          exact ((octSub_normal_master hn t _).1 hk).trans (by
-            have hgp : 0 < 1 / (64 * (n : ℝ) ^ 4) := by positivity
-            linarith only [hgp])
-      have hin_js : ⟪octNormal n t, octPos n (octBaseVert n hn j_s)⟫ ≤
-          1 - 1 / (64 * (n : ℝ) ^ 4) :=
-        (octSub_normal_master hn t _).1 hj_s
-      have hin_slice : ⟪octNormal n t, tentacleCentroid n hn +
-          tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])⟫ ≤
-          1 - 1 / (384 * (n : ℝ) ^ 4) := by
-        rw [hslice_eq, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
-          inner_smul_right]
-        have hgap_pos : 0 < 1 / (64 * (n : ℝ) ^ 4) := by positivity
-        fin_cases j_s
-        · dsimp at hin_js
-          have h0 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα0_ge] : 0 ≤ α0)
-          have h1 := mul_le_mul_of_nonneg_left (hin_le1 1) (by linarith only [hα1_ge] : 0 ≤ α1)
-          have h2 := mul_le_mul_of_nonneg_left (hin_le1 2) (by linarith only [hα2_ge] : 0 ≤ α2)
-          have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α0 * (1 / (64 * (n : ℝ) ^ 4)) := by
-            have hm := mul_le_mul_of_nonneg_right hα0_ge hgap_pos.le
-            have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
-              1 / (384 * (n : ℝ) ^ 4) := by ring
-            linarith only [hm, hrw]
-          linarith only [h0, h1, h2, hsub, hα_sum]
-        · dsimp at hin_js
-          have h0 := mul_le_mul_of_nonneg_left (hin_le1 0) (by linarith only [hα0_ge] : 0 ≤ α0)
-          have h1 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα1_ge] : 0 ≤ α1)
-          have h2 := mul_le_mul_of_nonneg_left (hin_le1 2) (by linarith only [hα2_ge] : 0 ≤ α2)
-          have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α1 * (1 / (64 * (n : ℝ) ^ 4)) := by
-            have hm := mul_le_mul_of_nonneg_right hα1_ge hgap_pos.le
-            have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
-              1 / (384 * (n : ℝ) ^ 4) := by ring
-            linarith only [hm, hrw]
-          linarith only [h0, h1, h2, hsub, hα_sum]
-        · dsimp at hin_js
-          have h0 := mul_le_mul_of_nonneg_left (hin_le1 0) (by linarith only [hα0_ge] : 0 ≤ α0)
-          have h1 := mul_le_mul_of_nonneg_left (hin_le1 1) (by linarith only [hα1_ge] : 0 ≤ α1)
-          have h2 := mul_le_mul_of_nonneg_left hin_js (by linarith only [hα2_ge] : 0 ≤ α2)
-          have hsub : 1 / (384 * (n : ℝ) ^ 4) ≤ α2 * (1 / (64 * (n : ℝ) ^ 4)) := by
-            have hm := mul_le_mul_of_nonneg_right hα2_ge hgap_pos.le
-            have hrw : (1 / 6 : ℝ) * (1 / (64 * (n : ℝ) ^ 4)) =
-              1 / (384 * (n : ℝ) ^ 4) := by ring
-            linarith only [hm, hrw]
-          linarith only [h0, h1, h2, hsub, hα_sum]
-      have hin_b0 : ⟪octNormal n t, tentacleCentroid n hn⟫ ≤ 1 := by
-        dsimp [tentacleCentroid]
-        rw [inner_smul_right, inner_add_right, inner_add_right]
-        have h0 := hin_le1 0; have h1 := hin_le1 1; have h2 := hin_le1 2
-        linarith only [h0, h1, h2]
-      have hdecomp : (1 + tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn +
-          tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1]) =
-          (tentacleCentroid n hn +
-            tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])) +
-          (tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn := by
-        module
-      dsimp only [antiprismPos, Matrix.cons_val_zero, vec3_val_one, vec3_val_two]
-      change ⟪octNormal n t,
-        (1 + tentacleEta n * (antiprismZ m + 1 / 2)) • tentacleCentroid n hn +
-          tentacleLp n hn (WithLp.toLp 2 ![antiprismR m * hx0, antiprismR m * hx1])⟫ < 1
-      rw [hdecomp, inner_add_right, inner_smul_right]
-      have hz_01 : 0 ≤ antiprismZ m + 1 / 2 ∧ antiprismZ m + 1 / 2 ≤ 1 := by
-        dsimp [antiprismZ]; constructor <;> nlinarith only [hr_hi, hr_lo]
-      have hη_term : (tentacleEta n * (antiprismZ m + 1 / 2)) *
-          ⟪octNormal n t, tentacleCentroid n hn⟫ ≤ tentacleEta n := by
-        have h1 := mul_le_mul_of_nonneg_left hin_b0 (mul_nonneg hη_pos.le hz_01.1)
-        have h2 := mul_le_mul_of_nonneg_left hz_01.2 hη_pos.le
-        linarith only [h1, h2]
-      have hη_lt : tentacleEta n < 1 / (384 * (n : ℝ) ^ 4) := by
-        dsimp [tentacleEta]
-        rw [div_lt_div_iff₀ (by positivity) (by positivity)]
-        have hn4_pos : 0 < (n : ℝ) ^ 4 := by positivity
-        have hn2_ge1 : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith only [hn_ge2]
-        have hpow := mul_le_mul_of_nonneg_left hn2_ge1 hn4_pos.le
-        have hpow_eq : (n : ℝ) ^ 4 * (n : ℝ) ^ 2 = (n : ℝ) ^ 6 := by ring
-        linarith only [hn4_pos, hpow, hpow_eq]
-      linarith only [hin_slice, hη_term, hη_lt]
-    · -- Tentacle triangle `t` vs base vertex `q`:
-      by_cases hq_sp : ∃ j₀ : Fin 3, octBaseVert n hn j₀ = q
-      · -- `q = octBaseVert n hn j₀` lies in `Set.range tentacleEmbedVert`:
-        obtain ⟨j₀, rfl⟩ := hq_sp
-        have hemb0 : tentacleEmbedVert n s hn (⟨0, by omega⟩, j₀) =
-            Sum.inl (octBaseVert n hn j₀) := rfl
-        rw [← hemb0, hpos_emb]
-        obtain ⟨hν2, _⟩ := hap_norm_spec ⟨t, ht⟩
-        have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) := by
-          have hpos_inv : 0 < (tentacleEta n)⁻¹ + 1 / 2 := by positivity
-          nlinarith only [hν2, hpos_inv]
-        have hoff_ap : ∀ i : Fin 3, antiprismTri (s + 1) hL t i ≠ (⟨0, by omega⟩, j₀) :=
-          fun i h ↦ hoff i (by dsimp only [tentacleTri]; rw [h]; exact hemb0)
-        have hdiff := hphi_dual (antiprismNormal (s + 1) t)
-          (antiprismPos (s + 1) (⟨0, by omega⟩, j₀)) hΛ_pos
-        have hlt_ap :
-            ⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨0, by omega⟩, j₀)⟫ < 1 :=
-          D_ap.inner_lt_off_tri t (⟨0, by omega⟩, j₀) hoff_ap
-        have hneg : (1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2))⁻¹ *
-            (⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨0, by omega⟩, j₀)⟫ - 1) < 0 :=
-          mul_neg_of_pos_of_neg (inv_pos.mpr hΛ_pos) (sub_neg.mpr hlt_ap)
-        dsimp only [tentacleNormal]; linarith only [hdiff, hneg]
-      · -- `q ∉ {u_0, u_1, u_2}`: use `⟪N0, octPos n q⟫ ≤ 1 - 1 / (64 n^4)` and `ν_2 ≥ 1/2`:
-        push Not at hq_sp
-        have hin_N0 :
-            ⟪octNormal n (octSpliceTri n hn), octPos n q⟫ ≤ 1 - 1 / (64 * (n : ℝ) ^ 4) :=
-          (octSub_normal_master hn (octSpliceTri n hn) q).1 hq_sp
-        have hq_n1 : ‖octPos n q‖ ≤ 1 := ((octSub_rho_and_inj hn).2 q).2.2.2
-        let ν := antiprismNormal (s + 1) t
-        obtain ⟨hν2, hν01⟩ := hap_norm_spec ⟨t, ht⟩
-        let η := tentacleEta n
-        let Λ := 1 + ν 2 * (η⁻¹ + 1 / 2)
-        have hΛ_pos : 0 < Λ := by
-          have hpos_inv : 0 < η⁻¹ + 1 / 2 := by positivity
-          dsimp [Λ]; nlinarith only [hν2, hpos_inv]
-        -- Bound `‖tentacleLpDual ![ν 0, ν 1]‖ ≤ (|ν 0| + |ν 1|) * (64 * n^2)`:
-        have hLpd_norm : ‖tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1])‖ ≤
-            (|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2) := by
-          dsimp [tentacleLpDual]
-          let b_a := tentacleDual n hn 0 -
-            (1 / 2 : ℝ) • (tentacleDual n hn 1 + tentacleDual n hn 2)
-          let b_b := tentacleDual n hn 1 - tentacleDual n hn 2
-          have hba : ‖b_a‖ ≤ 64 * (n : ℝ) ^ 2 := by
-            calc ‖b_a‖
-                ≤ ‖tentacleDual n hn 0‖ +
-                    ‖(1 / 2 : ℝ) • (tentacleDual n hn 1 + tentacleDual n hn 2)‖ :=
-                  norm_sub_le _ _
-              _ ≤ 32 * (n : ℝ) ^ 2 +
-                    (1 / 2) * (‖tentacleDual n hn 1‖ + ‖tentacleDual n hn 2‖) := by
-                  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]
-                  have h0 := hdual_norm 0
-                  have h12 := norm_add_le (tentacleDual n hn 1) (tentacleDual n hn 2)
-                  linarith only [h0, h12]
-              _ ≤ 64 * (n : ℝ) ^ 2 := by
-                  have h1 := hdual_norm 1; have h2 := hdual_norm 2
-                  linarith only [h1, h2]
-          have hbb : (Real.sqrt 3 / 2) * ‖b_b‖ ≤ 64 * (n : ℝ) ^ 2 := by
-            have hs3_2 : Real.sqrt 3 / 2 ≤ 1 := by
-              have hs3_le : Real.sqrt 3 ≤ Real.sqrt 4 := Real.sqrt_le_sqrt (by norm_num)
-              have hs4 : Real.sqrt 4 = 2 := by norm_num
-              linarith only [hs3_le, hs4]
-            have h1 : ‖b_b‖ ≤ 64 * (n : ℝ) ^ 2 :=
-              (norm_sub_le _ _).trans (by
-                have hd1 := hdual_norm 1; have hd2 := hdual_norm 2
-                linarith only [hd1, hd2])
-            have hnn := norm_nonneg b_b
-            nlinarith only [hs3_2, h1, hnn]
-          calc ‖(WithLp.toLp 2 ![ν 0, ν 1] : Euc 2) 0 • b_a +
-                  ((Real.sqrt 3 / 2) * (WithLp.toLp 2 ![ν 0, ν 1] : Euc 2) 1) • b_b‖
-              ≤ |ν 0| * ‖b_a‖ + |ν 1| * ((Real.sqrt 3 / 2) * ‖b_b‖) := by
-                refine (norm_add_le _ _).trans ?_
-                rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
-                  abs_of_pos (by positivity)]
-                dsimp; ring_nf; rfl
-            _ ≤ |ν 0| * (64 * (n : ℝ) ^ 2) + |ν 1| * (64 * (n : ℝ) ^ 2) :=
-                add_le_add (mul_le_mul_of_nonneg_left hba (abs_nonneg _))
-                  (mul_le_mul_of_nonneg_left hbb (abs_nonneg _))
-            _ = (|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2) := by ring
-        have hin_Lpd : ⟪tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1]), octPos n q⟫ ≤
-            512 * (n : ℝ) ^ 2 * ν 2 := by
-          have hn2_nn : 0 ≤ 64 * (n : ℝ) ^ 2 := by positivity
-          calc ⟪tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1]), octPos n q⟫
-              ≤ ‖tentacleLpDual n hn (WithLp.toLp 2 ![ν 0, ν 1])‖ * ‖octPos n q‖ :=
-                real_inner_le_norm _ _
-            _ ≤ ((|ν 0| + |ν 1|) * (64 * (n : ℝ) ^ 2)) * 1 :=
-                mul_le_mul hLpd_norm hq_n1 (norm_nonneg _) (by positivity)
-            _ ≤ (8 * ν 2) * (64 * (n : ℝ) ^ 2) := by nlinarith only [hν01, hn2_nn]
-            _ = 512 * (n : ℝ) ^ 2 * ν 2 := by ring
-        dsimp only [tentacleNormal, tentaclePos, tentaclePhiDual]
-        rw [real_inner_smul_left, inner_add_left, real_inner_smul_left]
-        rw [← div_eq_inv_mul, div_lt_one hΛ_pos]
-        have hν2_pos : 0 < ν 2 := by linarith only [hν2]
-        have h1 : (ν 2 / η) * ⟪octNormal n (octSpliceTri n hn), octPos n q⟫ ≤
-            (ν 2 / η) * (1 - 1 / (64 * (n : ℝ) ^ 4)) :=
-          mul_le_mul_of_nonneg_left hin_N0 (div_pos hν2_pos hη_pos).le
-        have hcmp : 512 * (n : ℝ) ^ 2 * ν 2 < (ν 2 / η) * (1 / (64 * (n : ℝ) ^ 4)) := by
-          dsimp [η, tentacleEta]
-          have hrew : (ν 2 / (1 / (65536 * (n : ℝ) ^ 6))) * (1 / (64 * (n : ℝ) ^ 4)) =
-              1024 * (n : ℝ) ^ 2 * ν 2 := by field_simp [hn_pos.ne']; ring
-          have hn2_pos : 0 < (n : ℝ) ^ 2 := by positivity
-          rw [hrew]; nlinarith only [hν2_pos, hn2_pos]
-        have hΛ_ge : ν 2 / η < Λ := by
-          dsimp [Λ]; rw [div_eq_mul_inv]; nlinarith only [hν2_pos]
-        linarith only [hin_Lpd, h1, hcmp, hΛ_ge]
-    · -- Tentacle triangle `t` vs tentacle vertex `(r, j)`:
-      have hemb_r : tentacleEmbedVert n s hn (⟨r.1 + 1, by omega⟩, j) = Sum.inr (r, j) := rfl
-      rw [← hemb_r, hpos_emb]
-      obtain ⟨hν2, _⟩ := hap_norm_spec ⟨t, ht⟩
-      have hΛ_pos : 0 < 1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2) := by
-        have hpos_inv : 0 < (tentacleEta n)⁻¹ + 1 / 2 := by positivity
-        nlinarith only [hν2, hpos_inv]
-      have hoff_ap : ∀ i : Fin 3, antiprismTri (s + 1) hL t i ≠ (⟨r.1 + 1, by omega⟩, j) :=
-        fun i h ↦ hoff i (by dsimp only [tentacleTri]; rw [h]; exact hemb_r)
-      have hdiff := hphi_dual (antiprismNormal (s + 1) t)
-        (antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)) hΛ_pos
-      have hlt_ap :
-          ⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)⟫ < 1 :=
-        D_ap.inner_lt_off_tri t (⟨r.1 + 1, by omega⟩, j) hoff_ap
-      have hneg : (1 + (antiprismNormal (s + 1) t) 2 * ((tentacleEta n)⁻¹ + 1 / 2))⁻¹ *
-          (⟪antiprismNormal (s + 1) t, antiprismPos (s + 1) (⟨r.1 + 1, by omega⟩, j)⟫ - 1) < 0 :=
-        mul_neg_of_pos_of_neg (inv_pos.mpr hΛ_pos) (sub_neg.mpr hlt_ap)
-      dsimp only [tentacleNormal]; linarith only [hdiff, hneg]
-  -- 5. `cross_ne_zero`:
+    rintro (t | t) v hoff
+    · exact tentacle_inner_off_base hs hn t v hoff
+    · exact tentacle_inner_off_sub hs hn t v hoff
   have hAlin_add : ∀ U V : Euc 3, A_lin (U + V) = A_lin U + A_lin V := fun U V ↦ by
     dsimp [A_lin, tentacleLp]
     ext r; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
@@ -10720,21 +10743,21 @@ theorem tentacle_geometric_props {n s : ℕ} (hs : 2 ≤ s) (hn : 2 ≤ n) :
   exact ⟨hpos_inj, h0_int, hin_on, hin_off, hcross_ne⟩
 
 def tentacleClosedData (n s : ℕ) (hs : 2 ≤ s) (hsn : s ≤ n) :
-    ClosedTriData3 (TentacleVert n s) (TentacleTri n s (by omega)) where
+    ClosedTriData3 (TentacleVert n s) (TentacleTri n s (hs.trans hsn)) where
   vert_nonempty := ⟨Sum.inl (mkOctVert n (n : ℤ) 0 0 (by simp))⟩
   tri_nonempty := ⟨Sum.inr ⟨Sum.inr true, by simp⟩⟩
-  pos := tentaclePos n s (by omega)
-  pos_inj := (tentacle_geometric_props hs (by omega)).1
-  tri := tentacleTri n s hs (by omega)
-  tri_inj := (tentacle_combinatorial_props hs (by omega)).2.2.1
-  tri_set_inj := (tentacle_combinatorial_props hs (by omega)).2.2.2.1
-  vert_surj := (tentacle_combinatorial_props hs (by omega)).2.2.2.2.1
-  normal := tentacleNormal n s (by omega)
-  zero_mem_interior := (tentacle_geometric_props hs (by omega)).2.1
-  inner_on_tri := (tentacle_geometric_props hs (by omega)).2.2.1
-  inner_lt_off_tri := (tentacle_geometric_props hs (by omega)).2.2.2.1
-  cross_ne_zero := (tentacle_geometric_props hs (by omega)).2.2.2.2
-  edge_twin_ne := (tentacle_combinatorial_props hs (by omega)).2.2.2.2.2
+  pos := tentaclePos n s (hs.trans hsn)
+  pos_inj := (tentacle_geometric_props hs (hs.trans hsn)).1
+  tri := tentacleTri n s hs (hs.trans hsn)
+  tri_inj := (tentacle_combinatorial_props hs (hs.trans hsn)).2.2.1
+  tri_set_inj := (tentacle_combinatorial_props hs (hs.trans hsn)).2.2.2.1
+  vert_surj := (tentacle_combinatorial_props hs (hs.trans hsn)).2.2.2.2.1
+  normal := tentacleNormal n s (hs.trans hsn)
+  zero_mem_interior := (tentacle_geometric_props hs (hs.trans hsn)).2.1
+  inner_on_tri := (tentacle_geometric_props hs (hs.trans hsn)).2.2.1
+  inner_lt_off_tri := (tentacle_geometric_props hs (hs.trans hsn)).2.2.2.1
+  cross_ne_zero := (tentacle_geometric_props hs (hs.trans hsn)).2.2.2.2
+  edge_twin_ne := (tentacle_combinatorial_props hs (hs.trans hsn)).2.2.2.2.2
 
 /-- **Antiprism-Tentacle Simplicial $3$-Polytope $H_{n, s}$ (`antiprismTentacle`,
 `AlexandrovSpectralPolytopes-V7-2026.tex` Ex 1 Part 3, L1504–1536)**:
@@ -10790,7 +10813,6 @@ theorem antiprismTentacle_subTri_inc {s : ℕ} (hs : 2 ≤ s) (m : Fin (s + 1)) 
   have hprev_iff : ∀ k : Fin 3, triNext3 k = j ↔ k = triPrev3 j := by
     intro k; fin_cases k <;> fin_cases j <;> decide
   have hj_ne_prev : j ≠ triPrev3 j := by fin_cases j <;> decide
-  have hj_val_ne : j.1 ≠ (triPrev3 j).1 := Fin.val_ne_of_ne hj_ne_prev
   by_cases hm0 : m.1 = 0
   · simp only [hm0, ↓reduceIte]
     let t1 : TentacleSubTri s := ⟨Sum.inl (⟨0, by omega⟩, j, false), Sum.inl_ne_inr⟩
@@ -10801,37 +10823,20 @@ theorem antiprismTentacle_subTri_inc {s : ℕ} (hs : 2 ≤ s) (m : Fin (s + 1)) 
       ext ⟨t_v, ht_v⟩
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, hmem_sub ⟨t_v, ht_v⟩,
         Finset.mem_insert, Finset.mem_singleton, Subtype.mk.injEq, t1, t2, t3]
-      rcases t_v with ⟨ℓ, k, b⟩ | b
+      rcases t_v with ⟨⟨ℓ, hℓ⟩, k, b⟩ | b
       · cases b
-        · simp only [hm0, hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, reduceCtorEq,
-            and_false, or_false]
-          omega
-        · simp only [hm0, hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, and_true,
-            false_or]
-          have := ℓ.2
-          constructor
-          · rintro (⟨h0, hkj | hkp⟩ | ⟨h1, _⟩)
-            · exact Or.inl ⟨h0, hkj⟩
-            · exact Or.inr ⟨h0, hkp⟩
-            · omega
-          · rintro (⟨h0, rfl⟩ | ⟨h0, rfl⟩)
-            · exact Or.inl ⟨h0, Or.inl rfl⟩
-            · exact Or.inl ⟨h0, Or.inr rfl⟩
+        · simp [hm0, hprev_iff]
+        · simp [hm0, hprev_iff]; exact and_or_left
       · cases b
         · exact (ht_v rfl).elim
-        · simp only [hm0, reduceCtorEq, or_self]
-          omega
-    rw [heq_s, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
-    · intro hm_mem
-      have h1 := Subtype.mk.inj (Finset.mem_singleton.mp hm_mem)
-      exact hj_ne_prev (Prod.mk.inj (Prod.mk.inj (Sum.inl.inj h1)).2).1
-    · intro hm_mem
-      rcases Finset.mem_insert.mp hm_mem with h1 | h2
-      · exact Bool.false_ne_true (Prod.mk.inj (Prod.mk.inj (Sum.inl.inj (Subtype.mk.inj h1))).2).2
-      · exact Bool.false_ne_true (Prod.mk.inj (Prod.mk.inj
-          (Sum.inl.inj (Subtype.mk.inj (Finset.mem_singleton.mp h2)))).2).2
+        · simp [hm0]; omega
+    rw [heq_s]
+    repeat rw [Finset.card_insert_of_notMem]
+    · rw [Finset.card_singleton]
+    all_goals simp [t1, t2, t3, hj_ne_prev]
   · by_cases hms : m.1 = s
-    · simp only [hm0, hms, ↓reduceIte]
+    · have hs0 : s ≠ 0 := by omega
+      simp only [hms, hs0, ↓reduceIte]
       let t1 : TentacleSubTri s := ⟨Sum.inl (⟨s - 1, by omega⟩, j, false), Sum.inl_ne_inr⟩
       let t2 : TentacleSubTri s := ⟨Sum.inl (⟨s - 1, by omega⟩, triPrev3 j, false), Sum.inl_ne_inr⟩
       let t3 : TentacleSubTri s := ⟨Sum.inl (⟨s - 1, by omega⟩, triPrev3 j, true), Sum.inl_ne_inr⟩
@@ -10841,47 +10846,22 @@ theorem antiprismTentacle_subTri_inc {s : ℕ} (hs : 2 ≤ s) (m : Fin (s + 1)) 
         ext ⟨t_v, ht_v⟩
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, hmem_sub ⟨t_v, ht_v⟩,
           Finset.mem_insert, Finset.mem_singleton, Subtype.mk.injEq, t1, t2, t3, t4]
-        rcases t_v with ⟨ℓ, k, b⟩ | b
-        · have hℓ_lt := ℓ.2
+        rcases t_v with ⟨⟨ℓ, hℓ⟩, k, b⟩ | b
+        · have h1 : ℓ ≠ s := by omega
+          have h2 : (ℓ + 1 = s) ↔ (ℓ = s - 1) := by omega
           cases b
-          · simp only [hms, hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, reduceCtorEq,
-              and_true, and_false, or_false]
-            constructor
-            · rintro (⟨h1, _⟩ | ⟨h1, hkj | hkp⟩)
-              · omega
-              · exact Or.inl ⟨by omega, hkj⟩
-              · exact Or.inr ⟨by omega, hkp⟩
-            · rintro (⟨h1, rfl⟩ | ⟨h1, rfl⟩)
-              · exact Or.inr ⟨by omega, Or.inl rfl⟩
-              · exact Or.inr ⟨by omega, Or.inr rfl⟩
-          · simp only [hms, hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, reduceCtorEq,
-              and_false, and_true, false_or, or_false]
-            constructor
-            · rintro (⟨h1, _⟩ | ⟨h1, hkp⟩)
-              · omega
-              · exact ⟨by omega, hkp⟩
-            · rintro ⟨h1, rfl⟩
-              exact Or.inr ⟨by omega, rfl⟩
+          · simp [hms, hprev_iff, h1, h2, and_or_left]
+          · simp [hms, hprev_iff, h1, h2]
         · cases b
           · exact (ht_v rfl).elim
-          · simp only [hms, reduceCtorEq, false_or, true_iff]
-      rw [heq_s, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-        Finset.card_insert_of_notMem, Finset.card_singleton]
-      · intro hm_mem
-        exact Sum.inl_ne_inr (Subtype.mk.inj (Finset.mem_singleton.mp hm_mem))
-      · intro hm_mem
-        rcases Finset.mem_insert.mp hm_mem with h1 | h2
-        · exact Bool.false_ne_true (Prod.mk.inj (Prod.mk.inj (Sum.inl.inj (Subtype.mk.inj h1))).2).2
-        · exact Sum.inl_ne_inr (Subtype.mk.inj (Finset.mem_singleton.mp h2))
-      · intro hm_mem
-        rcases Finset.mem_insert.mp hm_mem with h1 | hm_mem
-        · exact hj_ne_prev (Prod.mk.inj (Prod.mk.inj (Sum.inl.inj (Subtype.mk.inj h1))).2).1
-        · rcases Finset.mem_insert.mp hm_mem with h2 | h3
-          · exact Bool.false_ne_true
-              (Prod.mk.inj (Prod.mk.inj (Sum.inl.inj (Subtype.mk.inj h2))).2).2
-          · exact Sum.inl_ne_inr (Subtype.mk.inj (Finset.mem_singleton.mp h3))
+          · simp [hms]
+      rw [heq_s]
+      repeat rw [Finset.card_insert_of_notMem]
+      · rw [Finset.card_singleton]
+      all_goals simp [t1, t2, t3, t4, hj_ne_prev]
     · simp only [hm0, hms, ↓reduceIte]
       have hm_lt : m.1 < s := by have := m.2; omega
+      have hm_ne_sub : m.1 ≠ m.1 - 1 := by omega
       let t1 : TentacleSubTri s := ⟨Sum.inl (⟨m.1, hm_lt⟩, j, false), Sum.inl_ne_inr⟩
       let t2 : TentacleSubTri s := ⟨Sum.inl (⟨m.1, hm_lt⟩, j, true), Sum.inl_ne_inr⟩
       let t3 : TentacleSubTri s := ⟨Sum.inl (⟨m.1, hm_lt⟩, triPrev3 j, true), Sum.inl_ne_inr⟩
@@ -10895,42 +10875,18 @@ theorem antiprismTentacle_subTri_inc {s : ℕ} (hs : 2 ≤ s) (m : Fin (s + 1)) 
         ext ⟨t_v, ht_v⟩
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, hmem_sub ⟨t_v, ht_v⟩,
           Finset.mem_insert, Finset.mem_singleton, Subtype.mk.injEq, t1, t2, t3, t4, t5, t6]
-        rcases t_v with ⟨ℓ, k, b⟩ | b
-        · have hℓ_lt := ℓ.2
+        rcases t_v with ⟨⟨ℓ, hℓ⟩, k, b⟩ | b
+        · have h2 : (ℓ + 1 = m.1) ↔ (ℓ = m.1 - 1) := by omega
           cases b
-          · simp only [hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, reduceCtorEq,
-              and_true, and_false, or_false]
-            constructor
-            · rintro (⟨h1, rfl⟩ | ⟨h1, rfl | rfl⟩)
-              · exact Or.inl ⟨h1, rfl⟩
-              · exact Or.inr (Or.inl ⟨by omega, rfl⟩)
-              · exact Or.inr (Or.inr ⟨by omega, rfl⟩)
-            · rintro (⟨h1, rfl⟩ | ⟨h1, rfl⟩ | ⟨h1, rfl⟩)
-              · exact Or.inl ⟨h1, rfl⟩
-              · exact Or.inr ⟨by omega, Or.inl rfl⟩
-              · exact Or.inr ⟨by omega, Or.inr rfl⟩
-          · simp only [hprev_iff, Sum.inl.injEq, Prod.mk.injEq, Fin.ext_iff, reduceCtorEq,
-              and_true, and_false, false_or, or_false]
-            constructor
-            · rintro (⟨h1, rfl | rfl⟩ | ⟨h1, rfl⟩)
-              · exact Or.inl ⟨h1, rfl⟩
-              · exact Or.inr (Or.inl ⟨h1, rfl⟩)
-              · exact Or.inr (Or.inr ⟨by omega, rfl⟩)
-            · rintro (⟨h1, rfl⟩ | ⟨h1, rfl⟩ | ⟨h1, rfl⟩)
-              · exact Or.inl ⟨h1, Or.inl rfl⟩
-              · exact Or.inl ⟨h1, Or.inr rfl⟩
-              · exact Or.inr ⟨by omega, rfl⟩
+          · simp [hprev_iff, h2, and_or_left]
+          · simp [hprev_iff, h2, and_or_left, or_assoc]
         · cases b
           · exact (ht_v rfl).elim
-          · simp only [hms, reduceCtorEq, or_self]
+          · simp [hms]
       rw [heq_s]
       repeat rw [Finset.card_insert_of_notMem]
       · rw [Finset.card_singleton]
-      all_goals
-        dsimp only [t1, t2, t3, t4, t5, t6]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Subtype.mk.injEq, Sum.inl.injEq,
-          Prod.mk.injEq, Fin.ext_iff]
-        omega
+      all_goals simp [t1, t2, t3, t4, t5, t6, hj_ne_prev, hm_ne_sub]
 
 open scoped Classical in
 -- tier: T2
@@ -10969,11 +10925,11 @@ theorem antiprismTentacle_card_and_maxDegree (n s : ℕ) (hs : 2 ≤ s) (hsn : s
     rw [hcardV, Fintype.card_sum, hoct_V, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
     ring
   have hF_eq : Fintype.card H.Facet = 8 * n ^ 2 + 6 * s := by
-    have heul := (simplicial_polytope3_euler H hSimp).2
+    have heul := (simplicial_polytope3_euler H hSimp).2.1
     have hF_univ : H.facets.card = Fintype.card H.Facet := Finset.card_univ
     rw [hF_univ, hV_eq] at heul; omega
   have hE_eq : H.oneSkeleton.edgeFinset.card = 12 * n ^ 2 + 9 * s := by
-    have heul := (simplicial_polytope3_euler H hSimp).1
+    have heul := (simplicial_polytope3_euler H hSimp).2.2
     rw [hV_eq] at heul; omega
   -- 2. Degree of `eV w` equals incident-triangle count in `TentacleTri n s hn`:
   have hdeg_eq_inc : ∀ w : TentacleVert n s,
@@ -11096,14 +11052,15 @@ theorem antiprismTentacle_card_and_maxDegree (n s : ℕ) (hs : 2 ≤ s) (hsn : s
       rw [hsub_eq, hap_inc ⟨0, by omega⟩ j₀]
       simp only [↓reduceIte]
       subst hj₀
-      have h0n : 0 < n := by omega
+      have hlt : n - 1 < n := by omega
       rcases fin3_cases j₀ with rfl | rfl | rfl
       · simp only [↓reduceIte]
         have hx : |octX (octBaseVert n hn 0)| = (n : ℤ) := by
-          change |octX (mkOctVert n _ _ _ _)| = (n : ℤ)
-          rw [(octXYZ_mkOctVert n _ _ _ _).1]
+          dsimp only [octBaseVert]
+          rw [(octXYZ_octTri hn (octSpliceTri n hn) 0).1]
           dsimp [octSpliceTri, octUnsigned, octSgn]
-          simp only [h0n, ↓reduceIte, one_mul]
+          simp only [hlt, ↓reduceIte, one_mul]
+          rw [abs_of_nonneg (by positivity)]
           exact_mod_cast (by omega : n - 1 + 1 = n)
         simp only [hx, true_or, ↓reduceIte]
       · have hne0 : octBaseVert n hn 1 ≠ octBaseVert n hn 0 :=
@@ -11111,12 +11068,15 @@ theorem antiprismTentacle_card_and_maxDegree (n s : ℕ) (hs : 2 ≤ s) (hsn : s
         simp only [hne0, ↓reduceIte]
         have hxyz : octX (octBaseVert n hn 1) = ((n - 1 : ℕ) : ℤ) ∧
             octY (octBaseVert n hn 1) = 1 ∧ octZ (octBaseVert n hn 1) = 0 := by
-          refine ⟨((octXYZ_mkOctVert n _ _ _ _).1).trans ?_,
-            ((octXYZ_mkOctVert n _ _ _ _).2.1).trans ?_,
-            ((octXYZ_mkOctVert n _ _ _ _).2.2).trans ?_⟩ <;> {
-            dsimp [octSpliceTri, octUnsigned, octSgn]
-            simp only [h0n, ↓reduceIte, one_mul, mul_zero]
-          }
+          dsimp only [octBaseVert]
+          refine ⟨((octXYZ_octTri hn (octSpliceTri n hn) 1).1).trans ?_,
+            ((octXYZ_octTri hn (octSpliceTri n hn) 1).2.1).trans ?_,
+            ((octXYZ_octTri hn (octSpliceTri n hn) 1).2.2).trans ?_⟩
+          · dsimp [octSpliceTri, octUnsigned, octSgn]; simp only [hlt, ↓reduceIte, one_mul]
+          · dsimp [octSpliceTri, octUnsigned, octSgn]
+            simp only [hlt, ↓reduceIte, one_mul, Nat.cast_one]
+          · dsimp [octSpliceTri, octUnsigned, octSgn]
+            simp only [hlt, ↓reduceIte, one_mul, Nat.sub_self, Nat.cast_zero]
         have hnot_ax : ¬ (|octX (octBaseVert n hn 1)| = (n : ℤ) ∨
             |octY (octBaseVert n hn 1)| = (n : ℤ) ∨
             |octZ (octBaseVert n hn 1)| = (n : ℤ)) := by
@@ -11127,12 +11087,15 @@ theorem antiprismTentacle_card_and_maxDegree (n s : ℕ) (hs : 2 ≤ s) (hsn : s
         simp only [hne0, ↓reduceIte]
         have hxyz : octX (octBaseVert n hn 2) = ((n - 1 : ℕ) : ℤ) ∧
             octY (octBaseVert n hn 2) = 0 ∧ octZ (octBaseVert n hn 2) = 1 := by
-          refine ⟨((octXYZ_mkOctVert n _ _ _ _).1).trans ?_,
-            ((octXYZ_mkOctVert n _ _ _ _).2.1).trans ?_,
-            ((octXYZ_mkOctVert n _ _ _ _).2.2).trans ?_⟩ <;> {
-            dsimp [octSpliceTri, octUnsigned, octSgn]
-            simp only [h0n, ↓reduceIte, one_mul, mul_zero]
-          }
+          dsimp only [octBaseVert]
+          refine ⟨((octXYZ_octTri hn (octSpliceTri n hn) 2).1).trans ?_,
+            ((octXYZ_octTri hn (octSpliceTri n hn) 2).2.1).trans ?_,
+            ((octXYZ_octTri hn (octSpliceTri n hn) 2).2.2).trans ?_⟩
+          · dsimp [octSpliceTri, octUnsigned, octSgn]; simp only [hlt, ↓reduceIte, one_mul]
+          · dsimp [octSpliceTri, octUnsigned, octSgn]
+            simp only [hlt, ↓reduceIte, one_mul, Nat.cast_zero]
+          · dsimp [octSpliceTri, octUnsigned, octSgn]
+            simp only [hlt, ↓reduceIte, one_mul, Nat.sub_self, zero_add, Nat.cast_one]
         have hnot_ax : ¬ (|octX (octBaseVert n hn 2)| = (n : ℤ) ∨
             |octY (octBaseVert n hn 2)| = (n : ℤ) ∨
             |octZ (octBaseVert n hn 2)| = (n : ℤ)) := by
