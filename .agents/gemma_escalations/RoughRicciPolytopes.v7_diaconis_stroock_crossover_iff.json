@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff",
+  "raw_name": "v7_diaconis_stroock_crossover_iff",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_tau_tentacles_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_diaconis_stroock_crossover_iff {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 0 < \u03b4) (h\u03c4 : 0 < \u03c4) :\n    2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)) \u2194\n      2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T04:06:25Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.v7_radialBiLipRatio_eq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_crossover_iff {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 0 < \u03b4) (h\u03c4 : 0 < \u03c4) :\n    2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)) \u2194\n      2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  constructor\n  \u00b7 intro h\n    rcases h with h1 | h2\n    \u00b7 have h_pos : (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) > 0 := by\n        have h1 : 7 * N - 8 > 0 := by\n          nlinarith [hN]\n        have h2 : \u03c4 > 0 := h\u03c4\n        have h3 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by\n          nlinarith [h\u03c4, hN]\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 have h_pos2 : \u03b4 * N ^ 2 > 0 := by\n        have h1 : \u03b4 > 0 := h\u03b4\n        have h2 : N ^ 2 > 0 := by\n          have h_non_zero : N \u2260 0 := by\n            rcases hN with r1 | r2\n            \u00b7 exact r1\n            \u00b7 exact r2\n          exact ne_pos_of_nnz h_non_zero\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 exact (mul_div_eq_mul_div_right h_pos2).mp h1\n    \u00b7 exact (mul_div_eq_mul_div_right h_pos h_pos2).mp h2\n  \u00b7 intro h\n    rcases h with h1 | h2\n    \u00b7 have h_pos : (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) > 0 := by\n        have h1 : 7 * N - 8 > 0 := by\n          nlinarith [hN]\n        have h2 : \u03c4 > 0 := h\u03c4\n        have h3 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by\n          nlinarith [h\u03c4, hN]\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 have h_pos2 : \u03b4 * N ^ 2 > 0 := by\n        have h1 : \u03b4 >",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    rcases h with h1 | h2\n    \u00b7 have h_pos : (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) > 0 := by\n        have h1 : 7 * N - 8 > 0 := by\n          nlinarith [hN]\n        have h2 : \u03c4 > 0 := h\u03c4\n        have h3 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by\n          nlinarith [h\u03c4, hN]\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 have h_pos2 : \u03b4 * N ^ 2 > 0 := by\n        have h1 : \u03b4 > 0 := h\u03b4\n        have h2 : N ^ 2 > 0 := by\n          have h_non_zero : N \u2260 0 := by\n            rcases hN with r1 | r2\n            \u00b7 exact r1\n            \u00b7 exact r2\n          exact ne_pos_of_nnz h_non_zero\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 exact (mul_div_eq_mul_div_right h_pos2).mp h1\n    \u00b7 exact (mul_div_eq_mul_div_right h_pos h_pos2).mp h2\n  \u00b7 intro h\n    rcases h with h1 | h2\n    \u00b7 have h_pos : (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) > 0 := by\n        have h1 : 7 * N - 8 > 0 := by\n          nlinarith [hN]\n        have h2 : \u03c4 > 0 := h\u03c4\n        have h3 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by\n          nlinarith [h\u03c4, hN]\n        exact mul_pos h1 h2\n      tauto\n    \u00b7 have h_pos2 : \u03b4 * N ^ 2 > 0 := by\n        have h1 : \u03b4 >",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff_1.lean:53:21: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff_1.lean:43:18: error: Tactic `rcases` failed: `h : Real.instLT.1 (2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N))\n  (3 * \u03b4 * N ^ 2)` is not an inductive datatype",
+      "error_class": "syntax",
+      "latency_ms": 75332.06,
+      "lean_ms": 9701.9,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_crossover_iff {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 0 < \u03b4) (h\u03c4 : 0 < \u03c4) :\n    2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)) \u2194\n      2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  constructor\n  \u00b7 intro h\n    let lhs := (\u03b4 * N ^ 2)\n    let rhs := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    let numL := 2\n    let denL := lhs\n    let numR := 3\n    let denR := rhs\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    have h_frac : (numL / denL) < (numR / denR) := h\n    specialize (mul_div_eq_mul_div_right hL_pos hR_pos).mp h_frac\n    -- The inequality (a/b < c/d) for positive b, d is (ad < bc)\n    -- Specifically: (2 / (\u03b4 * N^2)) < (3 / ((7 * N - 8) * \u03c4^3 * (1 + 12 * \u03c4^2 / N)))\n    -- implies 2 * ((7 * N - 8) * \u03c4^3 * (1 + 12 * \u03c4^2 / N)) < 3 * (\u03b4 * N^2)\n    have h_final : (numL * denR) < (numR * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_final\n  \u00b7 intro h\n    let lhs := (\u03b4 * N ^ 2)\n    let rhs := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    let numL := 2\n    let denL := lhs\n    let numR := 3\n    let denR := rhs\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    have h_",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    let lhs := (\u03b4 * N ^ 2)\n    let rhs := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    let numL := 2\n    let denL := lhs\n    let numR := 3\n    let denR := rhs\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    have h_frac : (numL / denL) < (numR / denR) := h\n    specialize (mul_div_eq_mul_div_right hL_pos hR_pos).mp h_frac\n    -- The inequality (a/b < c/d) for positive b, d is (ad < bc)\n    -- Specifically: (2 / (\u03b4 * N^2)) < (3 / ((7 * N - 8) * \u03c4^3 * (1 + 12 * \u03c4^2 / N)))\n    -- implies 2 * ((7 * N - 8) * \u03c4^3 * (1 + 12 * \u03c4^2 / N)) < 3 * (\u03b4 * N^2)\n    have h_final : (numL * denR) < (numR * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_final\n  \u00b7 intro h\n    let lhs := (\u03b4 * N ^ 2)\n    let rhs := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    let numL := 2\n    let denL := lhs\n    let numR := 3\n    let denR := rhs\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    have h_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff_2.lean:28:6: error: linarith failed to find a contradiction\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N\nh\u03b4 : 0 < \u03b4\nh\u03c4 : 0 < \u03c4\nh : 2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N))\nlhs : \u211d := \u03b4 * N ^ 2\nrhs : \u211d := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\nnumL : \u2115 := 2\ndenL : \u211d := lhs\nnumR : \u2115 := 3\ndenR : \u211d := rhs",
+      "error_class": "unknown identifier",
+      "latency_ms": 76278.48,
+      "lean_ms": 4657.53,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_crossover_iff {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 0 < \u03b4) (h\u03c4 : 0 < \u03c4) :\n    2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)) \u2194\n      2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  constructor\n  \u00b7 intro h\n    let denL := \u03b4 * N ^ 2\n    let denR := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    -- (a/b < c/d) iff (ad < bc) for b, d > 0\n    have h_eq : (2 * denR) < (3 * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_eq\n  \u00b7 intro h\n    let denL := \u03b4 * N ^ 2\n    let denR := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    -- (a/b < c/d) iff (ad < bc) for b, d > 0\n    have h_eq : (2 * denR) < (3 * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_eq",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h\n    let denL := \u03b4 * N ^ 2\n    let denR := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    -- (a/b < c/d) iff (ad < bc) for b, d > 0\n    have h_eq : (2 * denR) < (3 * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_eq\n  \u00b7 intro h\n    let denL := \u03b4 * N ^ 2\n    let denR := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\n    have hL_pos : 0 < denL := by\n      nlinarith [h\u03b4, hN]\n    have hR_pos : 0 < denR := by\n      nlinarith [hN, h\u03c4]\n    -- (a/b < c/d) iff (ad < bc) for b, d > 0\n    have h_eq : (2 * denR) < (3 * denL) := by\n      rw [div_lt_eq_iff (by positivity)]\n      linarith\n    exact h_eq",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff_3.lean:24:6: error: linarith failed to find a contradiction\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N\nh\u03b4 : 0 < \u03b4\nh\u03c4 : 0 < \u03c4\nh : 2 / (\u03b4 * N ^ 2) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N))\ndenL : \u211d := \u03b4 * N ^ 2\ndenR : \u211d := (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)\na\u271d : denL \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff_3.lean:26:6: error: linarith failed to find a contradiction",
+      "error_class": "unknown identifier",
+      "latency_ms": 43174.17,
+      "lean_ms": 2817.07,
+      "tokens": 505,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 113558.51,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 104128.41,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

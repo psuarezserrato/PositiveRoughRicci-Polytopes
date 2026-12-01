@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg",
+  "raw_name": "v7_midsphere_gauss_threshold_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_midsphere_consequences_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_midsphere_gauss_threshold_alg {r_mid r_max g : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < (Real.pi - 2 * g) / 16) :\n    2 * r_mid * g + 16 * r_max < Real.pi * r_mid",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T02:50:31Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.midsphere_strong_threshold_lt",
+    "RoughRicciPolytopes.midsphere_strong_ratio_lt",
+    "RoughRicciPolytopes.midsphere_weak_threshold_lt",
+    "midsphere_strong_ratio_lt",
+    "midsphere_weak_threshold_lt",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.thm_midsphere3_card_thresholds",
+    "RoughRicciPolytopes.maxVoronoiRadius_lt_pi_mul_r_mid",
+    "RoughRicciPolytopes.maxVoronoiRadius_lt_half_pi_mul_r_mid",
+    "RoughRicciPolytopes.canonicalSkeleton_dist_le_pi_mul_r_mid"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_gauss_threshold_alg {r_mid r_max g : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < (Real.pi - 2 * g) / 16) :\n    2 * r_mid * g + 16 * r_max < Real.pi * r_mid :=\n  by\n  field_simp [hmid]\n  linarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  linarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg_1.lean:31:2: error: linarith failed to find a contradiction\nr_mid r_max g : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < (Real.pi - 2 * g) / 16\na\u271d : r_mid * Real.pi \u2264 2 * r_mid * g + 16 * r_max\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 23517.45,
+      "lean_ms": 15780.48,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_gauss_threshold_alg {r_mid r_max g : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < (Real.pi - 2 * g) / 16) :\n    2 * r_mid * g + 16 * r_max < Real.pi * r_mid :=\n  by\n  field_simp [hmid]\n  linarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  linarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg_2.lean:31:2: error: linarith failed to find a contradiction\nr_mid r_max g : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < (Real.pi - 2 * g) / 16\na\u271d : r_mid * Real.pi \u2264 2 * r_mid * g + 16 * r_max\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 25600.97,
+      "lean_ms": 5743.8,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_midsphere_gauss_threshold_alg {r_mid r_max g : \u211d} (hmid : 0 < r_mid)\n    (hrat : r_max / r_mid < (Real.pi - 2 * g) / 16) :\n    2 * r_mid * g + 16 * r_max < Real.pi * r_mid :=\n  by\n  field_simp [hmid]\n  linarith [hrat]",
+      "proof_body": "by\n  field_simp [hmid]\n  linarith [hrat]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg_3.lean:31:2: error: linarith failed to find a contradiction\nr_mid r_max g : \u211d\nhmid : 0 < r_mid\nhrat : r_max / r_mid < (Real.pi - 2 * g) / 16\na\u271d : r_mid * Real.pi \u2264 2 * r_mid * g + 16 * r_max\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 25810.96,
+      "lean_ms": 2969.6,
+      "tokens": 116,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 83635.98,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 86081.05,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

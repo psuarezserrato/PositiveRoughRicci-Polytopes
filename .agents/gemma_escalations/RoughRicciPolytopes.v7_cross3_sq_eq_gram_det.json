@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_cross3_sq_eq_gram_det",
+  "raw_name": "v7_cross3_sq_eq_gram_det",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_midsphere_consequences_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_cross3_sq_eq_gram_det (u0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d) :\n    ((u1 * v2 - u2 * v1) * w0 + (u2 * v0 - u0 * v2) * w1 + (u0 * v1 - u1 * v0) * w2) ^ 2 =\n      (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * (u0 * v0 + u1 * v1 + u2 * v2) * (v0 * w0 + v1 * w1 + v2 * w2) *\n          (w0 * u0 + w1 * u1 + w2 * u2) -\n        (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 * w0 + v1 * w1 + v2 * w2) ^ 2 -\n        (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 * u0 + w1 * u1 + w2 * u2) ^ 2 -\n        (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) * (u0 * v0 + u1 * v1 + u2 * v2) ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T02:58:01Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.cross3",
+    "RoughRicciPolytopes.ptrigModelVert3",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.ptrigU_ortho_and_norms",
+    "RoughRicciPolytopes.smoothSecondForm_det_ge_gram",
+    "RoughRicciPolytopes.eucCross3",
+    "RoughRicciPolytopes.ptrigU2",
+    "RoughRicciPolytopes.ptrigU1",
+    "RoughRicciPolytopes.ptrigU_coords",
+    "RoughRicciPolytopes.HomotheticMMSEquiv.dist_mapW2"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_cross3_sq_eq_gram_det (u0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d) :\n    ((u1 * v2 - u2 * v1) * w0 + (u2 * v0 - u0 * v2) * w1 + (u0 * v1 - u1 * v0) * w2) ^ 2 =\n      (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * (u0 * v0 + u1 * v1 + u2 * v2) * (v0 * w0 + v1 * w1 + v2 * w2) *\n          (w0 * u0 + w1 * u1 + w2 * u2) -\n        (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 * w0 + v1 * w1 + v2 * w2) ^ 2 -\n        (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 * u0 + w1 * u1 + w2 * u2) ^ 2 -\n        (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) * (u0 * v0 + u1 * v1 + u2 * v2) ^ 2 :=\n  by\n  let u = (u0, u1, u2)\n  let v = (v0, v1, v2)\n  let w = (w0, w1, w2)\n  let dot_uv := u0 * v0 + u1 * v1 + u2 * v2\n  let dot_vw := v0 * w0 + v1 * w1 + v2 * w2\n  let dot_wu := w0 * u0 + w1 * u1 + w2 * u2\n  let cross_uv := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let lhs := (cross_uv.1 * w0 + cross_uv.2 * w1 + cross_uv.3 * w2) ^ 2\n  let rhs := (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * dot_uv * dot_vw * dot_wu -",
+      "proof_body": "by\n  let u = (u0, u1, u2)\n  let v = (v0, v1, v2)\n  let w = (w0, w1, w2)\n  let dot_uv := u0 * v0 + u1 * v1 + u2 * v2\n  let dot_vw := v0 * w0 + v1 * w1 + v2 * w2\n  let dot_wu := w0 * u0 + w1 * u1 + w2 * u2\n  let cross_uv := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let lhs := (cross_uv.1 * w0 + cross_uv.2 * w1 + cross_uv.3 * w2) ^ 2\n  let rhs := (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * dot_uv * dot_vw * dot_wu -",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_cross3_sq_eq_gram_det_1.lean:35:2: error: unsolved goals\ncase u\nu0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d\n\u22a2 ?m.519\nu0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d\nu : ?m.519 := ?u\n\u22a2 ((u1 * v2 - u2 * v1) * w0 + (u2 * v0 - u0 * v2) * w1 + (u0 * v1 - u1 * v0) * w2) ^ 2 =\n    (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n            2 * (u0 * v0 + u1 * v1 + u2 * v2) * (v0 * w0 + v1 * w1 + v2 * w2) * (w0 * u0 + w1 * u1 + w2 * u2) -\n          (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 * w0 + v1 * w1 + v2 * w2) ^ 2 -\n        (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 * u0 + w1 * u1 + w2 * u2) ^ 2 -\n      (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) * (u0 * v0 + u1 * v1 + u2 * v2) ^ 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 76208.71,
+      "lean_ms": 7053.0,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_cross3_sq_eq_gram_det (u0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d) :\n    ((u1 * v2 - u2 * v1) * w0 + (u2 * v0 - u0 * v2) * w1 + (u0 * v1 - u1 * v0) * w2) ^ 2 =\n      (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * (u0 * v0 + u1 * v1 + u2 * v2) * (v0 * w0 + v1 * w1 + v2 * w2) *\n          (w0 * u0 + w1 * u1 + w2 * u2) -\n        (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 * w0 + v1 * w1 + v2 * w2) ^ 2 -\n        (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 * u0 + w1 * u1 + w2 * u2) ^ 2 -\n        (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) * (u0 * v0 + u1 * v1 + u2 * v2) ^ 2 :=\n  let A := (u0, u1, u2)\n  let B := (v0, v1, v2)\n  let C := (w0, w1, w2)\n  let dotAB := u0 * v0 + u1 * v1 + u2 * v2\n  let dotBC := v0 * w0 + v1 * w1 + v2 * w2\n  let dotCA := w0 * u0 + w1 * u1 + w2 * u2\n  let crossAB := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let dotCross := (crossAB.1 * w0 + crossAB.2 * w1 + crossAB.3 * w2)\n  \n  let normA2 := u0 ^ 2 + u1 ^ 2 + u2 ^ 2\n  let normB2 := v0 ^ 2 + v1 ^ 2 + v2 ^ 2\n  let normC2 := w0 ^ 2 + w1 ^ 2 + w2 ^ 2",
+      "proof_body": "let A := (u0, u1, u2)\n  let B := (v0, v1, v2)\n  let C := (w0, w1, w2)\n  let dotAB := u0 * v0 + u1 * v1 + u2 * v2\n  let dotBC := v0 * w0 + v1 * w1 + v2 * w2\n  let dotCA := w0 * u0 + w1 * u1 + w2 * u2\n  let crossAB := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let dotCross := (crossAB.1 * w0 + crossAB.2 * w1 + crossAB.3 * w2)\n  \n  let normA2 := u0 ^ 2 + u1 ^ 2 + u2 ^ 2\n  let normB2 := v0 ^ 2 + v1 ^ 2 + v2 ^ 2\n  let normC2 := w0 ^ 2 + w1 ^ 2 + w2 ^ 2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_cross3_sq_eq_gram_det_2.lean:46:40: error: unexpected token 'end'; expected term",
+      "error_class": "syntax",
+      "latency_ms": 85514.68,
+      "lean_ms": 4949.67,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_cross3_sq_eq_gram_det (u0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d) :\n    ((u1 * v2 - u2 * v1) * w0 + (u2 * v0 - u0 * v2) * w1 + (u0 * v1 - u1 * v0) * w2) ^ 2 =\n      (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) +\n        2 * (u0 * v0 + u1 * v1 + u2 * v2) * (v0 * w0 + v1 * w1 + v2 * w2) *\n          (w0 * u0 + w1 * u1 + w2 * u2) -\n        (u0 ^ 2 + u1 ^ 2 + u2 ^ 2) * (v0 * w0 + v1 * w1 + v2 * w2) ^ 2 -\n        (v0 ^ 2 + v1 ^ 2 + v2 ^ 2) * (w0 * u0 + w1 * u1 + w2 * u2) ^ 2 -\n        (w0 ^ 2 + w1 ^ 2 + w2 ^ 2) * (u0 * v0 + u1 * v1 + u2 * v2) ^ 2 :=\n  by\n  let a := (u0, u1, u2)\n  let b := (v0, v1, v2)\n  let c := (w0, w1, w2)\n  let dot_ab := u0 * v0 + u1 * v1 + u2 * v2\n  let dot_bc := v0 * w0 + v1 * w1 + v2 * w2\n  let dot_ca := w0 * u0 + w1 * u1 + w2 * u2\n  let cross_ab := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let dot_cross := (cross_ab.1 * w0 + cross_ab.2 * w1 + cross_ab.3 * w2)\n  let norm_a2 := u0 ^ 2 + u1 ^ 2 + u2 ^ 2\n  let norm_b2 := v0 ^ 2 + v1 ^ 2 + v2 ^ 2\n  let norm_c2 := w0 ^ 2 + w1 ^ 2 + w2 ^ 2\n  have h_dot_",
+      "proof_body": "by\n  let a := (u0, u1, u2)\n  let b := (v0, v1, v2)\n  let c := (w0, w1, w2)\n  let dot_ab := u0 * v0 + u1 * v1 + u2 * v2\n  let dot_bc := v0 * w0 + v1 * w1 + v2 * w2\n  let dot_ca := w0 * u0 + w1 * u1 + w2 * u2\n  let cross_ab := (u1 * v2 - u2 * v1, u2 * v0 - u0 * v2, u0 * v1 - u1 * v0)\n  let dot_cross := (cross_ab.1 * w0 + cross_ab.2 * w1 + cross_ab.3 * w2)\n  let norm_a2 := u0 ^ 2 + u1 ^ 2 + u2 ^ 2\n  let norm_b2 := v0 ^ 2 + v1 ^ 2 + v2 ^ 2\n  let norm_c2 := w0 ^ 2 + w1 ^ 2 + w2 ^ 2\n  have h_dot_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_cross3_sq_eq_gram_det_3.lean:43:56: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2\nNote: The expression\n  cross_ab\nhas type `\u211d \u00d7 \u211d \u00d7 \u211d` which has only 2 fields\nHint: n-tuples in Lean are actually nested pairs. To access the third component of this tuple, use the projection `.2.2` instead:\n  3\u03352\u0332.\u03322\u0332\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_cross3_sq_eq_gram_det_3.lean:43:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul (\u211d \u00d7 \u211d) \u211d ?m.664\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_cross3_sq_eq_gram_det_3.lean:35:2: error: unsolved goals\nu0 u1 u2 v0 v1 v2 w0 w1 w2 : \u211d\na : \u211d \u00d7 \u211d \u00d7 \u211d := (u0, u1, u2)",
+      "error_class": "type mismatch",
+      "latency_ms": 45424.36,
+      "lean_ms": 3048.02,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 121519.15,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 106133.09,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

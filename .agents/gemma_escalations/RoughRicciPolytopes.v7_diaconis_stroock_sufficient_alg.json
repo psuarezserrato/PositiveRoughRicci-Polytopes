@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg",
+  "raw_name": "v7_diaconis_stroock_sufficient_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_tau_tentacles_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_diaconis_stroock_sufficient_alg {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 3 \u2264 \u03b4) (h\u03c4 : 1 \u2264 \u03c4)\n    (h1 : \u03c4 ^ 3 \u2264 (1 / 64 : \u211d) * (\u03b4 * N))\n    (h2 : \u03c4 ^ 5 \u2264 (1 / 1024 : \u211d) * (\u03b4 * N ^ 2)) :\n    2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T04:12:43Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.IsFaceLatticeEquivalent.trans",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_sufficient_alg {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 3 \u2264 \u03b4) (h\u03c4 : 1 \u2264 \u03c4)\n    (h1 : \u03c4 ^ 3 \u2264 (1 / 64 : \u211d) * (\u03b4 * N))\n    (h2 : \u03c4 ^ 5 \u2264 (1 / 1024 : \u211d) * (\u03b4 * N ^ 2)) :\n    2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  have h_tau : \u03c4 > 0 := by linarith\n  have h_N : N > 0 := by linarith\n  have h_delta : \u03b4 > 0 := by linarith\n  have h_pos : 7 * N - 8 > 0 := by linarith\n  have h_pos2 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by linarith",
+      "proof_body": "by\n  have h_tau : \u03c4 > 0 := by linarith\n  have h_N : N > 0 := by linarith\n  have h_delta : \u03b4 > 0 := by linarith\n  have h_pos : 7 * N - 8 > 0 := by linarith\n  have h_pos2 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg_1.lean:25:45: error: linarith failed to find a contradiction\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N\nh\u03b4 : 3 \u2264 \u03b4\nh\u03c4 : 1 \u2264 \u03c4\nh1 : \u03c4 ^ 3 \u2264 1 / 64 * (\u03b4 * N)\nh2 : \u03c4 ^ 5 \u2264 1 / 1024 * (\u03b4 * N ^ 2)\nh_tau : \u03c4 > 0\nh_N : N > 0\nh_delta : \u03b4 > 0\nh_pos : 7 * N - 8 > 0\na\u271d : 1 + 12 * \u03c4 ^ 2 / N \u2264 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 67024.61,
+      "lean_ms": 10177.13,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_sufficient_alg {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 3 \u2264 \u03b4) (h\u03c4 : 1 \u2264 \u03c4)\n    (h1 : \u03c4 ^ 3 \u2264 (1 / 64 : \u211d) * (\u03b4 * N))\n    (h2 : \u03c4 ^ 5 \u2264 (1 / 1024 : \u211d) * (\u03b4 * N ^ 2)) :\n    2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  have h_pos : 7 * N - 8 > 0 := by linarith\n  have h_pos2 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by linarith\n  have h_tau_pos : \u03c4 > 0 := by linarith\n  have h_delta_pos : \u03b4 > 0 := by linarith\n  have h_N_pos : N > 0 := by linarith",
+      "proof_body": "by\n  have h_pos : 7 * N - 8 > 0 := by linarith\n  have h_pos2 : 1 + 12 * \u03c4 ^ 2 / N > 0 := by linarith\n  have h_tau_pos : \u03c4 > 0 := by linarith\n  have h_delta_pos : \u03b4 > 0 := by linarith\n  have h_N_pos : N > 0 := by linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg_2.lean:22:45: error: linarith failed to find a contradiction\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N\nh\u03b4 : 3 \u2264 \u03b4\nh\u03c4 : 1 \u2264 \u03c4\nh1 : \u03c4 ^ 3 \u2264 1 / 64 * (\u03b4 * N)\nh2 : \u03c4 ^ 5 \u2264 1 / 1024 * (\u03b4 * N ^ 2)\nh_pos : 7 * N - 8 > 0\na\u271d : 1 + 12 * \u03c4 ^ 2 / N \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg_2.lean:20:2: error: unsolved goals",
+      "error_class": "unsolved goals",
+      "latency_ms": 67973.53,
+      "lean_ms": 4970.26,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_diaconis_stroock_sufficient_alg {\u03b4 N \u03c4 : \u211d}\n    (hN : 4 \u2264 N) (h\u03b4 : 3 \u2264 \u03b4) (h\u03c4 : 1 \u2264 \u03c4)\n    (h1 : \u03c4 ^ 3 \u2264 (1 / 64 : \u211d) * (\u03b4 * N))\n    (h2 : \u03c4 ^ 5 \u2264 (1 / 1024 : \u211d) * (\u03b4 * N ^ 2)) :\n    2 * (7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 3 * \u03b4 * N ^ 2 :=\n  by\n  have h_pos := by linarith\n  have h_pos2 := by linarith\n  have h_tau_pos := by linarith\n  have h_delta_pos := by linarith\n  have h_N_pos := by linarith",
+      "proof_body": "by\n  have h_pos := by linarith\n  have h_pos2 := by linarith\n  have h_tau_pos := by linarith\n  have h_delta_pos := by linarith\n  have h_N_pos := by linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg_3.lean:21:19: error: linarith failed to find a contradiction\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N\nh\u03b4 : 3 \u2264 \u03b4\nh\u03c4 : 1 \u2264 \u03c4\nh1 : \u03c4 ^ 3 \u2264 1 / 64 * (\u03b4 * N)\nh2 : \u03c4 ^ 5 \u2264 1 / 1024 * (\u03b4 * N ^ 2)\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg_3.lean:20:2: error: unsolved goals\n\u03b4 N \u03c4 : \u211d\nhN : 4 \u2264 N",
+      "error_class": "unsolved goals",
+      "latency_ms": 50062.96,
+      "lean_ms": 2695.3,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 89067.16,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 85378.24,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_tentacle_rw_denom_bound",
+  "raw_name": "v7_tentacle_rw_denom_bound",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/e72a59b3-0e4f-4e69-91b1-7ce8f5fc302b/scratch/v7_w2_tau_tentacles_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_tentacle_rw_denom_bound {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (84 * n ^ 2)\u207b\u00b9 \u2264 (12 * n ^ 2 + 72 * n * s)\u207b\u00b9",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T04:30:26Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_ico_cos_bound_const",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v3_antiprism_quad_denom_pos",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.jung_sq_bound_of_card_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rw_denom_bound {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (84 * n ^ 2)\u207b\u00b9 \u2264 (12 * n ^ 2 + 72 * n * s)\u207b\u00b9 :=\n  by\n  convert (le_add_le_add_right (by norm_num))\n  \u00b7 rw [inv_le]\n  \u00b7 nlinarith",
+      "proof_body": "by\n  convert (le_add_le_add_right (by norm_num))\n  \u00b7 rw [inv_le]\n  \u00b7 nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_1.lean:21:11: error(lean.unknownIdentifier): Unknown identifier `le_add_le_add_right`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_1.lean:22:2: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 32657.59,
+      "lean_ms": 4429.02,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rw_denom_bound {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (84 * n ^ 2)\u207b\u00b9 \u2264 (12 * n ^ 2 + 72 * n * s)\u207b\u00b9 :=\n  by\n  have h_denom : 12 * n ^ 2 + 72 * n * s \u2264 84 * n ^ 2 := by\n    nlinarith\n    \u00b7 exact mul_le_mul_left (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num",
+      "proof_body": "by\n  have h_denom : 12 * n ^ 2 + 72 * n * s \u2264 84 * n ^ 2 := by\n    nlinarith\n    \u00b7 exact mul_le_mul_left (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_2.lean:23:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_2.lean:20:2: error: unsolved goals\nn s : \u211d\nhs : 2 \u2264 s\nhsn : s \u2264 n\nh_denom : 12 * n ^ 2 + 72 * n * s \u2264 84 * n ^ 2\n\u22a2 (84 * n ^ 2)\u207b\u00b9 \u2264 (12 * n ^ 2 + 72 * n * s)\u207b\u00b9\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_2.lean:25:8: error: unexpected token '('; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 60694.8,
+      "lean_ms": 4902.66,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_tentacle_rw_denom_bound {n s : \u211d} (hs : 2 \u2264 s) (hsn : s \u2264 n) :\n    (84 * n ^ 2)\u207b\u00b9 \u2264 (12 * n ^ 2 + 72 * n * s)\u207b\u00b9 :=\n  by\n  apply eq_or_lt.mp\n  \u00b7 rw [inv_le]\n  \u00b7 by\n    nlinarith\n    \u00b7 norm_num\n    \u00b7 exact mul_le_mul_left (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)",
+      "proof_body": "by\n  apply eq_or_lt.mp\n  \u00b7 rw [inv_le]\n  \u00b7 by\n    nlinarith\n    \u00b7 norm_num\n    \u00b7 exact mul_le_mul_left (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)\n    \u00b7 exact mul_le_mul_right (by norm_num)\n      _ (by norm_num)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_3.lean:21:8: error(lean.unknownIdentifier): Unknown identifier `eq_or_lt.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_3.lean:22:2: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-canonical3d-v7-6a1754a0/.agents/gemma_scratch/RoughRicciPolytopes.v7_tentacle_rw_denom_bound_3.lean:23:4: error: unexpected token 'by'; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 31825.14,
+      "lean_ms": 2523.77,
+      "tokens": 396,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 100091.58,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 94023.9,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
