@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+  "raw_name": "v7_bobkov_gotze_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_last6.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_bobkov_gotze_alg {K s h d E H : \u211d} (hK : 0 < K) (hs : 0 < s)\n    (hH : H \u2264 s * E) (hEd : E - h \u2264 d) (hent : K / 2 * d ^ 2 \u2264 s * E - H) :\n    H \u2264 s * h + s ^ 2 / (2 * K)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T01:49:22Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v3_bipyramid_rayleigh_trig_alg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_radialBiLipLower_div_pos",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.v7_radialBiLipRatio_eq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_bobkov_gotze_alg {K s h d E H : \u211d} (hK : 0 < K) (hs : 0 < s)\n    (hH : H \u2264 s * E) (hEd : E - h \u2264 d) (hent : K / 2 * d ^ 2 \u2264 s * E - H) :\n    H \u2264 s * h + s ^ 2 / (2 * K) :=\n  by\n  have hEd_pos : E - h \u2264 d := hEd\n  have h_d_sq : (E - h) ^ 2 \u2264 d ^ 2 := by\n    have : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)\n  have h_le_2 : (E - h) ^ 2 \u2264 2 * (E - h) := by\n    have : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)\n  -- This seems to be a direct derivation from the bounds.\n  -- From hent: K/2 * d^2 <= s*E - H  =>  H <= s*E - K/2 * d^2\n  -- From hEd: d >= E - h  => d^2 >= (E-h)^2\n  -- So H <= s*E - K/2 * (E-h)^2\n  -- We want to show H <= s*h + s^2 / (2*K)\n  -- Let's use the given conditions:\n  have h_sq : (E - h) ^ 2 \u2264 (E - h) ^ 2 := rfl\n  have h_bound : (E - h) ^ 2 \u2264 (E - h) ^ 2 := rfl",
+      "proof_body": "by\n  have hEd_pos : E - h \u2264 d := hEd\n  have h_d_sq : (E - h) ^ 2 \u2264 d ^ 2 := by\n    have : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)\n  have h_le_2 : (E - h) ^ 2 \u2264 2 * (E - h) := by\n    have : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)\n  -- This seems to be a direct derivation from the bounds.\n  -- From hent: K/2 * d^2 <= s*E - H  =>  H <= s*E - K/2 * d^2\n  -- From hEd: d >= E - h  => d^2 >= (E-h)^2\n  -- So H <= s*E - K/2 * (E-h)^2\n  -- We want to show H <= s*h + s^2 / (2*K)\n  -- Let's use the given conditions:\n  have h_sq : (E - h) ^ 2 \u2264 (E - h) ^ 2 := rfl\n  have h_bound : (E - h) ^ 2 \u2264 (E - h) ^ 2 := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_1.lean:26:27: error: linarith failed to find a contradiction\nK s h d E H : \u211d\nhK : 0 < K\nhs : 0 < s\nhH : H \u2264 s * E\nhEd : E - h \u2264 d\nhent : K / 2 * d ^ 2 \u2264 s * E - H\nhEd_pos : E - h \u2264 d\na\u271d : E - h < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_1.lean:27:40: error: linarith failed to find a contradiction",
+      "error_class": "type mismatch",
+      "latency_ms": 78388.75,
+      "lean_ms": 3136.05,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_bobkov_gotze_alg {K s h d E H : \u211d} (hK : 0 < K) (hs : 0 < s)\n    (hH : H \u2264 s * E) (hEd : E - h \u2264 d) (hent : K / 2 * d ^ 2 \u2264 s * E - H) :\n    H \u2264 s * h + s ^ 2 / (2 * K) :=\n  by\n    -- Rearrange hent to isolate H:\n    -- H \u2264 s * E - (K / 2) * d^2\n    have h_iso : H \u2264 s * E - (K / 2) * d ^ 2 := by\n      constructor\n      \u00b7 exact hent\n      \u00b7 by rw [le_sub_right]; tauto",
+      "proof_body": "by\n    -- Rearrange hent to isolate H:\n    -- H \u2264 s * E - (K / 2) * d^2\n    have h_iso : H \u2264 s * E - (K / 2) * d ^ 2 := by\n      constructor\n      \u00b7 exact hent\n      \u00b7 by rw [le_sub_right]; tauto",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_2.lean:27:6: warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_2.lean:28:8: error: Type mismatch\n  hent\nhas type\n  K / 2 * d ^ 2 \u2264 s * E - H\nbut is expected to have type\n  H < s * E - K / 2 * d ^ 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_2.lean:29:6: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_2.lean:23:2: error: unsolved goals\nK s h d E H : \u211d",
+      "error_class": "type mismatch",
+      "latency_ms": 86059.15,
+      "lean_ms": 5619.53,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_bobkov_gotze_alg {K s h d E H : \u211d} (hK : 0 < K) (hs : 0 < s)\n    (hH : H \u2264 s * E) (hEd : E - h \u2264 d) (hent : K / 2 * d ^ 2 \u2264 s * E - H) :\n    H \u2264 s * h + s ^ 2 / (2 * K) :=\n  by\n  have h_iso : H \u2264 s * E - (K / 2) * d ^ 2 := by\n    constructor\n    \u00b7 exact hent\n    \u00b7 by rw [le_sub_right]; tauto\n  have h_pos : (E - h) ^ 2 \u2264 (E - h) * (2 * (E - h)) := by\n    have h_le : E - h \u2264 d := hEd\n    have h_pos_1 : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)",
+      "proof_body": "by\n  have h_iso : H \u2264 s * E - (K / 2) * d ^ 2 := by\n    constructor\n    \u00b7 exact hent\n    \u00b7 by rw [le_sub_right]; tauto\n  have h_pos : (E - h) ^ 2 \u2264 (E - h) * (2 * (E - h)) := by\n    have h_le : E - h \u2264 d := hEd\n    have h_pos_1 : 0 \u2264 E - h := by linarith\n    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_3.lean:25:4: warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_3.lean:26:6: error: Type mismatch\n  hent\nhas type\n  K / 2 * d ^ 2 \u2264 s * E - H\nbut is expected to have type\n  H < s * E - K / 2 * d ^ 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_3.lean:27:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bobkov_gotze_alg_3.lean:23:2: error: unsolved goals\nK s h d E H : \u211d",
+      "error_class": "type mismatch",
+      "latency_ms": 58264.52,
+      "lean_ms": 4733.21,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 120121.18,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 107234.74,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

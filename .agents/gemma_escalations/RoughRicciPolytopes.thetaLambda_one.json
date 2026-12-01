@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.thetaLambda_one",
+  "raw_name": "thetaLambda_one",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_last6.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T01:36:10Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.thetaLambda_one_zero",
+    "RoughRicciPolytopes.roughTheta",
+    "RoughRicciPolytopes.thetaLambda_of_neg",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.roughTheta_anti_h_of_nonneg",
+    "RoughRicciPolytopes.roughTheta_mono_h_of_neg",
+    "RoughRicciPolytopes.roughTheta_of_neg",
+    "RoughRicciPolytopes.roughTheta_of_nonneg",
+    "RoughRicciPolytopes.roughTheta_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8 :=\n  by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs <;> simp [h]",
+      "proof_body": "by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs <;> simp [h]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_1.lean:22:22: error: Invalid argument: Variable `h` is not a proposition or let-declaration\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_1.lean:22:22: error: Invalid argument: Variable `h` is not a proposition or let-declaration\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_1.lean:19:2: error: unsolved goals\ncase pos\nK h \u03b8 : \u211d\nh\u271d : 0 \u2264 K\n\u22a2 max 0 (\u03b8 - h) = max (\u03b8 - h) 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 24451.29,
+      "lean_ms": 14601.87,
+      "tokens": 58,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8 :=\n  by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs_with hK : 0 \u2264 K\n  \u00b7 simp [hK]\n  \u00b7 simp [hK]",
+      "proof_body": "by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs_with hK : 0 \u2264 K\n  \u00b7 simp [hK]\n  \u00b7 simp [hK]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_2.lean:22:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_2.lean:19:2: error: unsolved goals\nK h \u03b8 : \u211d\n\u22a2 (if 0 \u2264 K then max 0 (1\u207b\u00b9 * \u03b8 - h) else 1 * \u03b8 + h) = if 0 \u2264 K then max (\u03b8 - h) 0 else \u03b8 + h",
+      "error_class": "unsolved goals",
+      "latency_ms": 25715.83,
+      "lean_ms": 6231.88,
+      "tokens": 76,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8 :=\n  by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs <;> simp",
+      "proof_body": "by\n  unfold thetaLambda\n  unfold roughTheta\n  split_ifs <;> simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_3.lean:19:2: error: unsolved goals\ncase pos\nK h \u03b8 : \u211d\nh\u271d : 0 \u2264 K\n\u22a2 max 0 (\u03b8 - h) = max (\u03b8 - h) 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 8603.84,
+      "lean_ms": 2357.35,
+      "tokens": 55,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8 :=\n  by\n  unfold thetaLambda, roughTheta\n      split_ifs <;> simp",
+      "proof_body": "by\n  unfold thetaLambda, roughTheta\n      split_ifs <;> simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_4.lean:19:2: error: unsolved goals\nK h \u03b8 : \u211d\n\u22a2 (if 0 \u2264 K then max 0 (1\u207b\u00b9 * \u03b8 - h) else 1 * \u03b8 + h) = roughTheta K h \u03b8\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_one_4.lean:20:20: error: unexpected token ','; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 87017.94,
+      "lean_ms": 4663.17,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem thetaLambda_one (K h \u03b8 : \u211d) : thetaLambda K 1 h \u03b8 = roughTheta K h \u03b8",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 77038.75,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

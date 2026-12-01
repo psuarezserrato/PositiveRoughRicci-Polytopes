@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_bm_budget_le",
+  "raw_name": "v7_bm_budget_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b4f0758b-9bd1-451e-af74-74f644bd8d11/scratch/v7_w1_t0_last6.lean",
+  "milestone": "V7-W1-T0",
+  "tier": "T0",
+  "statement": "theorem v7_bm_budget_le {t W\u2080 W\u2081 W h \u03b4 : \u211d}\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) - t * (1 - t) * W ^ 2 \u2264 h ^ 2 + \u03b4",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-01T02:11:24Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_radialBiLipLower_le_upper",
+    "RoughRicciPolytopes.bm_gap_pos",
+    "RoughRicciPolytopes.thm_Bonciocat_BM_dist_le",
+    "RoughRicciPolytopes.bm_one_eps_pos",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem v7_bm_budget_le {t W\u2080 W\u2081 W h \u03b4 : \u211d}\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) - t * (1 - t) * W ^ 2 \u2264 h ^ 2 + \u03b4 :=\n  by\n  have h_t1 : 0 \u2264 t := by nlinarith [hs] -- This is not correct, t is not necessarily positive.\n  -- Let's re-evaluate the inequalities.\n  -- The target is: (1-t)W0^2 + tW1^2 + (1-t)\u03b4 + t\u03b4 - t(1-t)W^2 \u2264 h^2 + \u03b4\n  -- Simplify the left side: (1-t)W0^2 + tW1^2 - t(1-t)W^2 + (1-t+t)\u03b4\n  -- = (1-t)W0^2 + tW1^2 - t(1-t)W^2 + \u03b4\n  -- The goal is: (1-t)W0^2 + tW1^2 - t(1-t)W^2 + \u03b4 \u2264 h^2 + \u03b4\n  -- Subtract \u03b4 from both sides: (1-t)W0^2 + tW1^2 - t(1-t)W^2 \u2264 h^2\n  -- From the hypothesis hs: (1-t)W0^2 + tW1^2 \u2264 t(1-t)W^2 + h^2\n  -- Subtracting t(1-t)W^2 from both sides: (1-t)W0^2 + tW1^2 - t(1-t)W^2 \u2264 h^2\n  -- This matches exactly.\n  have h_term1 : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n  have h_term2 : (1 - t) * \u03b4 + t * \u03b4 =",
+      "proof_body": "by\n  have h_t1 : 0 \u2264 t := by nlinarith [hs] -- This is not correct, t is not necessarily positive.\n  -- Let's re-evaluate the inequalities.\n  -- The target is: (1-t)W0^2 + tW1^2 + (1-t)\u03b4 + t\u03b4 - t(1-t)W^2 \u2264 h^2 + \u03b4\n  -- Simplify the left side: (1-t)W0^2 + tW1^2 - t(1-t)W^2 + (1-t+t)\u03b4\n  -- = (1-t)W0^2 + tW1^2 - t(1-t)W^2 + \u03b4\n  -- The goal is: (1-t)W0^2 + tW1^2 - t(1-t)W^2 + \u03b4 \u2264 h^2 + \u03b4\n  -- Subtract \u03b4 from both sides: (1-t)W0^2 + tW1^2 - t(1-t)W^2 \u2264 h^2\n  -- From the hypothesis hs: (1-t)W0^2 + tW1^2 \u2264 t(1-t)W^2 + h^2\n  -- Subtracting t(1-t)W^2 from both sides: (1-t)W0^2 + tW1^2 - t(1-t)W^2 \u2264 h^2\n  -- This matches exactly.\n  have h_term1 : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n  have h_term2 : (1 - t) * \u03b4 + t * \u03b4 =",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_1.lean:38:38: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_1.lean:27:26: error: linarith failed to find a contradiction\nt W\u2080 W\u2081 W h \u03b4 : \u211d\nhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2\na\u271d : t < 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_1.lean:38:7: error: Missing cases:\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_1.lean:26:2: error: unsolved goals\nt W\u2080 W\u2081 W h \u03b4 : \u211d\nhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2\nh_t1 : 0 \u2264 t",
+      "error_class": "unsolved goals",
+      "latency_ms": 72319.99,
+      "lean_ms": 10761.71,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem v7_bm_budget_le {t W\u2080 W\u2081 W h \u03b4 : \u211d}\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) - t * (1 - t) * W ^ 2 \u2264 h ^ 2 + \u03b4 :=\n  by\n  constructor\n  \u00b7 have h_sum : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n    _ = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t + t) * \u03b4 := by ring\n    _ = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + \u03b4 := by ring\n  \u00b7 by\n    have h_hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2 := hs\n    have h_sub : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 \u2264 h ^ 2 := by\n      linarith\n    have h_add : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 + \u03b4 \u2264 h ^ 2 + \u03b4 := by\n      linarith\n    \u00b7 rw [h_sum]\n    \u00b7 exact h_add",
+      "proof_body": "by\n  constructor\n  \u00b7 have h_sum : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n    _ = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t + t) * \u03b4 := by ring\n    _ = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + \u03b4 := by ring\n  \u00b7 by\n    have h_hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2 := hs\n    have h_sub : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 \u2264 h ^ 2 := by\n      linarith\n    have h_add : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 + \u03b4 \u2264 h ^ 2 + \u03b4 := by\n      linarith\n    \u00b7 rw [h_sum]\n    \u00b7 exact h_add",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_2.lean:27:2: warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_2.lean:29:4: error: unsolved goals\nt W\u2080 W\u2081 W h \u03b4 : \u211d\nhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2\nh_sum : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4\n\u22a2 (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) - t * (1 - t) * W ^ 2 < h ^ 2 + \u03b4\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_2.lean:29:6: error: unexpected token '='; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 77459.61,
+      "lean_ms": 6556.81,
+      "tokens": 429,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem v7_bm_budget_le {t W\u2080 W\u2081 W h \u03b4 : \u211d}\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) - t * (1 - t) * W ^ 2 \u2264 h ^ 2 + \u03b4 :=\n  by\n  have h1 : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n  have h2 : (1 - t) * \u03b4 + t * \u03b4 = (1 - t + t) * \u03b4 := by ring\n  have h3 : (1 - t + t) * \u03b4 = \u03b4 := by ring\n  have h4 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2 := hs\n  have h5 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 \u2264 h ^ 2 := by\n    linarith\n  have h6 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 + \u03b4 \u2264 h ^ 2 + \u03b4 := by\n    linarith\n  rw [h1, h2, h3]\n  exact h6",
+      "proof_body": "by\n  have h1 : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 := by ring\n  have h2 : (1 - t) * \u03b4 + t * \u03b4 = (1 - t + t) * \u03b4 := by ring\n  have h3 : (1 - t + t) * \u03b4 = \u03b4 := by ring\n  have h4 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2 := hs\n  have h5 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 \u2264 h ^ 2 := by\n    linarith\n  have h6 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 + \u03b4 \u2264 h ^ 2 + \u03b4 := by\n    linarith\n  rw [h1, h2, h3]\n  exact h6",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-prelims-bs-v7-c8b509ae/.agents/gemma_scratch/RoughRicciPolytopes.v7_bm_budget_le_3.lean:35:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (1 - t) * \u03b4 + t * \u03b4\nin the target expression\n  (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4 - t * (1 - t) * W ^ 2 \u2264 h ^ 2 + \u03b4\nt W\u2080 W\u2081 W h \u03b4 : \u211d\nhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2\nh1 : (1 - t) * (W\u2080 ^ 2 + \u03b4) + t * (W\u2081 ^ 2 + \u03b4) = (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 + (1 - t) * \u03b4 + t * \u03b4\nh2 : (1 - t) * \u03b4 + t * \u03b4 = (1 - t + t) * \u03b4\nh3 : (1 - t + t) * \u03b4 = \u03b4\nh4 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + h ^ 2\nh5 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 \u2264 h ^ 2\nh6 : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 - t * (1 - t) * W ^ 2 + \u03b4 \u2264 h ^ 2 + \u03b4",
+      "error_class": "other",
+      "latency_ms": 38714.09,
+      "lean_ms": 4820.83,
+      "tokens": 405,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 102643.76,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 109977.78,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
