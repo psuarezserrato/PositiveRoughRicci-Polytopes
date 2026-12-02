@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>V7 Positive Rough Curvature, Canonical Distortion, and 3D/4D Witnesses</title>
+<link rel="prev" href="chap_families_invariants_checks.html" title="Analytical Families, Realization Invariants, and V3 Certified Checks" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li class="">
+  <a href="chap_boundary_alexandrov.html"><span class="toc_ref">6</span> <span class="toc_entry">Intrinsic Polytope Boundary and Continuum Pillar B</span></a>
+ </li>
+<li class="">
+  <a href="chap_spectral_thmA.html"><span class="toc_ref">7</span> <span class="toc_entry">Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</span></a>
+ </li>
+<li class="">
+  <a href="chap_canonical_3d_thmB.html"><span class="toc_ref">8</span> <span class="toc_entry">3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</span></a>
+ </li>
+<li class="">
+  <a href="chap_doubling_calibration_thmCD.html"><span class="toc_ref">9</span> <span class="toc_entry">MainTheorem C, Sharp Calibration, and MainTheorem D</span></a>
+ </li>
+<li class="">
+  <a href="chap_families_invariants_checks.html"><span class="toc_ref">10</span> <span class="toc_entry">Analytical Families, Realization Invariants, and V3 Certified Checks</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_v7_upgrades.html"><span class="toc_ref">11</span> <span class="toc_entry">V7 Positive Rough Curvature, Canonical Distortion, and 3D/4D Witnesses</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_v7_upgrades">11 V7 Positive Rough Curvature, Canonical Distortion, and 3D/4D Witnesses</h1>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_radial_bilipschitz">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">11.1</span>
+    <span class="lemma_thmtitle">Radial bi-Lipschitz sandwich and spherical path diameter</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#lem_radial_bilipschitz">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_boundary_alexandrov.html#def_intrinsic_boundary_mms">Definition 6.1</a></li>
+          
+          <li><a href="chap_polytopes.html#lem_comb_vs_met_diam">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_comb_vs_sphericalPath_diam" class="lean_decl">RoughRicciPolytopes.lem_comb_vs_sphericalPath_diam</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_radial_bilipschitz" class="lean_decl">RoughRicciPolytopes.lem_radial_bilipschitz</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere_dim" class="lean_decl">RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere_dim</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lipschitz_linear_pullback_roundSphere_dim" class="lean_decl">RoughRicciPolytopes.lipschitz_linear_pullback_roundSphere_dim</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainRadialBiLipschitz_v7" class="lean_decl">RoughRicciPolytopes.mainRadialBiLipschitz_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For any interior center \(p_0 \in \operatorname {int}(P)\) with \(B(p_0, r_{\mathrm{in}}) \subseteq P \subseteq B(p_0, R_{\mathrm{out}})\) and \(\rho {\gt} 0\), radial projection satisfies \((r_{\mathrm{in}}/\rho )\, d_S \le d_{\partial P} \le (R_{\mathrm{out}}^2/(\rho r_{\mathrm{in}}))\, d_S\), yielding explicit linear-objective Lipschitz pullback bounds on \(S^{d-1}(p_0, \rho )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Piecewise-affine boundary path projection and Bessel’s inequality along lifted great-circle arcs in <span class="ttfamily">Polytopes/RadialBiLipschitz.lean</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_general_lambda_cd">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">11.2</span>
+    <span class="definition_thmtitle">General-\(K\) multiplicative-additive \((\Lambda , h)\)-\(CD(K, N)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#def_general_lambda_cd">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#def_rough_lambda_cd">Definition 9.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thetaLambda" class="lean_decl">RoughRicciPolytopes.thetaLambda</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughLambdaCDGen" class="lean_decl">RoughRicciPolytopes.RoughLambdaCDGen</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.RoughLambdaCDsGen" class="lean_decl">RoughRicciPolytopes.RoughLambdaCDsGen</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughLambdaCDGen_one_iff_roughCD" class="lean_decl">RoughRicciPolytopes.roughLambdaCDGen_one_iff_roughCD</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughLambdaCDGen_zero_iff_roughLambdaCD" class="lean_decl">RoughRicciPolytopes.roughLambdaCDGen_zero_iff_roughLambdaCD</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    General-\(K \in \mathbb {R}\) weak and strong \((\Lambda , h)\)-\(CD(K, N)\) defined via \(\theta _{\Lambda , h}(d) = \max (\Lambda ^{-1} d - h, 0)\) for \(K \ge 0\) and \(\Lambda d + h\) for \(K {\lt} 0\), recovering <span class="ttfamily">RoughCD</span> at \(\Lambda = 1\) and <span class="ttfamily">RoughLambdaCD</span> at \(K = 0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_bilipschitz_rough_cd_transfer">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">11.3</span>
+    <span class="lemma_thmtitle">General-\(K \ge 0\) bi-Lipschitz rough-\(CD\) transfer and finite Bonnet–Myers</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#lem_bilipschitz_rough_cd_transfer">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#def_general_lambda_cd">Definition 11.2</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_Bonciocat_BM">Theorem 2.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_bilipschitz_rough_cd_transfer" class="lean_decl">RoughRicciPolytopes.lem_bilipschitz_rough_cd_transfer</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.roughLambdaCDGen_diam_lt_of_fintype" class="lean_decl">RoughRicciPolytopes.roughLambdaCDGen_diam_lt_of_fintype</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.symTwoPoint_not_roughLambdaCDGen" class="lean_decl">RoughRicciPolytopes.symTwoPoint_not_roughLambdaCDGen</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainBiLipschitzRoughCDTransfer_v7" class="lean_decl">RoughRicciPolytopes.mainBiLipschitzRoughCDTransfer_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Any \(\alpha d_1 \le d_2 \le \beta d_1\) metric equivalence transfers weak and strong \(h_1\)-\(CD(K_1, N)\) (\(K_1 \ge 0\)) to \((\beta /\alpha , \beta h_1)\)-\(CD(K_1/\alpha ^2, N)\) and enforces the strict finite diameter bound \(\operatorname {diam}(V, d_2) {\lt} \Lambda (\pi \sqrt{(N-1)/K_2} + h_2)\) for \(K_2 {\gt} 0, N {\gt} 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000044">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Dimensionless scaling of \(\tau _{K, N'}^{(s)}\) and Dirac midpoint testing in <span class="ttfamily">RoughTransport/GeneralLambdaRoughCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_BS_B_positive_consequences">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">11.4</span>
+    <span class="theorem_thmtitle">Bonciocat–Sturm and Bonciocat positive rough-curvature toolkit</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#thm_BS_B_positive_consequences">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_interfaces_transport.html#def_h_curv">Definition 2.5</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#def_h_CDs_KN">Definition 2.6</a></li>
+          
+          <li><a href="chap_interfaces_transport.html#thm_Bonciocat_BM">Theorem 2.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_rough_talagrand" class="lean_decl">RoughRicciPolytopes.thm_BS_rough_talagrand</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_rough_concentration" class="lean_decl">RoughRicciPolytopes.thm_BS_rough_concentration</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_rough_lipschitz_mgf" class="lean_decl">RoughRicciPolytopes.thm_BS_rough_lipschitz_mgf</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_Bonciocat_rough_brunn_minkowski" class="lean_decl">RoughRicciPolytopes.thm_Bonciocat_rough_brunn_minkowski</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_BS_B_positive_consequences" class="lean_decl">RoughRicciPolytopes.thm_BS_B_positive_consequences</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainPositiveRoughConsequences_v7" class="lean_decl">RoughRicciPolytopes.mainPositiveRoughConsequences_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Positive rough curvature implies all five functional and geometric inequalities: \(h\)-Talagrand, Marton sub-Gaussian measure concentration, Bobkov–Götze Lipschitz exponential integrability, scale-covariant rough Brunn–Minkowski (\(\zeta {\gt} h\)), and rough Bonnet–Myers. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000045">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Entropy convexity limits, algebraic completing-the-square MGF, and near-optimal coupling gluing via <span class="ttfamily">TauCeti.MeasureTheory.OptimalTransport.Gluing</span> in <span class="ttfamily">RoughTransport/PositiveRoughConsequences.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_3d_canonical_spectral_sandwich_v7">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">11.5</span>
+    <span class="theorem_thmtitle">V7 MainTheorem A: Canonical \(\tau ^{-3}\) spectral bounds, \(P_{\mathrm{can}}(A_L)\), tentacles \(H_{n,s}\), and midsphere consequences</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#thm_3d_canonical_spectral_sandwich_v7">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_canonical_3d_thmB.html#thm_3d_canonical_spectral_sandwich">Theorem 8.3</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_bipyramid_antiprism">Proposition 8.4</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_equatorial_fixedKND_separation">Proposition 8.5</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#thm_BS_B_positive_consequences">Theorem 11.4</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_radial_bilipschitz">Lemma 11.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich_v7" class="lean_decl">RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich_v7</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_diaconis_stroock_comparison" class="lean_decl">RoughRicciPolytopes.rem_diaconis_stroock_comparison</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.canonicalStackedAntiprism" class="lean_decl">RoughRicciPolytopes.canonicalStackedAntiprism</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_canonical_stacked_antiprism_closed_form" class="lean_decl">RoughRicciPolytopes.thm_canonical_stacked_antiprism_closed_form</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.antiprismTentacle" class="lean_decl">RoughRicciPolytopes.antiprismTentacle</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_antiprism_tentacle_fast_mixing_unbounded_tau" class="lean_decl">RoughRicciPolytopes.thm_antiprism_tentacle_fast_mixing_unbounded_tau</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_pos_roughBS_consequences" class="lean_decl">RoughRicciPolytopes.cor_pos_roughBS_consequences</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_I4_projected_path_fails_pure_additive" class="lean_decl">RoughRicciPolytopes.thm_I4_projected_path_fails_pure_additive</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainTheoremA_v7" class="lean_decl">RoughRicciPolytopes.mainTheoremA_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Upgrades 3D canonical midspheres with conformal Poincaré, \(\deg _G {\lt} \pi (1+\tau )\), \(R_{\mathrm{can}}^2 \le 1 + 12\tau ^2/N_V\), the sharpened \(\tau ^{-3}\) walk bound and Diaconis–Stroock crossover, closed-form \(P_{\mathrm{can}}(A_L)\) on \((x^2+y^2)/4 + z^2 = 1\), antiprism-tentacle triangulations \(H_{n,s}\) (\(\gamma = \Theta (N_V^{-1})\), \(\tau \to \infty \)), all five midsphere positive-curvature inequalities, and the \(I_4\) projected-path pure-additive counterexample. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000046">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified across <span class="ttfamily">Midsphere3/CanonicalTauAndTentacles.lean</span>, <span class="ttfamily">Midsphere3/AntiprismTentacleBounds.lean</span>, and <span class="ttfamily">Midsphere3/MidsphereConsequences.lean</span>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem_spherical_jung_voronoi_radius">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">11.6</span>
+    <span class="lemma_thmtitle">Spherical Jung Voronoi covering radius bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#lem_spherical_jung_voronoi_radius">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_boundary_alexandrov.html#lem_jung_voronoi_radius">Lemma 6.5</a></li>
+          
+          <li><a href="chap_pillars.html#thm_sphere_CD">Theorem 4.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphericalVoronoiRadius" class="lean_decl">RoughRicciPolytopes.sphericalVoronoiRadius</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.sphericalVertexMMS" class="lean_decl">RoughRicciPolytopes.sphericalVertexMMS</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_spherical_jung_voronoi_radius" class="lean_decl">RoughRicciPolytopes.lem_spherical_jung_voronoi_radius</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainSphericalJung_v7" class="lean_decl">RoughRicciPolytopes.mainSphericalJung_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For every convex \(d\)-polytope (\(d \ge 3\)), \(p_0 \in \operatorname {int}(P)\), and \(\rho {\gt} 0\), \(0 {\lt} R_S {\lt} (\pi /2)\rho \), \(D_{V'}^S \ge \pi \rho - R_S\), and simplicial \(P\) with \(L_S {\lt} (\pi /2)\rho \) obeys \(R_S \le \rho \arcsin (\sqrt{2(d-1)/d}\sin (L_S/(2\rho )))\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000047">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Reduction to Euclidean Jung’s theorem on the pierced-facet unit vectors in <span class="ttfamily">BoundaryRoughCD/SphericalProjectionCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_calibrated_rough_curvature_v7">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">11.7</span>
+    <span class="theorem_thmtitle">V7 MainTheorem B(5): Positive spherical rough curvature and linear-objective concentration</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#thm_calibrated_rough_curvature_v7">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#thm_calibrated_rough_curvature">Theorem 9.4</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_spherical_jung_voronoi_radius">Lemma 11.6</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#thm_BS_B_positive_consequences">Theorem 11.4</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_radial_bilipschitz">Lemma 11.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_calibrated_rough_curvature_v7" class="lean_decl">RoughRicciPolytopes.thm_calibrated_rough_curvature_v7</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_spherical_proj_consequences" class="lean_decl">RoughRicciPolytopes.cor_spherical_proj_consequences</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_linear_objective_subgaussian_concentration" class="lean_decl">RoughRicciPolytopes.cor_linear_objective_subgaussian_concentration</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainTheoremB_v7" class="lean_decl">RoughRicciPolytopes.mainTheoremB_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Extends calibrated boundary rough \(CD(0, d-1)\) with strictly positive rough curvature \(K_S = (d-2)/\rho ^2 {\gt} 0\) on \((V', d_S, m_V^S)\) for all \(d \ge 3\), yielding all five positive-curvature inequalities and \(\rho \)-independent \(O((d-2)^{-1/2})\) sub-Gaussian linear-objective concentration. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000048">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine <span class="ttfamily">sphere_curvatureDimension</span>, <span class="ttfamily">roughCD_of_voronoiDiscretization</span>, <span class="ttfamily">lem_spherical_jung_voronoi_radius</span>, and <span class="ttfamily">thm_BS_B_positive_consequences</span> in <span class="ttfamily">BoundaryRoughCD/SphericalProjectionCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor_graph_multiplicative_rough_cd_v7">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">11.8</span>
+    <span class="corollary_thmtitle">Positive rough curvature transfer to the \(1\)-skeleton \(G(P)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#cor_graph_multiplicative_rough_cd_v7">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#cor_graph_multiplicative_rough_cd">Corollary 9.7</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#thm_calibrated_rough_curvature_v7">Theorem 11.7</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_radial_bilipschitz">Lemma 11.1</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_bilipschitz_rough_cd_transfer">Lemma 11.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_graph_multiplicative_rough_cd_v7" class="lean_decl">RoughRicciPolytopes.cor_graph_multiplicative_rough_cd_v7</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.geodesicIcosahedron_pos_graph_nonvacuity" class="lean_decl">RoughRicciPolytopes.geodesicIcosahedron_pos_graph_nonvacuity</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainPositiveGraphTransfer_v7" class="lean_decl">RoughRicciPolytopes.mainPositiveGraphTransfer_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Pulling \(m_V^S\) back to \(V\) transfers MainTheorem&#160;B(5) to strictly positive rough curvature on \((V, d_{\partial P}, m_V^S)\), \((V, d_G^{\mathrm{path}}, m_V^S)\), and \((V, d_G, m_V^S)\) with strict combinatorial Bonnet–Myers and asymptotic non-vacuity on \(I_k, O_k\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000049">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Compose <span class="ttfamily">lem_radial_bilipschitz</span> with <span class="ttfamily">lem_bilipschitz_rough_cd_transfer</span> in <span class="ttfamily">BoundaryRoughCD/PositiveGraphTransfer.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_rough_cd_median_shell_expander">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">11.9</span>
+    <span class="proposition_thmtitle">Intrinsic median-shell concentration and expander exclusion</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#prop_rough_cd_median_shell_expander">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#def_rough_lambda_cd">Definition 9.2</a></li>
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#thm_sharp_vacuity_calibration">Theorem 9.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.medianShellCStar" class="lean_decl">RoughRicciPolytopes.medianShellCStar</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.medianShellCStar_one_four" class="lean_decl">RoughRicciPolytopes.medianShellCStar_one_four</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_rough_cd_median_shell_expander" class="lean_decl">RoughRicciPolytopes.prop_rough_cd_median_shell_expander</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainMedianShellExpander_v7" class="lean_decl">RoughRicciPolytopes.mainMedianShellExpander_v7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Weak \((\Lambda , h)\)-\(CD(0, N)\) enforces \(m(B(x_0, R_{1/2}/2)) \ge c_*(\Lambda , N)\) (\(c_*(1, 4) = 2^{-39}\)), sharp on skewed two-point spaces, excluding bounded-degree \(\phi _0\)-vertex expanders under bounded \(\rho _{\mathrm{vol}}\) (with sharper uniform-measure decay). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000050">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Hölder–Markov median-shell comparison and exponential expander ball decay in <span class="ttfamily">RoughTransport/MedianShellExpander.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_v7_benchmarks_and_checks">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">11.10</span>
+    <span class="proposition_thmtitle">V7 Gate L7 3D/4D non-vacuous witnesses and certified benchmark suite</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_v7_upgrades.html#prop_v7_benchmarks_and_checks">#</a>
+    
+    <a class="icon proof" href="chap_v7_upgrades.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#thm_3d_canonical_spectral_sandwich_v7">Theorem 11.5</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#thm_calibrated_rough_curvature_v7">Theorem 11.7</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#cor_graph_multiplicative_rough_cd_v7">Corollary 11.8</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#prop_rough_cd_median_shell_expander">Proposition 11.9</a></li>
+          
+          <li><a href="chap_families_invariants_checks.html#prop_alexandrov_spectral_checks">Proposition 10.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.qRotSO3" class="lean_decl">RoughRicciPolytopes.qRotSO3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.geodesicOctahedron" class="lean_decl">RoughRicciPolytopes.geodesicOctahedron</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.lem_geodesic_octahedron_acuteness" class="lean_decl">RoughRicciPolytopes.lem_geodesic_octahedron_acuteness</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prolateSpheroidHex3" class="lean_decl">RoughRicciPolytopes.prolateSpheroidHex3</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prolateSpheroidIco4" class="lean_decl">RoughRicciPolytopes.prolateSpheroidIco4</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_canonical_midsphere_I1_and_antiprisms" class="lean_decl">Checks.check_v7_canonical_midsphere_I1_and_antiprisms</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_antiprism_tentacles_and_diaconis_stroock" class="lean_decl">Checks.check_v7_antiprism_tentacles_and_diaconis_stroock</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_I4_projected_path_counterexample" class="lean_decl">Checks.check_v7_I4_projected_path_counterexample</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_icosahedron_octahedron_calibrated_and_pos_graph" class="lean_decl">Checks.check_v7_icosahedron_octahedron_calibrated_and_pos_graph</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_prolate_3d_4d_benchmarks_and_calibrated_cd" class="lean_decl">Checks.check_v7_prolate_3d_4d_benchmarks_and_calibrated_cd</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_linear_objective_and_median_shell" class="lean_decl">Checks.check_v7_linear_objective_and_median_shell</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.check_v7_I32_dimension_optimality_and_mainTheoremB" class="lean_decl">Checks.check_v7_I32_dimension_optimality_and_mainTheoremB</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Kernel-checked constructions of acute geodesic octahedra \(O_3, O_4\), 3D prolate-spheroid hulls \(E_3(8, 23), E_3(20, 59)\), and 4D rational-\(SO(3)\) prolate-spheroid hulls \(E_4(10, 29), E_4(24, 71)\) certify non-vacuous \(K = 0\) and \(K {\gt} 0\) rough curvature across dimensions \(3\) and \(4\) without <span class="ttfamily">native_decide</span>, exercising all six Gate&#160;L7 categories against <span class="ttfamily">benchmarks_v7.json</span>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified directly in <span class="ttfamily">Families/NonVacuousBenchmarksV7.lean</span> and <span class="ttfamily">Checks/AlexandrovSpectralV7Checks.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_families_invariants_checks.html" title="Analytical Families, Realization Invariants, and V3 Certified Checks"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

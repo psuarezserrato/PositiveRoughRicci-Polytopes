@@ -923,3 +923,200 @@ SHA-256-pinned \texttt{benchmarks\_v3.json} dataset.
 \begin{proof}\leanok
 Verified directly by Lean~4 kernel evaluation in \texttt{Checks/AlexandrovSpectralChecks.lean}.
 \end{proof}
+
+% =========================================================================
+\chapter{V7 Positive Rough Curvature, Canonical Distortion, and 3D/4D Witnesses}
+\label{chap_v7_upgrades}
+
+\begin{lemma}[Radial bi-Lipschitz sandwich and spherical path diameter]
+\label{lem_radial_bilipschitz}
+\lean{RoughRicciPolytopes.lem_comb_vs_sphericalPath_diam,
+  RoughRicciPolytopes.lem_radial_bilipschitz,
+  RoughRicciPolytopes.lem_radial_bilipschitz_roundSphere_dim,
+  RoughRicciPolytopes.lipschitz_linear_pullback_roundSphere_dim,
+  RoughRicciPolytopes.mainRadialBiLipschitz_v7}
+\leanok
+\uses{def_intrinsic_boundary_mms, lem_comb_vs_met_diam}
+For any interior center $p_0 \in \operatorname{int}(P)$ with $B(p_0, r_{\mathrm{in}}) \subseteq P
+\subseteq B(p_0, R_{\mathrm{out}})$ and $\rho > 0$, radial projection satisfies
+$(r_{\mathrm{in}}/\rho)\,d_S \le d_{\partial P} \le (R_{\mathrm{out}}^2/(\rho r_{\mathrm{in}}))\,d_S$,
+yielding explicit linear-objective Lipschitz pullback bounds on $S^{d-1}(p_0, \rho)$.
+\end{lemma}
+\begin{proof}\leanok
+Piecewise-affine boundary path projection and Bessel's inequality along lifted great-circle arcs
+in \texttt{Polytopes/RadialBiLipschitz.lean}.
+\end{proof}
+
+\begin{definition}[General-$K$ multiplicative-additive $(\Lambda, h)$-$CD(K, N)$]
+\label{def_general_lambda_cd}
+\lean{RoughRicciPolytopes.thetaLambda,
+  RoughRicciPolytopes.RoughLambdaCDGen,
+  RoughRicciPolytopes.RoughLambdaCDsGen,
+  RoughRicciPolytopes.roughLambdaCDGen_one_iff_roughCD,
+  RoughRicciPolytopes.roughLambdaCDGen_zero_iff_roughLambdaCD}
+\leanok
+\uses{def_rough_lambda_cd}
+General-$K \in \mathbb{R}$ weak and strong $(\Lambda, h)$-$CD(K, N)$ defined via
+$\theta_{\Lambda, h}(d) = \max(\Lambda^{-1} d - h, 0)$ for $K \ge 0$ and $\Lambda d + h$ for $K < 0$,
+recovering \texttt{RoughCD} at $\Lambda = 1$ and \texttt{RoughLambdaCD} at $K = 0$.
+\end{definition}
+
+\begin{lemma}[General-$K \ge 0$ bi-Lipschitz rough-$CD$ transfer and finite Bonnet--Myers]
+\label{lem_bilipschitz_rough_cd_transfer}
+\lean{RoughRicciPolytopes.lem_bilipschitz_rough_cd_transfer,
+  RoughRicciPolytopes.roughLambdaCDGen_diam_lt_of_fintype,
+  RoughRicciPolytopes.symTwoPoint_not_roughLambdaCDGen,
+  RoughRicciPolytopes.mainBiLipschitzRoughCDTransfer_v7}
+\leanok
+\uses{def_general_lambda_cd, thm_Bonciocat_BM}
+Any $\alpha d_1 \le d_2 \le \beta d_1$ metric equivalence transfers weak and strong $h_1$-$CD(K_1, N)$
+($K_1 \ge 0$) to $(\beta/\alpha, \beta h_1)$-$CD(K_1/\alpha^2, N)$ and enforces the strict finite
+diameter bound $\operatorname{diam}(V, d_2) < \Lambda(\pi\sqrt{(N-1)/K_2} + h_2)$ for $K_2 > 0, N > 1$.
+\end{lemma}
+\begin{proof}\leanok
+Dimensionless scaling of $\tau_{K, N'}^{(s)}$ and Dirac midpoint testing in
+\texttt{RoughTransport/GeneralLambdaRoughCD.lean}.
+\end{proof}
+
+\begin{theorem}[Bonciocat--Sturm and Bonciocat positive rough-curvature toolkit]
+\label{thm_BS_B_positive_consequences}
+\lean{RoughRicciPolytopes.thm_BS_rough_talagrand,
+  RoughRicciPolytopes.thm_BS_rough_concentration,
+  RoughRicciPolytopes.thm_BS_rough_lipschitz_mgf,
+  RoughRicciPolytopes.thm_Bonciocat_rough_brunn_minkowski,
+  RoughRicciPolytopes.thm_BS_B_positive_consequences,
+  RoughRicciPolytopes.mainPositiveRoughConsequences_v7}
+\leanok
+\uses{def_h_curv, def_h_CDs_KN, thm_Bonciocat_BM}
+Positive rough curvature implies all five functional and geometric inequalities: $h$-Talagrand,
+Marton sub-Gaussian measure concentration, Bobkov--G\"otze Lipschitz exponential integrability,
+scale-covariant rough Brunn--Minkowski ($\zeta > h$), and rough Bonnet--Myers.
+\end{theorem}
+\begin{proof}\leanok
+Entropy convexity limits, algebraic completing-the-square MGF, and near-optimal coupling gluing via
+\texttt{TauCeti.MeasureTheory.OptimalTransport.Gluing} in
+\texttt{RoughTransport/PositiveRoughConsequences.lean}.
+\end{proof}
+
+\begin{theorem}[V7 MainTheorem A: Canonical $\tau^{-3}$ spectral bounds, $P_{\mathrm{can}}(A_L)$, tentacles $H_{n,s}$, and midsphere consequences]
+\label{thm_3d_canonical_spectral_sandwich_v7}
+\lean{RoughRicciPolytopes.thm_3d_canonical_spectral_sandwich_v7,
+  RoughRicciPolytopes.rem_diaconis_stroock_comparison,
+  RoughRicciPolytopes.canonicalStackedAntiprism,
+  RoughRicciPolytopes.thm_canonical_stacked_antiprism_closed_form,
+  RoughRicciPolytopes.antiprismTentacle,
+  RoughRicciPolytopes.thm_antiprism_tentacle_fast_mixing_unbounded_tau,
+  RoughRicciPolytopes.cor_pos_roughBS_consequences,
+  RoughRicciPolytopes.thm_I4_projected_path_fails_pure_additive,
+  RoughRicciPolytopes.mainTheoremA_v7}
+\leanok
+\uses{thm_3d_canonical_spectral_sandwich, prop_bipyramid_antiprism,
+  prop_equatorial_fixedKND_separation, thm_BS_B_positive_consequences, lem_radial_bilipschitz}
+Upgrades 3D canonical midspheres with conformal Poincar\'e, $\deg_G < \pi(1+\tau)$,
+$R_{\mathrm{can}}^2 \le 1 + 12\tau^2/N_V$, the sharpened $\tau^{-3}$ walk bound and Diaconis--Stroock
+crossover, closed-form $P_{\mathrm{can}}(A_L)$ on $(x^2+y^2)/4 + z^2 = 1$, antiprism-tentacle
+triangulations $H_{n,s}$ ($\gamma = \Theta(N_V^{-1})$, $\tau \to \infty$), all five midsphere
+positive-curvature inequalities, and the $I_4$ projected-path pure-additive counterexample.
+\end{theorem}
+\begin{proof}\leanok
+Verified across \texttt{Midsphere3/CanonicalTauAndTentacles.lean},
+\texttt{Midsphere3/AntiprismTentacleBounds.lean}, and \texttt{Midsphere3/MidsphereConsequences.lean}.
+\end{proof}
+
+\begin{lemma}[Spherical Jung Voronoi covering radius bound]
+\label{lem_spherical_jung_voronoi_radius}
+\lean{RoughRicciPolytopes.sphericalVoronoiRadius,
+  RoughRicciPolytopes.sphericalVertexMMS,
+  RoughRicciPolytopes.lem_spherical_jung_voronoi_radius,
+  RoughRicciPolytopes.mainSphericalJung_v7}
+\leanok
+\uses{lem_jung_voronoi_radius, thm_sphere_CD}
+For every convex $d$-polytope ($d \ge 3$), $p_0 \in \operatorname{int}(P)$, and $\rho > 0$,
+$0 < R_S < (\pi/2)\rho$, $D_{V'}^S \ge \pi\rho - R_S$, and simplicial $P$ with $L_S < (\pi/2)\rho$
+obeys $R_S \le \rho\arcsin(\sqrt{2(d-1)/d}\sin(L_S/(2\rho)))$.
+\end{lemma}
+\begin{proof}\leanok
+Reduction to Euclidean Jung's theorem on the pierced-facet unit vectors in
+\texttt{BoundaryRoughCD/SphericalProjectionCD.lean}.
+\end{proof}
+
+\begin{theorem}[V7 MainTheorem B(5): Positive spherical rough curvature and linear-objective concentration]
+\label{thm_calibrated_rough_curvature_v7}
+\lean{RoughRicciPolytopes.thm_calibrated_rough_curvature_v7,
+  RoughRicciPolytopes.cor_spherical_proj_consequences,
+  RoughRicciPolytopes.cor_linear_objective_subgaussian_concentration,
+  RoughRicciPolytopes.mainTheoremB_v7}
+\leanok
+\uses{thm_calibrated_rough_curvature, lem_spherical_jung_voronoi_radius,
+  thm_BS_B_positive_consequences, lem_radial_bilipschitz}
+Extends calibrated boundary rough $CD(0, d-1)$ with strictly positive rough curvature
+$K_S = (d-2)/\rho^2 > 0$ on $(V', d_S, m_V^S)$ for all $d \ge 3$, yielding all five positive-curvature
+inequalities and $\rho$-independent $O((d-2)^{-1/2})$ sub-Gaussian linear-objective concentration.
+\end{theorem}
+\begin{proof}\leanok
+Combine \texttt{sphere\_curvatureDimension}, \texttt{roughCD\_of\_voronoiDiscretization},
+\texttt{lem\_spherical\_jung\_voronoi\_radius}, and \texttt{thm\_BS\_B\_positive\_consequences} in
+\texttt{BoundaryRoughCD/SphericalProjectionCD.lean}.
+\end{proof}
+
+\begin{corollary}[Positive rough curvature transfer to the $1$-skeleton $G(P)$]
+\label{cor_graph_multiplicative_rough_cd_v7}
+\lean{RoughRicciPolytopes.cor_graph_multiplicative_rough_cd_v7,
+  RoughRicciPolytopes.geodesicIcosahedron_pos_graph_nonvacuity,
+  RoughRicciPolytopes.mainPositiveGraphTransfer_v7}
+\leanok
+\uses{cor_graph_multiplicative_rough_cd, thm_calibrated_rough_curvature_v7,
+  lem_radial_bilipschitz, lem_bilipschitz_rough_cd_transfer}
+Pulling $m_V^S$ back to $V$ transfers MainTheorem~B(5) to strictly positive rough curvature on
+$(V, d_{\partial P}, m_V^S)$, $(V, d_G^{\mathrm{path}}, m_V^S)$, and $(V, d_G, m_V^S)$ with
+strict combinatorial Bonnet--Myers and asymptotic non-vacuity on $I_k, O_k$.
+\end{corollary}
+\begin{proof}\leanok
+Compose \texttt{lem\_radial\_bilipschitz} with \texttt{lem\_bilipschitz\_rough\_cd\_transfer} in
+\texttt{BoundaryRoughCD/PositiveGraphTransfer.lean}.
+\end{proof}
+
+\begin{proposition}[Intrinsic median-shell concentration and expander exclusion]
+\label{prop_rough_cd_median_shell_expander}
+\lean{RoughRicciPolytopes.medianShellCStar,
+  RoughRicciPolytopes.medianShellCStar_one_four,
+  RoughRicciPolytopes.prop_rough_cd_median_shell_expander,
+  RoughRicciPolytopes.mainMedianShellExpander_v7}
+\leanok
+\uses{def_rough_lambda_cd, thm_sharp_vacuity_calibration}
+Weak $(\Lambda, h)$-$CD(0, N)$ enforces $m(B(x_0, R_{1/2}/2)) \ge c_*(\Lambda, N)$ ($c_*(1, 4) = 2^{-39}$),
+sharp on skewed two-point spaces, excluding bounded-degree $\phi_0$-vertex expanders under bounded
+$\rho_{\mathrm{vol}}$ (with sharper uniform-measure decay).
+\end{proposition}
+\begin{proof}\leanok
+H\"older--Markov median-shell comparison and exponential expander ball decay in
+\texttt{RoughTransport/MedianShellExpander.lean}.
+\end{proof}
+
+\begin{proposition}[V7 Gate L7 3D/4D non-vacuous witnesses and certified benchmark suite]
+\label{prop_v7_benchmarks_and_checks}
+\lean{RoughRicciPolytopes.qRotSO3,
+  RoughRicciPolytopes.geodesicOctahedron,
+  RoughRicciPolytopes.lem_geodesic_octahedron_acuteness,
+  RoughRicciPolytopes.prolateSpheroidHex3,
+  RoughRicciPolytopes.prolateSpheroidIco4,
+  Checks.check_v7_canonical_midsphere_I1_and_antiprisms,
+  Checks.check_v7_antiprism_tentacles_and_diaconis_stroock,
+  Checks.check_v7_I4_projected_path_counterexample,
+  Checks.check_v7_icosahedron_octahedron_calibrated_and_pos_graph,
+  Checks.check_v7_prolate_3d_4d_benchmarks_and_calibrated_cd,
+  Checks.check_v7_linear_objective_and_median_shell,
+  Checks.check_v7_I32_dimension_optimality_and_mainTheoremB}
+\leanok
+\uses{thm_3d_canonical_spectral_sandwich_v7, thm_calibrated_rough_curvature_v7,
+  cor_graph_multiplicative_rough_cd_v7, prop_rough_cd_median_shell_expander,
+  prop_alexandrov_spectral_checks}
+Kernel-checked constructions of acute geodesic octahedra $O_3, O_4$, 3D prolate-spheroid hulls
+$E_3(8, 23), E_3(20, 59)$, and 4D rational-$SO(3)$ prolate-spheroid hulls $E_4(10, 29), E_4(24, 71)$
+certify non-vacuous $K = 0$ and $K > 0$ rough curvature across dimensions $3$ and $4$ without
+\texttt{native\_decide}, exercising all six Gate~L7 categories against \texttt{benchmarks\_v7.json}.
+\end{proposition}
+\begin{proof}\leanok
+Verified directly in \texttt{Families/NonVacuousBenchmarksV7.lean} and
+\texttt{Checks/AlexandrovSpectralV7Checks.lean}.
+\end{proof}

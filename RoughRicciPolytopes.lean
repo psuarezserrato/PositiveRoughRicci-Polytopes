@@ -15,10 +15,14 @@ public import RoughRicciPolytopes.RoughTransport.DiscretizationStability
 public import RoughRicciPolytopes.RoughTransport.RoughBonnetMyers
 public import RoughRicciPolytopes.RoughTransport.VacuityAndCouplings
 public import RoughRicciPolytopes.RoughTransport.SharpCalibration
+public import RoughRicciPolytopes.RoughTransport.GeneralLambdaRoughCD
+public import RoughRicciPolytopes.RoughTransport.PositiveRoughConsequences
+public import RoughRicciPolytopes.RoughTransport.MedianShellExpander
 public import RoughRicciPolytopes.Polytopes.SkeletonAndFaces
 public import RoughRicciPolytopes.Polytopes.RadialAndSchlegel
 public import RoughRicciPolytopes.Polytopes.IntrinsicBoundary
 public import RoughRicciPolytopes.Polytopes.SkeletonPathStretch
+public import RoughRicciPolytopes.Polytopes.RadialBiLipschitz
 public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothApproximation
 public import RoughRicciPolytopes.BoundaryAlexandrov.SmoothHypersurfaceCD
 public import RoughRicciPolytopes.BoundaryAlexandrov.BoundaryCDAndRCD
@@ -36,6 +40,8 @@ public import RoughRicciPolytopes.BoundaryRoughCD.TheoremD
 public import RoughRicciPolytopes.BoundaryRoughCD.IcosahedronAndNets
 public import RoughRicciPolytopes.BoundaryRoughCD.DimensionOptimality
 public import RoughRicciPolytopes.BoundaryRoughCD.GraphTransfer
+public import RoughRicciPolytopes.BoundaryRoughCD.SphericalProjectionCD
+public import RoughRicciPolytopes.BoundaryRoughCD.PositiveGraphTransfer
 public import RoughRicciPolytopes.SphereCD.SphericalMetricMeasure
 public import RoughRicciPolytopes.SphereCD.CircleCD
 public import RoughRicciPolytopes.SphereCD.McCannSphereCD
@@ -46,13 +52,18 @@ public import RoughRicciPolytopes.Midsphere3.CanonicalI1Witness
 public import RoughRicciPolytopes.Midsphere3.DualCapsAndSandwich
 public import RoughRicciPolytopes.Midsphere3.BipyramidAndAntiprism
 public import RoughRicciPolytopes.Midsphere3.EquatorialSeparation
+public import RoughRicciPolytopes.Midsphere3.CanonicalTauAndTentacles
+public import RoughRicciPolytopes.Midsphere3.MidsphereConsequences
+public import RoughRicciPolytopes.Midsphere3.AntiprismTentacleBounds
 public import RoughRicciPolytopes.Curvature.NonnegPolytopalGraphs
 public import RoughRicciPolytopes.Curvature.SphericalSkeletonAndFacets
 public import RoughRicciPolytopes.Families.AnalyticalFamilies
 public import RoughRicciPolytopes.Families.Trigonometric4Polytope
 public import RoughRicciPolytopes.Families.RealizationInvariants
+public import RoughRicciPolytopes.Families.NonVacuousBenchmarksV7
 public import RoughRicciPolytopes.Main
 public import RoughRicciPolytopes.MainAlexandrovSpectral2026
+public import RoughRicciPolytopes.MainAlexandrovSpectralV7_2026
 
 public section
 
