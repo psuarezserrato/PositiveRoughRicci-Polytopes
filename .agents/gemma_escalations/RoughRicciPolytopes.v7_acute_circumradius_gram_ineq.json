@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_acute_circumradius_gram_ineq",
+  "raw_name": "v7_acute_circumradius_gram_ineq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/392c1a3a-2aa4-4687-98aa-36f2cd154868/scratch/spec_v7_w4_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_acute_circumradius_gram_ineq {a2 b2 c2 det2 area4_sq : \u211d}\n    (ha : a2 \u2264 c2) (hb : b2 \u2264 c2) (hab : c2 \u2264 a2 + b2)\n    (hgram : area4_sq - det2 = a2 * b2 * c2 / 4)\n    (harea : 4 * area4_sq = 2 * a2 * b2 + 2 * b2 * c2 + 2 * c2 * a2 - a2 ^ 2 - b2 ^ 2 - c2 ^ 2) :\n    (3 - c2) * area4_sq \u2264 3 * det2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-02T02:34:41Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.CanonicalMidsphere3.canCircumradius_sq_eq",
+    "RoughRicciPolytopes.v7_strong_defect_nonneg",
+    "RoughRicciPolytopes.v7_stiffness_poly_pos",
+    "RoughRicciPolytopes.v7_cross3_sq_eq_gram_det",
+    "RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub",
+    "RoughRicciPolytopes.v7_unit_gram_det_factor",
+    "RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_tentacle_tau_sq_step_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3124) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3129) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3134) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3141) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3147) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}
