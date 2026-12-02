@@ -12,9 +12,15 @@
 *.pyc
 .DS_Store
 
-# Source manuscript (excluded from public GitHub upload)
+# Source manuscripts & private drafting directives (DO NOT upload to GitHub)
 /RoughRicciPolytopal-Nov26.tex
 /RoughRicciPolytopal-Nov26.pdf
+/AlexandrovPolytopalGraphs-*.tex
+/AlexandrovPolytopalGraphs-*.pdf
+/AlexandrovSpectralPolytopes-*.tex
+/AlexandrovSpectralPolytopes-*.pdf
+/MISSION_DIRECTIVE_Paper_V2_Publishable.md
+/MISSION_DIRECTIVE_Paper_V3_Publishable.md
 /images/
 
 # LaTeX / plasTeX intermediate build artifacts (keep final PDFs and web output tracked)

@@ -14,7 +14,7 @@ description: "Mandatory Lean 4 kernel, axiom, anti-vacuity, and 24GB Unified RAM
     Halt immediately and notify `@coordinator` if `vm.swapusage used >= 10240M`.
   - Always run `LEAN_NUM_THREADS=2 lake build --wfail` (Lake 5.0.0 has no `-j` flag).
   - Keep at most **1 active frontier Lean worker** + **1 `gemma4:12B` daemon check slot** running concurrently; all other swarm members MUST remain parked (`waiting`).
-  - Tag discrete/algebraic helpers (`-- tier: T0`) and route through `tools/gemma_loop.py` (`num_ctx=4096`, `max_prompt_chars=4000`, `keep_alive=0`, `OLLAMA_NUM_PARALLEL=1`, `temperature=1.0`, `top_p=0.95`, `top_k=64`, `think=false`). Enforce provenance with `python3 tools/check_gemma_provenance.py`.
+  - Tag discrete/algebraic helpers (`-- tier: T0`) and route through `tools/gemma_loop.py` (`locked_num_ctx=24576`, `max_prompt_chars=24000`, `keep_alive=0`, `OLLAMA_NUM_PARALLEL=1`, `temperature=1.0`, `top_p=0.95`, `top_k=64`, adaptive think from attempt `4`). Enforce provenance with `python3 tools/check_gemma_provenance.py`.
   - **5-Retry Escalation Rule**: Escalate any subgoal failing `>5` `gemma4:12B` cycles immediately to **Gemini 4 Carbon**.
 - **Junk-Value & Anti-Facade Vigilance**:
   - Guard all divisions (`ρ₀`, `r_mid`, `K`, `m(A_i)`) with proved strict positivity (`0 < ρ₀`, `0 < r_mid`, `2 ≤ N` for `K`, `IsOpenPosMeasure` for `m(A_i)`).
