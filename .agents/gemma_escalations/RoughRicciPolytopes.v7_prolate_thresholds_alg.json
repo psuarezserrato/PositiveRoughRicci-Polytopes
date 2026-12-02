@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.v7_prolate_thresholds_alg",
+  "raw_name": "v7_prolate_thresholds_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/392c1a3a-2aa4-4687-98aa-36f2cd154868/scratch/spec_v7_w4_t0.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem v7_prolate_thresholds_alg {R D sq2 : \u211d}\n    (hR0 : 0 \u2264 R) (hD0 : 0 < D) (hsq2 : (7 / 5 : \u211d) < sq2) :\n    (R \u2264 4 / 5 \u2192 16 \u2264 D \u2192 4 * R / D < (sq2 - 1) / 2) \u2227\n    (R \u2264 4 / 5 \u2192 40 \u2264 D \u2192 4 * R / D < (sq2 - 1) / 2 \u2227 8 * R / D < 1 / 4) \u2227\n    (R \u2264 19 / 20 \u2192 20 \u2264 D \u2192 4 * R / D < (sq2 - 1) / 2) \u2227\n    (R \u2264 19 / 20 \u2192 48 \u2264 D \u2192 4 * R / D < (sq2 - 1) / 2 \u2227 8 * R / D < 1 / 4)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-02T02:36:04Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg",
+    "RoughRicciPolytopes.v7_ico_combDiam_4",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg",
+    "RoughRicciPolytopes.v7_bobkov_gotze_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.thm_Jung_enclosing_radius_finset",
+    "RoughRicciPolytopes.facetEnclosingRadius_le_jung",
+    "RoughRicciPolytopes.cor_midsphere_symbolic_thresholds"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3199) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3204) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3209) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3223) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 3229) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}
