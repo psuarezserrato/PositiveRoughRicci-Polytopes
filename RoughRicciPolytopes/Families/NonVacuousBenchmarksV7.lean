@@ -30,8 +30,8 @@ against `data/benchmarks_v7.json` with **zero `native_decide`**):
      Euclidean facet acuteness (`lem_geodesic_octahedron_acuteness`, resolving `ALERT-5` where
      corner angles approach `90°` from below), `geodesicOctahedron_delaunay3`, exact combinatorial
      diameter `combDiam = 2 ^ (k + 1)`, calibrated `K = 0` non-vacuity on `O_3` (Weak) and `O_4`
-     (Weak+Strong `†`), and unconditional positive graph rough-`CD` non-vacuity
-     `posGraphLambdaScale * posGraphWeakScale < combDiam`.
+     (Weak+Strong `†`), and positive graph rough-`CD` non-vacuity (`posGraphLambdaScale *
+     posGraphWeakScale < combDiam`, `geodesicOctahedron_pos_graph_nonvacuity`).
 3. **3D & 4D Prolate-Spheroid Hulls `prolateSpheroidHex3` (`E_3(a, L)`) & `prolateSpheroidIco4`
    (`E_4(a, L)`)**:
    - Strict ellipsoid-normal vertex exposure (`V(conv(X)) = X`), pole-to-pole intrinsic vertex
@@ -4675,6 +4675,184 @@ theorem geodesicOctahedron_calibrated_benchmarks :
       hF4.trans v7_octahedron_counts_4.2.2.1,
       (geodesicOctahedron_combDiam 4).trans v7_octahedron_counts_4.2.2.2, hweak4, hstrong4⟩⟩
 
+/-- Explicit interior-origin witness `(0 : Euc 3) ∈ interior (geodesicOctahedron k).carrier`. -/
+-- tier: T1
+theorem geodesicOctahedron_zero_mem_interior (k : ℕ) :
+    (0 : Euc 3) ∈ interior (geodesicOctahedron k).carrier :=
+  (lem_geodesic_octahedron_acuteness k).choose
+
+/-- **Positive Graph Rough-`CD` Non-Vacuity on `geodesicOctahedron k` (`O_3, O_4`)**
+(`cor_graph_multiplicative_rough_cd_v7` Part 3, `AlexandrovSpectralPolytopes-V7-2026.tex`
+L2060–2065 & `benchmarks_v7.json` where `ς_{∂O_3} ≈ 1.394 < 3 / 2` and `ς_{∂O_4} ≈ 1.409 < 2`). -/
+-- tier: T2
+theorem geodesicOctahedron_pos_graph_nonvacuity (k : ℕ) :
+    let P_k := geodesicOctahedron k
+    let c_k := octInballRadius k
+    let h0 := geodesicOctahedron_zero_mem_interior k
+    0 < c_k ∧
+    c_k ≤ 1 ∧
+    Metric.closedBall (0 : Euc 3) c_k ⊆ P_k.carrier ∧
+    P_k.carrier ⊆ Metric.closedBall (0 : Euc 3) 1 ∧
+    posGraphLambdaScale P_k c_k 1 *
+        posGraphWeakScale P_k (by decide) h0 c_k 1 one_pos ≤
+      4 * octAspectRatio k ^ 2 * boundaryStretchFactor P_k ^ 2 / (Real.sqrt 3 * c_k ^ 4) ∧
+    (k = 3 →
+      4 * octAspectRatio 3 ^ 2 / (Real.sqrt 3 * octInballRadius 3 ^ 4) < 13 / 2 ∧
+      (boundaryStretchFactor (geodesicOctahedron 3) ≤ 3 / 2 →
+        posGraphLambdaScale (geodesicOctahedron 3) (octInballRadius 3) 1 *
+            posGraphWeakScale (geodesicOctahedron 3) (by decide)
+              (geodesicOctahedron_zero_mem_interior 3) (octInballRadius 3) 1 one_pos <
+          ((geodesicOctahedron 3).combDiam : ℝ))) ∧
+    (k = 4 →
+      4 * octAspectRatio 4 ^ 2 / (Real.sqrt 3 * octInballRadius 4 ^ 4) < 13 / 2 ∧
+      (boundaryStretchFactor (geodesicOctahedron 4) ≤ 2 →
+        posGraphLambdaScale (geodesicOctahedron 4) (octInballRadius 4) 1 *
+            posGraphWeakScale (geodesicOctahedron 4) (by decide)
+              (geodesicOctahedron_zero_mem_interior 4) (octInballRadius 4) 1 one_pos <
+          ((geodesicOctahedron 4).combDiam : ℝ))) := by
+  dsimp only
+  set P_k := geodesicOctahedron k
+  set c_k := octInballRadius k
+  set h0 := geodesicOctahedron_zero_mem_interior k
+  obtain ⟨hsub1, _, _, _, _, hmin_e, _, hrat_le, _, hsupp_in, _, hR_bd⟩ :=
+    (lem_geodesic_octahedron_acuteness k).choose_spec
+  obtain ⟨hs_pos, hs_le_S, _, _, _, _⟩ := octRec_bounds k
+  have hS_pos : 0 < octSMax k := hs_pos.trans_le hs_le_S
+  have hrat_nn : 0 ≤ octAspectRatio k := div_nonneg hS_pos.le hs_pos.le
+  have hRS_pos : 0 < sphericalVoronoiRadius P_k (by decide) h0 one_pos :=
+    sphericalVoronoiRadius_pos P_k (by decide) h0 one_pos
+  have hc_pos : 0 < c_k := (octNormal_props_and_strict_wall k).1
+  have hc_le1 : c_k ≤ 1 := by
+    dsimp [c_k, octInballRadius]
+    exact Real.sqrt_le_one.mpr (by nlinarith [sq_nonneg (octSMax k)])
+  have hin_sub : Metric.closedBall (0 : Euc 3) c_k ⊆ P_k.carrier :=
+    (Metric.closedBall_subset_closedBall hsupp_in).trans
+      (closedBall_minInscribedSupport_subset P_k (by decide) h0).1
+  have hlmin_pos : 0 < minEdgeLength P_k := minEdgeLength_pos P_k (by decide)
+  have hRS_le : sphericalVoronoiRadius P_k (by decide) h0 one_pos ≤
+      2 * octSMax k / (Real.sqrt 3 * c_k) := by
+    have h1 := sphericalVoronoiRadius_le_boundaryVoronoiRadius_div P_k (by decide) h0 hc_pos
+      hc_le1 hin_sub hsub1 one_pos
+    calc sphericalVoronoiRadius P_k (by decide) h0 one_pos
+        ≤ (1 / c_k) * (2 * octSMax k / Real.sqrt 3) :=
+          h1.trans (mul_le_mul_of_nonneg_left hR_bd (by positivity))
+      _ = 2 * octSMax k / (Real.sqrt 3 * c_k) := by ring
+  have hRS_div_lmin : sphericalVoronoiRadius P_k (by decide) h0 one_pos / minEdgeLength P_k ≤
+      octAspectRatio k / (Real.sqrt 3 * c_k) := by
+    calc sphericalVoronoiRadius P_k (by decide) h0 one_pos / minEdgeLength P_k
+        ≤ (2 * octSMax k / (Real.sqrt 3 * c_k)) / minEdgeLength P_k :=
+          div_le_div_of_nonneg_right hRS_le hlmin_pos.le
+      _ ≤ (2 * octSMax k / (Real.sqrt 3 * c_k)) / (2 * octSMin k) :=
+          div_le_div_of_nonneg_left (by positivity) (by positivity) hmin_e
+      _ = octAspectRatio k / (Real.sqrt 3 * c_k) := by
+          dsimp [octAspectRatio]
+          field_simp [hs_pos.ne', hc_pos.ne', (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 3)).ne']
+  have hς_nn : 0 ≤ boundaryStretchFactor P_k :=
+    zero_le_one.trans (one_le_boundaryStretchFactor P_k (by decide))
+  have hprod_le : posGraphLambdaScale P_k c_k 1 *
+      posGraphWeakScale P_k (by decide) h0 c_k 1 one_pos ≤
+      4 * octAspectRatio k ^ 2 * boundaryStretchFactor P_k ^ 2 / (Real.sqrt 3 * c_k ^ 4) := by
+    unfold posGraphLambdaScale posGraphWeakScale
+    have hΛ_le : maxEdgeLength P_k / minEdgeLength P_k * boundaryStretchFactor P_k *
+        (1 / c_k) ^ 2 ≤ octAspectRatio k * boundaryStretchFactor P_k * (1 / c_k) ^ 2 :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hrat_le hς_nn) (by positivity)
+    have hh_le : 4 * boundaryStretchFactor P_k * (1 ^ 2 / (1 * c_k)) *
+        sphericalVoronoiRadius P_k (by decide) h0 one_pos / minEdgeLength P_k ≤
+        4 * boundaryStretchFactor P_k * (1 ^ 2 / (1 * c_k)) *
+          (octAspectRatio k / (Real.sqrt 3 * c_k)) := by
+      rw [mul_div_assoc]
+      exact mul_le_mul_of_nonneg_left hRS_div_lmin (by positivity)
+    calc (maxEdgeLength P_k / minEdgeLength P_k * boundaryStretchFactor P_k * (1 / c_k) ^ 2) *
+          (4 * boundaryStretchFactor P_k * (1 ^ 2 / (1 * c_k)) *
+            sphericalVoronoiRadius P_k (by decide) h0 one_pos / minEdgeLength P_k)
+        ≤ (octAspectRatio k * boundaryStretchFactor P_k * (1 / c_k) ^ 2) *
+            (4 * boundaryStretchFactor P_k * (1 ^ 2 / (1 * c_k)) *
+              (octAspectRatio k / (Real.sqrt 3 * c_k))) :=
+          mul_le_mul hΛ_le hh_le (by positivity)
+            (mul_nonneg (mul_nonneg (div_nonneg (hs_pos.trans_le hs_le_S).le hs_pos.le) hς_nn)
+              (by positivity))
+      _ = 4 * octAspectRatio k ^ 2 * boundaryStretchFactor P_k ^ 2 / (Real.sqrt 3 * c_k ^ 4) := by
+          field_simp [hc_pos.ne', (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 3)).ne']
+  have hsq3 : (173 / 100 : ℝ) < Real.sqrt 3 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 173 / 100)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  refine ⟨hc_pos, hc_le1, hin_sub, hsub1, hprod_le, fun hk3 ↦ ?_, fun hk4 ↦ ?_⟩
+  · subst hk3
+    have hd3 : (octDenomA 3 : ℝ) = 11 := by exact_mod_cast ((octRec_bounds 3).2.2.2.2.1 rfl).1
+    have hS3_sq : octSMax 3 ^ 2 = 1 / 44 := by
+      rw [((octRec_bounds 3).2.2.2.1 (by decide)).2.1, hd3]; norm_num
+    have hc3_sq : c_k ^ 2 = 32 / 33 := by
+      dsimp [c_k, octInballRadius]
+      rw [Real.sq_sqrt (by rw [hS3_sq]; norm_num), hS3_sq]; norm_num
+    have hc3_4 : c_k ^ 4 = 1024 / 1089 := by
+      calc c_k ^ 4 = (c_k ^ 2) ^ 2 := by ring
+        _ = 1024 / 1089 := by rw [hc3_sq]; norm_num
+    have hrat3 : octAspectRatio 3 < 162 / 100 := ((octRec_bounds 3).2.2.2.2.1 rfl).2
+    have hrat3_sq : octAspectRatio 3 ^ 2 < (162 / 100 : ℝ) ^ 2 :=
+      pow_lt_pow_left₀ hrat3 hrat_nn (by decide : 2 ≠ 0)
+    have hden3 : (173 / 100 : ℝ) * (1024 / 1089) < Real.sqrt 3 * c_k ^ 4 := by
+      rw [← hc3_4]
+      exact mul_lt_mul_of_pos_right hsq3 (pow_pos hc_pos 4)
+    have hcoef3 : 4 * octAspectRatio 3 ^ 2 / (Real.sqrt 3 * c_k ^ 4) < 13 / 2 := by
+      rw [div_lt_iff₀ (mul_pos (Real.sqrt_pos.mpr (by norm_num)) (pow_pos hc_pos 4))]
+      have hnum : 4 * (162 / 100 : ℝ) ^ 2 < (13 / 2) * ((173 / 100) * (1024 / 1089)) := by norm_num
+      linarith
+    refine ⟨hcoef3, fun hς_le ↦ ?_⟩
+    have hς_sq : boundaryStretchFactor P_k ^ 2 ≤ 9 / 4 := by
+      have := pow_le_pow_left₀ hς_nn hς_le 2; linarith
+    have hcomb3 : (P_k.combDiam : ℝ) = 16 := by
+      exact_mod_cast geodesicOctahedron_calibrated_benchmarks.1.2.2.2.1
+    have hrew : 4 * octAspectRatio 3 ^ 2 * boundaryStretchFactor P_k ^ 2 /
+        (Real.sqrt 3 * c_k ^ 4) =
+        (4 * octAspectRatio 3 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) *
+          boundaryStretchFactor P_k ^ 2 := by ring
+    have hmul : (4 * octAspectRatio 3 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) *
+        boundaryStretchFactor P_k ^ 2 < (13 / 2 : ℝ) * (9 / 4) := by
+      have hς_pos : 0 < boundaryStretchFactor P_k ^ 2 :=
+        sq_pos_of_pos (zero_lt_one.trans_le (one_le_boundaryStretchFactor P_k (by decide)))
+      calc (4 * octAspectRatio 3 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) * boundaryStretchFactor P_k ^ 2
+          < (13 / 2 : ℝ) * boundaryStretchFactor P_k ^ 2 := mul_lt_mul_of_pos_right hcoef3 hς_pos
+        _ ≤ (13 / 2 : ℝ) * (9 / 4) := by linarith
+    linarith [hprod_le, hrew, hcomb3]
+  · subst hk4
+    have hd4 : (octDenomA 4 : ℝ) = 43 := by exact_mod_cast ((octRec_bounds 4).2.2.2.2.2 rfl).1
+    have hS4_sq : octSMax 4 ^ 2 = 1 / 172 := by
+      rw [((octRec_bounds 4).2.2.2.1 (by decide)).2.1, hd4]; norm_num
+    have hc4_sq : c_k ^ 2 = 128 / 129 := by
+      dsimp [c_k, octInballRadius]
+      rw [Real.sq_sqrt (by rw [hS4_sq]; norm_num), hS4_sq]; norm_num
+    have hc4_4 : c_k ^ 4 = 16384 / 16641 := by
+      calc c_k ^ 4 = (c_k ^ 2) ^ 2 := by ring
+        _ = 16384 / 16641 := by rw [hc4_sq]; norm_num
+    have hrat4 : octAspectRatio 4 < 164 / 100 := ((octRec_bounds 4).2.2.2.2.2 rfl).2
+    have hrat4_sq : octAspectRatio 4 ^ 2 < (164 / 100 : ℝ) ^ 2 :=
+      pow_lt_pow_left₀ hrat4 hrat_nn (by decide : 2 ≠ 0)
+    have hden4 : (173 / 100 : ℝ) * (16384 / 16641) < Real.sqrt 3 * c_k ^ 4 := by
+      rw [← hc4_4]
+      exact mul_lt_mul_of_pos_right hsq3 (pow_pos hc_pos 4)
+    have hcoef4 : 4 * octAspectRatio 4 ^ 2 / (Real.sqrt 3 * c_k ^ 4) < 13 / 2 := by
+      rw [div_lt_iff₀ (mul_pos (Real.sqrt_pos.mpr (by norm_num)) (pow_pos hc_pos 4))]
+      have hnum : 4 * (164 / 100 : ℝ) ^ 2 < (13 / 2) * ((173 / 100) * (16384 / 16641)) := by
+        norm_num
+      linarith
+    refine ⟨hcoef4, fun hς_le ↦ ?_⟩
+    have hς_sq : boundaryStretchFactor P_k ^ 2 ≤ 4 := by
+      have := pow_le_pow_left₀ hς_nn hς_le 2; linarith
+    have hcomb4 : (P_k.combDiam : ℝ) = 32 := by
+      exact_mod_cast geodesicOctahedron_calibrated_benchmarks.2.2.2.2.1
+    have hrew : 4 * octAspectRatio 4 ^ 2 * boundaryStretchFactor P_k ^ 2 /
+        (Real.sqrt 3 * c_k ^ 4) =
+        (4 * octAspectRatio 4 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) *
+          boundaryStretchFactor P_k ^ 2 := by ring
+    have hmul : (4 * octAspectRatio 4 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) *
+        boundaryStretchFactor P_k ^ 2 < (13 / 2 : ℝ) * 4 := by
+      have hς_pos : 0 < boundaryStretchFactor P_k ^ 2 :=
+        sq_pos_of_pos (zero_lt_one.trans_le (one_le_boundaryStretchFactor P_k (by decide)))
+      calc (4 * octAspectRatio 4 ^ 2 / (Real.sqrt 3 * c_k ^ 4)) * boundaryStretchFactor P_k ^ 2
+          < (13 / 2 : ℝ) * boundaryStretchFactor P_k ^ 2 := mul_lt_mul_of_pos_right hcoef4 hς_pos
+        _ ≤ (13 / 2 : ℝ) * 4 := by linarith
+    linarith [hprod_le, hrew, hcomb4]
+
 end GeodesicOctahedron
 
 /-! ### 3. 3D & 4D Prolate-Spheroid Hulls `prolateSpheroidHex3` & `prolateSpheroidIco4`
@@ -5317,17 +5495,18 @@ lemma projCarrier_props {d : ℕ} (P : ConvexPolytope d) :
     · exact le_of_mul_le_mul_right hmul hpos
   exact ⟨hmem, hmin, hobtuse, huniq, hlip⟩
 
-def clamp01 (s : ℝ) : ℝ :=
+def prolateClamp01 (s : ℝ) : ℝ :=
   max 0 (min 1 s)
 
 -- tier: T1
-lemma clamp01_props :
-    clamp01 0 = 0 ∧ clamp01 1 = 1 ∧
-    (∀ s, clamp01 s ∈ Icc (0 : ℝ) 1) ∧
-    (∀ s t, |clamp01 s - clamp01 t| ≤ |s - t|) := by
-  refine ⟨by simp [clamp01], by simp [clamp01], fun s ↦ ⟨le_max_left _ _, ?_⟩, fun s t ↦ ?_⟩
+lemma prolateClamp01_props :
+    prolateClamp01 0 = 0 ∧ prolateClamp01 1 = 1 ∧
+    (∀ s, prolateClamp01 s ∈ Icc (0 : ℝ) 1) ∧
+    (∀ s t, |prolateClamp01 s - prolateClamp01 t| ≤ |s - t|) := by
+  refine ⟨by simp [prolateClamp01], by simp [prolateClamp01],
+    fun s ↦ ⟨le_max_left _ _, ?_⟩, fun s t ↦ ?_⟩
   · exact max_le zero_le_one (min_le_left _ _)
-  · dsimp [clamp01]
+  · dsimp [prolateClamp01]
     rcases le_total s 0 with hs0 | hs0 <;> rcases le_total t 0 with ht0 | ht0
     · rw [min_eq_right (hs0.trans zero_le_one), max_eq_left hs0,
         min_eq_right (ht0.trans zero_le_one), max_eq_left ht0, sub_self, abs_zero]
@@ -5463,15 +5642,16 @@ lemma prolate_proj_frontier_and_curve_dist {m : ℕ} (hm : 1 ≤ m)
         dist (BoundaryPoint.ofFrontier ⟨projCarrier P (γ_euc 0), h0_f⟩)
           (BoundaryPoint.ofFrontier ⟨projCarrier P (γ_euc 1), h1_f⟩) ≤ K := by
     intro γ_euc K hK0 hγ_q hγ_lip h0_f h1_f
-    obtain ⟨hc0, hc1, hc_mem, hc_lip⟩ := clamp01_props
+    obtain ⟨hc0, hc1, hc_mem, hc_lip⟩ := prolateClamp01_props
     let γ : ℝ → ↥(frontier P.carrier) := fun s ↦
-      ⟨projCarrier P (γ_euc (clamp01 s)), hfront _ (hγ_q _ (hc_mem s))⟩
+      ⟨projCarrier P (γ_euc (prolateClamp01 s)), hfront _ (hγ_q _ (hc_mem s))⟩
     have hγ_lip_f : LipschitzWith K.toNNReal γ := by
       refine LipschitzWith.of_dist_le_mul fun s t ↦ ?_
       rw [Real.coe_toNNReal K hK0, Subtype.dist_eq, dist_eq_norm, Real.dist_eq]
-      calc ‖projCarrier P (γ_euc (clamp01 s)) - projCarrier P (γ_euc (clamp01 t))‖
-          ≤ ‖γ_euc (clamp01 s) - γ_euc (clamp01 t)‖ := hlip_p _ _
-        _ ≤ K * |clamp01 s - clamp01 t| := hγ_lip _ (hc_mem s) _ (hc_mem t)
+      calc ‖projCarrier P (γ_euc (prolateClamp01 s)) -
+            projCarrier P (γ_euc (prolateClamp01 t))‖
+          ≤ ‖γ_euc (prolateClamp01 s) - γ_euc (prolateClamp01 t)‖ := hlip_p _ _
+        _ ≤ K * |prolateClamp01 s - prolateClamp01 t| := hγ_lip _ (hc_mem s) _ (hc_mem t)
         _ ≤ K * |s - t| := mul_le_mul_of_nonneg_left (hc_lip s t) hK0
     have htf0 : (BoundaryPoint.ofFrontier ⟨projCarrier P (γ_euc 0), h0_f⟩).toFrontier = γ 0 := by
       apply Subtype.ext; dsimp [γ]; rw [hc0]
@@ -5645,7 +5825,8 @@ lemma prolate_mid_band_curve_props {m : ℕ} {a r w z_ℓ c₀ R_cov : ℝ} {u v
       ring
     have hprod_ge : (1 + c₀) / 2 ≤ r₁ * r₂ := by
       have hsq_p : ((1 + c₀) / 2) ^ 2 ≤ (r₁ * r₂) ^ 2 := by
-        rw [mul_pow]; exact mul_le_mul hr₁_sq hr₂_sq (by positivity) (by positivity)
+        rw [sq ((1 + c₀) / 2), mul_pow]
+        exact mul_le_mul hr₁_sq hr₂_sq (by positivity) (by positivity)
       exact (sq_le_sq₀ (by positivity) (by positivity)).mp hsq_p
     have hp_diff : ‖p_chord s - p_chord t‖ ^ 2 ≤ 2 * (1 - c₀) * (s - t) ^ 2 := by
       have hsub : p_chord s - p_chord t = (t - s) • (u - v_u) := by
@@ -6063,7 +6244,8 @@ lemma hexSliceUnit_props (L : ℕ) (hL : 1 ≤ L) :
     intro j
     fin_cases j
     · simp [hexStandardPair]
-    · change Real.cos (2 * Real.pi * 1 / 6) = 1 / 2 ∧
+    · dsimp only; rw [Nat.cast_one]
+      change Real.cos (2 * Real.pi * 1 / 6) = 1 / 2 ∧
         Real.sin (2 * Real.pi * 1 / 6) = Real.sqrt 3 / 2
       have harg : 2 * Real.pi * 1 / 6 = Real.pi / 3 := by ring
       rw [harg, Real.cos_pi_div_three, Real.sin_pi_div_three]; exact ⟨rfl, rfl⟩
@@ -6176,7 +6358,7 @@ lemma hexSliceUnit_props (L : ℕ) (hL : 1 ≤ L) :
       have hmid : WithLp.toLp 2 ![(0 : ℝ), Real.sqrt 3 / 2] =
           (1 / 2 : ℝ) • hexSliceUnit L ℓ₀ 1 + (1 / 2 : ℝ) • hexSliceUnit L ℓ₀ 2 := by
         rw [hh_eval 1, hh_eval 2]; dsimp [hexStandardPair]
-        ext i; fin_cases i <;> (simp; try ring)
+        ext i; (fin_cases i <;> simp); ring
       rw [hmid]
       exact convex_convexHull ℝ S₀ (subset_convexHull ℝ S₀ ⟨1, rfl⟩)
         (subset_convexHull ℝ S₀ ⟨2, rfl⟩) (by norm_num) (by norm_num) (by norm_num)
@@ -6184,7 +6366,7 @@ lemma hexSliceUnit_props (L : ℕ) (hL : 1 ≤ L) :
       have hmid : WithLp.toLp 2 ![(0 : ℝ), -(Real.sqrt 3 / 2)] =
           (1 / 2 : ℝ) • hexSliceUnit L ℓ₀ 4 + (1 / 2 : ℝ) • hexSliceUnit L ℓ₀ 5 := by
         rw [hh_eval 4, hh_eval 5]; dsimp [hexStandardPair]
-        ext i; fin_cases i <;> (simp; try ring)
+        ext i; (fin_cases i <;> simp); ring
       rw [hmid]
       exact convex_convexHull ℝ S₀ (subset_convexHull ℝ S₀ ⟨4, rfl⟩)
         (subset_convexHull ℝ S₀ ⟨5, rfl⟩) (by norm_num) (by norm_num) (by norm_num)
@@ -6195,7 +6377,7 @@ lemma hexSliceUnit_props (L : ℕ) (hL : 1 ≤ L) :
       have heq : WithLp.toLp 2 ![2 * x.ofLp 0, (0 : ℝ)] =
           α • hexSliceUnit L ℓ₀ 0 + (1 - α) • hexSliceUnit L ℓ₀ 3 := by
         rw [hh_eval 0, hh_eval 3]; dsimp [hexStandardPair]
-        ext i; fin_cases i <;> (simp [α]; try ring)
+        ext i; (fin_cases i <;> simp [α]); ring
       rw [heq]
       exact convex_convexHull ℝ S₀ (subset_convexHull ℝ S₀ ⟨0, rfl⟩)
         (subset_convexHull ℝ S₀ ⟨3, rfl⟩) hα0 hα1 (by ring)
