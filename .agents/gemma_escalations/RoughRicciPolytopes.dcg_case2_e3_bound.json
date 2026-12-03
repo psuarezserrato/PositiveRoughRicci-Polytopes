@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.dcg_case2_e3_bound",
+  "raw_name": "dcg_case2_e3_bound",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b59c6199-cf3c-4cd1-adea-9fb8ab82c2cc/scratch/dcg_w2_ring_t0.lean",
+  "milestone": "DCG-W2",
+  "tier": "T0",
+  "statement": "theorem dcg_case2_e3_bound {s c1 z2 r2 : \u211d} (hs : 0 < s) (hc1 : 0 < c1) (hsc : s < c1 / 4)\n    (hr1 : 1 - 2 * s \u2264 r2) (hr2 : r2 \u2264 1) (hz0 : 0 \u2264 z2) (hz1 : z2 \u2264 1 - c1) :\n    (z2 - r2) / (z2 + r2) < -c1 / 4",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-03T12:55:03Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_oct_nonobtuse_center",
+    "RoughRicciPolytopes.v7_oct_nonobtuse_corner_adj",
+    "RoughRicciPolytopes.evalQuartic_factor_three",
+    "RoughRicciPolytopes.canI1R2",
+    "RoughRicciPolytopes.cross_diam_ub_le_dcg",
+    "RoughRicciPolytopes.simplex_diam_ub_le_dcg",
+    "RoughRicciPolytopes.ptrigC1",
+    "RoughRicciPolytopes.v3_ptrig_c1_lt",
+    "RoughRicciPolytopes.jung_sq_bound_of_card_le",
+    "RoughRicciPolytopes.v7_tentacle_rw_denom_bound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 24856) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 24861) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 24867) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 24871) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 24876) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}
