@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.bs_lawson_phi_decrease_identity",
+  "raw_name": "bs_lawson_phi_decrease_identity",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem bs_lawson_phi_decrease_identity (a0 a1 b0 b1 c0 c1 d0 d1 : \u211d) :\n    (((c0 - a0) * (b1 - a1) - (c1 - a1) * (b0 - a0)) / 24) *\n        (((a0 - b0) ^ 2 + (a1 - b1) ^ 2) + ((b0 - c0) ^ 2 + (b1 - c1) ^ 2) +\n          ((c0 - a0) ^ 2 + (c1 - a1) ^ 2)) +\n      (((a0 - c0) * (d1 - c1) - (a1 - c1) * (d0 - c0)) / 24) *\n        (((a0 - d0) ^ 2 + (a1 - d1) ^ 2) + ((d0 - c0) ^ 2 + (d1 - c1) ^ 2) +\n          ((c0 - a0) ^ 2 + (c1 - a1) ^ 2)) -\n      ((((d0 - a0) * (b1 - a1) - (d1 - a1) * (b0 - a0)) / 24) *\n        (((a0 - d0) ^ 2 + (a1 - d1) ^ 2) + ((d0 - b0) ^ 2 + (d1 - b1) ^ 2) +\n          ((b0 - a0) ^ 2 + (b1 - a1) ^ 2)) +\n      (((b0 - c0) * (d1 - c1) - (b1 - c1) * (d0 - c0)) / 24) *\n        (((c0 - b0) ^ 2 + (c1 - b1) ^ 2) + ((b0 - d0) ^ 2 + (b1 - d1) ^ 2) +\n          ((d0 - c0) ^ 2 + (d1 - c1) ^ 2))) =\n    -(1 / 6 : \u211d) *\n      (((a0 - b0) * (c1 - b1) - (a1 - b1) * (c0 - b0)) *\n          ((c0 - d0) * (a0 - d0) + (c1 - d1) * (a1 - d1)) +\n        ((a0 - b0) * (c0 - b0) + (a1 - b1) * (c1 - b1)) *\n          ((c0 - d0) * (a1 - d1) - (c1 - d1) * (a0 - d0)))",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-03T11:48:55Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.ptrigC0",
+    "RoughRicciPolytopes.ptrigC1",
+    "RoughRicciPolytopes.v3_ptrig_c1_lt",
+    "RoughRicciPolytopes.goldenRatioPhi",
+    "RoughRicciPolytopes.v3_cross_cspec_d3",
+    "RoughRicciPolytopes.tentaclePhi",
+    "RoughRicciPolytopes.tentaclePhiDual",
+    "RoughRicciPolytopes.cor_pos_roughBS_consequences_I1",
+    "RoughRicciPolytopes.prop_pos_roughBS_3polyhedra_v7",
+    "RoughRicciPolytopes.weierstrass_trigCurve_quartic_bijection"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21041) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21058) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21065) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21073) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21081) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}

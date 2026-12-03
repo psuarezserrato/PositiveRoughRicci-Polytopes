@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.bs_bary_power_identity",
+  "raw_name": "bs_bary_power_identity",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem bs_bary_power_identity (w0 w1 w2 a0 a1 b0 b1 c0 c1 : \u211d) (hsum : w0 + w1 + w2 = 1) :\n    ((w0 * a0 + w1 * b0 + w2 * c0) ^ 2 + (w0 * a1 + w1 * b1 + w2 * c1) ^ 2) -\n      (w0 * (a0 ^ 2 + a1 ^ 2) + w1 * (b0 ^ 2 + b1 ^ 2) + w2 * (c0 ^ 2 + c1 ^ 2)) =\n    -(w0 * w1 * ((a0 - b0) ^ 2 + (a1 - b1) ^ 2) +\n      w0 * w2 * ((a0 - c0) ^ 2 + (a1 - c1) ^ 2) +\n      w1 * w2 * ((b0 - c0) ^ 2 + (b1 - c1) ^ 2))",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-03T11:49:36Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_cross3_sq_eq_gram_det",
+    "RoughRicciPolytopes.tentacleLpDual",
+    "RoughRicciPolytopes.exact_stiffness_identity",
+    "RoughRicciPolytopes.ptrigC0",
+    "RoughRicciPolytopes.HomotheticMMSEquiv.dist_mapW2",
+    "RoughRicciPolytopes.HomotheticMMSEquiv.mapW2",
+    "RoughRicciPolytopes.ptrigC1",
+    "RoughRicciPolytopes.HomotheticMMSEquiv.coe_mapW2",
+    "RoughRicciPolytopes.v3_ptrig_c1_lt",
+    "RoughRicciPolytopes.sum_regBary_smul_eq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21087) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21107) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21115) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21123) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 21129) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}
