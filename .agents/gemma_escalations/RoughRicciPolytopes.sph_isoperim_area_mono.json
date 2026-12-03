@@ -1,23 +1,23 @@
 {
   "declaration": "RoughRicciPolytopes.sph_isoperim_area_mono",
   "raw_name": "sph_isoperim_area_mono",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/dcg_w3_t0.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/wave_w3_t0.lean",
   "milestone": "W3",
   "tier": "T0",
   "statement": "theorem sph_isoperim_area_mono {A\u2081 A\u2082 : \u211d} (h1 : A\u2081 \u2264 A\u2082) (h2 : A\u2082 \u2264 2 * Real.pi) :\n    A\u2081 * (4 * Real.pi - A\u2081) \u2264 A\u2082 * (4 * Real.pi - A\u2082)",
   "max_attempts": 5,
   "escalated_at": "2026-12-03T15:27:48Z",
   "retrieved_premises": [
-    "RoughRicciPolytopes.dcg_crossing_index_W_lt",
-    "RoughRicciPolytopes.dcg_quasiconcave_rat",
+    "RoughRicciPolytopes.ring_crossing_index_W_lt",
+    "RoughRicciPolytopes.ring_quasiconcave_rat",
     "RoughRicciPolytopes.invRescaledStereoProj_cap_iff_closedBall",
     "RoughRicciPolytopes.evalQuartic_vec5",
     "RoughRicciPolytopes.explicit_horocycle_ring_abstract",
     "RoughRicciPolytopes.norm_unitDir_sub_le_inv_mul",
     "RoughRicciPolytopes.invRescaledStereoProj_mem_closedBall_iff",
     "RoughRicciPolytopes.xMinExplicit",
-    "RoughRicciPolytopes.cross_diam_ub_le_dcg",
-    "RoughRicciPolytopes.simplex_diam_ub_le_dcg"
+    "RoughRicciPolytopes.cross_diam_ub_le_two_sqrt_two",
+    "RoughRicciPolytopes.simplex_diam_ub_le_unfolding"
   ],
   "attempts": [
     {

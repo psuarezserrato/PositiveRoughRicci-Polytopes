@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.sqrt_two_le_three_halves",
   "raw_name": "sqrt_two_le_three_halves",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m1_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m1_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem sqrt_two_le_three_halves : Real.sqrt 2 \u2264 3 / 2",

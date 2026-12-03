@@ -1,10 +1,10 @@
 {
-  "declaration": "RoughRicciPolytopes.dcg_fib_two_mul_sub_three_ge_two",
-  "raw_name": "dcg_fib_two_mul_sub_three_ge_two",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b59c6199-cf3c-4cd1-adea-9fb8ab82c2cc/scratch/dcg_w2_ring_t0.lean",
-  "milestone": "DCG-W2",
+  "declaration": "RoughRicciPolytopes.ring_fib_two_mul_sub_three_ge_two",
+  "raw_name": "ring_fib_two_mul_sub_three_ge_two",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b59c6199-cf3c-4cd1-adea-9fb8ab82c2cc/scratch/wave_w2_ring_t0.lean",
+  "milestone": "W2",
   "tier": "T0",
-  "statement": "theorem dcg_fib_two_mul_sub_three_ge_two {k : \u2115} (hk : 3 \u2264 k) :\n    2 \u2264 Nat.fib (2 * k - 3)",
+  "statement": "theorem ring_fib_two_mul_sub_three_ge_two {k : \u2115} (hk : 3 \u2264 k) :\n    2 \u2264 Nat.fib (2 * k - 3)",
   "max_attempts": 5,
   "escalated_at": "2026-12-03T12:50:15Z",
   "retrieved_premises": [

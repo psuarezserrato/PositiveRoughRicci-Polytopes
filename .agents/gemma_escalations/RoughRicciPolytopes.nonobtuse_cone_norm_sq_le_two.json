@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.nonobtuse_cone_norm_sq_le_two",
   "raw_name": "nonobtuse_cone_norm_sq_le_two",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m1_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m1_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem nonobtuse_cone_norm_sq_le_two {a b g : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b)\n    (hlo : (a + b) ^ 2 / 2 \u2264 g) (hhi : g \u2264 a + b) : g \u2264 2",

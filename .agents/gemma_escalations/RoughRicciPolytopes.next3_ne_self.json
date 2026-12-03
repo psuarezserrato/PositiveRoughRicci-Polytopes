@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.next3_ne_self",
   "raw_name": "next3_ne_self",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem next3_ne_self (k : Fin 3) : next3 k \u2260 k",

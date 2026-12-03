@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.fin3_trichotomy",
   "raw_name": "fin3_trichotomy",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem fin3_trichotomy (k\u2080 k : Fin 3) :\n    k = k\u2080 \u2228 k = next3 k\u2080 \u2228 k = prev3 k\u2080",

@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.v7_audit_strong_geod_eq_zero",
   "raw_name": "v7_audit_strong_geod_eq_zero",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m2_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m2_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem v7_audit_strong_geod_eq_zero (t W : \u211d) :\n    (1 - t) * (t * W) ^ 2 + t * ((1 - t) * W) ^ 2 \u2264 t * (1 - t) * W ^ 2 + 0 ^ 2",

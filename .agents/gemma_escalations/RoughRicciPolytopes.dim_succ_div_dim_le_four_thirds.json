@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.dim_succ_div_dim_le_four_thirds",
   "raw_name": "dim_succ_div_dim_le_four_thirds",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m1_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m1_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem dim_succ_div_dim_le_four_thirds {d : \u2115} (hd : 3 \u2264 d) :\n    ((d : \u211d) + 1) / (d : \u211d) \u2264 4 / 3",

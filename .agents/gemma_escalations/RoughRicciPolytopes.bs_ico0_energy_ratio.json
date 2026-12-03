@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.bs_ico0_energy_ratio",
   "raw_name": "bs_ico0_energy_ratio",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem bs_ico0_energy_ratio (s : \u211d) (hs : s ^ 2 = 5) (hsp : 0 < s) :\n    (1 / (15 * (2 - 2 / s))) * (5 - s) = 1 / 6",

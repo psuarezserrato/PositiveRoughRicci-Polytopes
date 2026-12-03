@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.v7_audit_max_sub_triangle",
   "raw_name": "v7_audit_max_sub_triangle",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m2_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m2_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem v7_audit_max_sub_triangle {dY dX f\u2080 f\u2081 h hn : \u211d}\n    (hf\u2080 : 0 \u2264 f\u2080) (hf\u2081 : 0 \u2264 f\u2081) (htri : dY \u2264 f\u2080 + dX + f\u2081) :\n    max (dY - h) 0 \u2264 max (dX - hn) 0 + f\u2080 + f\u2081 + |hn - h|",

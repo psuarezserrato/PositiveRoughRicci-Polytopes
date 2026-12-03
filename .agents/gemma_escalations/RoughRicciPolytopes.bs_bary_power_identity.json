@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.bs_bary_power_identity",
   "raw_name": "bs_bary_power_identity",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem bs_bary_power_identity (w0 w1 w2 a0 a1 b0 b1 c0 c1 : \u211d) (hsum : w0 + w1 + w2 = 1) :\n    ((w0 * a0 + w1 * b0 + w2 * c0) ^ 2 + (w0 * a1 + w1 * b1 + w2 * c1) ^ 2) -\n      (w0 * (a0 ^ 2 + a1 ^ 2) + w1 * (b0 ^ 2 + b1 ^ 2) + w2 * (c0 ^ 2 + c1 ^ 2)) =\n    -(w0 * w1 * ((a0 - b0) ^ 2 + (a1 - b1) ^ 2) +\n      w0 * w2 * ((a0 - c0) ^ 2 + (a1 - c1) ^ 2) +\n      w1 * w2 * ((b0 - c0) ^ 2 + (b1 - c1) ^ 2))",

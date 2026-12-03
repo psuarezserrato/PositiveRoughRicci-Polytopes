@@ -15,10 +15,10 @@ public import RoughRicciPolytopes.BoundaryRoughCD.DimensionOptimality
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# Regular Polytope Intrinsic Diameters & V7 Audit Refinements (`DCG-W1`)
+# Regular Polytope Intrinsic Diameters & V7 Audit Refinements (Wave W1)
 
-This strictly additive leaf module closes Audit §4.1, §4.8(a)–(b), and DCG-2026 Remark 20 &
-Theorem 21 (plus the stronger all-$d$ resolution of DCG Open Problem 4):
+This strictly additive leaf module closes Audit §4.1, §4.8(a)–(b), and Remark 20 &
+Theorem 21 (plus the stronger all-$d$ resolution of Open Problem 4):
 
 1. **Audit §4.1 (`gammaStdSup_le_dim_succ_div_dim`, `thm_realization_invariants_v7`)**:
    Tightens `thm_realization_invariants` Part (1) from `gammaStdSup P ≤ 2` to the sharp V7 bound
@@ -39,15 +39,15 @@ Theorem 21 (plus the stronger all-$d$ resolution of DCG Open Problem 4):
    triangular facets obeys `boundaryStretchFactor P ≤ Real.sqrt 2 < 3 / 2 < 2`, eliminating every
    external stretch hypothesis from positive graph rough-`CD` non-vacuity on `I_k` (`k ≥ 3`,
    including `I_3, I_4`) and `O_3, O_4`.
-4. **DCG Remark 20 (`rem_octahedron_subdivision_degeneration`)**:
+4. **Remark 20 (`rem_octahedron_subdivision_degeneration`)**:
    Proves the exact octahedral pole-corner cosine formula
    `octCornerCosAngle k = (Real.sin (Real.pi / 2 ^ (k + 2))) ^ 2`, realization by an actual
    facet angle of `geodesicOctahedron k`, convergence `octMinCosAngle k → 0`, nonexistence of any
    uniform positive acuteness bound, and exact `±0.005°` degree brackets for `k = 1..5` matching
    `81.58°, 87.82°, 89.45°, 89.86°, 89.97°`.
-5. **DCG Theorem 21 & Open Problem 4 (`thm_regular_intrinsic_diameters_dcg`,
+5. **Theorem 21 & Open Problem 4 (`thm_regular_intrinsic_diameters`,
    `thm_regular_intrinsic_diameters_exact_all_dim`)**:
-   Packages DCG Theorem 21 verbatim for $Q_d, \beta_d, T_d$ ($d \ge 3$ and exact $d = 3$) alongside
+   Packages Theorem 21 verbatim for $Q_d, \beta_d, T_d$ ($d \ge 3$ and exact $d = 3$) alongside
    the strictly stronger exact all-$d$ boundary diameter identities for $\beta_d$ and $T_d$.
 -/
 
@@ -82,7 +82,7 @@ theorem nonobtuse_cone_norm_sq_le_two {a b g : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b
   nlinarith
 
 -- tier: T0
-theorem cross_diam_ub_le_dcg {d : ℕ} (hd : 3 ≤ d) :
+theorem cross_diam_ub_le_two_sqrt_two {d : ℕ} (hd : 3 ≤ d) :
     2 * Real.sqrt ((d : ℝ) / ((d : ℝ) - 1)) ≤ 2 * Real.sqrt 2 := by
   have hd_real : (3 : ℝ) ≤ (d : ℝ) := Nat.cast_le.mpr hd
   have hd1_pos : (0 : ℝ) < (d : ℝ) - 1 := by linarith
@@ -91,7 +91,7 @@ theorem cross_diam_ub_le_dcg {d : ℕ} (hd : 3 ≤ d) :
   linarith
 
 -- tier: T0
-theorem simplex_diam_ub_le_dcg {d : ℕ} (hd : 3 ≤ d) :
+theorem simplex_diam_ub_le_unfolding {d : ℕ} (hd : 3 ≤ d) :
     max 1 (((d : ℝ) + 1) / Real.sqrt (2 * (d : ℝ) * ((d : ℝ) - 1))) ≤
       Real.sqrt (2 * (d : ℝ) / ((d : ℝ) - 1)) := by
   have hd_real : (3 : ℝ) ≤ (d : ℝ) := Nat.cast_le.mpr hd
@@ -1128,7 +1128,7 @@ theorem geodesicOctahedron_pos_graph_nonvacuity_uncond :
 
 end UnconditionalBoundaryStretch
 
-/-! ### 4. DCG Remark 20: Asymptotic Octahedral Corner-Angle Degeneration (`O_k`) -/
+/-! ### 4. Remark 20: Asymptotic Octahedral Corner-Angle Degeneration (`O_k`) -/
 
 section OctahedronDegeneration
 
@@ -1399,7 +1399,7 @@ private lemma oct_deg_bracket_of_taylor {k : ℕ} {a b : ℝ}
       field_simp [Real.pi_pos.ne']
     linarith
 
-/-- **DCG Remark 20 (`rem:octahedron-subdivision-degeneration`, L1538–1542)**:
+/-- **Remark 20 (`rem:octahedron-subdivision-degeneration`, L1538–1542)**:
 every finite dyadic geodesic octahedron `O_k` has strictly acute facets (`0 < octMinCosAngle k`),
 yet its north-pole corner angle realizes exact cosine `octCornerCosAngle k = sin²(π / 2^{k + 2})`,
 driving `octMinCosAngle k → 0` with no uniform positive lower bound, and matching the monotone
@@ -1648,18 +1648,18 @@ theorem rem_octahedron_subdivision_degeneration :
 
 end OctahedronDegeneration
 
-/-! ### 5. DCG Theorem 21 & Exact All-$d$ Resolution of Open Problem 4 -/
+/-! ### 5. Theorem 21 & Exact All-$d$ Resolution of Open Problem 4 -/
 
-section RegularDiametersDCG
+section RegularIntrinsicDiameters
 
-/-- **DCG Theorem 21 (`thm:regular-intrinsic-diameters`, L1556–1582)** matching the manuscript
+/-- **Theorem 21 (`thm:regular-intrinsic-diameters`, L1556–1582)** matching the manuscript
 verbatim for every ambient dimension `3 ≤ d`:
 1. $D_{\partial Q_d} = D_V(Q_d) = \sqrt{d + 2}$;
 2. $D_V(\beta_d) = 2\sqrt{d/(d - 1)} \le D_{\partial \beta_d} \le 2\sqrt{2}$ and
    $D_{\partial \beta_3} = D_V(\beta_3) = \sqrt{6}$;
 3. $\max\{1, (d + 1)/\sqrt{2 d (d - 1)}\} \le D_{\partial T_d} \le \sqrt{2 d / (d - 1)}$ and
    $D_{\partial T_3} = 2 / \sqrt{3}$. -/
-theorem thm_regular_intrinsic_diameters_dcg (d : ℕ) (hd : 3 ≤ d) :
+theorem thm_regular_intrinsic_diameters (d : ℕ) (hd : 3 ≤ d) :
     -- (1) Hypercubes `Q_d`
     (boundaryDiam (unitHypercube d hd) = Real.sqrt ((d : ℝ) + 2) ∧
       vertexBoundaryDiam (unitHypercube d hd) (by omega) = Real.sqrt ((d : ℝ) + 2)) ∧
@@ -1699,13 +1699,13 @@ theorem thm_regular_intrinsic_diameters_dcg (d : ℕ) (hd : 3 ≤ d) :
     rw [hfrac, max_eq_right]
     rw [le_div_iff₀ (Real.sqrt_pos.mpr (by norm_num)), one_mul]
     exact Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
-  refine ⟨⟨hQ.2, hQ.1⟩, ⟨hβ_v, hβ_bd.ge, hβ_bd.le.trans (cross_diam_ub_le_dcg hd), ?_, ?_⟩,
-    ⟨hT_bd.ge, hT_bd.le.trans (simplex_diam_ub_le_dcg hd), ?_⟩⟩
+  refine ⟨⟨hQ.2, hQ.1⟩, ⟨hβ_v, hβ_bd.ge, hβ_bd.le.trans (cross_diam_ub_le_two_sqrt_two hd), ?_, ?_⟩,
+    ⟨hT_bd.ge, hT_bd.le.trans (simplex_diam_ub_le_unfolding hd), ?_⟩⟩
   · simpa using hβ3_bd.trans h6
   · simpa using hβ3_v.trans h6
   · simpa using hT3_bd.trans hT3_eq
 
-/-- **Exact All-$d$ Resolution of DCG Open Problem 4 (`rem:open-intrinsic-diameters`, L1666–1669)**:
+/-- **Exact All-$d$ Resolution of Open Problem 4 (`rem:open-intrinsic-diameters`, L1666–1669)**:
 bundles the exact all-dimension intrinsic boundary diameter formulas for $Q_d$, $\beta_d$, and
 $T_d$ (`3 ≤ d`), showing that $D_{\partial \beta_d} = D_V(\beta_d) = 2\sqrt{d/(d - 1)}$ and
 $D_{\partial T_d} = \max\{1, (d + 1)/\sqrt{2 d (d - 1)}\}$ hold with equality for every $d \ge 3$.
@@ -1724,7 +1724,7 @@ theorem thm_regular_intrinsic_diameters_exact_all_dim (d : ℕ) (hd : 3 ≤ d) :
     (crossPolytope_vertexBoundaryDiam_and_stretch d hd).1,
     regularSimplex_boundaryDiam d hd⟩
 
-end RegularDiametersDCG
+end RegularIntrinsicDiameters
 
 end RoughRicciPolytopes
 

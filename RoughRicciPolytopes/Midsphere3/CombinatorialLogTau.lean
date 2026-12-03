@@ -2053,7 +2053,7 @@ theorem thm_combinatorial_log_tau {P : ConvexPolytope 3}
     exact_mod_cast (combDiam_eq_of_iso C.iso.symm).symm
   refine ⟨⟨hM_nn, hmod_lb, hdepth_lb⟩, ?_, ?_⟩
   · intro δ₀ hδ₀ hdeg
-    have hconst := dcg_section3_constants_pos hδ₀
+    have hconst := ring_circumradius_constants_pos hδ₀
     have hRmax_pos : 0 < rMaxBoundedDegree δ₀ := by linarith [hconst.2.2.2.2.2.1]
     have hxlt1 : xMinExplicit δ₀ (rMaxBoundedDegree δ₀) < 1 :=
       xMinExplicit_lt_one hδ₀ hRmax_pos
@@ -2115,7 +2115,7 @@ theorem cConfExplicit_pos {δ₀ : ℕ} (hδ₀ : 3 ≤ δ₀) {R₀ : ℝ} (hR�
 -- tier: T1
 theorem cConfUncond_pos {δ₀ : ℕ} (hδ₀ : 3 ≤ δ₀) :
     0 < cConfUncond δ₀ := by
-  have hconst := dcg_section3_constants_pos hδ₀
+  have hconst := ring_circumradius_constants_pos hδ₀
   exact cConfExplicit_pos hδ₀ (by linarith [hconst.2.2.2.2.2.1])
 
 -- tier: T1
@@ -2775,7 +2775,7 @@ theorem ring_conformal_poincare {P : ConvexPolytope 3}
       (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hR_le C.r_mid_pos.le) Real.pi_pos.le)
   have hgap_routed : 1 / (4 * C.r_mid ^ 2 * R₀ ^ 2) ≤
       graphSpectralGap C.P_can (routedConductance C.P_can T) T.baryWeight := by
-    have htr := ((prop_surface_spectral_transfer_dcg C.P_can).2.2.2 T).2.2.1
+    have htr := ((prop_surface_spectral_transfer C.P_can).2.2.2 T).2.2.1
     have h1 : Real.pi ^ 2 / (4 * (Real.pi * (C.r_mid * R₀)) ^ 2) ≤
         Real.pi ^ 2 / (4 * (boundaryDiam C.P_can) ^ 2) :=
       div_le_div_of_nonneg_left (sq_nonneg _) (by positivity)
@@ -2978,7 +2978,7 @@ theorem thm_canonical_spectral_bounds {P : ConvexPolytope 3}
               ∑ v ∈ C.P_can.oneSkeleton.neighborFinset u, (f u - f v) ^ 2))) := by
   dsimp only
   have hv7 := thm_3d_canonical_spectral_sandwich_v7 C hseg
-  have htr := prop_surface_spectral_transfer_dcg C.P_can
+  have htr := prop_surface_spectral_transfer C.P_can
   have hmainA := thm_canonical_midsphere_ring_circumradius C hseg
   have hD_slice : boundaryDiam C.P_can ≤ Real.pi * (C.r_mid * C.canCircumradius) :=
     lem_cauchy_planar_slice_diam (by decide) C.P_can C.c
@@ -6481,7 +6481,7 @@ theorem ex_canonical_sharpness_trichotomy :
       have hlog_ub : Real.log C.canPackingDistortion ≤
           (H.combDiam : ℝ) * Real.log (kappaRingUncond 8) := by
         rw [← hdiam_eq]; exact h1.trans h2
-      have hconst := dcg_section3_constants_pos (by decide : 3 ≤ 8)
+      have hconst := ring_circumradius_constants_pos (by decide : 3 ≤ 8)
       have hR_pos : 0 < rMaxBoundedDegree 8 := by linarith [hconst.2.2.2.2.2.1]
       have hx_pos := xMinExplicit_pos (by decide : 3 ≤ 8) hR_pos
       have hx_lt1 := xMinExplicit_lt_one (by decide : 3 ≤ 8) hR_pos

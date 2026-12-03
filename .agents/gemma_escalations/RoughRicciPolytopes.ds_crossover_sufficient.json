@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.ds_crossover_sufficient",
   "raw_name": "ds_crossover_sufficient",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/dcg_w3_t0.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/wave_w3_t0.lean",
   "milestone": "W3",
   "tier": "T0",
   "statement": "theorem ds_crossover_sufficient {N \u0394 \u03c4 : \u211d} (hN : 4 \u2264 N) (h\u0394 : 0 < \u0394) (h\u03c4 : 0 < \u03c4)\n    (h3 : \u03c4 ^ 3 \u2264 (1 / 2 : \u211d) * \u0394) (h5 : \u03c4 ^ 5 \u2264 (1 / 24 : \u211d) * (N * \u0394)) :\n    \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 9 * N / (7 * N - 8) * \u0394",
@@ -11,13 +11,13 @@
     "RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff",
     "RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg",
     "RoughRicciPolytopes.XStar",
-    "RoughRicciPolytopes.dcg_section3_constants_pos",
+    "RoughRicciPolytopes.ring_circumradius_constants_pos",
     "RoughRicciPolytopes.stereo_case1_far_arc_bound",
     "RoughRicciPolytopes.v3_ptrig_h3_q3",
     "RoughRicciPolytopes.prolate_polar_cap_lip_alg",
-    "RoughRicciPolytopes.dcg_case1_inner_bound",
-    "RoughRicciPolytopes.dcg_stereo_tangency_radius_alg",
-    "RoughRicciPolytopes.dcg_crossing_index_W_lt"
+    "RoughRicciPolytopes.ring_case1_inner_bound",
+    "RoughRicciPolytopes.ring_stereo_tangency_radius_alg",
+    "RoughRicciPolytopes.ring_crossing_index_W_lt"
   ],
   "attempts": [
     {

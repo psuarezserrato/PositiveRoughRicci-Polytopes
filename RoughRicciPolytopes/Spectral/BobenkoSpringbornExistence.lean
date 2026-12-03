@@ -14,9 +14,9 @@ public import RoughRicciPolytopes.BoundaryRoughCD.IcosahedronAndNets
 import RoughRicciPolytopes.Midsphere3.SphericalRingLemma
 
 /-!
-# Unconditional Bobenko–Springborn Intrinsic Delaunay Existence, DCG Lem. 3 & Prop. 4, and $I_0$
+# Unconditional Bobenko–Springborn Intrinsic Delaunay Existence, Lem. 3 & Prop. 4, and $I_0$
 
-This strictly additive leaf module closes Audit §4.3, Audit §4.5, DCG Lemma 3, and DCG Proposition 4
+This strictly additive leaf module closes Audit §4.3, Audit §4.5, Lemma 3, and Proposition 4
 without modifying any existing V1–V7 module:
 
 1. **Unconditional Bobenko–Springborn Existence (`exists_intrinsicDelaunay3`, Audit §4.3)**:
@@ -28,10 +28,10 @@ without modifying any existing V1–V7 module:
    \ell_3^2)$,
    uniform edge-length bound $L(e) \le 2 L_{\max}(\mathcal{T}_0)$, and finiteness of saddle-free
    vertex-to-vertex geodesic lengths $\le B$ on $\partial P$.
-2. **DCG Lemma 3 (`lem_triangle_fem_identities_dcg`)**:
+2. **Lemma 3 (`lem_triangle_fem_identities`)**:
    Exact $d = 3$ Euclidean triangle barycentric moments, mass-lumping identity, Pinkall–Polthier
    cotangent stiffness identity, and altitude-trace cotangent identity.
-3. **DCG Proposition 4 (`prop_surface_spectral_transfer_dcg`)**:
+3. **Proposition 4 (`prop_surface_spectral_transfer`)**:
    Unconditional $d = 3$ polyhedral surface spectral transfer carrying
    `Nonempty (IntrinsicDelaunay3 P)` unconditionally.
 4. **Audit §4.5 (`icosahedronI0_cotan_and_routed_gap`)**:
@@ -10565,15 +10565,15 @@ end FiniteTermination
 
 end FlatTri3Section
 
-/-! ### 5. DCG Lemma 3 (`lem_triangle_fem_identities_dcg`) & DCG Proposition 4
-(`prop_surface_spectral_transfer_dcg`) -/
+/-! ### 5. Lemma 3 (`lem_triangle_fem_identities`) & Proposition 4
+(`prop_surface_spectral_transfer`) -/
 
-section DCGLemma3Prop4
+section TriangleFEMAndSurfaceTransfer
 
-/-- **DCG Lemma 3 (`lem:triangle-fem-identities`)**: exact $d = 3$ Euclidean triangle FEM mass,
+/-- **Lemma 3 (`lem:triangle-fem-identities`)**: exact $d = 3$ Euclidean triangle FEM mass,
 mass-lumping deficit, Pinkall–Polthier cotangent stiffness, and altitude-gradient identities on
 any non-degenerate triangle `σ : EuclideanSimplex 3` and vertex vector `g : Fin 3 → ℝ`. -/
-theorem lem_triangle_fem_identities_dcg (σ : EuclideanSimplex 3) (g : Fin 3 → ℝ) :
+theorem lem_triangle_fem_identities (σ : EuclideanSimplex 3) (g : Fin 3 → ℝ) :
     (∀ i : Fin 3, ∫ x in σ.carrier, baryCoord σ i x ∂volume = simplexVolume σ / 3) ∧
     (∀ i j : Fin 3,
       ∫ x in σ.carrier, baryCoord σ i x * baryCoord σ j x ∂volume =
@@ -10613,14 +10613,14 @@ theorem lem_triangle_fem_identities_dcg (σ : EuclideanSimplex 3) (g : Fin 3 →
     by simpa only [inv_pow] using hfem.2.2.2.2.2.2.2.2.1,
     fun hreg ↦ by simpa only [inv_pow] using hfem.2.2.2.2.2.2.2.2.2 hreg⟩
 
-/-- **DCG Proposition 4 (`prop:surface-spectral-transfer`)**: complete surface-to-graph spectral
+/-- **Proposition 4 (`prop:surface-spectral-transfer`)**: complete surface-to-graph spectral
 transfer on any convex $3$-polytope `P : ConvexPolytope 3`, bundling:
 1. Continuum Poincaré (`thm_boundary_poincare_pi_sq`) & conforming $P_1$ Rayleigh–Ritz bounds;
 2. Mass-lumping estimate, cotangent spectral gap lower bounds, AND **unconditional** Bobenko–
    Springborn existence `Nonempty (IntrinsicDelaunay3 P)` with non-negative edge weights;
 3. Pulling-triangulation strictly positive routed $1$-skeleton conductances, conditioning bounds,
    and simplicial simplification `routingLoad P T = 1`. -/
-theorem prop_surface_spectral_transfer_dcg (P : ConvexPolytope 3) :
+theorem prop_surface_spectral_transfer (P : ConvexPolytope 3) :
     -- Part (1): Continuum & conforming P1 Rayleigh–Ritz bounds
     (Real.pi ^ 2 / (boundaryDiam P) ^ 2 ≤ continuumSpectralGap P ∧
       ∀ T : IntrinsicDeltaComplex P,
@@ -10684,7 +10684,7 @@ theorem prop_surface_spectral_transfer_dcg (P : ConvexPolytope 3) :
     (hmain.2.1.2.1 T).2.2.1⟩,
     ⟨D₀, hmain.2.1.2.2 P D₀⟩, fun D ↦ hmain.2.1.2.2 P D⟩, hmain.2.2.1⟩
 
-end DCGLemma3Prop4
+end TriangleFEMAndSurfaceTransfer
 
 /-! ### 6. Audit §4.5: Exact Cotangent and Routed Spectral Gaps of the Regular Icosahedron `I_0` -/
 
@@ -11332,7 +11332,7 @@ theorem icosahedronI0_cotan_and_routed_gap :
            (g (rawIcoTri0 t 0) - g (rawIcoTri0 t 2)) ^ 2 +
            (g (rawIcoTri0 t 1) - g (rawIcoTri0 t 2)) ^ 2) := fun t ↦ by
       have hst :=
-          (lem_triangle_fem_identities_dcg (T.simplex (eC t))
+          (lem_triangle_fem_identities (T.simplex (eC t))
           (f ∘ T.cellVertex (eC t))).2.2.2.2.2.2.2.2.1
       rw [hst, Finset.mul_sum]
       have hpair : ∀ (i j : Fin 3), i < j →

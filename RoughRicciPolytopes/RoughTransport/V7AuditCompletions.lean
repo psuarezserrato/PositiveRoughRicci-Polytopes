@@ -26,7 +26,7 @@ import TauCeti.MeasureTheory.OptimalTransport.Gluing
 import TauCeti.MeasureTheory.Measure.Prokhorov
 
 /-!
-# V7 Audit §4.2, §4.6, and §4.7 Completions (`DCG-W1`)
+# V7 Audit §4.2, §4.6, and §4.7 Completions (Wave W1)
 
 This strictly additive leaf module closes Audit §4.2, §4.6, and §4.7 of
 `independent_project_audit.md` without modifying any existing V1–V7 module:

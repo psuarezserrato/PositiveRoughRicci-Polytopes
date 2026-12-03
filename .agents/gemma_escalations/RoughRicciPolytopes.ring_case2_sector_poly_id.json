@@ -1,23 +1,23 @@
 {
-  "declaration": "RoughRicciPolytopes.dcg_case2_sector_poly_id",
-  "raw_name": "dcg_case2_sector_poly_id",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b59c6199-cf3c-4cd1-adea-9fb8ab82c2cc/scratch/dcg_w2_ring_t0.lean",
-  "milestone": "DCG-W2",
+  "declaration": "RoughRicciPolytopes.ring_case2_sector_poly_id",
+  "raw_name": "ring_case2_sector_poly_id",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/b59c6199-cf3c-4cd1-adea-9fb8ab82c2cc/scratch/wave_w2_ring_t0.lean",
+  "milestone": "W2",
   "tier": "T0",
-  "statement": "theorem dcg_case2_sector_poly_id (x1 x2 r2 : \u211d) :\n    (1 - x1 * x2) * (1 + r2) ^ 2 + ((1 - x2) + (1 + x2) * r2) ^ 2 -\n      2 * (1 - x1 * x2) * (1 + r2) * ((1 - x2) + (1 + x2) * r2) - 4 * r2 * (x1 * x2) =\n      x2 * ((x1 + x2 + 2 * x1 * x2) * r2 - (x1 + x2 - 2 * x1 * x2)) * (r2 - 1)",
+  "statement": "theorem ring_case2_sector_poly_id (x1 x2 r2 : \u211d) :\n    (1 - x1 * x2) * (1 + r2) ^ 2 + ((1 - x2) + (1 + x2) * r2) ^ 2 -\n      2 * (1 - x1 * x2) * (1 + r2) * ((1 - x2) + (1 + x2) * r2) - 4 * r2 * (x1 * x2) =\n      x2 * ((x1 + x2 + 2 * x1 * x2) * r2 - (x1 + x2 - 2 * x1 * x2)) * (r2 - 1)",
   "max_attempts": 5,
   "escalated_at": "2026-12-03T12:53:40Z",
   "retrieved_premises": [
     "RoughRicciPolytopes.canI1R2",
     "RoughRicciPolytopes.v7_stiffness_poly_pos",
-    "RoughRicciPolytopes.cross_diam_ub_le_dcg",
-    "RoughRicciPolytopes.simplex_diam_ub_le_dcg",
+    "RoughRicciPolytopes.cross_diam_ub_le_two_sqrt_two",
+    "RoughRicciPolytopes.simplex_diam_ub_le_unfolding",
     "RoughRicciPolytopes.canI1R1",
     "RoughRicciPolytopes.stripClassifier",
     "RoughRicciPolytopes.canI1Rad",
-    "RoughRicciPolytopes.thm_regular_intrinsic_diameters_dcg",
+    "RoughRicciPolytopes.thm_regular_intrinsic_diameters",
     "RoughRicciPolytopes.canonicalIcosahedronI1_conditioning",
-    "RoughRicciPolytopes.lem_triangle_fem_identities_dcg"
+    "RoughRicciPolytopes.lem_triangle_fem_identities"
   ],
   "attempts": [
     {

@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.fin3_univ_eq_triple",
   "raw_name": "fin3_univ_eq_triple",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem fin3_univ_eq_triple (a b c : Fin 3) (hab : a \u2260 b) (hca : c \u2260 a) (hcb : c \u2260 b) :\n    (Finset.univ : Finset (Fin 3)) = {a, b, c}",

@@ -24,10 +24,10 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 
 This module formalizes Section 3 (`lem:cap-packing-dual-cover`, `lem:explicit-horocycle-ring`,
 `rem:ring-lemma-elementary-selfcontained`, and `thm:canonical-midsphere-ring-circumradius`, i.e.,
-DCG MainTheorem A) of `AlexandrovSpectralPolytopes-DCG-2026.tex` (L640–913):
+MainTheorem A) of *Alexandrov & Spectral Polytopes (2026)* (L640–913):
 
 1. **Primal-Dual Cap Packings and Stereographic Neighbor Identities (`lem_cap_packing_dual_cover`,
-   DCG Lemma 6)**:
+   Lemma 6)**:
    rescaled stereographic projection `rescaledStereoProj` (`r_v = tan(α_v / 2)`) and its inverse
    `invRescaledStereoProj`, cyclic neighbor disk packing `B_i' ⊆ closedBall 0 1` with cyclic gaps
    `Δθ_i ∈ (0, π)` summing to `2π`, exact ratio formula
@@ -38,11 +38,11 @@ DCG MainTheorem A) of `AlexandrovSpectralPolytopes-DCG-2026.tex` (L640–913):
    area upper bound `H^2(U_F) ≤ 2π r_in(F)^2 ≤ (2π / 3) min{t_u^2 + t_v^2 + t_w^2, t_max^2}`.
 2. **Sharp Hansen–Aharonov Euclidean Ring Lemma & Explicit Horocycle Ring Lemma
    (`thm_hansen_aharonov_euclidean_ring_lemma`, `xMinExplicit`, `lem_explicit_horocycle_ring`,
-   `rem_ring_lemma_elementary_selfcontained`, DCG Lemma 7 & Remark 8)**:
+   `rem_ring_lemma_elementary_selfcontained`, Lemma 7 & Remark 8)**:
    elementary horocycle induction `u_j ≤ ∏_{m=1}^{k-3}(1 + √m)`, sharp Fibonacci horocycle
    adjacent-pair bound `u_r^2 + u_{r+1}^2 ≤ F_{2k - 3}`, unconditional sharp Euclidean Ring Lemma
    `r_j ≥ r_0 / (F_{2k - 3} - 1)`, and Cayley + Möbius inversion proof of `x_i ≥ xMinExplicit δ₀ X`.
-3. **DCG MainTheorem A (`thm_canonical_midsphere_ring_circumradius`)**:
+3. **MainTheorem A (`thm_canonical_midsphere_ring_circumradius`)**:
    universal cap-packing inequalities, explicit Fibonacci spherical Ring Lemma
    `t_u / t_v ≤ kappaRingExplicit δ₀ R₀`, and **unconditional** uniform bounded-degree circumradius
    bound `C.canCircumradius ≤ rMaxBoundedDegree δ₀` and edgewise ratio bound
@@ -59,7 +59,7 @@ namespace RoughRicciPolytopes
 /-! ### 0. Escalated Tier-`T0` Algebraic, Polynomial, and Fibonacci Helper Lemmas -/
 
 -- tier: T0
-theorem dcg_stereo_tangency_radius_alg {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+theorem ring_stereo_tangency_radius_alg {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     1 - (x + y - 2 * x * y) / (x + y + 2 * x * y) =
       4 * x * y / (2 * x * y + x + y) ∧
     4 * x * y / (2 * x * y + x + y) = 4 / (2 + x⁻¹ + y⁻¹) := by
@@ -73,7 +73,7 @@ theorem dcg_stereo_tangency_radius_alg {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     ring
 
 -- tier: T0
-theorem dcg_dual_cap_amgm_bound {a b c M : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+theorem ring_dual_cap_amgm_bound {a b c M : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (haM : a ≤ M) (hbM : b ≤ M) (hcM : c ≤ M) :
     3 * (a * b * c) ≤ (a + b + c) * min (a ^ 2 + b ^ 2 + c ^ 2) (M ^ 2) := by
   have h1 : 3 * (a * b * c) ≤ (a + b + c) * (a ^ 2 + b ^ 2 + c ^ 2) := by
@@ -91,7 +91,7 @@ theorem dcg_dual_cap_amgm_bound {a b c M : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 
   exact le_min h1 h2 |> fun h ↦ by rwa [← mul_min_of_nonneg _ _ (by linarith : 0 ≤ a + b + c)] at h
 
 -- tier: T0
-theorem dcg_fib_two_mul_sub_three_ge_two {k : ℕ} (hk : 3 ≤ k) :
+theorem ring_fib_two_mul_sub_three_ge_two {k : ℕ} (hk : 3 ≤ k) :
     2 ≤ Nat.fib (2 * k - 3) := by
   have h3 : 3 ≤ 2 * k - 3 := by omega
   have hmono : Nat.fib 3 ≤ Nat.fib (2 * k - 3) := Nat.fib_mono h3
@@ -99,7 +99,7 @@ theorem dcg_fib_two_mul_sub_three_ge_two {k : ℕ} (hk : 3 ≤ k) :
   omega
 
 -- tier: T0
-theorem dcg_fib_sq_add_sq_eq {n : ℕ} (hn : 1 ≤ n) :
+theorem ring_fib_sq_add_sq_eq {n : ℕ} (hn : 1 ≤ n) :
     Nat.fib n ^ 2 + Nat.fib (n - 1) ^ 2 = Nat.fib (2 * n - 1) := by
   have hgen : ∀ a b : ℕ,
       Nat.fib (a + b + 1) = Nat.fib a * Nat.fib b + Nat.fib (a + 1) * Nat.fib (b + 1) := by
@@ -117,7 +117,7 @@ theorem dcg_fib_sq_add_sq_eq {n : ℕ} (hn : 1 ≤ n) :
   linarith [sq (Nat.fib n), sq (Nat.fib (n - 1))]
 
 -- tier: T0
-theorem dcg_crossing_index_W_lt {a b u v W : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hab : a * b < 1)
+theorem ring_crossing_index_W_lt {a b u v W : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hab : a * b < 1)
     (hu : 0 < u) (hv : 0 < v) (hW : 0 < W)
     (hsum : a + b = W / (u * v)) (h1 : W / u ^ 2 < a ^ 2 + 1) (h2 : W / v ^ 2 < b ^ 2 + 1) :
     W < u ^ 2 + v ^ 2 := by
@@ -154,7 +154,7 @@ theorem dcg_crossing_index_W_lt {a b u v W : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (h
   exact hadd
 
 -- tier: T0
-theorem dcg_sq_sum_le_of_sum_le {x y A B : ℝ} (hx0 : 0 ≤ x) (hy0 : 0 ≤ y) (hB0 : 0 ≤ B)
+theorem ring_sq_sum_le_of_sum_le {x y A B : ℝ} (hx0 : 0 ≤ x) (hy0 : 0 ≤ y) (hB0 : 0 ≤ B)
     (hBA : B ≤ A) (hxA : x ≤ A) (hyA : y ≤ A) (hxy : x + y ≤ A + B) :
     x ^ 2 + y ^ 2 ≤ A ^ 2 + B ^ 2 := by
   by_cases hxB : B ≤ x
@@ -172,7 +172,7 @@ theorem dcg_sq_sum_le_of_sum_le {x y A B : ℝ} (hx0 : 0 ≤ x) (hy0 : 0 ≤ y) 
       nlinarith
 
 -- tier: T0
-theorem dcg_quasiconcave_rat {s1 s s2 a : ℝ} (hs1 : 0 < s1) (h1 : s1 ≤ s) (h2 : s ≤ s2)
+theorem ring_quasiconcave_rat {s1 s s2 a : ℝ} (hs1 : 0 < s1) (h1 : s1 ≤ s) (h2 : s ≤ s2)
     (ha : 0 < a) :
     min (s1 / (s1 ^ 2 + a ^ 2)) (s2 / (s2 ^ 2 + a ^ 2)) ≤ s / (s ^ 2 + a ^ 2) := by
   have hs : 0 < s := hs1.trans_le h1
@@ -191,14 +191,14 @@ theorem dcg_quasiconcave_rat {s1 s s2 a : ℝ} (hs1 : 0 < s1) (h1 : s1 ≤ s) (h
     linarith
 
 -- tier: T0
-theorem dcg_case2_sector_poly_id (x1 x2 r2 : ℝ) :
+theorem ring_case2_sector_poly_id (x1 x2 r2 : ℝ) :
     (1 - x1 * x2) * (1 + r2) ^ 2 + ((1 - x2) + (1 + x2) * r2) ^ 2 -
       2 * (1 - x1 * x2) * (1 + r2) * ((1 - x2) + (1 + x2) * r2) - 4 * r2 * (x1 * x2) =
       x2 * ((x1 + x2 + 2 * x1 * x2) * r2 - (x1 + x2 - 2 * x1 * x2)) * (r2 - 1) := by
   ring
 
 -- tier: T0
-theorem dcg_case2_c1_lower {x y x_star : ℝ} (hs : 0 < x_star) (hx : x_star ≤ x)
+theorem ring_case2_c1_lower {x y x_star : ℝ} (hs : 0 < x_star) (hx : x_star ≤ x)
     (hy : x_star ≤ y) :
     2 * x_star / (1 + x_star) ≤ 4 / (2 + x⁻¹ + y⁻¹) := by
   have hx_pos : 0 < x := hs.trans_le hx
@@ -214,7 +214,7 @@ theorem dcg_case2_c1_lower {x y x_star : ℝ} (hs : 0 < x_star) (hx : x_star ≤
   exact div_le_div_of_nonneg_left (by norm_num) hden_pos hden_le
 
 -- tier: T0
-theorem dcg_case2_e3_bound {s c1 z2 r2 : ℝ} (hs : 0 < s) (hc1 : 0 < c1) (hsc : s < c1 / 4)
+theorem ring_case2_e3_bound {s c1 z2 r2 : ℝ} (hs : 0 < s) (hc1 : 0 < c1) (hsc : s < c1 / 4)
     (hr1 : 1 - 2 * s ≤ r2) (hr2 : r2 ≤ 1) (hz0 : 0 ≤ z2) (hz1 : z2 ≤ 1 - c1) :
     (z2 - r2) / (z2 + r2) < -c1 / 4 := by
   have hnum_lt : z2 - r2 < -c1 / 2 := by linarith
@@ -224,7 +224,7 @@ theorem dcg_case2_e3_bound {s c1 z2 r2 : ℝ} (hs : 0 < s) (hc1 : 0 < c1) (hsc :
   nlinarith
 
 -- tier: T0
-theorem dcg_case1_rho_le_one_sub {x1 ρ : ℝ} (hx1 : 0 < x1) (hρ : 0 < ρ)
+theorem ring_case1_rho_le_one_sub {x1 ρ : ℝ} (hx1 : 0 < x1) (hρ : 0 < ρ)
     (h : x1 / (1 + x1) + ρ ≤ (1 - ρ) + (1 - x1 / (1 + x1))) :
     ρ ≤ (1 + x1)⁻¹ := by
   have _ := hρ
@@ -234,11 +234,11 @@ theorem dcg_case1_rho_le_one_sub {x1 ρ : ℝ} (hx1 : 0 < x1) (hρ : 0 < ρ)
   linarith
 
 -- tier: T0
-theorem dcg_case1_inner_bound {d : ℝ} (hd0 : 0 ≤ d) (hd : d ≤ 81 / 100) :
+theorem ring_case1_inner_bound {d : ℝ} (hd0 : 0 ≤ d) (hd : d ≤ 81 / 100) :
     (1 / 2 : ℝ) < 1 - d ^ 2 / 2 := by
   nlinarith
 
-/-! ### 1. Rescaled Stereographic Projection & Primal-Dual Cap Packing (`DCG Lemma 6`) -/
+/-! ### 1. Rescaled Stereographic Projection & Primal-Dual Cap Packing (Lemma 6) -/
 
 /-- Rescaled stereographic projection $\Phi_r \colon S^2(0, 1) \setminus \{+e_3\} \to \mathbb{C}$
 with respect to an orthonormal frame `(e₁, e₂, e₃)` of `Euc 3` and scale parameter `r > 0`:
@@ -253,7 +253,7 @@ def rescaledStereoProj (e₁ e₂ e₃ : Euc 3) (r : ℝ) (y : Euc 3) : ℂ :=
 /-- Inverse rescaled stereographic projection
 $\Psi_r \colon \mathbb{C} \to S^2(0, 1) \setminus \{+e_3\}$
 with respect to an orthonormal frame `(e₁, e₂, e₃)` of `Euc 3` and scale parameter `r > 0`
-(`DCG L863`):
+(L863):
 $$\Psi_r(z) := \frac{2 r \operatorname{Re} z}{|z|^2 + r^2} e_1
   + \frac{2 r \operatorname{Im} z}{|z|^2 + r^2} e_2
   + \frac{|z|^2 - r^2}{|z|^2 + r^2} e_3.$$ -/
@@ -512,7 +512,7 @@ theorem invRescaledStereoProj_mem_closedBall_iff {e₁ e₂ e₃ : Euc 3}
     constructor <;> intro h <;> nlinarith [sq_pos_of_pos hr_pos]
 
 -- tier: T1
-/-- **Exact Stereographic Disk-Cap Equivalence (`DCG L678–685`)**:
+/-- **Exact Stereographic Disk-Cap Equivalence (L678–685)**:
 for a spherical cap centered at `a = sin(α_v + α_w) (cos θ e₁ + sin θ e₂) + cos(α_v + α_w) e₃`
 of angular radius `α_w` (`α_v, α_w ∈ (0, π / 2)`), with `r = tan(α_v / 2)`,
 `x = sin α_w / sin(α_v + α_w)`, `ρ = x / (1 + x)`, and `z₀ = (1 - ρ) e^{i θ}`:
@@ -710,7 +710,7 @@ variable {P : ConvexPolytope 3} (C : CanonicalMidsphere3 P)
 /-- Normalized stereographic neighbor ratio
 $$x_w(v) := \frac{\sin\alpha_w}{\sin(\alpha_v + \alpha_w)}
   = \frac{t_w\sqrt{1 + t_v^2}}{t_v + t_w} > 0$$
-(`DCG eq:stereo-xi-formula`, L648–652). -/
+(`eq:stereo-xi-formula`, L648–652). -/
 def stereoNeighborRatio (v w : C.P_can.Vertex) : ℝ :=
   Real.sin (C.canCapAngle w) / Real.sin (C.canCapAngle v + C.canCapAngle w)
 
@@ -810,7 +810,7 @@ theorem tangencyPoint_injective_on_edges (hseg : C.HasEdgeSegmentTangency)
       · exact (ha₂.ne rfl).elim
 
 -- tier: T1
-/-- **Unit-Sphere Dual Cap Measure Identity and Area Upper Bound (`DCG eq:dual-cap-area-ub`,
+/-- **Unit-Sphere Dual Cap Measure Identity and Area Upper Bound (`eq:dual-cap-area-ub`,
 L662–665)**:
 for every simplicial facet `F` with distinct vertices `u, v, w ∈ F.vertices`:
 $$\mathcal{H}^2(\mathcal{U}_F) = 2\pi(1 - s_F) \le 2\pi(1 - s_F^2)
@@ -925,7 +925,7 @@ theorem dualFacetClosedCap_area_le (hseg : C.HasEdgeSegmentTangency)
     convert hmul using 2
     ring
   have hinr := (C.simplicial_facet_inradius_sq_eq hseg hSimp F hu hv hw huv huw hvw).1
-  have hamgm := dcg_dual_cap_amgm_bound (C.canTangentLen_pos u) (C.canTangentLen_pos v)
+  have hamgm := ring_dual_cap_amgm_bound (C.canTangentLen_pos u) (C.canTangentLen_pos v)
     (C.canTangentLen_pos w) (C.le_canTangentMax u) (C.le_canTangentMax v) (C.le_canTangentMax w)
   have hsum_pos : 0 < C.canTangentLen u + C.canTangentLen v + C.canTangentLen w := by
     have := C.canTangentLen_pos u; have := C.canTangentLen_pos v; have := C.canTangentLen_pos w
@@ -1506,7 +1506,7 @@ theorem exists_cyclic_neighbor_angles (hseg : C.HasEdgeSegmentTangency) (v : C.P
 
 -- tier: T1
 /-- Complex norm-squared identity for the stereographic tangency point `q` of two adjacent disks
-(`DCG eq:stereo-tangency-radius`). -/
+(`eq:stereo-tangency-radius`). -/
 theorem stereo_tangency_normSq_alg {x_i x_j θ_i θ_j : ℝ}
     (hxi_pos : 0 < x_i) (hxj_pos : 0 < x_j)
     (hsin_eq : Real.sin ((θ_j - θ_i) / 2) ^ 2 = x_i * x_j) :
@@ -1754,7 +1754,7 @@ theorem stereo_adj_tangency_formula (hseg : C.HasEdgeSegmentTangency) (v : C.P_c
   have hq_norm_sq : ‖q‖ ^ 2 = (x_i + x_j - 2 * x_i * x_j) / (x_i + x_j + 2 * x_i * x_j) := by
     rw [hq_formula]
     exact stereo_tangency_normSq_alg hxi_pos hxj_pos hsin_eq
-  obtain ⟨halg1, halg2⟩ := dcg_stereo_tangency_radius_alg hxi_pos hxj_pos
+  obtain ⟨halg1, halg2⟩ := ring_stereo_tangency_radius_alg hxi_pos hxj_pos
   exact ⟨hsin_eq, hq_Bi, hq_Bj, hq_formula, by rw [hq_norm_sq, halg1],
     by rw [hq_norm_sq, halg1, halg2]⟩
 
@@ -2242,7 +2242,7 @@ theorem simplicial_cyclic_neighbor_facets (hseg : C.HasEdgeSegmentTangency)
   exact ⟨hadj_i, F, (Finset.mem_filter.mp hF).1, hF_eq_i⟩
 
 -- tier: T2
-/-- **Cyclic Stereographic Neighbor Disk Packing around a Vertex (`DCG Lemma 6(2)`, L645–659)**:
+/-- **Cyclic Stereographic Neighbor Disk Packing around a Vertex (Lemma 6(2), L645–659)**:
 for any vertex `v : C.P_can.Vertex` of degree `k := C.P_can.oneSkeleton.degree v` (`3 ≤ k`), there
 exist an orthonormal frame `(e₁, e₂, e₃)` with `e₃ = ‖v.1 - C.c‖⁻¹ • (v.1 - C.c)`, a cyclic
 ordering `w : Fin k ≃ ↥(C.P_can.oneSkeleton.neighborFinset v)`, strictly increasing angles
@@ -2512,7 +2512,7 @@ theorem exists_cyclic_stereo_neighbor_disks (hseg : C.HasEdgeSegmentTangency) (v
 end CanonicalMidsphere3
 
 -- tier: T2
-/-- **DCG Lemma 6 (`lem:cap-packing-dual-cover`, `AlexandrovSpectralPolytopes-DCG-2026.tex`
+/-- **Lemma 6 (`lem:cap-packing-dual-cover`, *Alexandrov & Spectral Polytopes (2026)*
 L640–709)**:
 for every planar $3$-connected convex $3$-polytope `P` and canonical midsphere realization
 `C : CanonicalMidsphere3 P` with `HasEdgeSegmentTangency`:
@@ -2617,7 +2617,7 @@ theorem lem_cap_packing_dual_cover {P : ConvexPolytope 3} (C : CanonicalMidspher
     fun i j hadj ↦ ⟨(htang i j hadj).1, (htang i j hadj).2.2.2.2.1,
       (htang i j hadj).2.2.2.2.2⟩⟩
 
-/-! ### 2. Sharp Hansen–Aharonov Euclidean Ring Lemma & Explicit Horocycle Ring (`DCG Lemma 7`,
+/-! ### 2. Sharp Hansen–Aharonov Euclidean Ring Lemma & Explicit Horocycle Ring (Lemma 7,
 `Remark 8`) -/
 
 /-- Sum of adjacent horocycle steps $\sum_{j=a}^{b-1} (u_j u_{j+1})^{-1}$ for `u : Fin n → ℝ`. -/
@@ -2661,7 +2661,7 @@ theorem horoStepSum_subchain_right {n s : ℕ} (hs : s < n) (u : Fin n → ℝ) 
   · congr 1; exact Fin.ext (by dsimp; omega)
 
 -- tier: T1
-/-- Generalized elementary horocycle induction (`DCG Remark 8`, L773–777) for arbitrary positive
+/-- Generalized elementary horocycle induction (Remark 8, L773–777) for arbitrary positive
 endpoints `u 0, u (n - 1) > 0`. -/
 theorem horocycle_chain_elementary_ub :
     ∀ (n : ℕ) (hn : 2 ≤ n) (u : Fin n → ℝ),
@@ -2846,7 +2846,7 @@ theorem horocycle_chain_elementary_ub :
               rw [← mul_assoc, hprod_split]
 
 -- tier: T1
-/-- **DCG Remark 8 (`rem:ring-lemma-elementary-selfcontained`, L773–778)**:
+/-- **Remark 8 (`rem:ring-lemma-elementary-selfcontained`, L773–778)**:
 elementary 6-line horocycle induction bounding every `u j := √(H / d_j)` with `u 0 = u (k - 2) = 1`
 and pairwise disjointness `(u a * u b)⁻¹ ≤ ∑_{j=a}^{b-1} (u j * u (j + 1))⁻¹` by
 `u j ≤ ∏_{m=1}^{k-3} (1 + √m)` (exact at `k = 3, 4`). -/
@@ -3844,14 +3844,14 @@ theorem horocycle_chain_adj_sq_sum_le_fib {n : ℕ} (hn : 2 ≤ n) (u : Fin n �
     exact h.trans hf
   have hfib_mono : (Nat.fib (n - 1) : ℝ) ≤ (Nat.fib n : ℝ) :=
     Nat.cast_le.mpr (Nat.fib_mono (by omega))
-  have hsq := dcg_sq_sum_le_of_sum_le (hu_pos _).le (hu_pos _).le (Nat.cast_nonneg _)
+  have hsq := ring_sq_sum_le_of_sum_le (hu_pos _).le (hu_pos _).le (Nat.cast_nonneg _)
     hfib_mono hr1 hr2 hsum
   have hid : (Nat.fib n : ℝ) ^ 2 + (Nat.fib (n - 1) : ℝ) ^ 2 = (Nat.fib (2 * n - 1) : ℝ) := by
-    exact_mod_cast dcg_fib_sq_add_sq_eq (by omega : 1 ≤ n)
+    exact_mod_cast ring_fib_sq_add_sq_eq (by omega : 1 ≤ n)
   rwa [hid] at hsq
 
 -- tier: T2
-/-- **Sharp Euclidean Ring Lemma of Hansen (1988) & Aharonov (1997)** (`DCG L747`):
+/-- **Sharp Euclidean Ring Lemma of Hansen (1988) & Aharonov (1997)** (L747):
 for any closed tangent `k`-ring (`3 ≤ k`) of pairwise interior-disjoint closed Euclidean disks
 `C_i = closedBall (z i) (r i)` externally tangent to a central disk `C₀ = closedBall z₀ r₀`
 (`r₀ > 0`) and surrounding `C₀` in cyclic order (every cyclic angular gap `< π`), every disk in the
@@ -4276,7 +4276,7 @@ theorem thm_hansen_aharonov_euclidean_ring_lemma {k : ℕ} (hk : 3 ≤ k)
       rw [h1plus]; exact div_pos hcos_pos (mul_pos (hcosA_pos _) (hcosA_pos _))
     linarith
   have hW_lt : W < u r_c ^ 2 + u ⟨r_c.1 + 1, hrc_lt⟩ ^ 2 := by
-    refine dcg_crossing_index_W_lt (a := -c r_c) (b := c ⟨r_c.1 + 1, hrc_lt⟩)
+    refine ring_crossing_index_W_lt (a := -c r_c) (b := c ⟨r_c.1 + 1, hrc_lt⟩)
       (by linarith) hrc1_pos hab_lt1 (hu_pos _) (hu_pos _) hW_pos ?_ ?_ ?_
     · rw [hu_step_prod, ← hc_step_eq hrc_lt]; ring
     · have : W / u r_c ^ 2 = d r_c := by
@@ -4291,7 +4291,7 @@ theorem thm_hansen_aharonov_euclidean_ring_lemma {k : ℕ} (hk : 3 ≤ k)
     hu_disj ⟨r_c.1, by omega⟩
   rw [show 2 * (k - 1) - 1 = 2 * k - 3 by omega] at hfib_le
   have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-    Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+    Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
   have hW_le : 1 + (ρ j₀)⁻¹ ≤ (Nat.fib (2 * k - 3) : ℝ) := hW_lt.le.trans hfib_le
   have hinv_le : r₀ / r j₀ ≤ (Nat.fib (2 * k - 3) : ℝ) - 1 := by
     have : (ρ j₀)⁻¹ = r₀ / r j₀ := by dsimp [ρ]; rw [inv_div]
@@ -4299,7 +4299,7 @@ theorem thm_hansen_aharonov_euclidean_ring_lemma {k : ℕ} (hk : 3 ≤ k)
   exact (div_le_iff₀ (by linarith : 0 < (Nat.fib (2 * k - 3) : ℝ) - 1)).mpr
     (by have h := (div_le_iff₀ (hr j₀)).mp hinv_le; linarith)
 
-/-- Explicit Fibonacci lower bound constant $x_{\min}(\delta_0, X)$ (`DCG eq:xmin-explicit`,
+/-- Explicit Fibonacci lower bound constant $x_{\min}(\delta_0, X)$ (`eq:xmin-explicit`,
 L716–719):
 $$x_{\min}(\delta_0, X) := \frac{1}{2(F_{2\delta_0 - 3} - 1)} \min\!\left\{
   \frac{\sin(\pi / \delta_0)}{\sin^2(\pi / \delta_0) + (\delta_0 - 2)^2},\;
@@ -4315,7 +4315,7 @@ theorem xMinExplicit_pos {δ₀ : ℕ} (hδ₀ : 3 ≤ δ₀) {X : ℝ} (hX : 0 
     0 < xMinExplicit δ₀ X := by
   unfold xMinExplicit
   have hfib : (2 : ℝ) ≤ (Nat.fib (2 * δ₀ - 3) : ℝ) :=
-    Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hδ₀)
+    Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hδ₀)
   have hδ_pos : (0 : ℝ) < (δ₀ : ℝ) := by positivity
   have hsin_pos : 0 < Real.sin (Real.pi / (δ₀ : ℝ)) :=
     Real.sin_pos_of_pos_of_lt_pi (div_pos Real.pi_pos hδ_pos)
@@ -4330,7 +4330,7 @@ theorem xMinExplicit_pos {δ₀ : ℕ} (hδ₀ : 3 ≤ δ₀) {X : ℝ} (hX : 0 
   exact mul_pos (inv_pos.mpr (by linarith)) (lt_min h1 h2)
 
 -- tier: T1
-/-- Monotonicity of `xMinExplicit k X` in the degree bound `3 ≤ k ≤ δ₀` (`DCG L769`). -/
+/-- Monotonicity of `xMinExplicit k X` in the degree bound `3 ≤ k ≤ δ₀` (L769). -/
 theorem xMinExplicit_anti_k {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : k ≤ δ₀) {X : ℝ} (hX : 0 < X) :
     xMinExplicit δ₀ X ≤ xMinExplicit k X := by
   have hstep : ∀ m : ℕ, 3 ≤ m → xMinExplicit (m + 1) X ≤ xMinExplicit m X := by
@@ -4339,7 +4339,7 @@ theorem xMinExplicit_anti_k {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : k ≤ δ₀) 
     have hm_r : (3 : ℝ) ≤ (m : ℝ) := Nat.cast_le.mpr hm
     have hm1_r : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
     have hfib_m : (2 : ℝ) ≤ (Nat.fib (2 * m - 3) : ℝ) :=
-      Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hm)
+      Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hm)
     have hfib_mono : (Nat.fib (2 * m - 3) : ℝ) ≤ (Nat.fib (2 * (m + 1) - 3) : ℝ) :=
       Nat.cast_le.mpr (Nat.fib_mono (by omega))
     have hpref : (2 * ((Nat.fib (2 * (m + 1) - 3) : ℝ) - 1))⁻¹ ≤
@@ -4740,7 +4740,7 @@ theorem horocycle_strip_diam_eps_bound {k : ℕ} (hk : 3 ≤ k) {H : ℝ} (hH : 
   rw [hR_succ j] at hj_lb
   dsimp only [r₀] at hj_lb
   have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-    Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+    Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
   have hF1_pos : 0 < (Nat.fib (2 * k - 3) : ℝ) - 1 := by linarith
   have h1 : (2 * (H - ε))⁻¹ / ((Nat.fib (2 * k - 3) : ℝ) - 1) *
       ((c j - x₀) ^ 2 + (H - ε) * (H - ε - d j)) ≤ d j / 2 :=
@@ -4772,7 +4772,7 @@ theorem horocycle_strip_diam_lower_via_ring_lemma {k : ℕ} (hk : 3 ≤ k) {H : 
   -- Let `ε → 0⁺` in `horocycle_strip_diam_eps_bound` to get `H / (2 * (F_{2k - 3} - 1)) ≤ d j`:
   intro j
   have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-    Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+    Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
   have hF1_pos : 0 < (Nat.fib (2 * k - 3) : ℝ) - 1 := by linarith
   by_cases hdj_eq : d j = H
   · rw [hdj_eq]
@@ -4824,8 +4824,8 @@ theorem horocycle_strip_diam_lower_via_ring_lemma {k : ℕ} (hk : 3 ≤ k) {H : 
     linarith
 
 -- tier: T2
-/-- Abstract cyclic stereographic-ratio version of `DCG Lemma 7`: Cayley transform
-`c_j = -cot(φ_j / 2)` + `horocycle_strip_diam_lower_via_ring_lemma` + `dcg_quasiconcave_rat` +
+/-- Abstract cyclic stereographic-ratio version of Lemma 7: Cayley transform
+`c_j = -cot(φ_j / 2)` + `horocycle_strip_diam_lower_via_ring_lemma` + `ring_quasiconcave_rat` +
 `xMinExplicit_anti_k`. -/
 theorem explicit_horocycle_ring_abstract {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : k ≤ δ₀)
     {X : ℝ} (θ x : Fin k → ℝ)
@@ -5166,7 +5166,7 @@ theorem explicit_horocycle_ring_abstract {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : 
   · subst hiM
     unfold xMinExplicit
     have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-      Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+      Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
     have hsin_pos : 0 < Real.sin (Real.pi / (k : ℝ)) :=
       Real.sin_pos_of_pos_of_lt_pi (div_pos Real.pi_pos (by positivity))
         ((div_lt_iff₀ (by positivity : (0 : ℝ) < k)).mpr
@@ -5231,7 +5231,7 @@ theorem explicit_horocycle_ring_abstract {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : 
         rw [← hidx_eq]; dsimp [d]; field_simp [(by positivity : 1 + c j ^ 2 ≠ 0)]
       rw [hxj]
       have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-        Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+        Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
       calc (2 * ((Nat.fib (2 * k - 3) : ℝ) - 1))⁻¹ * (xM / (xM ^ 2 + ((k : ℝ) - 2) ^ 2))
           = (H / (2 * ((Nat.fib (2 * k - 3) : ℝ) - 1))) /
               ((xM ^ 2 + ((k : ℝ) - 2) ^ 2) / xM ^ 2) := by
@@ -5243,15 +5243,15 @@ theorem explicit_horocycle_ring_abstract {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : 
       Real.sin_pos_of_pos_of_lt_pi (div_pos Real.pi_pos (by positivity))
         ((div_lt_iff₀ (by positivity : (0 : ℝ) < k)).mpr
           (by have hk_r : (3 : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr hk; nlinarith [Real.pi_pos]))
-    have hqc := dcg_quasiconcave_rat hsin_pos hxM_ge_sin hxM_leX
+    have hqc := ring_quasiconcave_rat hsin_pos hxM_ge_sin hxM_leX
       (by have hk_r : (3 : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr hk; linarith : (0 : ℝ) < (k : ℝ) - 2)
     have hfib_ge2 : (2 : ℝ) ≤ (Nat.fib (2 * k - 3) : ℝ) :=
-      Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hk)
+      Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hk)
     unfold xMinExplicit
     exact (mul_le_mul_of_nonneg_left hqc (inv_nonneg.mpr (by linarith))).trans hx_ge_xM
 
 -- tier: T2
-/-- **DCG Lemma 7 (`lem:explicit-horocycle-ring`, `AlexandrovSpectralPolytopes-DCG-2026.tex`
+/-- **Lemma 7 (`lem:explicit-horocycle-ring`, *Alexandrov & Spectral Polytopes (2026)*
 L722–771)**:
 for every simplicial canonical midsphere realization `C : CanonicalMidsphere3 P` with
 `HasEdgeSegmentTangency`, any vertex `v` of degree `k ≤ δ₀`, and any threshold `X` bounding
@@ -5283,33 +5283,33 @@ theorem lem_explicit_horocycle_ring {P : ConvexPolytope 3} (C : CanonicalMidsphe
 
 /-- Explicit Fibonacci spherical Ring-Lemma constant
 $\kappa_{\mathrm{ring}}(\delta_0, R_0) := R_0 / x_{\min}(\delta_0, R_0)$
-(`DCG eq:explicit-ring-R0`, L805). -/
+(`eq:explicit-ring-R0`, L805). -/
 def kappaRingExplicit (δ₀ : ℕ) (R₀ : ℝ) : ℝ :=
   R₀ / xMinExplicit δ₀ R₀
 
-/-- Bounded-degree threshold $X_*(\delta_0) := 12(\delta_0 - 1)$ (`DCG L811`). -/
+/-- Bounded-degree threshold $X_*(\delta_0) := 12(\delta_0 - 1)$ (L811). -/
 def XStar (δ₀ : ℕ) : ℝ :=
   12 * ((δ₀ : ℝ) - 1)
 
 /-- Bounded-degree horocycle lower bound $x_*(\delta_0) := x_{\min}(\delta_0, X_*(\delta_0))$
-(`DCG L811`). -/
+(L811). -/
 def xStar (δ₀ : ℕ) : ℝ :=
   xMinExplicit δ₀ (XStar δ₀)
 
 /-- Bounded-degree Case-2 radial margin
-$c_1(\delta_0) := 2 x_*(\delta_0) / (1 + x_*(\delta_0))$ (`DCG L811`). -/
+$c_1(\delta_0) := 2 x_*(\delta_0) / (1 + x_*(\delta_0))$ (L811). -/
 def c1Const (δ₀ : ℕ) : ℝ :=
   2 * xStar δ₀ / (1 + xStar δ₀)
 
 /-- Explicit uniform bounded-degree circumradius upper bound
 $R_{\max}(\delta_0) := \max\{4,\; 4\delta_0 / (3 c_1(\delta_0))\}$
-(`DCG eq:Rmax-delta0`, L813). -/
+(`eq:Rmax-delta0`, L813). -/
 def rMaxBoundedDegree (δ₀ : ℕ) : ℝ :=
   max 4 (4 * (δ₀ : ℝ) / (3 * c1Const δ₀))
 
 /-- Unconditional bounded-degree edgewise Ring-Lemma constant
 $\kappa_{\mathrm{ring}}(\delta_0) := \kappa_{\mathrm{ring}}(\delta_0, R_{\max}(\delta_0))$
-(`DCG eq:unconditional-ring`, L822). -/
+(`eq:unconditional-ring`, L822). -/
 def kappaRingUncond (δ₀ : ℕ) : ℝ :=
   kappaRingExplicit δ₀ (rMaxBoundedDegree δ₀)
 
@@ -5319,7 +5319,7 @@ theorem xMinExplicit_lt_one {δ₀ : ℕ} (hδ : 3 ≤ δ₀) {X : ℝ} (hX : 0 
     xMinExplicit δ₀ X < 1 := by
   unfold xMinExplicit
   have hfib : (2 : ℝ) ≤ (Nat.fib (2 * δ₀ - 3) : ℝ) :=
-    Nat.cast_le.mpr (dcg_fib_two_mul_sub_three_ge_two hδ)
+    Nat.cast_le.mpr (ring_fib_two_mul_sub_three_ge_two hδ)
   have hδ_r : (3 : ℝ) ≤ (δ₀ : ℝ) := Nat.cast_le.mpr hδ
   have hsin_pos : 0 < Real.sin (Real.pi / (δ₀ : ℝ)) :=
     Real.sin_pos_of_pos_of_lt_pi (div_pos Real.pi_pos (by positivity))
@@ -5347,8 +5347,8 @@ theorem kappaRingExplicit_pos {δ₀ : ℕ} (hδ : 3 ≤ δ₀) {R₀ : ℝ} (hR
   div_pos hR₀ (xMinExplicit_pos hδ hR₀)
 
 -- tier: T1
-/-- Strict positivity and numerical bounds for the DCG Section 3 bounded-degree constants. -/
-theorem dcg_section3_constants_pos {δ₀ : ℕ} (hδ : 3 ≤ δ₀) :
+/-- Strict positivity and numerical bounds for the Section 3 bounded-degree constants. -/
+theorem ring_circumradius_constants_pos {δ₀ : ℕ} (hδ : 3 ≤ δ₀) :
     24 ≤ XStar δ₀ ∧ 0 < xStar δ₀ ∧ xStar δ₀ < 1 ∧ 0 < c1Const δ₀ ∧ c1Const δ₀ < 1 ∧
     4 ≤ rMaxBoundedDegree δ₀ ∧ 4 * (δ₀ : ℝ) / (3 * c1Const δ₀) ≤ rMaxBoundedDegree δ₀ ∧
     0 < kappaRingUncond δ₀ := by
@@ -5509,7 +5509,7 @@ theorem stereo_half_sector_norm_sq_le {x₁ x₂ α ρ ψ : ℝ}
           4 * ρ ^ 2 * (x₁ * x₂) := by
       field_simp [hρ_ne]; ring
     rw [h1, hcosα_sq]
-  rw [hpoly_eq, dcg_case2_sector_poly_id] at hpoly_ge
+  rw [hpoly_eq, ring_case2_sector_poly_id] at hpoly_ge
   have hfac1 : 0 < (x₁ + x₂ + 2 * x₁ * x₂) * ρ ^ 2 - (x₁ + x₂ - 2 * x₁ * x₂) := by
     have := (div_lt_iff₀ hden_pos).mp hgt
     linarith
@@ -6310,7 +6310,7 @@ theorem stereo_case1_disk_cluster {k δ₀ : ℕ} (hk : 3 ≤ k) (hkδ : k ≤ �
         Real.cos (g / 2) * (Complex.normSq z + 1)) :
     ‖z - (-Complex.exp ((θ M : ℂ) * Complex.I))‖ ≤ 28 / 100 := by
   have hδ : 3 ≤ δ₀ := hk.trans hkδ
-  have hxM_ge24 : 24 ≤ x M := (dcg_section3_constants_pos hδ).1.trans hcase1
+  have hxM_ge24 : 24 ≤ x M := (ring_circumradius_constants_pos hδ).1.trans hcase1
   have hxM_pos : 0 < x M := by linarith
   have hx_le_inv : ∀ j : Fin k, j ≠ M → x j ≤ (x M)⁻¹ := fun j hj ↦ by
     have hle1 : x M * x j ≤ 1 := (hpair M j hj.symm).trans (Real.sin_sq_le_one _)
@@ -6603,7 +6603,7 @@ theorem stereo_case2_norm_sq_bound {k δ₀ : ℕ} (hk : 3 ≤ k) (hδ : 3 ≤ �
       2 * (z.re * Real.cos (θ i + g / 2) + z.im * Real.sin (θ i + g / 2)) ≤
         Real.cos (g / 2) * (Complex.normSq z + 1)) :
     ‖z‖ ^ 2 ≤ 1 - c1Const δ₀ := by
-  obtain ⟨_, hxStar_pos, _, _, hc1_lt1, _, _, _⟩ := dcg_section3_constants_pos hδ
+  obtain ⟨_, hxStar_pos, _, _, hc1_lt1, _, _, _⟩ := ring_circumradius_constants_pos hδ
   by_cases hz0 : z = 0
   · rw [hz0, norm_zero, zero_pow (by norm_num)]; linarith
   · obtain ⟨i, ψ, hψ_lo, hψ_hi, hz_pol⟩ := exists_sector_of_ne_zero hk hθ_mono hθ_Ioc hz0
@@ -6636,13 +6636,13 @@ theorem stereo_case2_norm_sq_bound {k δ₀ : ℕ} (hk : 3 ≤ k) (hδ : 3 ≤ �
       exact hne_bdry nxt hz_pol
     have hsec := stereo_cyclic_sector_ub hk hx_pos hgap hadj_sin hz1 hnot_B hnot_F
       i ψ hz0 hψ_lo hψ_hi hz_pol hne1 hne2
-    have halg := dcg_stereo_tangency_radius_alg (hx_pos i) (hx_pos nxt)
-    have hc1_le := dcg_case2_c1_lower hxStar_pos (hx_ge i) (hx_ge nxt)
+    have halg := ring_stereo_tangency_radius_alg (hx_pos i) (hx_pos nxt)
+    have hc1_le := ring_case2_c1_lower hxStar_pos (hx_ge i) (hx_ge nxt)
     change c1Const δ₀ ≤ 4 / (2 + (x i)⁻¹ + (x nxt)⁻¹) at hc1_le
     linarith [halg.1, halg.2]
 
 -- tier: T2
-/-- **Uniform Bounded-Degree Circumradius Bound (`DCG MainTheorem A(3)`,
+/-- **Uniform Bounded-Degree Circumradius Bound (MainTheorem A(3),
 `eq:bounded-degree-Rcan`, L810–913)**:
 every simplicial canonical midsphere realization `C : CanonicalMidsphere3 P` with
 `HasEdgeSegmentTangency` and maximum degree `≤ δ₀` (`3 ≤ δ₀`) unconditionally satisfies
@@ -6653,7 +6653,7 @@ theorem bounded_degree_canCircumradius_le {P : ConvexPolytope 3} (C : CanonicalM
     C.canCircumradius ≤ rMaxBoundedDegree δ₀ := by
   by_contra hgt
   push Not at hgt
-  obtain ⟨_, _, _, hc1_pos, _, hR4, hR_rat, _⟩ := dcg_section3_constants_pos hδ
+  obtain ⟨_, _, _, hc1_pos, _, hR4, hR_rat, _⟩ := ring_circumradius_constants_pos hδ
   have hR_gt4 : 4 < C.canCircumradius := hR4.trans_lt hgt
   have huniv_ne : (Finset.univ : Finset C.P_can.Vertex).Nonempty :=
     Finset.univ_nonempty_iff.mpr (C.P_can.vertex_nonempty (by decide))
@@ -6754,7 +6754,7 @@ theorem bounded_degree_canCircumradius_le {P : ConvexPolytope 3} (C : CanonicalM
       have hin_eq : ⟪p_u, q_star⟫ = 1 - ‖p_u - q_star‖ ^ 2 / 2 := by
         have h := norm_sub_sq_real p_u q_star; rw [hpu_n, hq_norm] at h; linarith
       rw [hin_eq]
-      exact dcg_case1_inner_bound (norm_nonneg _) hdist_le
+      exact ring_case1_inner_bound (norm_nonneg _) hdist_le
     have hsum0 : ∑ e ∈ C.P_can.oneSkeleton.edgeFinset,
         ⟪C.r_mid⁻¹ • (C.tangencyPoint e - C.c), q_star⟫ = 0 := by
       have h := congrArg (fun q : Euc 3 ↦ ⟪C.r_mid⁻¹ • q, q_star⟫) C.centroid_balanced
@@ -6855,7 +6855,7 @@ theorem bounded_degree_canCircumradius_le {P : ConvexPolytope 3} (C : CanonicalM
         rw [← hinv_ze, (inner_invRescaledStereoProj he₁ he₂ hvh he₁₂ he₁v he₂v r z_e).2.2,
           Complex.normSq_eq_norm_sq]
       rw [he3_eq]
-      exact dcg_case2_e3_bound hs_pos hc1_pos hs_lt_c14 hr_sq_ge_lin hr_sq_le1
+      exact ring_case2_e3_bound hs_pos hc1_pos hs_lt_c14 hr_sq_ge_lin hr_sq_le1
         (sq_nonneg _) hz_sq_le
     have hinc_eq : ∀ e ∈ E_inc, ⟪C.r_mid⁻¹ • (C.tangencyPoint e - C.c), v_hat⟫ = s := by
       intro e he_inc
@@ -6892,8 +6892,8 @@ theorem bounded_degree_canCircumradius_le {P : ConvexPolytope 3} (C : CanonicalM
     linarith
 
 -- tier: T2
-/-- **DCG MainTheorem A (`thm:canonical-midsphere-ring-circumradius`,
-`AlexandrovSpectralPolytopes-DCG-2026.tex` L782–913)**:
+/-- **MainTheorem A (`thm:canonical-midsphere-ring-circumradius`,
+*Alexandrov & Spectral Polytopes (2026)* L782–913)**:
 for every planar $3$-connected convex $3$-polytope `P` and centered canonical midsphere
 realization `C : CanonicalMidsphere3 P` with `HasEdgeSegmentTangency`:
 1. *Universal cap-packing inequalities*:

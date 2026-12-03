@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.v7_audit_gauss_quad_bound",
   "raw_name": "v7_audit_gauss_quad_bound",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m2_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m2_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem v7_audit_gauss_quad_bound {K R\u2080 r\u2081 x : \u211d} (hK : 0 < K)\n    (hR : 0 \u2264 R\u2080) (hr : 0 \u2264 r\u2081) (hx : 64 / K + 4 * R\u2080 + 4 * r\u2081 + 4 \u2264 x) :\n    K / 16 * (R\u2080 + r\u2081 + x + 1) ^ 2 - K * (r\u2081 + x) ^ 2 / 8 \u2264 -x",

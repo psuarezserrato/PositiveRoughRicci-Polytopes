@@ -1,23 +1,23 @@
 {
   "declaration": "RoughRicciPolytopes.cycle_step_contraction",
   "raw_name": "cycle_step_contraction",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/dcg_w3_t0.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/wave_w3_t0.lean",
   "milestone": "W3",
   "tier": "T0",
   "statement": "theorem cycle_step_contraction {S_in S_next l : \u211d} (hl : 0 < l) (hnn : 0 \u2264 S_next)\n    (hle : S_next \u2264 (l / 4) * (S_in - S_next)) :\n    (1 + 4 / l) * S_next \u2264 S_in",
   "max_attempts": 5,
   "escalated_at": "2026-12-03T15:31:53Z",
   "retrieved_premises": [
-    "RoughRicciPolytopes.dcg_case1_inner_bound",
+    "RoughRicciPolytopes.ring_case1_inner_bound",
     "RoughRicciPolytopes.horocycle_chain_elementary_ub",
-    "RoughRicciPolytopes.dcg_stereo_tangency_radius_alg",
-    "RoughRicciPolytopes.dcg_crossing_index_W_lt",
-    "RoughRicciPolytopes.dcg_quasiconcave_rat",
-    "RoughRicciPolytopes.cross_diam_ub_le_dcg",
-    "RoughRicciPolytopes.simplex_diam_ub_le_dcg",
-    "RoughRicciPolytopes.dcg_dual_cap_amgm_bound",
-    "RoughRicciPolytopes.dcg_case2_c1_lower",
-    "RoughRicciPolytopes.dcg_fib_sq_add_sq_eq"
+    "RoughRicciPolytopes.ring_stereo_tangency_radius_alg",
+    "RoughRicciPolytopes.ring_crossing_index_W_lt",
+    "RoughRicciPolytopes.ring_quasiconcave_rat",
+    "RoughRicciPolytopes.cross_diam_ub_le_two_sqrt_two",
+    "RoughRicciPolytopes.simplex_diam_ub_le_unfolding",
+    "RoughRicciPolytopes.ring_dual_cap_amgm_bound",
+    "RoughRicciPolytopes.ring_case2_c1_lower",
+    "RoughRicciPolytopes.ring_fib_sq_add_sq_eq"
   ],
   "attempts": [
     {

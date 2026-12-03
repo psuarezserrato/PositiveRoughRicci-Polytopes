@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.oct_corner_cos_formula_alg",
   "raw_name": "oct_corner_cos_formula_alg",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m1_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m1_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem oct_corner_cos_formula_alg {c : \u211d} (hc : c < 1) :\n    (1 - c) ^ 2 / (2 * (1 - c)) = (1 - c) / 2",

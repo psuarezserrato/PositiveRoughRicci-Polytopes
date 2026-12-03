@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.ds_crossover_iff",
   "raw_name": "ds_crossover_iff",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/dcg_w3_t0.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/cdd6f028-03b0-49cf-940e-f8f72949c62d/scratch/wave_w3_t0.lean",
   "milestone": "W3",
   "tier": "T0",
   "statement": "theorem ds_crossover_iff {N \u0394 \u03c4 : \u211d} (hN : 4 \u2264 N) (h\u0394 : 0 < \u0394) (h\u03c4 : 0 < \u03c4) :\n    (1 / (3 * N * \u0394) < 3 / ((7 * N - 8) * \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N)) \u2194\n      \u03c4 ^ 3 * (1 + 12 * \u03c4 ^ 2 / N) < 9 * N / (7 * N - 8) * \u0394)",
@@ -10,14 +10,14 @@
   "retrieved_premises": [
     "RoughRicciPolytopes.v7_diaconis_stroock_crossover_iff",
     "RoughRicciPolytopes.XStar",
-    "RoughRicciPolytopes.dcg_case1_inner_bound",
-    "RoughRicciPolytopes.dcg_stereo_tangency_radius_alg",
-    "RoughRicciPolytopes.dcg_crossing_index_W_lt",
-    "RoughRicciPolytopes.lem_triangle_fem_identities_dcg",
-    "RoughRicciPolytopes.dcg_quasiconcave_rat",
-    "RoughRicciPolytopes.cross_diam_ub_le_dcg",
-    "RoughRicciPolytopes.simplex_diam_ub_le_dcg",
-    "RoughRicciPolytopes.dcg_dual_cap_amgm_bound"
+    "RoughRicciPolytopes.ring_case1_inner_bound",
+    "RoughRicciPolytopes.ring_stereo_tangency_radius_alg",
+    "RoughRicciPolytopes.ring_crossing_index_W_lt",
+    "RoughRicciPolytopes.lem_triangle_fem_identities",
+    "RoughRicciPolytopes.ring_quasiconcave_rat",
+    "RoughRicciPolytopes.cross_diam_ub_le_two_sqrt_two",
+    "RoughRicciPolytopes.simplex_diam_ub_le_unfolding",
+    "RoughRicciPolytopes.ring_dual_cap_amgm_bound"
   ],
   "attempts": [
     {

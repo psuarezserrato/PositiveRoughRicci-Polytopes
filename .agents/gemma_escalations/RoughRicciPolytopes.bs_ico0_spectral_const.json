@@ -1,7 +1,7 @@
 {
   "declaration": "RoughRicciPolytopes.bs_ico0_spectral_const",
   "raw_name": "bs_ico0_spectral_const",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m3_t0_spec.lean",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m3_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
   "statement": "theorem bs_ico0_spectral_const (s5 : \u211d) (hs5 : s5 ^ 2 = 5) :\n    (12 / (15 * (2 * (5 - s5) / 5))) * (5 - s5) = 2",

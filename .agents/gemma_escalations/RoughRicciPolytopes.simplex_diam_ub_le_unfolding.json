@@ -1,10 +1,10 @@
 {
-  "declaration": "RoughRicciPolytopes.simplex_diam_ub_le_dcg",
-  "raw_name": "simplex_diam_ub_le_dcg",
-  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/dcg_w1_m1_t0_spec.lean",
+  "declaration": "RoughRicciPolytopes.simplex_diam_ub_le_unfolding",
+  "raw_name": "simplex_diam_ub_le_unfolding",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/035389b8-665b-465d-80a1-c67443848583/scratch/wave_w1_m1_t0_spec.lean",
   "milestone": "GI",
   "tier": "T0",
-  "statement": "theorem simplex_diam_ub_le_dcg {d : \u2115} (hd : 3 \u2264 d) :\n    max 1 (((d : \u211d) + 1) / Real.sqrt (2 * (d : \u211d) * ((d : \u211d) - 1))) \u2264\n      Real.sqrt (2 * (d : \u211d) / ((d : \u211d) - 1))",
+  "statement": "theorem simplex_diam_ub_le_unfolding {d : \u2115} (hd : 3 \u2264 d) :\n    max 1 (((d : \u211d) + 1) / Real.sqrt (2 * (d : \u211d) * ((d : \u211d) - 1))) \u2264\n      Real.sqrt (2 * (d : \u211d) / ((d : \u211d) - 1))",
   "max_attempts": 5,
   "escalated_at": "2026-12-02T22:47:59Z",
   "retrieved_premises": [
