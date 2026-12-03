@@ -1042,36 +1042,89 @@ theorem geodesicOctahedron_boundaryStretchFactor_le (k : ℕ) :
   exact ⟨hle, h32, h32.trans (by norm_num)⟩
 
 /-- **Audit §4.8(b) — Unconditional Positive-Graph Rough-`CD` Non-Vacuity on `geodesicIcosahedron k`
-(`k ≥ 3`, including `I_3` and `I_4`)**: zero external stretch hypothesis! -/
+(`k ≥ 3`, including `I_3` and `I_4`)**: zero external stretch hypothesis! Delivers unconditional
+`boundaryStretchFactor P_k ≤ √2`, positive rough curvature `K_G^S > 0`, weak and strong
+multiplicative rough `CD` (`RoughLambdaCDGen` & `RoughLambdaCDsGen`) on the combinatorial graph,
+strict combinatorial Bonnet–Myers diameter bounds, and non-vacuity `Λ_G^S · h_{G, 0}^S < Δ(I_k)`. -/
 theorem geodesicIcosahedron_pos_graph_nonvacuity_uncond (k : ℕ) (hk : 3 ≤ k) :
     let P_k := geodesicIcosahedron k
     let c_k := icoInballRadius k
     let h0 : (0 : Euc 3) ∈ interior P_k.carrier := (geodesicIcosahedron_structure k).2.1
+    let M_comb := sphericalCombSkeletonVertexMMS P_k (by decide) h0 one_pos
+    let Λ_GS := posGraphLambdaScale P_k c_k 1
+    let K_GS := posGraphCurvature P_k 3 c_k
+    let h_G0S := posGraphWeakScale P_k (by decide) h0 c_k 1 one_pos
+    let h_GsS := posGraphStrongScale P_k (by decide) h0 c_k 1 one_pos
     boundaryStretchFactor P_k ≤ Real.sqrt 2 ∧
-    posGraphLambdaScale P_k c_k 1 *
-        posGraphWeakScale P_k (by decide) h0 c_k 1 one_pos <
-      (P_k.combDiam : ℝ) := by
+    0 < K_GS ∧
+    RoughLambdaCDGen M_comb Λ_GS h_G0S K_GS ((3 : ℝ) - 1) ∧
+    RoughLambdaCDsGen M_comb Λ_GS h_GsS K_GS ((3 : ℝ) - 1) ∧
+    ((P_k.combDiam : ℝ) < Λ_GS * (Real.pi * Real.sqrt (((3 : ℝ) - 2) / K_GS) + h_G0S) ∧
+      (P_k.combDiam : ℝ) < Λ_GS * (Real.pi * c_k / maxEdgeLength P_k + h_G0S)) ∧
+    Λ_GS * h_G0S < (P_k.combDiam : ℝ) := by
   dsimp only
+  set P_k := geodesicIcosahedron k
+  set c_k := icoInballRadius k
+  set h0 : (0 : Euc 3) ∈ interior P_k.carrier := (geodesicIcosahedron_structure k).2.1
   have hst := geodesicIcosahedron_boundaryStretchFactor_le k
-  exact ⟨hst.1, (geodesicIcosahedron_pos_graph_nonvacuity k).2.2.2.2.2.1 hk hst.2.2⟩
+  obtain ⟨hc_pos, hc_le1, hin_sub, hsub1, _, hnv, _⟩ :=
+    geodesicIcosahedron_pos_graph_nonvacuity k
+  obtain ⟨⟨_, hK_pos⟩, _, _, ⟨hWeak, hStrong⟩, hBM, _⟩ :=
+    (cor_graph_multiplicative_rough_cd_v7 P_k (by decide)).2.2
+      h0 hc_pos hc_le1 hin_sub hsub1 one_pos
+  exact ⟨hst.1, hK_pos, hWeak, hStrong, hBM, hnv hk hst.2.2⟩
 
 /-- **Audit §4.8(b) — Unconditional Positive-Graph Rough-`CD` Non-Vacuity on `geodesicOctahedron 3`
-(`O_3`) and `geodesicOctahedron 4` (`O_4`)**: zero external stretch hypothesis! -/
+(`O_3`) and `geodesicOctahedron 4` (`O_4`)**: zero external stretch hypothesis! Delivers
+unconditional `boundaryStretchFactor ≤ √2`, positive rough curvature `K_G^S > 0`, weak and strong
+multiplicative rough `CD` (`RoughLambdaCDGen` & `RoughLambdaCDsGen`), strict combinatorial
+Bonnet–Myers bounds, and non-vacuity `Λ_G^S · h_{G, 0}^S < Δ(O_k)` for `k ∈ {3, 4}`. -/
 theorem geodesicOctahedron_pos_graph_nonvacuity_uncond :
-    (boundaryStretchFactor (geodesicOctahedron 3) ≤ Real.sqrt 2 ∧
-      posGraphLambdaScale (geodesicOctahedron 3) (octInballRadius 3) 1 *
-          posGraphWeakScale (geodesicOctahedron 3) (by decide)
-            (geodesicOctahedron_zero_mem_interior 3) (octInballRadius 3) 1 one_pos <
-        ((geodesicOctahedron 3).combDiam : ℝ)) ∧
-    (boundaryStretchFactor (geodesicOctahedron 4) ≤ Real.sqrt 2 ∧
-      posGraphLambdaScale (geodesicOctahedron 4) (octInballRadius 4) 1 *
-          posGraphWeakScale (geodesicOctahedron 4) (by decide)
-            (geodesicOctahedron_zero_mem_interior 4) (octInballRadius 4) 1 one_pos <
-        ((geodesicOctahedron 4).combDiam : ℝ)) := by
+    (let P₃ := geodesicOctahedron 3
+     let c₃ := octInballRadius 3
+     let h0₃ := geodesicOctahedron_zero_mem_interior 3
+     let M₃ := sphericalCombSkeletonVertexMMS P₃ (by decide) h0₃ one_pos
+     let Λ₃ := posGraphLambdaScale P₃ c₃ 1
+     let K₃ := posGraphCurvature P₃ 3 c₃
+     let h0S₃ := posGraphWeakScale P₃ (by decide) h0₃ c₃ 1 one_pos
+     let hsS₃ := posGraphStrongScale P₃ (by decide) h0₃ c₃ 1 one_pos
+     boundaryStretchFactor P₃ ≤ Real.sqrt 2 ∧
+     0 < K₃ ∧
+     RoughLambdaCDGen M₃ Λ₃ h0S₃ K₃ ((3 : ℝ) - 1) ∧
+     RoughLambdaCDsGen M₃ Λ₃ hsS₃ K₃ ((3 : ℝ) - 1) ∧
+     ((P₃.combDiam : ℝ) < Λ₃ * (Real.pi * Real.sqrt (((3 : ℝ) - 2) / K₃) + h0S₃) ∧
+       (P₃.combDiam : ℝ) < Λ₃ * (Real.pi * c₃ / maxEdgeLength P₃ + h0S₃)) ∧
+     Λ₃ * h0S₃ < (P₃.combDiam : ℝ)) ∧
+    (let P₄ := geodesicOctahedron 4
+     let c₄ := octInballRadius 4
+     let h0₄ := geodesicOctahedron_zero_mem_interior 4
+     let M₄ := sphericalCombSkeletonVertexMMS P₄ (by decide) h0₄ one_pos
+     let Λ₄ := posGraphLambdaScale P₄ c₄ 1
+     let K₄ := posGraphCurvature P₄ 3 c₄
+     let h0S₄ := posGraphWeakScale P₄ (by decide) h0₄ c₄ 1 one_pos
+     let hsS₄ := posGraphStrongScale P₄ (by decide) h0₄ c₄ 1 one_pos
+     boundaryStretchFactor P₄ ≤ Real.sqrt 2 ∧
+     0 < K₄ ∧
+     RoughLambdaCDGen M₄ Λ₄ h0S₄ K₄ ((3 : ℝ) - 1) ∧
+     RoughLambdaCDsGen M₄ Λ₄ hsS₄ K₄ ((3 : ℝ) - 1) ∧
+     ((P₄.combDiam : ℝ) < Λ₄ * (Real.pi * Real.sqrt (((3 : ℝ) - 2) / K₄) + h0S₄) ∧
+       (P₄.combDiam : ℝ) < Λ₄ * (Real.pi * c₄ / maxEdgeLength P₄ + h0S₄)) ∧
+     Λ₄ * h0S₄ < (P₄.combDiam : ℝ)) := by
+  dsimp only
   have hst3 := geodesicOctahedron_boundaryStretchFactor_le 3
   have hst4 := geodesicOctahedron_boundaryStretchFactor_le 4
-  exact ⟨⟨hst3.1, ((geodesicOctahedron_pos_graph_nonvacuity 3).2.2.2.2.2.1 rfl).2 hst3.2.1⟩,
-    ⟨hst4.1, ((geodesicOctahedron_pos_graph_nonvacuity 4).2.2.2.2.2.2 rfl).2 hst4.2.2⟩⟩
+  obtain ⟨hc3_pos, hc3_le1, hin3, hout3, _, hnv3, _⟩ :=
+    geodesicOctahedron_pos_graph_nonvacuity 3
+  obtain ⟨hc4_pos, hc4_le1, hin4, hout4, _, _, hnv4⟩ :=
+    geodesicOctahedron_pos_graph_nonvacuity 4
+  obtain ⟨⟨_, hK3⟩, _, _, ⟨hW3, hS3⟩, hBM3, _⟩ :=
+    (cor_graph_multiplicative_rough_cd_v7 (geodesicOctahedron 3) (by decide)).2.2
+      (geodesicOctahedron_zero_mem_interior 3) hc3_pos hc3_le1 hin3 hout3 one_pos
+  obtain ⟨⟨_, hK4⟩, _, _, ⟨hW4, hS4⟩, hBM4, _⟩ :=
+    (cor_graph_multiplicative_rough_cd_v7 (geodesicOctahedron 4) (by decide)).2.2
+      (geodesicOctahedron_zero_mem_interior 4) hc4_pos hc4_le1 hin4 hout4 one_pos
+  exact ⟨⟨hst3.1, hK3, hW3, hS3, hBM3, (hnv3 rfl).2 hst3.2.1⟩,
+    ⟨hst4.1, hK4, hW4, hS4, hBM4, (hnv4 rfl).2 hst4.2.2⟩⟩
 
 end UnconditionalBoundaryStretch
 

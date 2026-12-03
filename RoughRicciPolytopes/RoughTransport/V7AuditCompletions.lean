@@ -1281,6 +1281,7 @@ theorem thm_BS_rough_lipschitz_mgf_real_p2 (M : TauCeti.MetricMeasureSpace X)
     {h K : ℝ} (hK : 0 < K) (hh : 0 ≤ h) (hCurv : RoughCurvP2 M h K)
     {φ : X → ℝ} {L : ℝ} (hL : 0 ≤ L) (hφ : ∀ x y : X, |φ x - φ y| ≤ L * dist x y)
     {ξ : ℝ} (hξ : 0 < ξ) :
+    Integrable (fun x ↦ Real.exp (ξ * φ x)) M.reference ∧
     ∫ x, Real.exp (ξ * φ x) ∂M.reference ≤
       Real.exp (ξ * ∫ x, φ x ∂M.reference + ξ ^ 2 / (2 * K) * L ^ 2 + h * ξ * L) := by
   have hlip : LipschitzWith (Real.toNNReal L) φ := by
@@ -1288,7 +1289,7 @@ theorem thm_BS_rough_lipschitz_mgf_real_p2 (M : TauCeti.MetricMeasureSpace X)
     rw [Real.coe_toNNReal L hL, Real.dist_eq]
     exact hφ x y
   simpa only [Real.coe_toNNReal L hL] using
-    (thm_BS_rough_lipschitz_mgf_p2 M hm2 hK hh hCurv hlip hξ).2
+    thm_BS_rough_lipschitz_mgf_p2 M hm2 hK hh hCurv hlip hξ
 
 /-- **Audit §4.6 Master Theorem (`thm_BS_B_positive_consequences_p2`)**:
 all five consequences of positive rough curvature (`[BS:09]` Props. 6.1–6.2, Thm. 6.3 and
@@ -1317,6 +1318,7 @@ theorem thm_BS_B_positive_consequences_p2 (M : TauCeti.MetricMeasureSpace X) :
       ∀ {h K : ℝ}, 0 < K → 0 ≤ h → RoughCurvP2 M h K →
       ∀ {φ : X → ℝ} {L : ℝ}, 0 ≤ L → (∀ x y : X, |φ x - φ y| ≤ L * dist x y) →
       ∀ {ξ : ℝ}, 0 < ξ →
+        Integrable (fun x ↦ Real.exp (ξ * φ x)) M.reference ∧
         ∫ x, Real.exp (ξ * φ x) ∂M.reference ≤
           Real.exp (ξ * ∫ x, φ x ∂M.reference + ξ ^ 2 / (2 * K) * L ^ 2 + h * ξ * L)) ∧
     -- (4) Bonciocat rough Brunn–Minkowski inequality ([B:14] Thm. 4.3)
