@@ -62,6 +62,7 @@ jobs:
           lake exe cache get
           LEAN_NUM_THREADS=2 lake build --wfail
           bash tools/collect_axioms.sh
+          ! grep -rni 'dcg' RoughRicciPolytopes/ Checks/ .agents/gemma_escalations/ blueprint/src/content.tex report/executive_report_2026_complete.tex AUDIT_ALEXANDROV_SPECTRAL_2026.md README.md
 
       - name: Build Blueprint PDF
         working-directory: blueprint/src
@@ -77,9 +78,16 @@ jobs:
             mkdir -p blueprint/web
             cp blueprint/print/print.pdf blueprint/web/blueprint.pdf || true
           fi
-          if [ -f report/final_executive_report.pdf ]; then
-            cp report/final_executive_report.pdf blueprint/web/final_executive_report.pdf || true
-          fi
+          for pdf in \
+            report/final_executive_report.pdf \
+            report/executive_report_v3_2026.pdf \
+            report/executive_report_v7_2026.pdf \
+            report/executive_report_2026_complete.pdf \
+            report/blueprint_dep_graph_alexandrov_spectral_2026.pdf; do
+            if [ -f "$pdf" ]; then
+              cp "$pdf" "blueprint/web/$(basename "$pdf")" || true
+            fi
+          done
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
