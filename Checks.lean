@@ -14,6 +14,7 @@ public import Checks.GeoTransportChecks
 public import Checks.PolytopeChecks
 public import Checks.AlexandrovSpectralChecks
 public import Checks.AlexandrovSpectralV7Checks
+public import Checks.AlexandrovSpectralCompleteChecks
 
 public section
 

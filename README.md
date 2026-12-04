@@ -4,11 +4,12 @@ Machine-checked Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Pablo Suár
 - **V1**: *"Positive rough Ricci curvature on polytopal graphs"* (`RoughRicciPolytopal-Nov26.tex`, `RoughRicciPolytopes/Main.lean`)
 - **V3 (2026)**: *"Alexandrov Comparison and Spectral Geometry of Polytopal Graphs"* (`AlexandrovSpectralPolytopes-2026.tex`, `RoughRicciPolytopes/MainAlexandrovSpectral2026.lean`)
 - **V7 (2026)**: *"Alexandrov comparison and spectral geometry of polytopal graphs"* (`AlexandrovSpectralPolytopes-V7-2026.tex`, `RoughRicciPolytopes/MainAlexandrovSpectralV7_2026.lean`)
+- **Complete 2026 Release + Audit-§4**: Unconditional intrinsic Delaunay existence, compact Sturm $\mathbf{D}$-stability, explicit Fibonacci Ring Lemma & uniform $R_{\max}(\delta_0)$, Bol–Fiala spherical isoperimetry, combinatorial $\log\tau(G)$ theory, unconditional conformal Poincaré bounds, exact all-$d$ regular polytope diameters, and zero-`native_decide` Banach–Krawczyk certification of $P_{\mathrm{can}}(I_2)$ & $P_{\mathrm{can}}(I_3)$ (`RoughRicciPolytopes/MainAlexandrovSpectral2026Complete.lean`)
 
 ## Summary Status
 
 - **Toolchain**: `leanprover/lean4:v4.36.0` (Mathlib4 + `TauCeti v4.36.0`, Lake 5.0.0)
-- **Modules & Scale**: `61` Lean 4 source files (`170,546` LOC across `RoughRicciPolytopes/` and `Checks/`), `60` `leanblueprint` dependency nodes (`50` proved `#1CAC78` + `10` definition `#B0ECA3` = **100% green**), `239` tracked blueprint declarations, and `12,775` audited repository declarations total
+- **Modules & Scale**: `71` Lean 4 source files (`229,376` LOC across `RoughRicciPolytopes/` and `Checks/`), `72` `leanblueprint` dependency nodes across 12 chapters (`61` proved `#1CAC78` + `11` definition `#B0ECA3` = **100% green**), `323` tracked blueprint declarations, and `17,273` audited repository declarations total
 - **Axioms**: `0 sorryAx`, `0` custom axioms, `0 native_decide`, `0 maxHeartbeats` — strictly `{propext, Classical.choice, Quot.sound}`
 - **Unconditional Pillars & Headline Theorems**:
   - **Pillar S** (`SphereCD/*`): unconditional synthetic $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on every round sphere $S^N(c, r)$ ($N \ge 1$, $r > 0$).
@@ -18,7 +19,8 @@ Machine-checked Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Pablo Suár
   - **V7 MainTheorem A & 3D Canonical Midspheres** (`Midsphere3/*`): geometric Steinitz, closed-form $42$-vertex $P_{\mathrm{can}}(I_1)$, Cauchy planar-slice diameter, Spherical Ring Lemma, disjoint dual caps, conformal Poincaré, sharpened $\tau^{-3}$ walk lower bound & Diaconis–Stroock crossover, closed-form $P_{\mathrm{can}}(A_L)$ on $(x^2+y^2)/4 + z^2 = 1$, antiprism-tentacle triangulations $H_{n,s}$ ($\gamma = \Theta(N_V^{-1})$, $\tau \to \infty$), all five midsphere positive-curvature inequalities, equatorial $E_{2q}$ separation, and $I_4$ projected-path pure-additive counterexample.
   - **V7 MainTheorem B, Positive Graph Transfer & Expander Exclusion** (`Doubling/TheoremC.lean`, `RoughTransport/{SharpCalibration,MedianShellExpander}.lean`, `BoundaryRoughCD/*`): polytopal Bishop–Gromov doubling, sharp $K = 0$ vacuity calibration + broom $\mathrm{Br}_{2q,M}$, Spherical Jung bound, strictly positive spherical rough curvature $K_S = (d-2)/\rho^2 > 0$ ($d \ge 3$) with linear-objective $O((d-2)^{-1/2})$ sub-Gaussian concentration, positive rough-curvature transfer to $G(P)$, intrinsic median-shell concentration ($c_*(1, 4) = 2^{-39}$) & $\phi_0$-expander exclusion, $I_k$ acuteness, and $I_{32}$ dimension optimality ($N = 3/2 < 2$ refutation).
   - **V7 MainTheorem C & 3D/4D Non-Vacuous Benchmarks** (`Families/*`, `Checks/AlexandrovSpectralV7Checks.lean`): $T_d$, $\beta_d$, $Q_d$, $C_d(n)$, $KM_d(\varepsilon)$, $P_{\mathrm{trig}}(2q)$ exterior-algebra altitude cancellation, realization invariants, acute geodesic octahedra $O_3, O_4$, 3D prolate-spheroid hulls $E_3(8, 23), E_3(20, 59)$, and 4D rational-$SO(3)$ prolate-spheroid hulls $E_4(10, 29), E_4(24, 71)$ verified against `benchmarks_v7.json`.
-- **Explicit Witness Scoping (Theorem 1, Corollary 2, V7 MainTheorem A, Prop. 16, Cor. 17)**: Canonical midsphere realizations are passed explicitly via `CanonicalMidsphere3 P` (plus `HasEdgeSegmentTangency`), leaving Koebe–Andreev–Thurston circle-packing existence as future work; `Cube3`, `canonicalIcosahedronI1`, `canonicalBipyramid q`, and `canonicalStackedAntiprism L` provide kernel-checked concrete instances.
+  - **Complete 2026 Theory, Audit-§4 & Krawczyk $P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$** (`Spectral/BobenkoSpringbornExistence.lean`, `RoughTransport/V7AuditCompletions.lean`, `Families/RegularDiametersAndV7Refinements.lean`, `Midsphere3/{ExplicitRingAndCircumradius,SphericalIsoperimetry,CombinatorialLogTau,KrawczykIntervalCert,CanonicalI2I3Witness}.lean`, `Checks/AlexandrovSpectralCompleteChecks.lean`): unconditional Bobenko–Springborn intrinsic Delaunay existence (`exists_intrinsicDelaunay3`), compact Sturm $\mathbf{D}$-limit stability, exact all-$d$ intrinsic diameters $D_{\partial Q_d}, D_{\partial \beta_d}, D_{\partial T_d}$ ($d \ge 3$), sharp Hansen–Aharonov Fibonacci Ring Lemma & unconditional uniform $R_{\mathrm{can}}(G) \le R_{\max}(\delta_0)$ (MainTheorem A), unconditional Bol–Fiala spherical polygonal isoperimetry & two-sided combinatorial $\log\tau(G)$ theory (MainTheorem B), unconditional bounded-degree conformal Poincaré bounds (MainTheorem C), and pure-kernel zero-`native_decide` Banach–Krawczyk realizations $P_{\mathrm{can}}(I_2)$ ($d_2 = 6$, $162\text{V}/480\text{E}/320\text{F}$) and $P_{\mathrm{can}}(I_3)$ ($d_3 = 20$, $642\text{V}/1920\text{E}/1280\text{F}$) certified to $< 10^{-14}$.
+- **Explicit Witness Scoping (Theorem 1, Corollary 2, V7 MainTheorem A, MainTheorems A–C, Prop. 16, Cor. 17)**: Canonical midsphere realizations are passed explicitly via `CanonicalMidsphere3 P` (plus `HasEdgeSegmentTangency`), leaving Koebe–Andreev–Thurston circle-packing existence as future work; `Cube3`, `canonicalIcosahedronI1`, `canonicalIcosahedronI2`, `canonicalIcosahedronI3`, `canonicalBipyramid q`, and `canonicalStackedAntiprism L` provide kernel-checked concrete instances.
 
 ## Build & Verification Commands
 
@@ -26,7 +28,7 @@ Machine-checked Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Pablo Suár
 # Strict full library & check build (24 GB RAM-safe thread cap)
 LEAN_NUM_THREADS=2 lake build --wfail
 
-# Header, <=100-col width, forbidden-token scan & full 12,775-declaration #print axioms audit
+# Header, <=100-col width, forbidden-token scan & full 17,273-declaration #print axioms audit
 LEAN_NUM_THREADS=2 bash tools/collect_axioms.sh
 
 # Replay concrete modules sequentially in the Lean kernel checker
@@ -36,10 +38,12 @@ for mod in \
   RoughRicciPolytopes.Main \
   RoughRicciPolytopes.MainAlexandrovSpectral2026 \
   RoughRicciPolytopes.MainAlexandrovSpectralV7_2026 \
+  RoughRicciPolytopes.MainAlexandrovSpectral2026Complete \
   Checks.GeoTransportChecks \
   Checks.PolytopeChecks \
   Checks.AlexandrovSpectralChecks \
-  Checks.AlexandrovSpectralV7Checks; do
+  Checks.AlexandrovSpectralV7Checks \
+  Checks.AlexandrovSpectralCompleteChecks; do
   LEAN_NUM_THREADS=2 lake env leanchecker --verbose "$mod"
 done
 ```

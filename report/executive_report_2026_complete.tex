@@ -1,0 +1,309 @@
+\pdfminorversion=7
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{tikz}
+\definecolor{bpgreen}{HTML}{1CAC78}
+\definecolor{bpdef}{HTML}{B0ECA3}
+\definecolor{bpblue}{HTML}{1F5FD6}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{./}{report/}}
+
+\setlist{itemsep=1.1pt,topsep=2.2pt}
+\emergencystretch=3em
+\let\origus\_
+\renewcommand{\_}{\origus\allowbreak}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\N}{\mathbf{N}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---- Verified Complete 2026 Repository & Audit Metrics ----
+\newcommand{\LeanToolchain}{leanprover/lean4:v4.36.0}
+\newcommand{\NModules}{71}
+\newcommand{\NLines}{229{,}376}
+\newcommand{\NAddLines}{58{,}820}
+\newcommand{\NTotalNodes}{72}
+\newcommand{\NProvedNodes}{61}
+\newcommand{\NDefNodes}{11}
+\newcommand{\NLeanDecls}{323}
+\newcommand{\NAuditDecls}{17{,}273}
+\newcommand{\NSorryAx}{0}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,def,structure,class,where,by,fun,let,have,exact,obtain,refine,import,namespace,end,variable,open,Nonempty,Fintype,Set,Metric,abbrev},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}, morestring=[b]"}
+\lstset{language=lean,basicstyle=\ttfamily\scriptsize,keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{gray},columns=fullflexible,keepspaces=true,frame=single,framerule=0.3pt,
+  xleftmargin=3pt,xrightmargin=3pt,breaklines=true,escapeinside={(*@}{@*)}}
+
+\title{\vspace{-2.0em}\textbf{Alexandrov Comparison and Spectral Geometry of Polytopal Graphs in Lean~4:\\Executive Audit, Complete 2026 Theory, Krawczyk $P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$, and Swarm Verification}}
+\author{Pablo Su\'arez-Serrato}
+\date{December 2026\vspace{-1.1em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present the complete strictly-additive Lean~4 (\code{\LeanToolchain}) formalization of
+\emph{Alexandrov comparison and spectral geometry of polytopal graphs} together with all nine
+independent audit completions (Audit-\S4), preserving every prior V1, V3, and V7 theorem intact.
+Across \NModules{} Lean~4 modules (\NLines{} total lines of code, +\NAddLines{} additive LOC),
+\NTotalNodes{} blueprint dependency nodes across 12 chapters, and \NLeanDecls{} tracked blueprint
+declarations (\NAuditDecls{} audited repository declarations total), the entire library and
+anti-vacuity witness suite compile under \code{lake build -{-}wfail} with
+\textbf{\NSorryAx{} \code{sorryAx}}, \textbf{0 warnings}, \textbf{0 \code{native\_decide}}, and
+strict closure inside Lean's three standard axioms (\code{propext}, \code{Classical.choice},
+\code{Quot.sound}). All \NTotalNodes{} nodes in the \code{leanblueprint} graph are green
+(\NProvedNodes{} proved in \code{\#1CAC78}, \NDefNodes{} definitions in \code{\#B0ECA3}).
+Highlights include unconditional Bobenko--Springborn intrinsic Delaunay existence, compact Sturm
+$\mathbf{D}$-limit stability, the sharp Hansen--Aharonov Fibonacci Ring Lemma with a repaired
+M\"obius inversion pole in Lemma~7, unconditional uniform bounded-degree circumradius
+$R_{\mathrm{can}}(G) \le R_{\max}(\delta_0)$ (MainTheorem~A), unconditional Bol--Fiala spherical
+polygonal isoperimetry and two-sided combinatorial $\log\tau(G)$ theory (MainTheorem~B),
+unconditional bounded-degree conformal Poincar\'e bounds (MainTheorem~C), exact all-dimension
+intrinsic diameters of $Q_d, \beta_d, T_d$ resolving Open Problem~4 for all $d \ge 3$, and
+pure-kernel Banach--Krawczyk certification of both $P_{\mathrm{can}}(I_2)$ ($d_2 = 6$) and
+$P_{\mathrm{can}}(I_3)$ ($d_3 = 20$).
+\end{abstract}
+
+\section{Executive Audit Verdict and Twelve-Gate Verification (L1--L12)}
+
+The complete 2026 release passes all twelve zero-trust verification gates (\code{L1}--\code{L12})
+plus the zero-journal-tag hygiene gate with zero defects. No \code{sorry}, \code{admit}, custom
+\code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{native\_decide}, \code{opaque},
+\code{partial}, or \code{maxHeartbeats} appears anywhere in the \NModules{} files, and every module
+obeys the exact 9-line AGPLv3 non-commercial header and 100-column width limit.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l l X r@{}}
+\toprule
+Gate / Component & Verification Command & Scope Audited & Result \\
+\midrule
+L1 Build \& Hygiene & \code{lake build -{-}wfail} & \NModules{} modules (\NLines{} LOC, 12{,}132 jobs) & \textbf{Pass} (0 warnings) \\
+L2 Axiom Census & \code{tools/collect\_axioms.sh} & All \NAuditDecls{} decls (\NLeanDecls{} blueprint decls) & \textbf{\NSorryAx{} \code{sorryAx}} \\
+L3 Kernel Replay & Direct \code{leanchecker -{-}verbose} & All 69 concrete V1--2026 modules sequentially & \textbf{Exit 0} (100\%) \\
+L4--L6 Guards/Wiring & \code{\#audit\_wiring} + binders & Positivity/support, 15 pruned chains, 0 custom \code{[class]} & \textbf{Pass} (0 facades) \\
+L7 Complete Checks & \code{AlexandrovSpectralCompleteChecks} & 5 suites: \code{Cube3}, $A_{3..16}$, $B_q$, $H_{n,s}$, $I_2, I_3$, $Q/\beta/T$, $I_k \to S^2$ & \textbf{Pass} (0 \code{native\_decide}) \\
+L8--L9 Sources/\code{T0} & \code{shasum}; \code{check\_gemma\_provenance} & Source SHA-256 pinned; 107 acc.\ / 223 esc.\ \code{T0}; 0 leaks & \textbf{Pass} (0 violations) \\
+L10--L12 Blueprint/Sign & \code{build\_dep\_graph}; \code{report\_tool} & \NTotalNodes{} nodes (85 labels, 0 cycles, 0 \code{plasTeX} errors) & \textbf{100\% Green} (\NProvedNodes{}+\NDefNodes{}) \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of automated verification gates L1--L12 across the complete 2026 formalization.}
+\label{tab:audit}
+\end{table}
+
+\section{Mathematical Achievements: Main Theorems A--C, Krawczyk $I_2/I_3$, and Audit-\S4}
+
+\begin{theorem}[Complete 2026 Formalization --- Master Summary]\label{thm:main}
+Let $P \subset \R^d$ ($d \ge 3$) be a full-dimensional convex $d$-polytope, and for $d = 3$ let
+$C \colon \code{CanonicalMidsphere3 P}$ carry \code{HasEdgeSegmentTangency} with packing distortion
+$\tau(G) = t_{\max} / t_{\min}$ and circumradius $R_{\mathrm{can}}(G)$.
+\begin{enumerate}
+\item \textbf{Audit-\S4 Completions \& Unconditional Intrinsic Delaunay Existence (Wave~W1).}
+  Every convex $3$-polytope $P$ (simplicial or non-simplicial) unconditionally admits a
+  Bobenko--Springborn intrinsic Delaunay triangulation (\code{exists\_intrinsicDelaunay3}) via
+  finite Lawson flips decreasing $\Phi(\mathcal{T})$, yielding exact triangle FEM identities
+  (\code{lem\_triangle\_fem\_identities}), surface-to-graph spectral transfer
+  (\code{prop\_surface\_spectral\_transfer}), and exact $I_0$ cotangent ($2$) vs.\ routed ($4$)
+  spectral gaps. Compact Sturm $\mathbf{D}$-limit stability (\code{thm\_BS\_sturm\_limit\_stability}),
+  unbounded $\mathcal{P}_2^{\mathrm{ac}}$ positive rough consequences
+  (\code{thm\_BS\_B\_positive\_consequences\_p2}), sharp $(d+1)/d \le 4/3$ realization invariants,
+  exact $c_k^{-3}$ ball-measure sandwiches, unconditional $I_{3..4}, O_{3..4}$ positive graph
+  non-vacuity, octahedral degeneration (\code{rem\_octahedron\_subdivision\_degeneration}), and
+  exact all-$d$ intrinsic diameters $D_{\partial Q_d} = \sqrt{d+2}$,
+  $D_{\partial \beta_d} = 2\sqrt{d/(d-1)}$, and
+  $D_{\partial T_d} = \max\{1, (d+1)/\sqrt{2d(d-1)}\}$ for all $d \ge 3$
+  (\code{thm\_regular\_intrinsic\_diameters\_exact\_all\_dim}, resolving Open Problem~4) are proved.
+\item \textbf{MainTheorem~A: Explicit Fibonacci Ring Lemma \& Uniform $R_{\max}(\delta_0)$ (Wave~W2).}
+  Rescaled stereographic cap packing with dual overlap $\le 4$ (\code{lem\_cap\_packing\_dual\_cover}),
+  the unconditional sharp Hansen--Aharonov Euclidean Ring Lemma $r_j \ge r_0 / (F_{2k-3} - 1)$
+  (\code{thm\_hansen\_aharonov\_euclidean\_ring\_lemma}), and the explicit horocycle ring lemma
+  (\code{lem\_explicit\_horocycle\_ring}) imply $t_u/t_v \le \kappa_{\mathrm{ring}}(\delta_0, R_0)$
+  and, with \emph{no} $R_0$ hypothesis, the uniform bounded-degree circumradius bound
+  $R_{\mathrm{can}}(G) \le R_{\max}(\delta_0)$ and unconditional
+  $t_u/t_v \le \kappa_{\mathrm{ring}}(\delta_0)$ (\code{thm\_canonical\_midsphere\_ring\_circumradius}).
+\item \textbf{MainTheorem~B \& MainTheorem~C: Isoperimetry, $\log\tau(G)$ \& Conformal Poincar\'e (Wave~W3).}
+  Unconditional Bol--Fiala spherical polygonal isoperimetry $A(4\pi - A) \le L^2$
+  (\code{spherical\_isoperimetric\_polygon}) and cycle-polygon cap separation
+  (\code{lem\_cycle\_cap\_isoperimetric}) prove two-sided combinatorial bounds
+  $\frac{1}{4}\mathcal{M}_{\mathrm{nest}}(G) - \frac{1}{2}\log\frac{7N_V - 8}{3} \le
+  \log\tau(G) \le \Delta(G)\log\kappa_{\mathrm{ring}}(\delta_0)$
+  (\code{thm\_combinatorial\_log\_tau}), sharp linear-in-$\kappa$ conductance comparability and
+  unconditional conformal Poincar\'e $\sum_{uv \in E}(f(u) - f(v))^2 \ge
+  c_{\mathrm{conf}}(\delta_0, R_0)\operatorname{Var}_{\mu_{\mathrm{conf}}}(f)$ with
+  $c_{\mathrm{conf}} = 9 / (2(3 + 2\delta_0) R_0^2 \kappa^{5/2})$
+  (\code{thm\_canonical\_spectral\_bounds}), the $\tau \ll \Delta^{1/3}$ Diaconis--Stroock crossover
+  (\code{rem\_diaconis\_stroock\_comparison\_sharp}), and the $B_q / A_L / H_{n,s}$ sharpness
+  trichotomy (\code{ex\_canonical\_sharpness\_trichotomy}, including
+  $\log\tau(H_{n,n}) = \Theta(\sqrt{N_V})$).
+\item \textbf{Zero-\code{native\_decide} Banach--Krawczyk Certification of $P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$ (Wave~W4).}
+  Via \code{krawczyk\_existsUnique\_root} and a pure-kernel fixed-point $\Z$-dyadic interval
+  engine, both $P_{\mathrm{can}}(I_2)$ ($d_2 = 6$, $162\text{V}/480\text{E}/320\text{F}$) and
+  $P_{\mathrm{can}}(I_3)$ ($d_3 = 20$, $642\text{V}/1920\text{E}/1280\text{F}$) are certified as
+  actual \code{CanonicalMidsphere3} + \code{HasEdgeSegmentTangency} + \code{IntrinsicDelaunay3}
+  inhabitants on $B_k = \hat{x}_k + [-10^{-30}, 10^{-30}]^{d_k}$, certifying Table~2 to error
+  $< 10^{-14}$ (\code{prop\_canonical\_I2\_I3\_interval}), Remark~18 cone ratios
+  (\code{rem\_icosahedron\_conformal\_cone}), and V7 Corollary~17 consequences.
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}[caption={Master headline signatures exported in \code{MainAlexandrovSpectral2026Complete.lean}.}]
+theorem exists_intrinsicDelaunay3 (P : ConvexPolytope 3) : Nonempty (IntrinsicDelaunay3 P)
+
+theorem thm_canonical_midsphere_ring_circumradius {P : ConvexPolytope 3}
+    (C : CanonicalMidsphere3 P) (hseg : C.HasEdgeSegmentTangency) :
+    -- (1) Universal cap bounds; (2) Explicit Fibonacci Ring Lemma; (3) Uncond. R_can <= rMaxBoundedDegree d0
+
+theorem thm_combinatorial_log_tau {P : ConvexPolytope 3}
+    (C : CanonicalMidsphere3 P) (hseg : C.HasEdgeSegmentTangency) (hSimp : IsSimplicialPolytope C.P_can) :
+    -- (1) Nested-cycle conformal modulus & depth lower bounds (no deg hyp); (2) Uncond. diameter upper bound
+
+theorem thm_canonical_spectral_bounds {P : ConvexPolytope 3}
+    (C : CanonicalMidsphere3 P) (hseg : C.HasEdgeSegmentTangency) :
+    -- (1) Two-sided Delaunay/1-skeleton bounds; (2) tau^(-3) walk bound; (3) Uncond. conformal Poincare cConf
+
+theorem prop_canonical_I2_I3_interval :
+    -- Zero-native_decide Krawczyk roots on B_2 (d=6) & B_3 (d=20), Table 2 (< 1e-14), acute Delaunay & Vor < pi/8
+\end{lstlisting}
+
+\section{Architectural Synthesis, Formalization Triage, and Kernel Witness Suite}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l c X@{}}
+\toprule
+Blueprint Chapter & Nodes & Principal Proved Achievements (\code{\#1CAC78} / \code{\#B0ECA3}) \\
+\midrule
+1--4.\ V1 Baseline & 25 (6 def, 19 thm) & Perturbed $W_2$, Bonciocat--Sturm stability, rough Bonnet--Myers, Pillar~S ($S^N$ $CD$), geometric Steinitz, Thm~1, Cor~2, Thm~3, V1 checks. \\
+5--9.\ V3 Core & 25 (3 def, 22 thm) & Unconditional Pillar~B ($\mathrm{RCD}(0, d-1)$, $\mathrm{CBB}(0)$, Bishop--Gromov, $\pi^2/D_{\partial P}^2$ Poincar\'e), $\Delta$-complex FEM, $P_{\mathrm{can}}(I_1)$, $I_{32}$ dim-opt, $\partial Q_d$ $\Theta(d^5)$ loss, $P_{\mathrm{trig}}(2q)$, invariants. \\
+10.\ V7 Upgrades & 10 (1 def, 9 thm) & Radial bi-Lipschitz, general-$K$ $(\Lambda, h)$-$CD$, 5-part positive rough consequences, V7 MainThm~A + $A_L$/$H_{n,s}$/$I_4$, Spherical Jung, positive graph transfer, $c_*(1,4)=2^{-39}$, $O_{3..4}$/$E_3$/$E_4$. \\
+11.\ Audit-\S4 & 4 (0 def, 4 thm) & Unconditional \code{exists\_intrinsicDelaunay3}, compact Sturm $\mathbf{D}$-stability, unbounded $\mathcal{P}_2^{\mathrm{ac}}$, sharp $(d+1)/d$ \& $c_k^{-3}$, unconditional $I_k, O_k$ non-vacuity, exact all-$d$ $D_{\partial Q_d}, D_{\partial \beta_d}, D_{\partial T_d}$. \\
+12.\ Complete 2026 & 8 (1 def, 7 thm) & Hansen--Aharonov Ring Lemma, MainThm~A ($R_{\max}(\delta_0)$), Bol--Fiala isoperimetry, MainThm~B ($\log\tau$), MainThm~C ($c_{\mathrm{conf}}$), Krawczyk $P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$, 5-suite checks. \\
+\bottomrule
+\end{tabularx}
+\caption{Distribution of all \NTotalNodes{} blueprint nodes (\NProvedNodes{} proved dark green, \NDefNodes{} definition green) across 12 chapters.}
+\label{tab:layers}
+\end{table}
+
+\paragraph{1. Key Formalization-to-Manuscript Findings (3-Tier Triage).}
+Zero headline manuscript statements required weakening. Machine checking surfaced two high-value
+mathematical discoveries:
+\begin{itemize}
+\item \textbf{Tier-2 Proof Repair in Lemma~7 (M\"obius inversion pole):} The manuscript's inversion
+  pole $p_\varepsilon = (c_1 - H/2 - \varepsilon) + i H/2$ places all inverted neighbor tangency
+  points inside an arc $< 90^\circ$ on $\partial C_0$ (a $271.13^\circ$ empty gap at $k = 3,
+  H = 1, \varepsilon = 0.01$, giving $r_2 = 0.2463 < 1.0 = r_0/(F_3 - 1)$), so the inverted disks
+  do not form a closed ring around $C_0$. Replacing it with the corrected pole
+  $p_\varepsilon = (c_1 + c_2)/2 + i(H - \varepsilon)$ ($0 < \varepsilon < \min(H/2, d_2/4)$) forms
+  a genuine closed tangent $k$-ring (gaps $[126.41^\circ, 107.18^\circ, 126.41^\circ]$ at $k = 3$),
+  invokes \code{thm\_hansen\_aharonov\_euclidean\_ring\_lemma} directly, and proves the verbatim
+  Lemma~7 inequality without changing any theorem statement.
+\item \textbf{Exact Resolution of Open Problem~4 (all $d \ge 3$):} While Theorem~21 states
+  unfolding brackets for $d \ge 4$, \code{thm\_regular\_intrinsic\_diameters\_exact\_all\_dim}
+  proves the exact values $D_{\partial \beta_d} = 2\sqrt{d/(d-1)}$ and
+  $D_{\partial T_d} = \max\{1, (d+1)/\sqrt{2d(d-1)}\}$ for \emph{every} $d \ge 3$ (e.g.\
+  $D_{\partial \beta_4} = 2\sqrt{4/3}$, $D_{\partial \beta_5} = \sqrt{5}$,
+  $D_{\partial T_4} = 5/\sqrt{24}$, $D_{\partial T_5} = 1$).
+\item \textbf{Prose Precision Note in MainTheorem~A(3) ($N_V = 4$):} At $N_V = 4$ ($K_4$), the inner
+  complement $\Omega^{\mathrm{in}}$ is the nonempty opposite face triangle; the Lean proof handles
+  $N_V = 4$ uniformly via \code{stereo\_edge\_outside\_caps} ($E_{\mathrm{out}} \ge 3$) without
+  asserting $\Omega^{\mathrm{in}} = \emptyset$.
+\end{itemize}
+
+\paragraph{2. Table~2 Certified Enclosures \& Five-Suite Kernel Witnesses.}
+\code{CanonicalI2I3Witness.lean} certifies $P_{\mathrm{can}}(I_2)$ ($R_{\mathrm{can}} \approx
+1.01247269$, $t_{\min} \approx 0.10458318$, $t_{\max} \approx 0.15843277$, $\tau \approx
+1.51489727$, max angle $\approx 71.55^\circ$) and $P_{\mathrm{can}}(I_3)$ ($R_{\mathrm{can}}
+\approx 1.00314967$, $t_{\min} \approx 0.04534670$, $t_{\max} \approx 0.07943083$, $\tau \approx
+1.75163422$, max angle $\approx 71.91^\circ$) to error $< 10^{-14}$ with zero \code{native\_decide}.
+\code{Checks/AlexandrovSpectralCompleteChecks.lean} (1{,}457 LOC, 43 declarations) instantiates all
+five suites, including non-simplicial \code{Cube3} Delaunay existence, exact Table~1 values
+$\tau(A_3)=5, \tau(A_4)=9, \tau(A_8)=881, \tau(A_{16})=8{,}459{,}361$, concrete spherical
+isoperimetry on $B_4$, $H_{n,s}$ stretched-exponential distortion, and non-constant Sturm limit
+stability $I_k \to S^2$.
+
+\section{Sequential Multi-Agent Swarm and 24\,GB-RAM Verification Workflow}
+
+\begin{figure}[!ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=3.6mm and 4.0mm, every node/.style={font=\scriptsize},
+  box/.style={draw,rounded corners,align=center,inner sep=2.8pt,minimum height=6.8mm,fill=gray!5},
+  gate/.style={draw,rounded corners,align=center,inner sep=2.8pt,minimum height=6.8mm,fill=bpgreen!15,
+               draw=bpgreen!70!black,thick},
+  arr/.style={-{Stealth[length=1.8mm]},semithick}]
+\node[box] (exp) {Wave W0 Explorer\\API + manuscript\\alignment map};
+\node[box,right=of exp] (orch) {Coordinator Swarm\\Single-slot W1--W6\\+ swap/pause guard};
+\node[box,right=of orch] (sub) {5 Author Waves (\code{share})\\1 active Lean slot\\+ 24k \code{gemma4:12B} \code{T0}};
+\node[gate,right=of sub] (ver) {2 Adversarial Verifiers\\Direct \code{leanchecker}\\+ \code{\#audit\_wiring} + L1--L9};
+\node[gate,right=of ver] (san) {Wave W6 Release Gate\\\NTotalNodes{}-node 100\% Green DAG\\+ 5+1 report + dual sign};
+\draw[arr] (exp)--(orch);
+\draw[arr] (orch)--(sub);
+\draw[arr] (sub)--(ver);
+\draw[arr] (ver)--(san);
+\draw[arr,dashed] (ver.north) to[bend right=18] node[above,font=\tiny]{adversarial catch (e.g.\ W1 wiring + MGF integrability)} (sub.north);
+\draw[arr,dashed] (san.south) to[bend left=16] node[below,font=\tiny]{strict 0-sorry / 0-native\_decide / 0-facade gate} (orch.south);
+\end{tikzpicture}%
+}
+\caption{Hardware-constrained sequential wave swarm enforcing 24\,GB unified RAM limits and dual-verifier kernel replay.}
+\label{fig:pipeline}
+\end{figure}
+
+Execution ran strictly sequentially across isolated \code{git worktree} branches (Waves~W0--W6)
+synced via \code{tools/sync\_lake\_cache.sh}, capping \code{LEAN\_NUM\_THREADS=2} and keeping swap
+far below the 10\,GB halt threshold (peak swap $< 3.5$\,GB; $0.00$\,MB during W3--W6). Every wave
+passed independent read-only adversarial verification before \code{-{-}no-ff} integration; W1
+caught and resolved two missing wiring/integrability exposures before re-audit, while W2--W5 passed
+on first submission. Local \code{gemma4:12B} provenance (\code{check\_gemma\_provenance.py})
+verified all 107 accepted and 223 escalated \code{T0} records with zero violations.
+
+\begin{thebibliography}{99}\footnotesize\sloppy
+\setlength{\itemsep}{1pt}
+\bibitem{Aharonov97} D.~Aharonov, The sharp constant in the ring lemma, \emph{Complex Variables Theory Appl.} \textbf{33} (1997), 27--31.
+\bibitem{BobenkoSpringborn07} A.~I.~Bobenko, B.~A.~Springborn, A discrete Laplace--Beltrami operator for simplicial surfaces, \emph{Discrete Comput.\ Geom.} \textbf{38} (2007), 740--756.
+\bibitem{BonciocatSturm09} A.-I.~Bonciocat, K.-T.~Sturm, Mass transportation and rough curvature bounds for discrete spaces, \emph{J.\ Funct.\ Anal.} \textbf{256} (2009), 2944--2966.
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean~4 theorem prover and programming language, \emph{CADE-28}, LNCS \textbf{12699} (2021).
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Complete 12-Chapter Blueprint Dependency Graph}\label{app:graph}
+
+\begin{center}
+\vspace{0.2em}
+\includegraphics[angle=90,width=\linewidth,height=0.79\textheight,keepaspectratio]{blueprint_dep_graph_alexandrov_spectral_2026.pdf}
+\end{center}
+\vspace{0.3em}
+\noindent\footnotesize\sloppy
+\textbf{Figure A.1: Complete 12-Chapter \code{leanblueprint} Dependency Graph (Portrait View).}
+Generated from \code{blueprint/src/content.tex} via \code{build\_dep\_graph.py full}
+(interactive HTML version at \code{blueprint/web/dep\_graph\_document.html}).
+Arrows point from foundational definitions and lemmas to downstream theorems.
+\textbf{Rectangles (\NDefNodes{} nodes, green \code{\#B0ECA3}):} Formalized definitions.
+\textbf{Ellipses (\NProvedNodes{} nodes, dark green \code{\#1CAC78}):} Machine-checked theorems,
+lemmas, propositions, corollaries, and witness suites with \code{0 sorryAx},
+\code{0 native\_decide}, and only standard Lean~4 axioms.
+\textbf{Unproved nodes:} $0$ light green (\code{\#9CEC8B}), $0$ light blue (\code{\#A3D6FF}).\par
+
+\end{document}

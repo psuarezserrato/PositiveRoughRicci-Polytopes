@@ -11,21 +11,26 @@
 \chapter{Status and Conventions}
 \label{chap_status}
 
-This blueprint tracks the Lean~4 formalization of P.~Su\'arez-Serrato, \emph{Positive rough
-Ricci curvature on polytopal graphs} (\texttt{RoughRicciPolytopal-Nov26.tex}, Chapters~1--4) and
-its V3 extension \emph{Alexandrov Comparison and Spectral Geometry of Polytopal Graphs}
-(\texttt{AlexandrovSpectralPolytopes-2026.tex}, Chapters~5--9), built on Lean~\texttt{v4.36.0},
-Mathlib4, and \texttt{TauCeti v4.36.0}. All nodes marked with \texttt{\textbackslash leanok} are
-proved unconditionally in Lean with zero \texttt{sorry}, zero custom axioms, and zero
+This blueprint tracks the strictly additive Lean~4 formalization of the Positive Rough Ricci
+Polytopes library across four layers built on Lean~\texttt{v4.36.0}, Mathlib4, and
+\texttt{TauCeti v4.36.0}: the V1 foundation \emph{Positive rough Ricci curvature on polytopal
+graphs} (Chapters~1--4), the V3 core \emph{Alexandrov Comparison and Spectral Geometry of
+Polytopal Graphs} (Chapters~5--9), the V7 positive rough-curvature and 3D/4D witness extension
+(Chapter~10), and the complete 2026 release covering Audit-\S4 completions (Chapter~11) alongside
+the explicit Fibonacci Ring Lemma, uniform bounded-degree circumradius, combinatorial
+$\log\tau(G)$ theory, unconditional conformal Poincar\'e bounds, and zero-\texttt{native\_decide}
+Banach--Krawczyk certification of $P_{\mathrm{can}}(I_2)$ and $P_{\mathrm{can}}(I_3)$
+(Chapter~12). All nodes marked with \texttt{\textbackslash leanok} are proved unconditionally in
+Lean with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero
 uninstantiated geometric typeclasses, depending strictly on \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}. Both external pillars---(Pillar~S) synthetic
-$CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on round spheres $S^N(c, r)$ and (Pillar~B)
-Alexandrov $\mathrm{RCD}(0, d-1)$, Bishop--Gromov, and sharp $\pi^2 / D_{\partial P}^2$
-Poincar\'e inequalities on polytope boundaries $\partial P$---as well as geometric Steinitz
-($3$-polytope $\implies$ planar and $3$-connected) are proved unconditionally, while canonical
-midsphere realizations in Theorem~1, Corollary~2, and MainTheorem~B are passed explicitly via
-\texttt{CanonicalMidsphere3} (with \texttt{HasEdgeSegmentTangency} where edge-segment tangency
-enters).
+\texttt{Classical.choice}, and \texttt{Quot.sound}. External geometric pillars---(Pillar~S)
+synthetic $CD((N-1)/r^2, N)$ and $CD((N-1)/r^2, \infty)$ on round spheres $S^N(c, r)$,
+(Pillar~B) Alexandrov $\mathrm{RCD}(0, d-1)$, Bishop--Gromov, and sharp $\pi^2 / D_{\partial P}^2$
+Poincar\'e inequalities on polytope boundaries $\partial P$, unconditional Bobenko--Springborn
+intrinsic Delaunay existence, and geometric Steinitz ($3$-polytope $\implies$ planar and
+$3$-connected)---are proved unconditionally, while canonical midsphere realizations are passed
+explicitly via \texttt{CanonicalMidsphere3} (with \texttt{HasEdgeSegmentTangency} where
+edge-segment tangency enters).
 
 % =========================================================================
 \chapter{Shared Interfaces and Rough Optimal Transport}
@@ -1119,4 +1124,277 @@ certify non-vacuous $K = 0$ and $K > 0$ rough curvature across dimensions $3$ an
 \begin{proof}\leanok
 Verified directly in \texttt{Families/NonVacuousBenchmarksV7.lean} and
 \texttt{Checks/AlexandrovSpectralV7Checks.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Audit-\S4 Completions: Intrinsic Delaunay Existence, Sturm Stability, and Sharp Diameters}
+\label{chap_audit_s4_completions}
+
+\begin{theorem}[Unconditional Bobenko--Springborn intrinsic Delaunay existence and surface transfer]
+\label{thm_exists_intrinsic_delaunay}
+\lean{RoughRicciPolytopes.exists_intrinsicDelaunay3,
+  RoughRicciPolytopes.lem_triangle_fem_identities,
+  RoughRicciPolytopes.prop_surface_spectral_transfer,
+  RoughRicciPolytopes.icosahedronI0_cotan_and_routed_gap,
+  RoughRicciPolytopes.mainExistsIntrinsicDelaunay3,
+  RoughRicciPolytopes.mainTriangleFEMIdentities,
+  RoughRicciPolytopes.mainSurfaceSpectralTransfer}
+\leanok
+\uses{def_intrinsic_delta_complex, lem_simplex_fem_and_lip, thm_boundary_poincare_pi_sq,
+  thm_poincare_spectral_gap}
+Every convex $3$-polytope $P \subset \mathbf{R}^3$ (simplicial or non-simplicial) unconditionally
+admits a Bobenko--Springborn intrinsic Delaunay $\Delta$-complex \texttt{IntrinsicDelaunay3 P}
+with non-negative cotangent weights via finite Lawson edge flips decreasing the Dirichlet energy
+functional, yielding exact triangle FEM identities, surface-to-graph spectral transfer, and exact
+cotangent ($2$) vs.\ routed ($4$) spectral gaps on $I_0$.
+\end{theorem}
+\begin{proof}\leanok
+Finite Lawson flip termination via strict decrease of $\Phi(\mathcal{T})$ and bounded saddle-free
+geodesic lengths in \texttt{Spectral/BobenkoSpringbornExistence.lean}.
+\end{proof}
+
+\begin{theorem}[Optimal-coupling rough-$CD$, unbounded $\mathcal{P}_2^{\mathrm{ac}}$ consequences, and Sturm limit stability]
+\label{thm_sturm_limit_stability_and_p2}
+\lean{RoughRicciPolytopes.RoughLambdaCDGenOpt,
+  RoughRicciPolytopes.RoughLambdaCDsGenOpt,
+  RoughRicciPolytopes.RoughCurvP2,
+  RoughRicciPolytopes.thm_BS_B_positive_consequences_p2,
+  RoughRicciPolytopes.thm_BS_sturm_limit_stability,
+  RoughRicciPolytopes.mainPositiveRoughConsequencesP2,
+  RoughRicciPolytopes.mainSturmLimitStability}
+\leanok
+\uses{def_general_lambda_cd, thm_BS_B_positive_consequences, thm_BS_Stability}
+Optimal-coupling formulations of weak and strong $(\Lambda, h)$-$CD(K, N)$ bridge cleanly to
+\texttt{RoughLambdaCDGen}, all five positive rough-curvature consequences extend to unbounded
+$\mathcal{P}_2^{\mathrm{ac}}$ without \texttt{IsBounded}, and compact metric measure spaces
+converging in Sturm's $L^2$-transportation distance preserve $h$-rough $CD(K, N)$ in the limit.
+\end{theorem}
+\begin{proof}\leanok
+Proved via Prokhorov compactness, optimal coupling gluing, and lower semicontinuity of relative
+entropy in \texttt{RoughTransport/V7AuditCompletions.lean}.
+\end{proof}
+
+\begin{proposition}[Sharp $(d+1)/d$ realization bound, exact $c_k^{-3}$ sandwich, unconditional $I_k, O_k$ non-vacuity, and $O_k$ degeneration]
+\label{prop_v7_refinements_and_uncond_nonvacuity}
+\lean{RoughRicciPolytopes.thm_realization_invariants_v7,
+  RoughRicciPolytopes.geodesicIcosahedron_ball_measure_sandwich_sharp,
+  RoughRicciPolytopes.geodesicIcosahedron_pos_graph_nonvacuity_uncond,
+  RoughRicciPolytopes.geodesicOctahedron_pos_graph_nonvacuity_uncond,
+  RoughRicciPolytopes.rem_octahedron_subdivision_degeneration,
+  RoughRicciPolytopes.mainRealizationInvariantsSharp,
+  RoughRicciPolytopes.mainIcosahedronBallMeasureSharp,
+  RoughRicciPolytopes.mainIcosahedronPosGraphUncond,
+  RoughRicciPolytopes.mainOctahedronPosGraphUncond,
+  RoughRicciPolytopes.mainOctahedronSubdivisionDegeneration}
+\leanok
+\uses{thm_realization_invariants, prop_dimension_optimality_nets,
+  cor_graph_multiplicative_rough_cd_v7, prop_v7_benchmarks_and_checks}
+Strengthens realization invariants to $\gamma_{\mathrm{std}}^{\sup} \le (d+1)/d \le 4/3$,
+sharpens the $I_k$ ball-measure sandwich to exact $c_k^{-3}$, proves unconditional positive graph
+rough-$CD$ non-vacuity on $I_k$ ($k \ge 3$) and $O_3, O_4$ (discharging $\varsigma_{\partial P} \le \sqrt{2}$),
+and establishes asymptotic $90^\circ$ corner-angle degeneration along $O_k$ ($k \ge 1$).
+\end{proposition}
+\begin{proof}\leanok
+Proved in \texttt{Families/RegularDiametersAndV7Refinements.lean}.
+\end{proof}
+
+\begin{theorem}[Intrinsic boundary diameters of $Q_d, \beta_d, T_d$ and exact all-dimension resolution of Open Problem 4]
+\label{thm_regular_intrinsic_diameters}
+\lean{RoughRicciPolytopes.thm_regular_intrinsic_diameters,
+  RoughRicciPolytopes.thm_regular_intrinsic_diameters_exact_all_dim,
+  RoughRicciPolytopes.mainRegularIntrinsicDiameters,
+  RoughRicciPolytopes.mainRegularIntrinsicDiametersExactAllDim}
+\leanok
+\uses{prop_analytical_families, def_intrinsic_boundary_mms}
+For every $d \ge 3$, establishes both the unfolding brackets of Theorem~21 and the exact closed-form
+intrinsic boundary diameters $D_{\partial Q_d} = \sqrt{d + 2}$,
+$D_{\partial \beta_d} = 2\sqrt{d/(d - 1)}$, and
+$D_{\partial T_d} = \max\{1, (d + 1)/\sqrt{2d(d - 1)}\}$ for all $d \ge 3$ (resolving Open
+Problem~4 completely in every dimension).
+\end{theorem}
+\begin{proof}\leanok
+Proved via exact facet unfoldings and multi-facet averaging in
+\texttt{Families/RegularDiametersAndV7Refinements.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Fibonacci Ring Lemma, Uniform Circumradius, Combinatorial $\log\tau(G)$, and Krawczyk $P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$}
+\label{chap_complete_2026_theory}
+
+\begin{lemma}[Rescaled stereographic cap packing, Hansen--Aharonov Ring Lemma, and explicit horocycle ring]
+\label{lem_cap_packing_and_hansen_aharonov}
+\lean{RoughRicciPolytopes.lem_cap_packing_dual_cover,
+  RoughRicciPolytopes.thm_hansen_aharonov_euclidean_ring_lemma,
+  RoughRicciPolytopes.rem_ring_lemma_elementary_selfcontained,
+  RoughRicciPolytopes.xMinExplicit,
+  RoughRicciPolytopes.lem_explicit_horocycle_ring,
+  RoughRicciPolytopes.mainCapPackingDualCover,
+  RoughRicciPolytopes.mainHansenAharonovRingLemma,
+  RoughRicciPolytopes.mainExplicitHorocycleRing,
+  RoughRicciPolytopes.mainElementaryHorocycleRing}
+\leanok
+\uses{thm_spherical_ring_lemma, prop_bipyramid_antiprism}
+Establishes rescaled stereographic primal--dual cap packing with overlap $\le 4$ (Lemma~6),
+proves the sharp Hansen--Aharonov Euclidean Ring Lemma $r_j \ge r_0 / (F_{2k-3} - 1)$
+unconditionally alongside the elementary horocycle product bound (Remark~8), and applies the
+Cayley transform with repaired M\"obius inversion pole $p_\varepsilon = (c_1 + c_2)/2 + i(H - \varepsilon)$
+to prove the explicit lower bound $x_i \ge x_{\min}(\delta_0, X)$ (Lemma~7).
+\end{lemma}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{Midsphere3/ExplicitRingAndCircumradius.lean}.
+\end{proof}
+
+\begin{theorem}[MainTheorem A: Explicit Fibonacci Ring Lemma and uniform bounded-degree circumradius $R_{\max}(\delta_0)$]
+\label{thm_canonical_midsphere_ring_circumradius}
+\lean{RoughRicciPolytopes.kappaRingExplicit,
+  RoughRicciPolytopes.rMaxBoundedDegree,
+  RoughRicciPolytopes.kappaRingUncond,
+  RoughRicciPolytopes.bounded_degree_canCircumradius_le,
+  RoughRicciPolytopes.thm_canonical_midsphere_ring_circumradius,
+  RoughRicciPolytopes.mainBoundedDegreeCircumradius,
+  RoughRicciPolytopes.mainTheoremA_canonical_ring_circumradius}
+\leanok
+\uses{lem_cap_packing_and_hansen_aharonov, thm_3d_canonical_spectral_sandwich_v7}
+For any centered canonical midsphere triangulation with $\delta_{\max} \le \delta_0$, proves the
+explicit spherical Ring Lemma $t_u/t_v \le \kappa_{\mathrm{ring}}(\delta_0, R_0)$ under
+$R_{\mathrm{can}} \le R_0$, and removes the $R_0$ hypothesis unconditionally via Springborn
+centroid balancing to establish $R_{\mathrm{can}}(G) \le R_{\max}(\delta_0)$ and
+$t_u/t_v \le \kappa_{\mathrm{ring}}(\delta_0)$.
+\end{theorem}
+\begin{proof}\leanok
+Two-case stereographic cluster contradiction against $\sum_e p_e = 0$ in
+\texttt{Midsphere3/ExplicitRingAndCircumradius.lean}.
+\end{proof}
+
+\begin{theorem}[Unconditional Bol--Fiala spherical polygonal isoperimetry and cycle-polygon cap separation]
+\label{thm_spherical_isoperimetric_polygon}
+\lean{RoughRicciPolytopes.spherical_isoperimetric_polygon,
+  RoughRicciPolytopes.lem_cycle_cap_isoperimetric,
+  RoughRicciPolytopes.mainSphericalIsoperimetricPolygon,
+  RoughRicciPolytopes.mainCycleCapIsoperimetric}
+\leanok
+\uses{lem_cap_packing_and_hansen_aharonov}
+Proves $A(4\pi - A) \le L^2$ unconditionally for every simple closed spherical geodesic polygon
+bounding an open Jordan domain of area $A \le 2\pi$ on $S^2(0, 1)$, and deduces Lemma~10:
+$\sum_{w \in U(\Omega)} \mathcal{H}^2(\mathcal{V}_w) \le \mathcal{H}^2(\Omega) \le
+(\ell / 4)\sum_{u \in V(C)} \mathcal{H}^2(\mathcal{V}_u)$ for every simple cycle $C$ of length $\ell \ge 3$.
+\end{theorem}
+\begin{proof}\leanok
+Hemisphere containment, gnomonic convex hull, Girard ear-splitting, and Bol--Fiala inner parallel
+flow in \texttt{Midsphere3/SphericalIsoperimetry.lean}, combined with Jordan cap separation in
+\texttt{Midsphere3/CombinatorialLogTau.lean}.
+\end{proof}
+
+\begin{theorem}[MainTheorem B: Two-sided combinatorial theory of $\log\tau(G)$]
+\label{thm_combinatorial_log_tau}
+\lean{RoughRicciPolytopes.IsNestedCycleFamily,
+  RoughRicciPolytopes.nestedCycleConformalModulus,
+  RoughRicciPolytopes.cycleNestingDepth,
+  RoughRicciPolytopes.thm_combinatorial_log_tau,
+  RoughRicciPolytopes.mainTheoremB_combinatorial_log_tau}
+\leanok
+\uses{thm_spherical_isoperimetric_polygon, thm_canonical_midsphere_ring_circumradius}
+Without any degree assumption, proves
+$\log\tau(G) \ge \frac{1}{4}\mathcal{M}_{\mathrm{nest}}(G) - \frac{1}{2}\log((7N_V - 8)/3)$ and
+the uniform-length bound $\tau(G)^2 \ge \frac{3}{7N_V - 8}(1 + 4/\ell)^{\lfloor(\nu_\ell - 1)/2\rfloor}$;
+under $\delta_{\max} \le \delta_0$ (with no $R_0$ hypothesis), shortest-path telescoping proves
+$\log\tau(G) \le d_G(v_{\min}, v_{\max})\log\kappa_{\mathrm{ring}}(\delta_0) \le
+\Delta(G)\log\kappa_{\mathrm{ring}}(\delta_0)$.
+\end{theorem}
+\begin{proof}\leanok
+Balanced-split geometric decay on nested cycles and shortest-path telescoping in
+\texttt{Midsphere3/CombinatorialLogTau.lean}.
+\end{proof}
+
+\begin{theorem}[MainTheorem C: Unconditional bounded-degree conformal Poincar\'e, Diaconis--Stroock crossover, and sharpness trichotomy]
+\label{thm_canonical_spectral_bounds}
+\lean{RoughRicciPolytopes.conformalProbMeasure,
+  RoughRicciPolytopes.cConfExplicit,
+  RoughRicciPolytopes.cConfUncond,
+  RoughRicciPolytopes.thm_canonical_spectral_bounds,
+  RoughRicciPolytopes.rem_diaconis_stroock_comparison_sharp,
+  RoughRicciPolytopes.ex_canonical_sharpness_trichotomy,
+  RoughRicciPolytopes.mainTheoremC_canonical_spectral_bounds,
+  RoughRicciPolytopes.mainDiaconisStroockComparisonSharp,
+  RoughRicciPolytopes.mainCanonicalSharpnessTrichotomy}
+\leanok
+\uses{thm_canonical_midsphere_ring_circumradius, thm_combinatorial_log_tau,
+  thm_exists_intrinsic_delaunay, thm_3d_canonical_spectral_sandwich_v7}
+Proves two-sided canonical spectral bounds, $\tau^{-3}$ random-walk lower bounds, and the
+unconditional bounded-degree linear-in-$\kappa$ conductance comparability and conformal Poincar\'e
+inequality with $c_{\mathrm{conf}}(\delta_0, R_0) = 9/(2(3+2\delta_0)R_0^2\kappa^{5/2}) > 0$,
+together with the $\tau \ll \Delta^{1/3}$ Diaconis--Stroock crossover (Remark~13) and the full
+$B_q$ / $A_L$ / $H_{n,s}$ sharpness trichotomy (Example~14, including $\log\tau(H_{n,n}) = \Theta(\sqrt{N_V})$).
+\end{theorem}
+\begin{proof}\leanok
+Proved in \texttt{Midsphere3/CombinatorialLogTau.lean}.
+\end{proof}
+
+\begin{definition}[Banach--Krawczyk root certifier and zero-\texttt{native\_decide} dyadic interval engine]
+\label{def_krawczyk_dyadic_engine}
+\lean{RoughRicciPolytopes.krawczyk_existsUnique_root,
+  RoughRicciPolytopes.mainKrawczykExistsUniqueRoot}
+\leanok
+\uses{def_convex_polytope_skeleton}
+General Banach--Krawczyk existence and uniqueness theorem on closed $\ell^\infty$ boxes via
+\texttt{ContractingWith.exists\_fixedPoint'} and Neumann invertibility, paired with an
+outward-rounded $\mathbf{Z}$-backed fixed-point dyadic interval engine and sparse Taylor--Hessian
+edge-system certifier checked purely in the Lean~4 kernel without \texttt{native\_decide}.
+\end{definition}
+
+\begin{proposition}[Krawczyk-certified $P_{\mathrm{can}}(I_2)$ and $P_{\mathrm{can}}(I_3)$, Table 2 enclosures, and conformal cone scaling]
+\label{prop_canonical_I2_I3_interval}
+\lean{RoughRicciPolytopes.canonicalIcosahedronI2,
+  RoughRicciPolytopes.canonicalIcosahedronI2_midsphere,
+  RoughRicciPolytopes.canonicalIcosahedronI2_delaunay3,
+  RoughRicciPolytopes.canonicalIcosahedronI3,
+  RoughRicciPolytopes.canonicalIcosahedronI3_midsphere,
+  RoughRicciPolytopes.canonicalIcosahedronI3_delaunay3,
+  RoughRicciPolytopes.prop_canonical_I2_I3_interval,
+  RoughRicciPolytopes.rem_icosahedron_conformal_cone,
+  RoughRicciPolytopes.canonicalIcosahedronI2_pos_roughBS_consequences,
+  RoughRicciPolytopes.canonicalIcosahedronI3_pos_roughBS_consequences,
+  RoughRicciPolytopes.mainCanonicalI2I3IntervalCert,
+  RoughRicciPolytopes.mainIcosahedronConformalCone,
+  RoughRicciPolytopes.mainCanonicalI2RoughBSConsequences,
+  RoughRicciPolytopes.mainCanonicalI3RoughBSConsequences}
+\leanok
+\uses{def_krawczyk_dyadic_engine, prop_canonical_I1_witness, thm_canonical_spectral_bounds,
+  thm_3d_canonical_spectral_sandwich_v7}
+Constructs genuine kernel-verified \texttt{CanonicalMidsphere3},
+\texttt{HasEdgeSegmentTangency}, and \texttt{IntrinsicDelaunay3} realizations for both
+$P_{\mathrm{can}}(I_2)$ ($d_2 = 6$, $162\text{V}/480\text{E}/320\text{F}$) and
+$P_{\mathrm{can}}(I_3)$ ($d_3 = 20$, $642\text{V}/1920\text{E}/1280\text{F}$) on
+$B_k = \hat{x}_k + [-10^{-30}, 10^{-30}]^{d_k}$, certifying all Table~2 enclosures to error
+$< 10^{-14}$, Remark~18 distortion ratios, and V7 Corollary~17 positive rough-curvature consequences.
+\end{proposition}
+\begin{proof}\leanok
+Pure-kernel dyadic Krawczyk certification and $I_h$-equivariant face-margin verification in
+\texttt{Midsphere3/KrawczykIntervalCert.lean} and \texttt{Midsphere3/CanonicalI2I3Witness.lean}.
+\end{proof}
+
+\begin{proposition}[Complete 2026 zero-\texttt{native\_decide} anti-vacuity kernel witness suite]
+\label{prop_complete_2026_checks}
+\lean{Checks.check_suite1_bobenko_springborn_fem_and_surface_transfer,
+  Checks.check_suite2_mainTheoremA_ring_constants_and_table1,
+  Checks.check_suite3a_isoperimetry_mainB_mainC,
+  Checks.check_suite3b_rem13_and_ex14_trichotomy,
+  Checks.check_suite4_canonical_I2_I3_complete_bundle,
+  Checks.check_suite5_rem20_thm21_and_audit4_completions}
+\leanok
+\uses{thm_exists_intrinsic_delaunay, thm_sturm_limit_stability_and_p2,
+  prop_v7_refinements_and_uncond_nonvacuity, thm_regular_intrinsic_diameters,
+  thm_canonical_midsphere_ring_circumradius, thm_combinatorial_log_tau,
+  thm_canonical_spectral_bounds, prop_canonical_I2_I3_interval,
+  prop_v7_benchmarks_and_checks}
+Exercises all five anti-vacuity suites without \texttt{native\_decide}: unconditional
+\texttt{IntrinsicDelaunay3} on non-simplicial \texttt{Cube3} and simplicial $I_1, I_3, O_3$;
+exact Table~1 values $\tau(A_3)=5, \tau(A_4)=9, \tau(A_8)=881, \tau(A_{16})=8{,}459{,}361$;
+concrete spherical isoperimetry on $B_4$ plus $A_L, H_{n,s}$ sharpness; simultaneous
+$P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$ bundles; and exact all-$d$ diameters ($d=3,4,5$),
+$I_{32}$ $c_{32}^{-3}$ sandwich, unconditional $I_{3..4}, O_{3..4}$ graph transfer, and non-constant
+Sturm limit stability $I_k \to S^2$.
+\end{proposition}
+\begin{proof}\leanok
+Verified directly by Lean~4 kernel evaluation in \texttt{Checks/AlexandrovSpectralCompleteChecks.lean}.
 \end{proof}

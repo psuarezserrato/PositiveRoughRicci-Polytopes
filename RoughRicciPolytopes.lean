@@ -64,6 +64,15 @@ public import RoughRicciPolytopes.Families.NonVacuousBenchmarksV7
 public import RoughRicciPolytopes.Main
 public import RoughRicciPolytopes.MainAlexandrovSpectral2026
 public import RoughRicciPolytopes.MainAlexandrovSpectralV7_2026
+public import RoughRicciPolytopes.Spectral.BobenkoSpringbornExistence
+public import RoughRicciPolytopes.RoughTransport.V7AuditCompletions
+public import RoughRicciPolytopes.Families.RegularDiametersAndV7Refinements
+public import RoughRicciPolytopes.Midsphere3.ExplicitRingAndCircumradius
+public import RoughRicciPolytopes.Midsphere3.SphericalIsoperimetry
+public import RoughRicciPolytopes.Midsphere3.CombinatorialLogTau
+public import RoughRicciPolytopes.Midsphere3.KrawczykIntervalCert
+public import RoughRicciPolytopes.Midsphere3.CanonicalI2I3Witness
+public import RoughRicciPolytopes.MainAlexandrovSpectral2026Complete
 
 public section
 
