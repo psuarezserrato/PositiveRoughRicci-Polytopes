@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.krawczyk_int_ediv_mul_le",
+  "raw_name": "krawczyk_int_ediv_mul_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/04984c68-d90d-4bf2-a062-2633f52307e0/scratch/w4_krawczyk_t0.lean",
+  "milestone": "W4",
+  "tier": "T0",
+  "statement": "theorem krawczyk_int_ediv_mul_le (a d : \u2124) (hd : 0 < d) : a / d * d \u2264 a",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-03T22:51:42Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.boundary_stretch_mul_le",
+    "RoughRicciPolytopes.mul_combDiam_le_of_nonpos",
+    "RoughRicciPolytopes.minVoronoiMass_mul_card_le",
+    "RoughRicciPolytopes.vertexVoronoiMeasure_le_maxVoronoiMass_mul_card",
+    "RoughRicciPolytopes.BoundaryPoint.boundaryDist_le_mul_norm",
+    "RoughRicciPolytopes.dist_toWithMetric_smoothMetric_le_mul_norm_sub",
+    "RoughRicciPolytopes.BoundaryPoint.boundaryDist_le_lipschitzConst_mul_norm",
+    "RoughRicciPolytopes.intrinsicEDist_frontier_le_mul_norm",
+    "RoughRicciPolytopes.dist_smoothBoundary_le_chordalLipschitzConst_mul_norm",
+    "RoughRicciPolytopes.euclideanSkeletonPathDist_le_stretch_mul_boundaryDist"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 8625) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 8642) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 8658) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 8665) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: Spawned ollama serve (PID 8669) but timed out after 8.0s",
+      "error_class": "timeout",
+      "latency_ms": 0.0,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}
