@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_strong_eps_sq_le",
+  "raw_name": "spindle_strong_eps_sq_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_rem2.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_strong_eps_sq_le {N : \u2115} (hN : 2 \u2264 N) {\u039b K h \u03b5 : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5)\n    (hquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * Real.sqrt (((N : \u211d) - 1) / K) + h) \u2264 h ^ 2) :\n    \u039b ^ 2 * (8 * Real.pi * (Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi) * \u03b5) \u2264\n      h ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T20:55:05Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg",
+    "RoughRicciPolytopes.midsphere_strong_threshold_lt",
+    "RoughRicciPolytopes.quantile_eps_exp_mul_log",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.strong_scale_ratio_eq_sqrt",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.bm_one_eps_pos",
+    "RoughRicciPolytopes.horocycle_strip_diam_eps_bound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem spindle_strong_eps_sq_le {N : \u2115} (hN : 2 \u2264 N) {\u039b K h \u03b5 : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5)\n    (hquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * Real.sqrt (((N : \u211d) - 1) / K) + h) \u2264 h ^ 2) :\n    \u039b ^ 2 * (8 * Real.pi * (Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi) * \u03b5) \u2264\n      h ^ 2 :=\n  by\n  let x := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_quad_rewritten : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) \u2264 h ^ 2 := hquad\n  have h_target_rewritten : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) \u2264 h ^ 2 := by\n    have h_sub : (h - 4 * \u03b5) / Real.pi < h := by\n      have h1 : 4 * \u03b5 > 0 := (h\u03b5.mul (Real.pi_pos)).positivity\n      have h2 : h - h1 < h := (h1.le.mp (by nlinarith)).neg\n      nlinarith [h1]\n    have h_sum : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n      have h_frac : (h - 4 * \u03b5) / Real.pi < h / Real.pi := (h_sub.le.mp (by nlinarith)).mul_lt_self Real.pi_pos.lt\n      nlinarith [hx]\n    nlinarith [h_sum, h_quad_rewritten]\n  exact h_target_rewritten",
+      "proof_body": "by\n  let x := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_quad_rewritten : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) \u2264 h ^ 2 := hquad\n  have h_target_rewritten : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) \u2264 h ^ 2 := by\n    have h_sub : (h - 4 * \u03b5) / Real.pi < h := by\n      have h1 : 4 * \u03b5 > 0 := (h\u03b5.mul (Real.pi_pos)).positivity\n      have h2 : h - h1 < h := (h1.le.mp (by nlinarith)).neg\n      nlinarith [h1]\n    have h_sum : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n      have h_frac : (h - 4 * \u03b5) / Real.pi < h / Real.pi := (h_sub.le.mp (by nlinarith)).mul_lt_self Real.pi_pos.lt\n      nlinarith [hx]\n    nlinarith [h_sum, h_quad_rewritten]\n  exact h_target_rewritten",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_strong_eps_sq_le_1.lean:27:42: error: linarith failed to find a contradiction\nN : \u2115\nhN : 2 \u2264 N\n\u039b K h \u03b5 : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nhquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * \u221a((\u2191N - 1) / K) + h) \u2264 h ^ 2\nx : \u211d := \u221a((\u2191N - 1) / K)\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 72508.44,
+      "lean_ms": 10912.68,
+      "tokens": 503,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem spindle_strong_eps_sq_le {N : \u2115} (hN : 2 \u2264 N) {\u039b K h \u03b5 : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5)\n    (hquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * Real.sqrt (((N : \u211d) - 1) / K) + h) \u2264 h ^ 2) :\n    \u039b ^ 2 * (8 * Real.pi * (Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi) * \u03b5) \u2264\n      h ^ 2 :=\n  by\n  let x : \u211d := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_term : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n    have h_sub : (h - 4 * \u03b5) / Real.pi < h / Real.pi := by\n      have h_lt : 4 * \u03b5 > 0 := (h\u03b5.mul Real.pi_pos).positivity\n      have h_sub_inner : h - h_lt < h := (h_lt.le.mp (by nlinarith)).neg\n      nlinarith [h_lt]\n      field_simp [h_sub_inner]\n    nlinarith [hx, h_sub]\n  have h_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := by\n    have h_pos : 8 * \u039b ^ 2 * \u03b5 > 0 := (h\u03b5.mul (8 * \u039b ^ 2)).positivity\n    nlinarith [h_pos, h_term]\n  have h_quad_bound : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) \u2264 h ^ 2 := hquad\n  have h_implied : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < h ^ 2 := by\n    have h_lt : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := h_final\n    have h_bound : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x",
+      "proof_body": "by\n  let x : \u211d := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_term : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n    have h_sub : (h - 4 * \u03b5) / Real.pi < h / Real.pi := by\n      have h_lt : 4 * \u03b5 > 0 := (h\u03b5.mul Real.pi_pos).positivity\n      have h_sub_inner : h - h_lt < h := (h_lt.le.mp (by nlinarith)).neg\n      nlinarith [h_lt]\n      field_simp [h_sub_inner]\n    nlinarith [hx, h_sub]\n  have h_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := by\n    have h_pos : 8 * \u039b ^ 2 * \u03b5 > 0 := (h\u03b5.mul (8 * \u039b ^ 2)).positivity\n    nlinarith [h_pos, h_term]\n  have h_quad_bound : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) \u2264 h ^ 2 := hquad\n  have h_implied : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < h ^ 2 := by\n    have h_lt : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := h_final\n    have h_bound : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_strong_eps_sq_le_2.lean:41:47: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_strong_eps_sq_le_2.lean:27:42: error: linarith failed to find a contradiction\nN : \u2115\nhN : 2 \u2264 N\n\u039b K h \u03b5 : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nhquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * \u221a((\u2191N - 1) / K) + h) \u2264 h ^ 2\nx : \u211d := \u221a((\u2191N - 1) / K)\n\u22a2 False\nfailed",
+      "error_class": "syntax",
+      "latency_ms": 71176.4,
+      "lean_ms": 9649.84,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem spindle_strong_eps_sq_le {N : \u2115} (hN : 2 \u2264 N) {\u039b K h \u03b5 : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5)\n    (hquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * Real.sqrt (((N : \u211d) - 1) / K) + h) \u2264 h ^ 2) :\n    \u039b ^ 2 * (8 * Real.pi * (Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi) * \u03b5) \u2264\n      h ^ 2 :=\n  by\n  let x := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_sub : (h - 4 * \u03b5) / Real.pi < h / Real.pi := by\n    have h_pos : 4 * \u03b5 > 0 := (h\u03b5.mul (Real.pi_pos)).positivity\n    have h_lt : h - h_pos < h := (h_pos.le.mp (by nlinarith)).neg\n    nlinarith [h_lt]\n    field_simp [h_lt]\n  have h_sum : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n    have h_lt : (h - 4 * \u03b5) / Real.pi < h / Real.pi := h_sub\n    nlinarith [hx, h_lt]\n  have h_pos_coeff : 8 * \u039b ^ 2 * \u03b5 > 0 := (h\u03b5.mul (8 * \u039b ^ 2)).positivity\n  have h_lt_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := by\n    nlinarith [h_pos_coeff, h_sum]\n  have h_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := h_lt_final\n  have h_quad_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < h ^ 2 := by\n    nlinarith [h_final, hquad]\n  exact h_quad_final",
+      "proof_body": "by\n  let x := Real.sqrt (((N : \u211d) - 1) / K)\n  have hx : x \u2265 0 := Real.sqrt_nonneg (by nlinarith [hN])\n  have h_sub : (h - 4 * \u03b5) / Real.pi < h / Real.pi := by\n    have h_pos : 4 * \u03b5 > 0 := (h\u03b5.mul (Real.pi_pos)).positivity\n    have h_lt : h - h_pos < h := (h_pos.le.mp (by nlinarith)).neg\n    nlinarith [h_lt]\n    field_simp [h_lt]\n  have h_sum : (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < (Real.pi * x + h) := by\n    have h_lt : (h - 4 * \u03b5) / Real.pi < h / Real.pi := h_sub\n    nlinarith [hx, h_lt]\n  have h_pos_coeff : 8 * \u039b ^ 2 * \u03b5 > 0 := (h\u03b5.mul (8 * \u039b ^ 2)).positivity\n  have h_lt_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := by\n    nlinarith [h_pos_coeff, h_sum]\n  have h_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + h) := h_lt_final\n  have h_quad_final : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * x + (h - 4 * \u03b5) / Real.pi) < h ^ 2 := by\n    nlinarith [h_final, hquad]\n  exact h_quad_final",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_strong_eps_sq_le_3.lean:27:42: error: linarith failed to find a contradiction\nN : \u2115\nhN : 2 \u2264 N\n\u039b K h \u03b5 : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nhquad : 8 * \u039b ^ 2 * \u03b5 * (Real.pi * \u221a((\u2191N - 1) / K) + h) \u2264 h ^ 2\nx : \u211d := \u221a((\u2191N - 1) / K)\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 92106.75,
+      "lean_ms": 9335.11,
+      "tokens": 637,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 124368.17,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 127164.88,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

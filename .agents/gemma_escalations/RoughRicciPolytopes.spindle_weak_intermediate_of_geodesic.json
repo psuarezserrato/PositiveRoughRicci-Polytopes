@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic",
+  "raw_name": "spindle_weak_intermediate_of_geodesic",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_weak_intermediate_of_geodesic {\u039b h t w : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hh : 0 \u2264 h) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) :\n    t * w \u2264 t * \u039b * w + h \u2227 (1 - t) * w \u2264 (1 - t) * \u039b * w + h",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T18:26:34Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.IsRoughIntermediate.mono",
+    "RoughRicciPolytopes.IsRoughGeodesicSpace",
+    "RoughRicciPolytopes.IsRoughIntermediate",
+    "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg",
+    "RoughRicciPolytopes.interp_strict_neg_of_le_zero",
+    "RoughRicciPolytopes.ball_coord_mem_Icc_of_lt",
+    "RoughRicciPolytopes.lambda_bm_sigma_budget_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem spindle_weak_intermediate_of_geodesic {\u039b h t w : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hh : 0 \u2264 h) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) :\n    t * w \u2264 t * \u039b * w + h \u2227 (1 - t) * w \u2264 (1 - t) * \u039b * w + h :=\n  by\n  constructor\n  \u00b7 intro h1\n    have h1_le_eq : t * w \u2264 t * \u039b * w := by\n      have h_pos : 0 \u2264 t := ht0\n      have h_nonneg : 0 \u2264 (\u039b - 1) := by\n        nlinarith [h\u039b]\n      have h_mul : t * (\u039b - 1) * w \u2265 0 := by\n        have : (\u039b - 1) * w \u2265 0 := by\n          num_pow_le_pow_of_nonneg (mul_nonneg (sub_nonneg h\u039b) (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left",
+      "proof_body": "by\n  constructor\n  \u00b7 intro h1\n    have h1_le_eq : t * w \u2264 t * \u039b * w := by\n      have h_pos : 0 \u2264 t := ht0\n      have h_nonneg : 0 \u2264 (\u039b - 1) := by\n        nlinarith [h\u039b]\n      have h_mul : t * (\u039b - 1) * w \u2265 0 := by\n        have : (\u039b - 1) * w \u2265 0 := by\n          num_pow_le_pow_of_nonneg (mul_nonneg (sub_nonneg h\u039b) (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left (mul_nonneg (mul_le_mul_of_nonneg_left",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_1.lean:36:11: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_1.lean:29:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\ncase left\n\u039b h t w : \u211d\nh\u039b : 1 \u2264 \u039b\nhh : 0 \u2264 h\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhw : 0 \u2264 w\n\u22a2 t * w \u2264 t * \u039b * w + h\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_1.lean:27:2: error: unsolved goals\ncase right",
+      "error_class": "unsolved goals",
+      "latency_ms": 80359.38,
+      "lean_ms": 8422.55,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem spindle_weak_intermediate_of_geodesic {\u039b h t w : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hh : 0 \u2264 h) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) :\n    t * w \u2264 t * \u039b * w + h \u2227 (1 - t) * w \u2264 (1 - t) * \u039b * w + h :=\n  by\n  constructor\n  \u00b7 by\n    have h_sub : 1 \u2264 \u039b := h\u039b\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h_sub]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 t * (\u039b - 1) * w := by nlinarith [ht0, h_prod]\n    have h_lhs : t * w \u2264 t * \u039b * w := by\n      rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_lhs, hh]\n  \u00b7 by\n    have h_sub : 1 \u2264 \u039b := h\u039b\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h_sub]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 (1 - t) * (\u039b - 1) * w := by\n      have h_one_minus_t : 0 \u2264 (1 - t) := by nlinarith [ht1]\n      nlinarith [h_one_minus_t, h_prod]\n    have h_lhs : (1 - t) * w \u2264 (1 - t) * \u039b * w := by\n      rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_lhs, hh]",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    have h_sub : 1 \u2264 \u039b := h\u039b\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h_sub]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 t * (\u039b - 1) * w := by nlinarith [ht0, h_prod]\n    have h_lhs : t * w \u2264 t * \u039b * w := by\n      rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_lhs, hh]\n  \u00b7 by\n    have h_sub : 1 \u2264 \u039b := h\u039b\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h_sub]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 (1 - t) * (\u039b - 1) * w := by\n      have h_one_minus_t : 0 \u2264 (1 - t) := by nlinarith [ht1]\n      nlinarith [h_one_minus_t, h_prod]\n    have h_lhs : (1 - t) * w \u2264 (1 - t) * \u039b * w := by\n      rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_lhs, hh]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_2.lean:29:2: error: unsolved goals\ncase left\n\u039b h t w : \u211d\nh\u039b : 1 \u2264 \u039b\nhh : 0 \u2264 h\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhw : 0 \u2264 w\n\u22a2 t * w \u2264 t * \u039b * w + h\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_2.lean:27:2: error: unsolved goals\ncase right\n\u039b h t w : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 80643.63,
+      "lean_ms": 5509.76,
+      "tokens": 476,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem spindle_weak_intermediate_of_geodesic {\u039b h t w : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hh : 0 \u2264 h) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hw : 0 \u2264 w) :\n    t * w \u2264 t * \u039b * w + h \u2227 (1 - t) * w \u2264 (1 - t) * \u039b * w + h :=\n  by\n  constructor\n  \u00b7 by\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h\u039b]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 t * (\u039b - 1) * w := by nlinarith [ht0, h_prod]\n    have h_le : t * w \u2264 t * \u039b * w := by\n      add_rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_le, hh]\n  \u00b7 by\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h\u039b]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_one_minus_t : 0 \u2264 (1 - t) := by nlinarith [ht1]\n    have h_t_prod : 0 \u2264 (1 - t) * (\u039b - 1) * w := by nlinarith [h_one_minus_t, h_prod]\n    have h_le : (1 - t) * w \u2264 (1 - t) * \u039b * w := by\n      add_rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_le, hh]",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h\u039b]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_t_prod : 0 \u2264 t * (\u039b - 1) * w := by nlinarith [ht0, h_prod]\n    have h_le : t * w \u2264 t * \u039b * w := by\n      add_rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_le, hh]\n  \u00b7 by\n    have h_nonneg : 0 \u2264 (\u039b - 1) := by nlinarith [h\u039b]\n    have h_prod : 0 \u2264 (\u039b - 1) * w := by nlinarith [h_nonneg, hw]\n    have h_one_minus_t : 0 \u2264 (1 - t) := by nlinarith [ht1]\n    have h_t_prod : 0 \u2264 (1 - t) * (\u039b - 1) * w := by nlinarith [h_one_minus_t, h_prod]\n    have h_le : (1 - t) * w \u2264 (1 - t) * \u039b * w := by\n      add_rewrite [add_comm]\n      linarith [h_t_prod]\n    linarith [h_le, hh]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_3.lean:29:2: error: unsolved goals\ncase left\n\u039b h t w : \u211d\nh\u039b : 1 \u2264 \u039b\nhh : 0 \u2264 h\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhw : 0 \u2264 w\n\u22a2 t * w \u2264 t * \u039b * w + h\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic_3.lean:27:2: error: unsolved goals\ncase right\n\u039b h t w : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 42144.09,
+      "lean_ms": 4758.99,
+      "tokens": 448,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 124191.94,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 112503.67,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

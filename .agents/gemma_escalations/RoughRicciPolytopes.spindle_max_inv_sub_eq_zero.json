@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_max_inv_sub_eq_zero",
+  "raw_name": "spindle_max_inv_sub_eq_zero",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_max_inv_sub_eq_zero {\u039b h d : \u211d} (h\u039b : 0 < \u039b) (hd : d \u2264 \u039b * h) :\n    max 0 (\u039b\u207b\u00b9 * d - h) = 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T18:05:10Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_max_inv_sub_anti",
+    "RoughRicciPolytopes.lambda_mul_max_inv_sub",
+    "RoughRicciPolytopes.max_sub_nonneg_le",
+    "RoughRicciPolytopes.v7_pos_graph_bm_rad_eq",
+    "RoughRicciPolytopes.interval_overlap_eq_clamp_sub",
+    "RoughRicciPolytopes.le_max_sub_add",
+    "RoughRicciPolytopes.v7_pos_graph_curv_eq",
+    "RoughRicciPolytopes.lambda_inv_mul_max_mul_add",
+    "RoughRicciPolytopes.finite_discrete_renyi_sum_eq_one_sub_inv",
+    "RoughRicciPolytopes.norm_sub_le_inv_mul_unitProj"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem spindle_max_inv_sub_eq_zero {\u039b h d : \u211d} (h\u039b : 0 < \u039b) (hd : d \u2264 \u039b * h) :\n    max 0 (\u039b\u207b\u00b9 * d - h) = 0 :=\n  by\n  have h_pos : \u039b\u207b\u00b9 * d - h \u2264 0 := by\n    have h_mul : (\u039b\u207b\u00b9 * d) \u2264 (\u039b\u207b\u00b9 * (\u039b * h)) := mul_le_mul_of_nonneg_right (by linarith) hd\n    tauto\n  exact max_eq_zero_of_le_zero (by linarith) h_pos",
+      "proof_body": "by\n  have h_pos : \u039b\u207b\u00b9 * d - h \u2264 0 := by\n    have h_mul : (\u039b\u207b\u00b9 * d) \u2264 (\u039b\u207b\u00b9 * (\u039b * h)) := mul_le_mul_of_nonneg_right (by linarith) hd\n    tauto\n  exact max_eq_zero_of_le_zero (by linarith) h_pos",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_1.lean:24:79: error: linarith failed to find a contradiction\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\nhd : d \u2264 \u039b * h\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_1.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `max_eq_zero_of_le_zero`",
+      "error_class": "unknown identifier",
+      "latency_ms": 87188.95,
+      "lean_ms": 9720.54,
+      "tokens": 154,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem spindle_max_inv_sub_eq_zero {\u039b h d : \u211d} (h\u039b : 0 < \u039b) (hd : d \u2264 \u039b * h) :\n    max 0 (\u039b\u207b\u00b9 * d - h) = 0 :=\n  by\n  have h_mul : \u039b\u207b\u00b9 * d \u2264 \u039b\u207b\u00b9 * (\u039b * h) := mul_le_mul_of_nonneg_right (by linarith) hd\n  have h_sub : \u039b\u207b\u00b9 * d - h \u2264 0 := (mul_sub_nonneg_right (by linarith) h_mul).mp (by linarith)\n  rw [max_eq_zero_of_le_zero]\n  exact h_sub",
+      "proof_body": "by\n  have h_mul : \u039b\u207b\u00b9 * d \u2264 \u039b\u207b\u00b9 * (\u039b * h) := mul_le_mul_of_nonneg_right (by linarith) hd\n  have h_sub : \u039b\u207b\u00b9 * d - h \u2264 0 := (mul_sub_nonneg_right (by linarith) h_mul).mp (by linarith)\n  rw [max_eq_zero_of_le_zero]\n  exact h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_2.lean:23:73: error: linarith failed to find a contradiction\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\nhd : d \u2264 \u039b * h\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 92457.13,
+      "lean_ms": 9478.7,
+      "tokens": 171,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem spindle_max_inv_sub_eq_zero {\u039b h d : \u211d} (h\u039b : 0 < \u039b) (hd : d \u2264 \u039b * h) :\n    max 0 (\u039b\u207b\u00b9 * d - h) = 0 :=\n  by\n  have h_inv : 0 < \u039b\u207b\u00b9 := (inv_lt_zero_of_pos h\u039b).mp h\u039b\n  have h_mul : \u039b\u207b\u00b9 * d \u2264 \u039b\u207b\u00b9 * (\u039b * h) := mul_le_mul_of_nonneg_right (by linarith) hd\n  have h_sub : \u039b\u207b\u00b9 * d - h \u2264 0 := (mul_sub_nonneg_right (by linarith) h_mul).mp (by linarith)\n  exact max_eq_zero_of_le_zero h_sub",
+      "proof_body": "by\n  have h_inv : 0 < \u039b\u207b\u00b9 := (inv_lt_zero_of_pos h\u039b).mp h\u039b\n  have h_mul : \u039b\u207b\u00b9 * d \u2264 \u039b\u207b\u00b9 * (\u039b * h) := mul_le_mul_of_nonneg_right (by linarith) hd\n  have h_sub : \u039b\u207b\u00b9 * d - h \u2264 0 := (mul_sub_nonneg_right (by linarith) h_mul).mp (by linarith)\n  exact max_eq_zero_of_le_zero h_sub",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_3.lean:23:27: error(lean.unknownIdentifier): Unknown identifier `inv_lt_zero_of_pos`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_3.lean:24:73: error: linarith failed to find a contradiction\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\nhd : d \u2264 \u039b * h\nh_inv : 0 < \u039b\u207b\u00b9\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 93436.0,
+      "lean_ms": 9247.85,
+      "tokens": 196,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem spindle_max_inv_sub_eq_zero {\u039b h d : \u211d} (h\u039b : 0 < \u039b) (hd : d \u2264 \u039b * h) :\n    max 0 (\u039b\u207b\u00b9 * d - h) = 0 :=\n  by\n      -- Step 1: Establish \u039b\u207b\u00b9 > 0\n      have h_inv : 0 < \u039b\u207b\u00b9 := (inv_lt_zero_of_pos h\u039b).mp h\u039b -- Wait, the previous attempt failed with inv_lt_zero_of_pos.",
+      "proof_body": "by\n      -- Step 1: Establish \u039b\u207b\u00b9 > 0\n      have h_inv : 0 < \u039b\u207b\u00b9 := (inv_lt_zero_of_pos h\u039b).mp h\u039b -- Wait, the previous attempt failed with inv_lt_zero_of_pos.",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_4.lean:24:31: error(lean.unknownIdentifier): Unknown identifier `inv_lt_zero_of_pos`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_max_inv_sub_eq_zero_4.lean:22:2: error: unsolved goals\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\nhd : d \u2264 \u039b * h\nh_inv : 0 < \u039b\u207b\u00b9\n\u22a2 max 0 (\u039b\u207b\u00b9 * d - h) = 0",
+      "error_class": "unknown identifier",
+      "latency_ms": 208200.8,
+      "lean_ms": 9874.94,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 193264.05,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_strong_rough_bilip_alg",
+  "raw_name": "spindle_strong_rough_bilip_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_1 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T18:43:45Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.lambda_bm_sigma_budget_alg",
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.thm_Bonciocat_rough_brunn_minkowski",
+    "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.thm_lambda_rough_brunn_minkowski_ennreal",
+    "RoughRicciPolytopes.isClosed_roughIntermediateSet",
+    "RoughRicciPolytopes.measure_compl_roughIntermediateSet_le",
+    "RoughRicciPolytopes.thm_Bonciocat_rough_brunn_minkowski_linear"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "```lean4\ntheorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2 := by\n  have ht' : 0 \u2264 1 - t := sub_nonneg.mpr ht1\n  have htt : 0 \u2264 t * (1 - t) := mul_nonneg ht0 ht'\n  have ha\u2080_le : a\u2080 ^ 2 \u2264 (\u039b * w\u2080) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2080 ha\u2080 \u2264 \u039b * w\u2080 2\n  have ha\u2081_le : a\u2081 ^ 2 \u2264 (\u039b * w\u2081) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2081 ha\u2081 \u2264 \u039b * w\u2081 2\n  have hw_le : w_1 ^ 2 \u2264 w_g ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 (hw : w_1 \u2264 w_g) (hw : w_1 \u2264 w_g) 2\n  have h1 : (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 (1 - t) * (\u039b * w\u2080) ^ 2 + t * (\u039b * w\u2081) ^ 2 := by\n    gcongr\n    \u00b7 exact mul_le_mul_of_nonneg_left (ha\u2080_le) ht'\n    \u00b7 exact mul_le_mul_of_nonneg_left (ha\u2081_le) htt\n  have h2 : (1 - t) * (\u039b * w\u2080) ^ 2 + t * (\u039b * w\u2081) ^ 2 \u2264 \u039b ^ 2 * ((1 - t) * w\u2080 ^ 2 + t * w\u2081 ^",
+      "compiler_error": "error: Declaration statement before ':=' was modified.\nExpected: theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_1 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2\nGot:      theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2",
+      "error_class": "other",
+      "latency_ms": 90875.02,
+      "lean_ms": 0.0,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "```lean4\ntheorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2 := by\n  have ht' : 0 \u2264 1 - t := sub_nonneg.mpr ht1\n  have htt : 0 \u2264 t * (1 - t) := mul_nonneg ht0 ht'\n  have ha\u2080_le : a\u2080 ^ 2 \u2264 (\u039b * w\u2080) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2080 ha\u2080 \u2264 \u039b * w\u2080 2\n  have ha\u2081_le : a\u2081 ^ 2 \u2264 (\u039b * w\u2081) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2081 ha\u2081 \u2264 \u039b * w\u2081 2\n  have hw_le : w_1 ^ 2 \u2264 w_g ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 (hw : w_1 \u2264 w_g) (hw : w_1 \u2264 w_g) 2\n  have h1 : (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 (1 - t) * (\u039b * w\u2080) ^ 2 + t * (\u039b * w\u2081) ^ 2 := by\n    have h_a0 : (1 - t) * a\u2080 ^ 2 \u2264 (1 - t) * (\u039b * w\u2080) ^ 2 := by\n      have h_nonneg : 0 \u2264 1 - t := ht'\n      exact mul_le_mul_of_nonneg_left ha\u2080_le h_nonneg\n    have h_a1 : t * a\u2081 ^ 2 \u2264 t * (\u039b * w\u2081) ^ 2 := by",
+      "compiler_error": "error: Declaration statement before ':=' was modified.\nExpected: theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_1 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2\nGot:      theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2",
+      "error_class": "other",
+      "latency_ms": 96661.44,
+      "lean_ms": 0.0,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "```lean4\ntheorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2 := by\n  have ht' : 0 \u2264 1 - t := sub_nonneg.mpr ht1\n  have htt : 0 \u2264 t * (1 - t) := mul_nonneg ht0 ht'\n  have ha\u2080_le : a\u2080 ^ 2 \u2264 (\u039b * w\u2080) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2080 ha\u2080 \u2264 \u039b * w\u2080 2\n  have ha\u2081_le : a\u2081 ^ 2 \u2264 (\u039b * w\u2081) ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 ha\u2081 ha\u2081 \u2264 \u039b * w\u2081 2\n  have hw_le : w_1 ^ 2 \u2264 w_g ^ 2 := by\n    rw [\u2190 mul_pow]; exact pow_le_pow_left\u2080 hw hw \u2264 w_g 2\n  have h_sum_sq : (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 (1 - t) * (\u039b * w\u2080) ^ 2 + t * (\u039b * w\u2081) ^ 2 := by\n    have h1 : (1 - t) * a\u2080 ^ 2 \u2264 (1 - t) * (\u039b * w\u2080) ^ 2 := by\n      have h_nonneg : 0 \u2264 1 - t := by rw [ht']\n      exact mul_le_mul_of_nonneg_left ha\u2080_le h_nonneg\n    have h2 : t * a\u2081 ^ 2 \u2264 t * (\u039b * w\u2081) ^ 2 := by\n      have h_nonneg : 0 \u2264 t := ht0",
+      "compiler_error": "error: Declaration statement before ':=' was modified.\nExpected: theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_1 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2\nGot:      theorem spindle_strong_rough_bilip_alg {\u039b h h_1s t a\u2080 a\u2081 w\u2080 w\u2081 w_g : \u211d}\n    (h\u039b : 0 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (ha\u2080_nn : 0 \u2264 a\u2080) (ha\u2081_nn : 0 \u2264 a\u2081) (hw_nn : 0 \u2264 w_1)\n    (ha\u2080 : a\u2080 \u2264 \u039b * w\u2080) (ha\u2081 : a\u2081 \u2264 \u039b * w\u2081) (hw : w_1 \u2264 w_g)\n    (hstrong : (1 - t) * w\u2080 ^ 2 + t * w\u2081 ^ 2 \u2264 t * (1 - t) * w_1 ^ 2 + h_1s ^ 2)\n    (hh : \u039b ^ 2 * h_1s ^ 2 \u2264 h ^ 2) :\n    (1 - t) * a\u2080 ^ 2 + t * a\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * w_g ^ 2 + h ^ 2",
+      "error_class": "other",
+      "latency_ms": 55410.74,
+      "lean_ms": 0.0,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 127793.96,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 132908.26,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

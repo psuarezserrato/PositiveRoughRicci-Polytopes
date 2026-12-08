@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_speed_sq_bounds",
+  "raw_name": "spindle_speed_sq_bounds",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_speed_sq_bounds {\u039b n_sq m_sq : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hm0 : 0 \u2264 m_sq) (hmn : m_sq \u2264 n_sq) :\n    n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq \u2227\n      n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 \u039b ^ 2 * n_sq \u2227\n      \u039b ^ 2 * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T18:35:20Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.IsNestedCycleFamily.tau_sq_bounds",
+    "RoughRicciPolytopes.ConvexCapState.hm0",
+    "RoughRicciPolytopes.CanonicalMidsphere3.sum_canTangentLen_sq_bounds",
+    "RoughRicciPolytopes.ConvexCapState.\u03c8\u2080_next_eq",
+    "RoughRicciPolytopes.ConvexCapState.\u03c8\u2080",
+    "RoughRicciPolytopes.interp_zero_weight_bounds",
+    "RoughRicciPolytopes.rem18_two_fifth_pow_bounds",
+    "RoughRicciPolytopes.ptrigHalfShifted_bounds",
+    "RoughRicciPolytopes.mainTheoremC_canonical_spectral_bounds",
+    "RoughRicciPolytopes.norm3R_sq"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem spindle_speed_sq_bounds {\u039b n_sq m_sq : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hm0 : 0 \u2264 m_sq) (hmn : m_sq \u2264 n_sq) :\n    n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq \u2227\n      n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 \u039b ^ 2 * n_sq \u2227\n      \u039b ^ 2 * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq :=\n  by\n  have h1 : 1 \u2264 \u039b := h\u039b\n  have h2 : 0 \u2264 m_sq := hm0\n  have h3 : m_sq \u2264 n_sq := hmn\n  have h_pos : 1 \u2264 \u039b^2 := by\n    have h_le : 1 \u2264 \u039b := h1\n    have h_ge : 0 \u2264 \u039b := h_le\n    exact (sq_pos_of_pos).mp h_ge\n  have h_diff : 0 \u2264 \u039b^2 - 1 := by\n    have h_ge : 1 \u2264 \u039b^2 := h_pos\n    exact (le_sub_iff_le.mp (sub_le_self h_ge))\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod : (\u039b^2 - 1) * m_sq \u2265 0 := by\n      have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n      have h_pos2 : 0 \u2264 m_sq := h2\n      exact mul_nonneg_nonneg h_pos h_pos2\n    exact le_add_right h_prod\n  \u00b7 constructor\n  \u00b7 by\n    have h_sum : n_sq + (\u039b^2 - 1) * m_sq \u2264 \u039b^2 * n_sq := by\n      have h_sum_le : (\u039b^2 - 1) * m_sq \u2264 (\u039b^2 - 1) * n_sq := by\n        have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n        have h_le : m_sq \u2264 n_sq := h3\n        have h_mul : 0 \u2264 (\u039b^2 - 1) * n_sq := by\n          have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n          have h_pos2 : 0 \u2264 n_sq := by\n            have h_ge : 0 \u2264 n_sq := h3\n            have h_pos_sq",
+      "proof_body": "by\n  have h1 : 1 \u2264 \u039b := h\u039b\n  have h2 : 0 \u2264 m_sq := hm0\n  have h3 : m_sq \u2264 n_sq := hmn\n  have h_pos : 1 \u2264 \u039b^2 := by\n    have h_le : 1 \u2264 \u039b := h1\n    have h_ge : 0 \u2264 \u039b := h_le\n    exact (sq_pos_of_pos).mp h_ge\n  have h_diff : 0 \u2264 \u039b^2 - 1 := by\n    have h_ge : 1 \u2264 \u039b^2 := h_pos\n    exact (le_sub_iff_le.mp (sub_le_self h_ge))\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod : (\u039b^2 - 1) * m_sq \u2265 0 := by\n      have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n      have h_pos2 : 0 \u2264 m_sq := h2\n      exact mul_nonneg_nonneg h_pos h_pos2\n    exact le_add_right h_prod\n  \u00b7 constructor\n  \u00b7 by\n    have h_sum : n_sq + (\u039b^2 - 1) * m_sq \u2264 \u039b^2 * n_sq := by\n      have h_sum_le : (\u039b^2 - 1) * m_sq \u2264 (\u039b^2 - 1) * n_sq := by\n        have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n        have h_le : m_sq \u2264 n_sq := h3\n        have h_mul : 0 \u2264 (\u039b^2 - 1) * n_sq := by\n          have h_pos : 0 \u2264 \u039b^2 - 1 := h_diff\n          have h_pos2 : 0 \u2264 n_sq := by\n            have h_ge : 0 \u2264 n_sq := h3\n            have h_pos_sq",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_1.lean:36:25: error: Type mismatch\n  h_le\nhas type\n  1 \u2264 \u039b\nbut is expected to have type\n  0 \u2264 \u039b\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Real.instLE \u21a6 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_1.lean:37:26: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression\n  sq_pos_of_pos\nof type `0 < ?m.172 \u2192 0 < ?m.172 ^ 2`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_1.lean:40:11: error(lean.unknownIdentifier): Unknown identifier `le_sub_iff_le.mp`",
+      "error_class": "unknown identifier",
+      "latency_ms": 86729.83,
+      "lean_ms": 8302.07,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem spindle_speed_sq_bounds {\u039b n_sq m_sq : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hm0 : 0 \u2264 m_sq) (hmn : m_sq \u2264 n_sq) :\n    n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq \u2227\n      n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 \u039b ^ 2 * n_sq \u2227\n      \u039b ^ 2 * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq :=\n  by\n  have h1 : 1 \u2264 \u039b := h\u039b\n  have h2 : 0 \u2264 m_sq := hm0\n  have h3 : m_sq \u2264 n_sq := hmn\n  have h_sq : 1 \u2264 \u039b ^ 2 := by\n    have h_ge : 0 \u2264 \u039b := by\n      -- 1 \u2264 \u039b implies 0 \u2264 \u039b\n      exact (le_of_lt).mp h1\n    exact (sq_pos_of_pos).mp h_ge\n  have h_diff : 0 \u2264 \u039b ^ 2 - 1 := by\n    exact (le_sub_iff_le).mp (sub_le_self (sq_pos_of_pos).mp (le_of_lt).mp h1)\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod : 0 \u2264 (\u039b ^ 2 - 1) * m_sq := by\n      exact mul_nonneg_nonneg h_diff h2\n    exact le_add_right h_prod\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod_n : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := by\n      exact mul_le_mul_of_nonneg h_diff h3\n    have h_sum : n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := by\n      exact le_add_right (by linarith)",
+      "proof_body": "by\n  have h1 : 1 \u2264 \u039b := h\u039b\n  have h2 : 0 \u2264 m_sq := hm0\n  have h3 : m_sq \u2264 n_sq := hmn\n  have h_sq : 1 \u2264 \u039b ^ 2 := by\n    have h_ge : 0 \u2264 \u039b := by\n      -- 1 \u2264 \u039b implies 0 \u2264 \u039b\n      exact (le_of_lt).mp h1\n    exact (sq_pos_of_pos).mp h_ge\n  have h_diff : 0 \u2264 \u039b ^ 2 - 1 := by\n    exact (le_sub_iff_le).mp (sub_le_self (sq_pos_of_pos).mp (le_of_lt).mp h1)\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod : 0 \u2264 (\u039b ^ 2 - 1) * m_sq := by\n      exact mul_nonneg_nonneg h_diff h2\n    exact le_add_right h_prod\n  \u00b7 constructor\n  \u00b7 by\n    have h_prod_n : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := by\n      exact mul_le_mul_of_nonneg h_diff h3\n    have h_sum : n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := by\n      exact le_add_right (by linarith)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_2.lean:37:23: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression\n  le_of_lt\nof type\n  ?m.166 < ?m.167 \u2192 ?m.166 \u2264 ?m.167\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_2.lean:38:26: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression\n  sq_pos_of_pos\nof type `0 < ?m.171 \u2192 0 < ?m.171 ^ 2`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_2.lean:40:11: error(lean.unknownIdentifier): Unknown identifier `le_sub_iff_le`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_2.lean:43:4: error: Tactic `constructor` failed: target is not an inductive datatype\ncase left\n\u039b n_sq m_sq : \u211d\nh\u039b : 1 \u2264 \u039b",
+      "error_class": "unknown identifier",
+      "latency_ms": 93105.8,
+      "lean_ms": 8083.76,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem spindle_speed_sq_bounds {\u039b n_sq m_sq : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (hm0 : 0 \u2264 m_sq) (hmn : m_sq \u2264 n_sq) :\n    n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq \u2227\n      n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 \u039b ^ 2 * n_sq \u2227\n      \u039b ^ 2 * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * m_sq :=\n  by\n  have h_sq_ge : 1 \u2264 \u039b ^ 2 := by\n    have h_pos : 0 \u2264 \u039b := (le_of_lt h\u039b).mp\n    exact (sq_pos_of_pos).mp h_pos\n  have h_diff : 0 \u2264 \u039b ^ 2 - 1 := (le_sub_iff_le).mp (sub_le_self h_sq_ge)\n  have h_prod_nonneg : 0 \u2264 (\u039b ^ 2 - 1) * m_sq := mul_nonneg_nonneg h_diff hm0\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_le : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := mul_le_mul_of_nonneg h_diff hmn\n    exact le_add_right (by linarith) h_le\n  \u00b7 constructor\n  \u00b7 by\n    have h_le : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := mul_le_mul_of_nonneg h_diff hmn\n    have h_sum : n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := le_add_right (by linarith) h_le\n    have h_final : n_sq + (\u039b ^ 2 - 1) * n_sq \u2264 \u039b ^ 2 * n_sq := by\n      have h_less : (\u039b ^ 2 - 1) * n_sq \u2264 (\u039b ^ 2 - 1) * n_sq := rfl\n      have h_plus : n_sq + (\u039b ^ 2 - 1) * n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := rfl",
+      "proof_body": "by\n  have h_sq_ge : 1 \u2264 \u039b ^ 2 := by\n    have h_pos : 0 \u2264 \u039b := (le_of_lt h\u039b).mp\n    exact (sq_pos_of_pos).mp h_pos\n  have h_diff : 0 \u2264 \u039b ^ 2 - 1 := (le_sub_iff_le).mp (sub_le_self h_sq_ge)\n  have h_prod_nonneg : 0 \u2264 (\u039b ^ 2 - 1) * m_sq := mul_nonneg_nonneg h_diff hm0\n  \n  constructor\n  \u00b7 constructor\n  \u00b7 by\n    have h_le : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := mul_le_mul_of_nonneg h_diff hmn\n    exact le_add_right (by linarith) h_le\n  \u00b7 constructor\n  \u00b7 by\n    have h_le : (\u039b ^ 2 - 1) * m_sq \u2264 (\u039b ^ 2 - 1) * n_sq := mul_le_mul_of_nonneg h_diff hmn\n    have h_sum : n_sq + (\u039b ^ 2 - 1) * m_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := le_add_right (by linarith) h_le\n    have h_final : n_sq + (\u039b ^ 2 - 1) * n_sq \u2264 \u039b ^ 2 * n_sq := by\n      have h_less : (\u039b ^ 2 - 1) * n_sq \u2264 (\u039b ^ 2 - 1) * n_sq := rfl\n      have h_plus : n_sq + (\u039b ^ 2 - 1) * n_sq \u2264 n_sq + (\u039b ^ 2 - 1) * n_sq := rfl",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_3.lean:32:26: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  le_of_lt ?m.149\nhas type `Preorder.toLE.1 ?m.147 ?m.148` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_speed_sq_bounds_3.lean:32:36: error: Application type mismatch: The argument\n  h\u039b\nhas type\n  1 \u2264 \u039b\nbut is expected to have type\n  ?m.147 < ?m.148\nin the application\n  le_of_lt h\u039b\nNote: The following definitions were not unfolded because their definition is not exposed:",
+      "error_class": "unknown identifier",
+      "latency_ms": 98849.0,
+      "lean_ms": 7582.49,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 121570.93,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 101365.34,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

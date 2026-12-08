@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.spindle_eps_distortion_comparison",
+  "raw_name": "spindle_eps_distortion_comparison",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/07ba22fc-5b91-409f-8715-8b7f0ad39398/scratch/spindle_t0_rem2.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem spindle_eps_distortion_comparison {N : \u2115} (hN : 2 \u2264 N) {K h \u03b5 R_eps w : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5) (h8 : 8 * \u03b5 < h)\n    (hR : R_eps = Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi)\n    (hw0 : 0 \u2264 w) (hw_piR : w \u2264 Real.pi * R_eps) :\n    Real.sqrt K * max (w - h) 0 \u2264\n      Real.sqrt (((N : \u211d) - 1) / R_eps ^ 2) * max (w - 4 * \u03b5) 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T21:03:08Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.midsphere_strong_threshold_lt",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.distortionTau_one_two_half",
+    "RoughRicciPolytopes.midsphere_strong_ratio_lt",
+    "RoughRicciPolytopes.polytopeGraphDistortion",
+    "RoughRicciPolytopes.quantile_eps_exp_mul_log",
+    "RoughRicciPolytopes.bm_one_eps_pos",
+    "RoughRicciPolytopes.quantileL",
+    "RoughRicciPolytopes.rem_diaconis_stroock_comparison",
+    "RoughRicciPolytopes.weak_bm_eps_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem spindle_eps_distortion_comparison {N : \u2115} (hN : 2 \u2264 N) {K h \u03b5 R_eps w : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5) (h8 : 8 * \u03b5 < h)\n    (hR : R_eps = Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi)\n    (hw0 : 0 \u2264 w) (hw_piR : w \u2264 Real.pi * R_eps) :\n    Real.sqrt K * max (w - h) 0 \u2264\n      Real.sqrt (((N : \u211d) - 1) / R_eps ^ 2) * max (w - 4 * \u03b5) 0 :=\n  by\n  tauto",
+      "proof_body": "by\n  tauto",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_1.lean:30:2: error: Tactic `tauto` failed\nN : \u2115\nhN : 2 \u2264 N\nK h \u03b5 R_eps w : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nh8 : 8 * \u03b5 < h\nhR : R_eps = \u221a((\u2191N - 1) / K) + (h - 4 * \u03b5) / Real.pi\nhw0 : 0 \u2264 w\nhw_piR : w \u2264 Real.pi * R_eps\n\u22a2 \u221aK * max (w - h) 0 \u2264 \u221a((\u2191N - 1) / R_eps ^ 2) * max (w - 4 * \u03b5) 0",
+      "error_class": "other",
+      "latency_ms": 55986.31,
+      "lean_ms": 8948.83,
+      "tokens": 194,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem spindle_eps_distortion_comparison {N : \u2115} (hN : 2 \u2264 N) {K h \u03b5 R_eps w : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5) (h8 : 8 * \u03b5 < h)\n    (hR : R_eps = Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi)\n    (hw0 : 0 \u2264 w) (hw_piR : w \u2264 Real.pi * R_eps) :\n    Real.sqrt K * max (w - h) 0 \u2264\n      Real.sqrt (((N : \u211d) - 1) / R_eps ^ 2) * max (w - 4 * \u03b5) 0 :=\n  by\n  rw [max_of]\n  \u00b7 rw [max_of]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_",
+      "proof_body": "by\n  rw [max_of]\n  \u00b7 rw [max_of]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_rewrite [h8]\n    \u00b7 mut_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_2.lean:32:7: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_2.lean:30:6: error(lean.unknownIdentifier): Unknown identifier `max_of`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_2.lean:29:2: error: unsolved goals\nN : \u2115\nhN : 2 \u2264 N\nK h \u03b5 R_eps w : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nh8 : 8 * \u03b5 < h\nhR : R_eps = \u221a((\u2191N - 1) / K) + (h - 4 * \u03b5) / Real.pi\nhw0 : 0 \u2264 w\nhw_piR : w \u2264 Real.pi * R_eps",
+      "error_class": "unknown identifier",
+      "latency_ms": 82446.46,
+      "lean_ms": 4696.15,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem spindle_eps_distortion_comparison {N : \u2115} (hN : 2 \u2264 N) {K h \u03b5 R_eps w : \u211d}\n    (hK : 0 < K) (h\u03b5 : 0 < \u03b5) (h8 : 8 * \u03b5 < h)\n    (hR : R_eps = Real.sqrt (((N : \u211d) - 1) / K) + (h - 4 * \u03b5) / Real.pi)\n    (hw0 : 0 \u2264 w) (hw_piR : w \u2264 Real.pi * R_eps) :\n    Real.sqrt K * max (w - h) 0 \u2264\n      Real.sqrt (((N : \u211d) - 1) / R_eps ^ 2) * max (w - 4 * \u03b5) 0 :=\n  by\n  rw [max_def]\n  \u00b7 rw [max_def]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlin",
+      "proof_body": "by\n  rw [max_def]\n  \u00b7 rw [max_def]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlinarith [h8]\n    \u00b7 by nlin",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_3.lean:32:4: error: unsolved goals\nN : \u2115\nhN : 2 \u2264 N\nK h \u03b5 R_eps w : \u211d\nhK : 0 < K\nh\u03b5 : 0 < \u03b5\nh8 : 8 * \u03b5 < h\nhR : R_eps = \u221a((\u2191N - 1) / K) + (h - 4 * \u03b5) / Real.pi\nhw0 : 0 \u2264 w\nhw_piR : w \u2264 Real.pi * R_eps\n\u22a2 (\u221aK * if w - h \u2264 0 then 0 else w - h) \u2264 \u221a((\u2191N - 1) / R_eps ^ 2) * if w - 4 * \u03b5 \u2264 0 then 0 else w - 4 * \u03b5\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w2-spindle-d2b805fe/.agents/gemma_scratch/RoughRicciPolytopes.spindle_eps_distortion_comparison_3.lean:32:6: error: unexpected token 'by'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 53503.19,
+      "lean_ms": 8637.4,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 131331.12,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 136825.17,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
