@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.log_bm_sq_bound",
+  "raw_name": "log_bm_sq_bound",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.log_bm_sq_bound_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem log_bm_sq_bound {K A B D : \u211d} (hK : 0 < K) (hA : 0 < A) (hB : 0 < B) (_hD : 0 \u2264 D)\n    (h : let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n      0 \u2264 (1 - t) * A + t * B - K / 2 * t * (1 - t) * D ^ 2) :\n    D \u2264 Real.sqrt (2 / K) * (Real.sqrt A + Real.sqrt B)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T04:11:04Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.log_bm_optimal_t_mem_Icc",
+    "RoughRicciPolytopes.log_bm_sharpness_ratio_formula",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.lambda_talagrand_ball_bound_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem log_bm_sq_bound {K A B D : \u211d} (hK : 0 < K) (hA : 0 < A) (hB : 0 < B) (_hD : 0 \u2264 D)\n    (h : let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n      0 \u2264 (1 - t) * A + t * B - K / 2 * t * (1 - t) * D ^ 2) :\n    D \u2264 Real.sqrt (2 / K) * (Real.sqrt A + Real.sqrt B) :=\n  by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have h_t_pos : 0 < t := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_pos hsA (by linarith), ?_\u27e9\n    rw [sub_pos, div_lt_one (by linarith)]\n    linarith\n  have h_t_le_1 : t \u2264 1 := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_nonneg hsA.le (by linarith), ?_\u27e9\n    exact div_le_one_of_le\u2080 (by linarith) (by linarith)\n  \n  -- Simplify (1-t)*A + t*B\n  -- A*(1 - sqrt(A)/(sqrt(A)+sqrt(B))) + B*(sqrt(A)/(sqrt(A)+sqrt(B)))\n  -- = A * (sqrt(B)/(sqrt(A)+sqrt(B))) + B * (sqrt(A)/(sqrt(A)+sqrt(B)))\n  -- = (A*sqrt(B) + B*sqrt(A)) / (sqrt(A)+sqrt(B))\n  -- = sqrt(A)*sqrt(B) * (sqrt(A) + sqrt(B)) / (sqrt(A)+sqrt(B))\n  -- = sqrt(A)*sqrt(B)\n  have h_expr : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    have h_t_den : Real.sqrt A + Real.sqrt B = (Real.sqrt A + Real.sqrt B) := by rw [add_comm]\n    have h_t_num : (Real.sqrt A + Real.sqrt B) * (Real.sqrt A / (Real.sqrt A +",
+      "proof_body": "by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have h_t_pos : 0 < t := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_pos hsA (by linarith), ?_\u27e9\n    rw [sub_pos, div_lt_one (by linarith)]\n    linarith\n  have h_t_le_1 : t \u2264 1 := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_nonneg hsA.le (by linarith), ?_\u27e9\n    exact div_le_one_of_le\u2080 (by linarith) (by linarith)\n  \n  -- Simplify (1-t)*A + t*B\n  -- A*(1 - sqrt(A)/(sqrt(A)+sqrt(B))) + B*(sqrt(A)/(sqrt(A)+sqrt(B)))\n  -- = A * (sqrt(B)/(sqrt(A)+sqrt(B))) + B * (sqrt(A)/(sqrt(A)+sqrt(B)))\n  -- = (A*sqrt(B) + B*sqrt(A)) / (sqrt(A)+sqrt(B))\n  -- = sqrt(A)*sqrt(B) * (sqrt(A) + sqrt(B)) / (sqrt(A)+sqrt(B))\n  -- = sqrt(A)*sqrt(B)\n  have h_expr : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    have h_t_den : Real.sqrt A + Real.sqrt B = (Real.sqrt A + Real.sqrt B) := by rw [add_comm]\n    have h_t_num : (Real.sqrt A + Real.sqrt B) * (Real.sqrt A / (Real.sqrt A +",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:60:78: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:43:11: error: Invalid `\u27e8...\u27e9` notation: The expected type\n  Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 0)) \u22ef ((\u221aA).cauchy * ((\u221aA).cauchy + (\u221aB).cauchy)\u207b\u00b9)\nis not an inductive type\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:44:8: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:49:11: error: Invalid `\u27e8...\u27e9` notation: The expected type `t < 1 \u2228 t = 1` has more than one constructor\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:50:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_1.lean:60:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u211d \u211d (Sort ?u.148)\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+      "error_class": "type mismatch",
+      "latency_ms": 133890.32,
+      "lean_ms": 11440.75,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem log_bm_sq_bound {K A B D : \u211d} (hK : 0 < K) (hA : 0 < A) (hB : 0 < B) (_hD : 0 \u2264 D)\n    (h : let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n      0 \u2264 (1 - t) * A + t * B - K / 2 * t * (1 - t) * D ^ 2) :\n    D \u2264 Real.sqrt (2 / K) * (Real.sqrt A + Real.sqrt B) :=\n  by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  -- Simplify (1 - t) * A + t * B\n  -- 1 - t = 1 - (sqrt(A) / (sqrt(A) + sqrt(B))) = sqrt(B) / (sqrt(A) + sqrt(B))\n  -- (1 - t) * A = A * sqrt(B) / (sqrt(A) + sqrt(B))\n  -- t * B = B * sqrt(A) / (sqrt(A) + sqrt(B))\n  -- (1 - t) * A + t * B = (A * sqrt(B) + B * sqrt(A)) / (sqrt(A) + sqrt(B))\n  --               = sqrt(A) * sqrt(B) * (sqrt(A) + sqrt(B)) / (sqrt(A) + sqrt(B))\n  --               = sqrt(A) * sqrt(B)\n  have h_sum : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    have h1 : 1 - t = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n      simp [t]\n      linarith\n    have h2 : t = Real.sqrt A / (Real.sqrt A + Real.sqrt B) := by\n      simp [t]\n    rw [h1, h2]\n    simp [t]\n    ring",
+      "proof_body": "by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  -- Simplify (1 - t) * A + t * B\n  -- 1 - t = 1 - (sqrt(A) / (sqrt(A) + sqrt(B))) = sqrt(B) / (sqrt(A) + sqrt(B))\n  -- (1 - t) * A = A * sqrt(B) / (sqrt(A) + sqrt(B))\n  -- t * B = B * sqrt(A) / (sqrt(A) + sqrt(B))\n  -- (1 - t) * A + t * B = (A * sqrt(B) + B * sqrt(A)) / (sqrt(A) + sqrt(B))\n  --               = sqrt(A) * sqrt(B) * (sqrt(A) + sqrt(B)) / (sqrt(A) + sqrt(B))\n  --               = sqrt(A) * sqrt(B)\n  have h_sum : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    have h1 : 1 - t = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n      simp [t]\n      linarith\n    have h2 : t = Real.sqrt A / (Real.sqrt A + Real.sqrt B) := by\n      simp [t]\n    rw [h1, h2]\n    simp [t]\n    ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_2.lean:50:6: error: linarith failed to find a contradiction\ncase h1\nK A B D : \u211d\nhK : 0 < K\nhA : 0 < A\nhB : 0 < B\n_hD : 0 \u2264 D\nh :\n  let t := \u221aA / (\u221aA + \u221aB);\n  0 \u2264 (1 - t) * A + t * B - K / 2 * t * (1 - t) * D ^ 2\nt : \u211d := \u221aA / (\u221aA + \u221aB)\na\u271d : 1 - \u221aA / (\u221aA + \u221aB) < \u221aB / (\u221aA + \u221aB)",
+      "error_class": "unsolved goals",
+      "latency_ms": 152858.87,
+      "lean_ms": 11618.51,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem log_bm_sq_bound {K A B D : \u211d} (hK : 0 < K) (hA : 0 < A) (hB : 0 < B) (_hD : 0 \u2264 D)\n    (h : let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n      0 \u2264 (1 - t) * A + t * B - K / 2 * t * (1 - t) * D ^ 2) :\n    D \u2264 Real.sqrt (2 / K) * (Real.sqrt A + Real.sqrt B) :=\n  by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have h_sum : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    calc (1 - t) * A + t * B = (1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B))) * A + (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) * B := by \n      simp [t]\n    \u27e8_\u27e9\n    .simp\n    .linarith\n    .rewrite [_]\n    .simp\n    .ring\n  \n  have h_t_bounds : 0 < t \u2227 t < 1 := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_pos hsA (by linarith), ?_\u27e9\n    rw [sub_pos, div_lt_one (by linarith)]\n    linarith\n  \n  let h_t_pos := h_t_bounds.left\n  let h_t_lt1 := h_t_bounds.right",
+      "proof_body": "by\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have h_sum : (1 - t) * A + t * B = Real.sqrt A * Real.sqrt B := by\n    calc (1 - t) * A + t * B = (1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B))) * A + (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) * B := by \n      simp [t]\n    \u27e8_\u27e9\n    .simp\n    .linarith\n    .rewrite [_]\n    .simp\n    .ring\n  \n  have h_t_bounds : 0 < t \u2227 t < 1 := by\n    have hsA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n    have hsB : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n    refine \u27e8div_pos hsA (by linarith), ?_\u27e9\n    rw [sub_pos, div_lt_one (by linarith)]\n    linarith\n  \n  let h_t_pos := h_t_bounds.left\n  let h_t_lt1 := h_t_bounds.right",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_3.lean:42:14: error: unexpected token '\u27e8'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_3.lean:42:6: error(lean.unknownIdentifier): Unknown identifier `simp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_3.lean:42:6: error: invalid 'calc' step, left-hand side is\n  true : Bool\nbut previous right-hand side is\n  (1 - \u221aA / (\u221aA + \u221aB)) * A + \u221aA / (\u221aA + \u221aB) * B : \u211d\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sq_bound_3.lean:41:138: error: unsolved goals\nK A B D : \u211d\nhK : 0 < K\nhA : 0 < A\nhB : 0 < B\n_hD : 0 \u2264 D",
+      "error_class": "unknown identifier",
+      "latency_ms": 147625.39,
+      "lean_ms": 11304.45,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 185052.88,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 158280.08,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

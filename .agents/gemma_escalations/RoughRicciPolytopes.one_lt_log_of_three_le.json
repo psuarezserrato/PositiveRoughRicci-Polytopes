@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.one_lt_log_of_three_le",
+  "raw_name": "one_lt_log_of_three_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.one_lt_log_of_three_le_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem one_lt_log_of_three_le {M : \u2115} (hM : 3 \u2264 M) : 1 < Real.log (M : \u211d)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T15:54:25Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.cube_three_diam_lt",
+    "RoughRicciPolytopes.one_le_of_three_le",
+    "RoughRicciPolytopes.sqrt_two_le_three_halves",
+    "RoughRicciPolytopes.real_mul_log_ge_neg_one",
+    "RoughRicciPolytopes.inv_open_weights_of_one_lt",
+    "RoughRicciPolytopes.two_le_of_three_le",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.quantileEps_pos_and_lt_one",
+    "RoughRicciPolytopes.facet_curv_pos_of_three_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem one_lt_log_of_three_le {M : \u2115} (hM : 3 \u2264 M) : 1 < Real.log (M : \u211d) :=\n  by\n  norm_indirect h\n  _ \\<\u00b7\u3009\n  linarith",
+      "proof_body": "by\n  norm_indirect h\n  _ \\<\u00b7\u3009\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_1.lean:12:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_1.lean:11:2: error: unsolved goals\nM : \u2115\nhM : 3 \u2264 M\n\u22a2 1 < Real.log \u2191M",
+      "error_class": "unsolved goals",
+      "latency_ms": 57708.18,
+      "lean_ms": 14736.61,
+      "tokens": 63,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem one_lt_log_of_three_le {M : \u2115} (hM : 3 \u2264 M) : 1 < Real.log (M : \u211d) :=\n  by\n  have h3le : 3 \u2264 M := hM\n  have h3 : 3 \u2264 3 := Nat.le_refl 3\n  have h3le3 : 3 \u2264 M := Nat.le_trans h3 h3le\n  have h3_le_M : 3 \u2264 M := h3le3\n  have h_log : Real.log (3 : \u211d) > 1 := by\n    apply Real.log_lt_of_gt\n    norm_num\n  have h_ge : (3 : \u211d) \u2264 (M : \u211d) := Nat.le_coe.mp h3_le_M\n  have h_lt : Real.log (3 : \u211d) \u2264 Real.log (M : \u211d) := by\n    apply Real.log_le_of_nonneg\n    norm_num\n  have h_comp : Real.log (3 : \u211d) > 1 := h_log\n  linarith",
+      "proof_body": "by\n  have h3le : 3 \u2264 M := hM\n  have h3 : 3 \u2264 3 := Nat.le_refl 3\n  have h3le3 : 3 \u2264 M := Nat.le_trans h3 h3le\n  have h3_le_M : 3 \u2264 M := h3le3\n  have h_log : Real.log (3 : \u211d) > 1 := by\n    apply Real.log_lt_of_gt\n    norm_num\n  have h_ge : (3 : \u211d) \u2264 (M : \u211d) := Nat.le_coe.mp h3_le_M\n  have h_lt : Real.log (3 : \u211d) \u2264 Real.log (M : \u211d) := by\n    apply Real.log_le_of_nonneg\n    norm_num\n  have h_comp : Real.log (3 : \u211d) > 1 := h_log\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_2.lean:17:10: error(lean.unknownIdentifier): Unknown constant `Real.log_lt_of_gt`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_2.lean:18:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_2.lean:19:35: error(lean.unknownIdentifier): Unknown constant `Nat.le_coe.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_2.lean:21:10: error(lean.unknownIdentifier): Unknown constant `Real.log_le_of_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_2.lean:22:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 85748.39,
+      "lean_ms": 13786.94,
+      "tokens": 262,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem one_lt_log_of_three_le {M : \u2115} (hM : 3 \u2264 M) : 1 < Real.log (M : \u211d) :=\n  by\n  have h3 : 3 \u2264 M := hM\n  have h3le : 3 \u2264 3 := Nat.le_refl 3\n  have h3_le_M : 3 \u2264 M := Nat.le_trans h3le h3\n  have h_ge : (3 : \u211d) \u2264 (M : \u211d) := Nat.le_coe.mp h3_le_M\n  have h_log_3 : Real.log (3 : \u211d) > 1 := by\n    apply Real.log_lt_of_gt\n    norm_num\n  have h_log_le : Real.log (3 : \u211d) \u2264 Real.log (M : \u211d) := by\n    apply Real.log_le_of_nonneg\n    exact h_ge\n  linarith",
+      "proof_body": "by\n  have h3 : 3 \u2264 M := hM\n  have h3le : 3 \u2264 3 := Nat.le_refl 3\n  have h3_le_M : 3 \u2264 M := Nat.le_trans h3le h3\n  have h_ge : (3 : \u211d) \u2264 (M : \u211d) := Nat.le_coe.mp h3_le_M\n  have h_log_3 : Real.log (3 : \u211d) > 1 := by\n    apply Real.log_lt_of_gt\n    norm_num\n  have h_log_le : Real.log (3 : \u211d) \u2264 Real.log (M : \u211d) := by\n    apply Real.log_le_of_nonneg\n    exact h_ge\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_3.lean:15:35: error(lean.unknownIdentifier): Unknown constant `Nat.le_coe.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_3.lean:17:10: error(lean.unknownIdentifier): Unknown constant `Real.log_lt_of_gt`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_3.lean:18:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_3.lean:20:10: error(lean.unknownIdentifier): Unknown constant `Real.log_le_of_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.one_lt_log_of_three_le_3.lean:21:4: error: No goals to be solved",
+      "error_class": "unknown identifier",
+      "latency_ms": 82960.06,
+      "lean_ms": 12598.63,
+      "tokens": 228,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 226407.48,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 203760.73,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

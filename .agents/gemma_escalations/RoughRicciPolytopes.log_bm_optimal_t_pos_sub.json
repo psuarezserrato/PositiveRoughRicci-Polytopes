@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+  "raw_name": "log_bm_optimal_t_pos_sub",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem log_bm_optimal_t_pos_sub {A B : \u211d} (hA : 0 < A) (hB : 0 < B) :\n    0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) \u2227\n      0 < 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T03:48:04Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.log_bm_optimal_t_mem_Icc",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.log_bm_sharpness_ratio_formula",
+    "RoughRicciPolytopes.log_bm_optimal_t_identity",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_eps_pos",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem log_bm_optimal_t_pos_sub {A B : \u211d} (hA : 0 < A) (hB : 0 < B) :\n    0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) \u2227\n      0 < 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) :=\n  by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  have hsub : 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext x\n    have h_eq : 1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) = (Real.sqrt A + Real.sqrt B - Real.sqrt A) / (Real.sqrt A + Real.sqrt B) := by\n      simp [Real.sqrt_pos]\n      tauto\n    rw [h_eq]\n    simp\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  refine \u27e8hdiv, hsub_pos.trans (by rw [hsub])\u27e9",
+      "proof_body": "by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  have hsub : 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext x\n    have h_eq : 1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) = (Real.sqrt A + Real.sqrt B - Real.sqrt A) / (Real.sqrt A + Real.sqrt B) := by\n      simp [Real.sqrt_pos]\n      tauto\n    rw [h_eq]\n    simp\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  refine \u27e8hdiv, hsub_pos.trans (by rw [hsub])\u27e9",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_1.lean:21:4: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_1.lean:28:32: error: unsolved goals\nA B : \u211d\nhA : 0 < A\nhB : 0 < B\nhsa : 0 < \u221aA\nhsb : 0 < \u221aB\nhsum : 0 < \u221aA + \u221aB\nhdiv : 0 < \u221aA / (\u221aA + \u221aB)\nhsub : 1 - \u221aA / (\u221aA + \u221aB) = \u221aB / (\u221aA + \u221aB)",
+      "error_class": "unsolved goals",
+      "latency_ms": 122594.79,
+      "lean_ms": 11274.93,
+      "tokens": 386,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem log_bm_optimal_t_pos_sub {A B : \u211d} (hA : 0 < A) (hB : 0 < B) :\n    0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) \u2227\n      0 < 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) :=\n  by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have hsub_eq : 1 - t = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext _\n    simp [t]\n    tauto\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  have h_final : 0 < 1 - t := hsub_pos.trans (by rw [hsub_eq])\n  exact \u27e8hdiv, h_final\u27e9",
+      "proof_body": "by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  let t := Real.sqrt A / (Real.sqrt A + Real.sqrt B)\n  have hsub_eq : 1 - t = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext _\n    simp [t]\n    tauto\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  have h_final : 0 < 1 - t := hsub_pos.trans (by rw [hsub_eq])\n  exact \u27e8hdiv, h_final\u27e9",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_2.lean:22:4: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_2.lean:26:46: error: unsolved goals\nA B : \u211d\nhA : 0 < A\nhB : 0 < B\nhsa : 0 < \u221aA\nhsb : 0 < \u221aB\nhsum : 0 < \u221aA + \u221aB\nhdiv : 0 < \u221aA / (\u221aA + \u221aB)\nt : \u211d := \u221aA / (\u221aA + \u221aB)",
+      "error_class": "unsolved goals",
+      "latency_ms": 101537.31,
+      "lean_ms": 10724.27,
+      "tokens": 340,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem log_bm_optimal_t_pos_sub {A B : \u211d} (hA : 0 < A) (hB : 0 < B) :\n    0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) \u2227\n      0 < 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) :=\n  by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  have h_sub_eq : 1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext x\n    simp [Real.sqrt_pos]\n    tauto\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  refine \u27e8hdiv, hsub_pos.trans (by rw [h_sub_eq])\u27e9",
+      "proof_body": "by\n  have hsa : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA\n  have hsb : 0 < Real.sqrt B := Real.sqrt_pos.mpr hB\n  have hsum : 0 < Real.sqrt A + Real.sqrt B := add_pos hsa hsb\n  have hdiv : 0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) := div_pos hsa hsum\n  have h_sub_eq : 1 - (Real.sqrt A / (Real.sqrt A + Real.sqrt B)) = Real.sqrt B / (Real.sqrt A + Real.sqrt B) := by\n    ext x\n    simp [Real.sqrt_pos]\n    tauto\n  have hsub_pos : 0 < Real.sqrt B / (Real.sqrt A + Real.sqrt B) := div_pos hsb hsum\n  refine \u27e8hdiv, hsub_pos.trans (by rw [h_sub_eq])\u27e9",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_3.lean:21:4: error: No applicable extensionality theorem found for type\n  \u211d\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_3.lean:25:32: error: unsolved goals\nA B : \u211d\nhA : 0 < A\nhB : 0 < B\nhsa : 0 < \u221aA\nhsb : 0 < \u221aB\nhsum : 0 < \u221aA + \u221aB\nhdiv : 0 < \u221aA / (\u221aA + \u221aB)\nh_sub_eq : 1 - \u221aA / (\u221aA + \u221aB) = \u221aB / (\u221aA + \u221aB)",
+      "error_class": "unsolved goals",
+      "latency_ms": 102567.03,
+      "lean_ms": 10594.87,
+      "tokens": 324,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 187688.22,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem log_bm_optimal_t_pos_sub {A B : \u211d} (hA : 0 < A) (hB : 0 < B) :\n    0 < Real.sqrt A / (Real.sqrt A + Real.sqrt B) \u2227\n      0 < 1 - Real.sqrt A / (Real.sqrt A + Real.sqrt B) :=\n  by\n  let x := Real.sqrt A\n      let y := Real.sqrt B\n      let hx : 0 < x := Real.sqrt_pos.mpr hA\n      let hy : 0 < y := Real.sqrt_pos.mpr hB\n      let hsum : 0 < x + y := add_pos hx hy\n      let h1 : 0 < x / (x + y) := div_pos hx hsum\n      let h2 : 0 < y / (x + y) := div_pos hy hsum\n      let h_eq : 1 - x / (x + y) = y / (x + y) := by\n        ext _\n        simp [x, y]\n        tauto",
+      "proof_body": "by\n  let x := Real.sqrt A\n      let y := Real.sqrt B\n      let hx : 0 < x := Real.sqrt_pos.mpr hA\n      let hy : 0 < y := Real.sqrt_pos.mpr hB\n      let hsum : 0 < x + y := add_pos hx hy\n      let h1 : 0 < x / (x + y) := div_pos hx hsum\n      let h2 : 0 < y / (x + y) := div_pos hy hsum\n      let h_eq : 1 - x / (x + y) = y / (x + y) := by\n        ext _\n        simp [x, y]\n        tauto",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_5.lean:15:2: error: unsolved goals\nA B : \u211d\nhA : 0 < A\nhB : 0 < B\nx : \u211d := \u221aA\n\u22a2 0 < \u221aA / (\u221aA + \u221aB) \u2227 0 < 1 - \u221aA / (\u221aA + \u221aB)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_optimal_t_pos_sub_5.lean:17:6: error: unexpected token 'let'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 183758.06,
+      "lean_ms": 11690.47,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

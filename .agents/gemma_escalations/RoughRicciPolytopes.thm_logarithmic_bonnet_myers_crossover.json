@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover",
+  "raw_name": "thm_logarithmic_bonnet_myers_crossover",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem thm_logarithmic_bonnet_myers_crossover {\u039b h K N m_min : \u211d} (h\u039b : 0 < \u039b) (hK : 0 < K)\n    (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2227\n    (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) \u2192\n      \u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) <\n        \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h))",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T16:54:55Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_pairwise",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_diam",
+    "RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_finite_arcsin",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_sharpness",
+    "RoughRicciPolytopes.thm_weak_bonnet_myers_one",
+    "RoughRicciPolytopes.thm_weak_lambda_bonnet_myers",
+    "RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_of_weak"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem thm_logarithmic_bonnet_myers_crossover {\u039b h K N m_min : \u211d} (h\u039b : 0 < \u039b) (hK : 0 < K)\n    (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2227\n    (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) \u2192\n      \u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) <\n        \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) :=\n  by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  let h_bounded := (h\u039b.trans (by positivity))\n  let h_nonneg := (by positivity)\n  let h_plus := (by positivity)\n  \n  -- The first part of the AND is the biconditional\n  let h1 : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K)) \u2194 (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) := hcross\n  \n  -- The second part of the AND is the implication\n  -- We need to show: (1/m_min < exp(pi^2*(N-1)/8)) -> (\u039b*(sqrt(...) + h) < \u039b*(pi*sqrt(...) + h))\n  -- Given h >= 0 and \u039b > 0.\n  let h2 : (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2192 (\u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) := by\n    intro h_imply\n    have h_cross : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K)) := h1.mp h_imply\n    have h_lt : (Real.sqrt ((8 / K) * Real.log (1 / m",
+      "proof_body": "by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  let h_bounded := (h\u039b.trans (by positivity))\n  let h_nonneg := (by positivity)\n  let h_plus := (by positivity)\n  \n  -- The first part of the AND is the biconditional\n  let h1 : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K)) \u2194 (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) := hcross\n  \n  -- The second part of the AND is the implication\n  -- We need to show: (1/m_min < exp(pi^2*(N-1)/8)) -> (\u039b*(sqrt(...) + h) < \u039b*(pi*sqrt(...) + h))\n  -- Given h >= 0 and \u039b > 0.\n  let h2 : (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2192 (\u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) := by\n    intro h_imply\n    have h_cross : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K)) := h1.mp h_imply\n    have h_lt : (Real.sqrt ((8 / K) * Real.log (1 / m",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_1.lean:52:53: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_1.lean:39:33: error: not a positivity goal\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_1.lean:37:2: error: unsolved goals\n\u039b h K N m_min : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhN : 1 \u2264 N\nhm_pos : 0 < m_min\nhm_le : m_min \u2264 1\nhcross : \u221a(8 / K * Real.log (1 / m_min)) < Real.pi * \u221a((N - 1) / K) \u2194\n  1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) :=\n  log_bm_crossover_iff hK hN hm_pos hm_le",
+      "error_class": "unsolved goals",
+      "latency_ms": 213625.92,
+      "lean_ms": 13870.11,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem thm_logarithmic_bonnet_myers_crossover {\u039b h K N m_min : \u211d} (h\u039b : 0 < \u039b) (hK : 0 < K)\n    (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2227\n    (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) \u2192\n      \u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) <\n        \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) :=\n  by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  constructor\n  \u00b7 exact hcross\n  \u00b7 intro h_exp\n    have h_sqrt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := \n      mp_emcc hcross.mp h_exp\n    have h_pos := by positivity\n    have h_lin : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := \n      by \n        have h_lt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := h_sqrt\n        have h_add : Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h < Real.pi * Real.sqrt ((N - 1) / K) + h := by\n          apply mem_add.mpr\n          \u00b7 exact h_lt\n          \u00b7 mut_tapprox (by rw [Real.add_comm]; exact h_pos)\n        exact h_add\n    have h_mul : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := \n      by \n        have h_pos2 : (Real.pi * Real.sqrt ((N - 1) / K) + h) > 0 := by\n          have h",
+      "proof_body": "by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  constructor\n  \u00b7 exact hcross\n  \u00b7 intro h_exp\n    have h_sqrt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := \n      mp_emcc hcross.mp h_exp\n    have h_pos := by positivity\n    have h_lin : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := \n      by \n        have h_lt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := h_sqrt\n        have h_add : Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h < Real.pi * Real.sqrt ((N - 1) / K) + h := by\n          apply mem_add.mpr\n          \u00b7 exact h_lt\n          \u00b7 mut_tapprox (by rw [Real.add_comm]; exact h_pos)\n        exact h_add\n    have h_mul : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := \n      by \n        have h_pos2 : (Real.pi * Real.sqrt ((N - 1) / K) + h) > 0 := by\n          have h",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_2.lean:51:13: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_2.lean:43:6: error(lean.unknownIdentifier): Unknown identifier `mp_emcc`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_2.lean:44:21: error: not a positivity goal",
+      "error_class": "unknown identifier",
+      "latency_ms": 223626.93,
+      "lean_ms": 14454.43,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem thm_logarithmic_bonnet_myers_crossover {\u039b h K N m_min : \u211d} (h\u039b : 0 < \u039b) (hK : 0 < K)\n    (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    (Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2227\n    (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) \u2192\n      \u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) <\n        \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) :=\n  by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  constructor\n  \u00b7 exact hcross\n  \u00b7 intro h_exp\n    _ := hcross.mp h_exp\n    have h_add : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n      have h_lt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := this\n      rcases h_lt\n      \u00b7 exact (add_lt_add_right (by positivity))\n      \u00b7 exact (add_lt_add_right (by positivity))\n    have h_mul : (\u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h)) < (\u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) := by\n      have h_pos := by positivity\n      rcases h_mul\n      \u00b7 exact (mul_lt_mul_right (by positivity))\n      \u00b7 exact (mul_lt_mul_right (by positivity))\n    exact h_mul",
+      "proof_body": "by\n  let hcross := log_bm_crossover_iff hK hN hm_pos hm_le\n  constructor\n  \u00b7 exact hcross\n  \u00b7 intro h_exp\n    _ := hcross.mp h_exp\n    have h_add : (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n      have h_lt : Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) := this\n      rcases h_lt\n      \u00b7 exact (add_lt_add_right (by positivity))\n      \u00b7 exact (add_lt_add_right (by positivity))\n    have h_mul : (\u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h)) < (\u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)) := by\n      have h_pos := by positivity\n      rcases h_mul\n      \u00b7 exact (mul_lt_mul_right (by positivity))\n      \u00b7 exact (mul_lt_mul_right (by positivity))\n    exact h_mul",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover_3.lean:42:4: error: unsolved goals\ncase right\n\u039b h K N m_min : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhN : 1 \u2264 N\nhm_pos : 0 < m_min\nhm_le : m_min \u2264 1\nhcross : \u221a(8 / K * Real.log (1 / m_min)) < Real.pi * \u221a((N - 1) / K) \u2194\n  1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) :=\n  log_bm_crossover_iff hK hN hm_pos hm_le\nh_exp : 1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)",
+      "error_class": "unsolved goals",
+      "latency_ms": 189146.69,
+      "lean_ms": 15491.14,
+      "tokens": 544,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: timed out",
+      "error_class": "timeout",
+      "latency_ms": 240003.84,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: timed out",
+      "error_class": "timeout",
+      "latency_ms": 240003.17,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls",
+  "raw_name": "weak_bm_theta_gt_of_dist_balls",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem weak_bm_theta_gt_of_dist_balls {K \u039b d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 / \u039b < thetaLambda K \u039b h dzz",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T03:23:19Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.bm_roughTheta_gt_of_dist_balls",
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.thetaLambda_mono_lambda_h_of_neg",
+    "RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg",
+    "RoughRicciPolytopes.thetaLambda_of_neg",
+    "RoughRicciPolytopes.thetaLambda_nonneg",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.thetaLambda_one",
+    "RoughRicciPolytopes.thetaLambda_one_zero",
+    "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_bm_theta_gt_of_dist_balls {K \u039b d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 / \u039b < thetaLambda K \u039b h dzz :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  have h1 : (B + h) < d\u2080\u2081 / \u039b := (hgap).div h\u039b\n  have h2 : d\u2080\u2081 / \u039b \u2264 (dz\u2080 + dzz + dz\u2081) / \u039b := (htri).div h\u039b\n  have h3 : (dz\u2080 + dzz + dz\u2081) / \u039b < (dz\u2080 + \u03b4 + dz\u2081 + \u03b4) / \u039b := (hz\u2080.le (\u03b4), hz\u2081.le (\u03b4)).sum.div h\u039b\n  have h4 : (dz\u2080 + \u03b4 + dz\u2081 + \u03b4) / \u039b < (dz\u2080 + 2 * \u03b4 + dz\u2081 + 2 * \u03b4) / \u039b := by norm_dim\n  have h5 : (dz\u2080 + 2 * \u03b4 + dz\u2081 + 2 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b := by norm_dim\n  have h6 : (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4 + (\u03b4 - (dz\u2080 + dz\u2081))) / \u039b := by norm_dim\n  have h7 : (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b + (\u03b4 - (dz\u2080 + dz\u2081)) / \u039b := by norm_dim\n  have h8 : dzz / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b := by\n    have h_add : dzz < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) := (htri).le.mp (by norm_dim)\n    exact h_add.div h\u039b\n  have h9 : (B + h) / \u039b < dzz / \u039b := (h1.le (h2.le (h3.le (h4.le (h5.le (h6.le (h7.le h8)))))).le.mp (by norm_dim)).le.mp (by norm_dim)\n  have h10 : (B + h)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  have h1 : (B + h) < d\u2080\u2081 / \u039b := (hgap).div h\u039b\n  have h2 : d\u2080\u2081 / \u039b \u2264 (dz\u2080 + dzz + dz\u2081) / \u039b := (htri).div h\u039b\n  have h3 : (dz\u2080 + dzz + dz\u2081) / \u039b < (dz\u2080 + \u03b4 + dz\u2081 + \u03b4) / \u039b := (hz\u2080.le (\u03b4), hz\u2081.le (\u03b4)).sum.div h\u039b\n  have h4 : (dz\u2080 + \u03b4 + dz\u2081 + \u03b4) / \u039b < (dz\u2080 + 2 * \u03b4 + dz\u2081 + 2 * \u03b4) / \u039b := by norm_dim\n  have h5 : (dz\u2080 + 2 * \u03b4 + dz\u2081 + 2 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b := by norm_dim\n  have h6 : (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4 + (\u03b4 - (dz\u2080 + dz\u2081))) / \u039b := by norm_dim\n  have h7 : (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b + (\u03b4 - (dz\u2080 + dz\u2081)) / \u039b := by norm_dim\n  have h8 : dzz / \u039b < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) / \u039b := by\n    have h_add : dzz < (dz\u2080 + 3 * \u03b4 + dz\u2081 + 3 * \u03b4) := (htri).le.mp (by norm_dim)\n    exact h_add.div h\u039b\n  have h9 : (B + h) / \u039b < dzz / \u039b := (h1.le (h2.le (h3.le (h4.le (h5.le (h6.le (h7.le h8)))))).le.mp (by norm_dim)).le.mp (by norm_dim)\n  have h10 : (B + h)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls_1.lean:32:77: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 133953.39,
+      "lean_ms": 12416.04,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_bm_theta_gt_of_dist_balls {K \u039b d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 / \u039b < thetaLambda K \u039b h dzz :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  -- Goal: B + \u03b4 / \u039b < max 0 (\u039b\u207b\u00b9 * dzz - h)\n  -- Since B + \u03b4 / \u039b > 0 (from hgap and hK > 0), this reduces to B + \u03b4 / \u039b < \u039b\u207b\u00b9 * dzz - h\n  have h_pos : 0 < B + \u03b4 / \u039b := by\n    have h1 : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081 := (hgap).le.mp (by norm_dim)\n    have h2 : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081 := htri\n    have h3 : dz\u2080 + dzz + dz\u2081 < dz\u2080 + \u03b4 + dzz + \u03b4 := (hz\u2080.le \u03b4).le.mp (by norm_dim)\n    have h4 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 2 * \u03b4 + dzz + \u03b4 := (hz\u2081.le \u03b4).le.mp (by norm_dim)\n    have h5 : dz\u2080 + 2 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := by norm_dim\n    have h6 : dz\u2080 + 3 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := by norm_dim\n    have h7 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := (h1.le h3.le h4.le h5.le h6).le.mp (by norm_dim)\n    have h8 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := (h7.le (by norm_dim)).le.mp (by norm_dim)\n    have h9 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 3 * \u03b4 := (h8.le (by norm_dim)).le.mp (by norm_dim)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  -- Goal: B + \u03b4 / \u039b < max 0 (\u039b\u207b\u00b9 * dzz - h)\n  -- Since B + \u03b4 / \u039b > 0 (from hgap and hK > 0), this reduces to B + \u03b4 / \u039b < \u039b\u207b\u00b9 * dzz - h\n  have h_pos : 0 < B + \u03b4 / \u039b := by\n    have h1 : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081 := (hgap).le.mp (by norm_dim)\n    have h2 : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081 := htri\n    have h3 : dz\u2080 + dzz + dz\u2081 < dz\u2080 + \u03b4 + dzz + \u03b4 := (hz\u2080.le \u03b4).le.mp (by norm_dim)\n    have h4 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 2 * \u03b4 + dzz + \u03b4 := (hz\u2081.le \u03b4).le.mp (by norm_dim)\n    have h5 : dz\u2080 + 2 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := by norm_dim\n    have h6 : dz\u2080 + 3 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := by norm_dim\n    have h7 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := (h1.le h3.le h4.le h5.le h6).le.mp (by norm_dim)\n    have h8 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := (h7.le (by norm_dim)).le.mp (by norm_dim)\n    have h9 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 3 * \u03b4 := (h8.le (by norm_dim)).le.mp (by norm_dim)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls_2.lean:32:61: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 135904.63,
+      "lean_ms": 11425.36,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_bm_theta_gt_of_dist_balls {K \u039b d\u2080\u2081 dz\u2080 dz\u2081 dzz B h \u03b4 : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hz\u2080 : dz\u2080 < \u03b4) (hz\u2081 : dz\u2081 < \u03b4)\n    (htri : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081) (hgap : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081) :\n    B + \u03b4 / \u039b < thetaLambda K \u039b h dzz :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  -- Goal: B + \u03b4 / \u039b < max 0 (\u039b\u207b\u00b9 * dzz - h)\n  -- Note: (B + \u03b4 / \u039b) is positive, so max 0 (\u039b\u207b\u00b9 * dzz - h) must be (\u039b\u207b\u00b9 * dzz - h)\n  have h_pos : 0 < B + \u03b4 / \u039b := by\n    have h1 : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081 := (hgap).le.mp (by norm_dim)\n    have h2 : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081 := htri\n    have h3 : dz\u2080 + dzz + dz\u2081 < dz\u2080 + \u03b4 + dzz + \u03b4 := (hz\u2080.le \u03b4).le.mp (by norm_dim)\n    have h4 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + \u03b4 + dzz + \u03b4 := by norm_dim -- actually dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 2*\u03b4 + dzz + \u03b4\n    have h5 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := by norm_dim\n    have h6 : dz\u2080 + 3 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := by norm_dim\n    have h7 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := (h1.le h3.le h4.le h5.le h6).le.mp (by norm_dim)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  -- Goal: B + \u03b4 / \u039b < max 0 (\u039b\u207b\u00b9 * dzz - h)\n  -- Note: (B + \u03b4 / \u039b) is positive, so max 0 (\u039b\u207b\u00b9 * dzz - h) must be (\u039b\u207b\u00b9 * dzz - h)\n  have h_pos : 0 < B + \u03b4 / \u039b := by\n    have h1 : \u039b * (B + h) + 3 * \u03b4 < d\u2080\u2081 := (hgap).le.mp (by norm_dim)\n    have h2 : d\u2080\u2081 \u2264 dz\u2080 + dzz + dz\u2081 := htri\n    have h3 : dz\u2080 + dzz + dz\u2081 < dz\u2080 + \u03b4 + dzz + \u03b4 := (hz\u2080.le \u03b4).le.mp (by norm_dim)\n    have h4 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + \u03b4 + dzz + \u03b4 := by norm_dim -- actually dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 2*\u03b4 + dzz + \u03b4\n    have h5 : dz\u2080 + \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + \u03b4 := by norm_dim\n    have h6 : dz\u2080 + 3 * \u03b4 + dzz + \u03b4 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := by norm_dim\n    have h7 : d\u2080\u2081 < dz\u2080 + 3 * \u03b4 + dzz + 2 * \u03b4 := (h1.le h3.le h4.le h5.le h6).le.mp (by norm_dim)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls_3.lean:32:61: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 125674.96,
+      "lean_ms": 11809.41,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 159038.55,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 168957.26,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

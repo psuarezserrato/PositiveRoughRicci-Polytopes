@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_curv_sq_scale_nonneg",
+  "raw_name": "lambda_curv_sq_scale_nonneg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_curv_sq_scale_nonneg {K \u039b d\u2081 d\u2082 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b : 0 < \u039b) (hd\u2081 : 0 \u2264 d\u2081) (hd : \u039b * d\u2081 = d\u2082) :\n    K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T01:27:49Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_curv_sq_scale_neg",
+    "RoughRicciPolytopes.v7_lambda_theta_scale_le",
+    "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg",
+    "RoughRicciPolytopes.integrable_exp_mul_dist_sq_of_roughLambdaCurvP2",
+    "RoughRicciPolytopes.RoughLambdaCurv",
+    "RoughRicciPolytopes.graphCalibratedRatio",
+    "RoughRicciPolytopes.roughLambdaCurv_one_iff_roughCurv",
+    "RoughRicciPolytopes.RoughLambdaCurvP2",
+    "RoughRicciPolytopes.RoughLambdaCurv.mono",
+    "RoughRicciPolytopes.nonneg_curv_zero_term"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_curv_sq_scale_nonneg {K \u039b d\u2081 d\u2082 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b : 0 < \u039b) (hd\u2081 : 0 \u2264 d\u2081) (hd : \u039b * d\u2081 = d\u2082) :\n    K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2 :=\n  by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "proof_body": "by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_1.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u039b * d\u2081\nin the target expression\n  K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2\nK \u039b d\u2081 d\u2082 : \u211d\nhK : 0 \u2264 K\nh\u039b : 0 < \u039b\nhd\u2081 : 0 \u2264 d\u2081\nhd : \u039b * d\u2081 = d\u2082\n\u22a2 K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2",
+      "error_class": "other",
+      "latency_ms": 67399.18,
+      "lean_ms": 11252.07,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_curv_sq_scale_nonneg {K \u039b d\u2081 d\u2082 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b : 0 < \u039b) (hd\u2081 : 0 \u2264 d\u2081) (hd : \u039b * d\u2081 = d\u2082) :\n    K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2 :=\n  by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "proof_body": "by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_2.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u039b * d\u2081\nin the target expression\n  K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2\nK \u039b d\u2081 d\u2082 : \u211d\nhK : 0 \u2264 K\nh\u039b : 0 < \u039b\nhd\u2081 : 0 \u2264 d\u2081\nhd : \u039b * d\u2081 = d\u2082\n\u22a2 K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2",
+      "error_class": "other",
+      "latency_ms": 58274.52,
+      "lean_ms": 9985.07,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_curv_sq_scale_nonneg {K \u039b d\u2081 d\u2082 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b : 0 < \u039b) (hd\u2081 : 0 \u2264 d\u2081) (hd : \u039b * d\u2081 = d\u2082) :\n    K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2 :=\n  by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "proof_body": "by\n  rw [hd]\n  field_simp [h\u039b]\n  ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_3.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u039b * d\u2081\nin the target expression\n  K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2\nK \u039b d\u2081 d\u2082 : \u211d\nhK : 0 \u2264 K\nh\u039b : 0 < \u039b\nhd\u2081 : 0 \u2264 d\u2081\nhd : \u039b * d\u2081 = d\u2082\n\u22a2 K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2",
+      "error_class": "other",
+      "latency_ms": 59216.29,
+      "lean_ms": 11128.37,
+      "tokens": 110,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 166979.14,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem lambda_curv_sq_scale_nonneg {K \u039b d\u2081 d\u2082 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b : 0 < \u039b) (hd\u2081 : 0 \u2264 d\u2081) (hd : \u039b * d\u2081 = d\u2082) :\n    K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2 :=\n  by\n  rw [hd]\n      field_simp [h\u039b]\n      ring",
+      "proof_body": "by\n  rw [hd]\n      field_simp [h\u039b]\n      ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_5.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u039b * d\u2081\nin the target expression\n  K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2\nK \u039b d\u2081 d\u2082 : \u211d\nhK : 0 \u2264 K\nh\u039b : 0 < \u039b\nhd\u2081 : 0 \u2264 d\u2081\nhd : \u039b * d\u2081 = d\u2082\n\u22a2 K / \u039b ^ 2 * d\u2082 ^ 2 = K * d\u2081 ^ 2\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_curv_sq_scale_nonneg_5.lean:17:6: error: unexpected identifier; expected command",
+      "error_class": "syntax",
+      "latency_ms": 160296.47,
+      "lean_ms": 11304.02,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg",
+  "raw_name": "thetaLambda_anti_lambda_h_of_nonneg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem thetaLambda_anti_lambda_h_of_nonneg {K \u039b\u2081 \u039b\u2082 h\u2081 h\u2082 \u03b8 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b\u2081 : 0 < \u039b\u2081) (h\u039b : \u039b\u2081 \u2264 \u039b\u2082) (hh : h\u2081 \u2264 h\u2082) (h\u03b8 : 0 \u2264 \u03b8) :\n    thetaLambda K \u039b\u2082 h\u2082 \u03b8 \u2264 thetaLambda K \u039b\u2081 h\u2081 \u03b8",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T02:59:50Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.thetaLambda_mono_lambda_h_of_neg",
+    "RoughRicciPolytopes.roughTheta_anti_h_of_nonneg",
+    "RoughRicciPolytopes.lambda_max_inv_sub_anti",
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.thetaLambda_nonneg",
+    "RoughRicciPolytopes.perturbedWassersteinLambdaPlus_anti",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.RoughLambdaCDGen.mono",
+    "RoughRicciPolytopes.RoughLambdaCurv.mono",
+    "RoughRicciPolytopes.RoughLambdaCurvP2.mono"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_anti_lambda_h_of_nonneg {K \u039b\u2081 \u039b\u2082 h\u2081 h\u2082 \u03b8 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b\u2081 : 0 < \u039b\u2081) (h\u039b : \u039b\u2081 \u2264 \u039b\u2082) (hh : h\u2081 \u2264 h\u2082) (h\u03b8 : 0 \u2264 \u03b8) :\n    thetaLambda K \u039b\u2082 h\u2082 \u03b8 \u2264 thetaLambda K \u039b\u2081 h\u2081 \u03b8 :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.mp - hh).le\n  exact max_le_max_right 0 (by linarith)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.mp - hh).le\n  exact max_le_max_right 0 (by linarith)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg_1.lean:30:53: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Or.mp`, so it is not possible to project the field `mp` from an expression\n  hmul\nof type\n  \u039b\u2082\u207b\u00b9 * \u03b8 < \u039b\u2081\u207b\u00b9 * \u03b8 \u2228 \u039b\u2082\u207b\u00b9 * \u03b8 = \u039b\u2081\u207b\u00b9 * \u03b8",
+      "error_class": "other",
+      "latency_ms": 86175.46,
+      "lean_ms": 10996.1,
+      "tokens": 247,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_anti_lambda_h_of_nonneg {K \u039b\u2081 \u039b\u2082 h\u2081 h\u2082 \u03b8 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b\u2081 : 0 < \u039b\u2081) (h\u039b : \u039b\u2081 \u2264 \u039b\u2082) (hh : h\u2081 \u2264 h\u2082) (h\u03b8 : 0 \u2264 \u03b8) :\n    thetaLambda K \u039b\u2082 h\u2082 \u03b8 \u2264 thetaLambda K \u039b\u2081 h\u2081 \u03b8 :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.le - hh).le\n  exact max_le_max_right 0 (by linarith)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.le - hh).le\n  exact max_le_max_right 0 (by linarith)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg_2.lean:30:53: error(lean.invalidField): Invalid field `le`: The environment does not contain `Or.le`, so it is not possible to project the field `le` from an expression\n  hmul\nof type\n  \u039b\u2082\u207b\u00b9 * \u03b8 < \u039b\u2081\u207b\u00b9 * \u03b8 \u2228 \u039b\u2082\u207b\u00b9 * \u03b8 = \u039b\u2081\u207b\u00b9 * \u03b8",
+      "error_class": "other",
+      "latency_ms": 78276.87,
+      "lean_ms": 11498.89,
+      "tokens": 247,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem thetaLambda_anti_lambda_h_of_nonneg {K \u039b\u2081 \u039b\u2082 h\u2081 h\u2082 \u03b8 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b\u2081 : 0 < \u039b\u2081) (h\u039b : \u039b\u2081 \u2264 \u039b\u2082) (hh : h\u2081 \u2264 h\u2082) (h\u03b8 : 0 \u2264 \u03b8) :\n    thetaLambda K \u039b\u2082 h\u2082 \u03b8 \u2264 thetaLambda K \u039b\u2081 h\u2081 \u03b8 :=\n  by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.le).le\n  exact max_le_max_right 0 (by linarith)",
+      "proof_body": "by\n  rw [thetaLambda_of_nonneg hK]\n  have hinv : \u039b\u2082\u207b\u00b9 \u2264 \u039b\u2081\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b\u2081.trans_le h\u039b) h\u039b\u2081).mpr h\u039b\n  have hmul : \u039b\u2082\u207b\u00b9 * \u03b8 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 := mul_le_mul_of_nonneg_right hinv h\u03b8\n  have hsub : \u039b\u2082\u207b\u00b9 * \u03b8 - h\u2082 \u2264 \u039b\u2081\u207b\u00b9 * \u03b8 - h\u2081 := (hmul.le).le\n  exact max_le_max_right 0 (by linarith)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg_3.lean:30:53: error(lean.invalidField): Invalid field `le`: The environment does not contain `Or.le`, so it is not possible to project the field `le` from an expression\n  hmul\nof type\n  \u039b\u2082\u207b\u00b9 * \u03b8 < \u039b\u2081\u207b\u00b9 * \u03b8 \u2228 \u039b\u2082\u207b\u00b9 * \u03b8 = \u039b\u2081\u207b\u00b9 * \u03b8\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.thetaLambda_anti_lambda_h_of_nonneg_3.lean:31:31: error: tactic failed, resulting expression contains metavariables\n  Mathlib.Tactic.Linarith.lt_irrefl\n    (Eq.mp\n      (congrArg (fun _a => _a < 0)\n        (Mathlib.Tactic.Ring.of_eq\n          (Mathlib.Tactic.Ring.Common.add_congr\n            (Mathlib.Tactic.Ring.Common.neg_congr\n              (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat \u2124 (Eq.refl 1)))",
+      "error_class": "other",
+      "latency_ms": 70582.47,
+      "lean_ms": 11383.85,
+      "tokens": 245,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 171212.66,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "def thetaLambda (K \u039b h \u03b8 : \u211d) : \u211d :=\n          if 0 \u2264 K then max 0 (\u039b\u207b\u00b9 * \u03b8 - h) else \u039b * \u03b8 + h",
+      "compiler_error": "error: Declaration statement before ':=' was modified.\nExpected: theorem thetaLambda_anti_lambda_h_of_nonneg {K \u039b\u2081 \u039b\u2082 h\u2081 h\u2082 \u03b8 : \u211d}\n    (hK : 0 \u2264 K) (h\u039b\u2081 : 0 < \u039b\u2081) (h\u039b : \u039b\u2081 \u2264 \u039b\u2082) (hh : h\u2081 \u2264 h\u2082) (h\u03b8 : 0 \u2264 \u03b8) :\n    thetaLambda K \u039b\u2082 h\u2082 \u03b8 \u2264 thetaLambda K \u039b\u2081 h\u2081 \u03b8\nGot:      def thetaLambda (K \u039b h \u03b8 : \u211d) : \u211d",
+      "error_class": "other",
+      "latency_ms": 162979.32,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

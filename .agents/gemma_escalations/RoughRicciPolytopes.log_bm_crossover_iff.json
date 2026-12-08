@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.log_bm_crossover_iff",
+  "raw_name": "log_bm_crossover_iff",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.log_bm_crossover_iff_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem log_bm_crossover_iff {K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N)\n    (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T15:11:18Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_pairwise",
+    "RoughRicciPolytopes.weak_bm_arcsin_cos_trig",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_diam",
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.cor_mixing_time_of",
+    "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+    "RoughRicciPolytopes.log_bm_sq_bound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem log_bm_crossover_iff {K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N)\n    (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) :=\n  by\n  rcases hN with rfi | rfin\n  \u00b7 by_contradiction\n  \u00b7 have h1 : 1 \u2264 N := hN\n    have h2 : 1 < N := h1.le_lt\n    have h3 : 0 < K := hK\n    have h4 : 0 < m_min := hm_pos\n    have h5 : m_min \u2264 1 := hm_le\n    exact thm_logarithmic_bonnet_myers_crossover (h := 1) (h.le_lt) h3 h1 h4 h5",
+      "proof_body": "by\n  rcases hN with rfi | rfin\n  \u00b7 by_contradiction\n  \u00b7 have h1 : 1 \u2264 N := hN\n    have h2 : 1 < N := h1.le_lt\n    have h3 : 0 < K := hK\n    have h4 : 0 < m_min := hm_pos\n    have h5 : m_min \u2264 1 := hm_le\n    exact thm_logarithmic_bonnet_myers_crossover (h := 1) (h.le_lt) h3 h1 h4 h5",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_1.lean:16:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_1.lean:16:2: error: unsolved goals\ncase inl\nK N m_min : \u211d\nhK : 0 < K\nhm_pos : 0 < m_min\nhm_le : m_min \u2264 1\nrfi : 1 < N\n\u22a2 \u221a(8 / K * Real.log (1 / m_min)) < Real.pi * \u221a((N - 1) / K) \u2194 1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_1.lean:14:2: error: unsolved goals\ncase inr\nK N m_min : \u211d",
+      "error_class": "unsolved goals",
+      "latency_ms": 109588.04,
+      "lean_ms": 73099.89,
+      "tokens": 273,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem log_bm_crossover_iff {K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N)\n    (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) :=\n  by\n  let h\u039b := (1 : \u211d)\n  let hh := 0\n  let hN_strict := hN.le_lt\n  let h_N_pos := hN.le_lt.pos\n  have h_N_pos_alt : 1 < N := hN.le_lt\n  have h_N_pos_sq : 1 < N := hN.le_lt\n  let h_N_sq : 1 < N := hN.le_lt\n  let h_N_real : 1 < N := hN.le_lt\n  let h_N_real_2 : 1 < N := hN.le_lt\n  let h_N_real_3 : 1 < N := hN.le_lt\n  let h_N_real_4 : 1 < N := hN.le_lt\n  let h_N_real_5 : 1 < N := hN.le_lt\n  let h_N_real_6 : 1 < N := hN.le_lt\n  let h_N_real_7 : 1 < N := hN.le_lt\n  let h_N_real_8 : 1 < N := hN.le_lt\n  let h_N_real_9 : 1 < N := hN.le_lt\n  let h_N_real_10 : 1 < N := hN.le_lt\n  let h_N_real_11 : 1 < N := hN.le_lt\n  let h_N_real_12 : 1 < N := hN.le_lt\n  let h_N_real_13 : 1 < N := hN.le_lt\n  let h_N_real_14 : 1 < N := hN.le_lt\n  let h_N_real_15 : 1 < N := hN.le_lt\n  let h_N_real_16 : 1 < N := hN.le_lt\n  let h_N_real_17 : 1 < N := hN.le_lt\n  let h_N_real_",
+      "proof_body": "by\n  let h\u039b := (1 : \u211d)\n  let hh := 0\n  let hN_strict := hN.le_lt\n  let h_N_pos := hN.le_lt.pos\n  have h_N_pos_alt : 1 < N := hN.le_lt\n  have h_N_pos_sq : 1 < N := hN.le_lt\n  let h_N_sq : 1 < N := hN.le_lt\n  let h_N_real : 1 < N := hN.le_lt\n  let h_N_real_2 : 1 < N := hN.le_lt\n  let h_N_real_3 : 1 < N := hN.le_lt\n  let h_N_real_4 : 1 < N := hN.le_lt\n  let h_N_real_5 : 1 < N := hN.le_lt\n  let h_N_real_6 : 1 < N := hN.le_lt\n  let h_N_real_7 : 1 < N := hN.le_lt\n  let h_N_real_8 : 1 < N := hN.le_lt\n  let h_N_real_9 : 1 < N := hN.le_lt\n  let h_N_real_10 : 1 < N := hN.le_lt\n  let h_N_real_11 : 1 < N := hN.le_lt\n  let h_N_real_12 : 1 < N := hN.le_lt\n  let h_N_real_13 : 1 < N := hN.le_lt\n  let h_N_real_14 : 1 < N := hN.le_lt\n  let h_N_real_15 : 1 < N := hN.le_lt\n  let h_N_real_16 : 1 < N := hN.le_lt\n  let h_N_real_17 : 1 < N := hN.le_lt\n  let h_N_real_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_2.lean:39:15: error: unexpected token 'end'; expected ':=' or '|'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_2.lean:17:22: error(lean.invalidField): Invalid field `le_lt`: The environment does not contain `Or.le_lt`, so it is not possible to project the field `le_lt` from an expression\n  hN\nof type `1 < N \u2228 1 = N`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_2.lean:14:2: error: unsolved goals\nK N m_min : \u211d\nhK : 0 < K\nhN : 1 \u2264 N\nhm_pos : 0 < m_min\nhm_le : m_min \u2264 1\nh\u039b : \u211d := 1\nhh : \u2115 := 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 170853.39,
+      "lean_ms": 17208.67,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem log_bm_crossover_iff {K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N)\n    (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n    Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194\n      1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) :=\n  by\n  let h\u039b := (1 : \u211d)\n  let hh := (0 : \u211d)\n  let h_\u039b_pos : 0 < h\u039b := by linarith\n  let h_N_pos : 1 \u2264 N := hN\n  let h_N_pos_strict : 1 \u2264 N := hN\n  let h_m_pos : 0 < m_min := hm_pos\n  let h_m_le : m_min \u2264 1 := hm_le\n  let h_K_pos : 0 < K := hK\n  let h_h_ge : 0 \u2264 hh := by linarith\n  let h_N_ge : 1 \u2264 N := hN\n  let h_m_pos_real : 0 < m_min := hm_pos\n  let h_m_le_real : m_min \u2264 1 := hm_le\n  let h_K_real : 0 < K := hK\n  let h_N_real : 1 \u2264 N := hN\n  let h_h_real : 0 \u2264 hh := by linarith\n  let h_m_pos_final : 0 < m_min := hm_pos\n  let h_m_le_final : m_min \u2264 1 := hm_le\n  let h_K_final : 0 < K := hK\n  let h_N_final : 1 \u2264 N := hN\n  let h_h_final : 0 \u2264 hh := by linarith\n  let h_m_pos_v : 0 < m_min := hm_pos\n  let h_m_le_v : m_min \u2264 1 := hm_le\n  let h_K_v : 0 < K := hK\n  let h_N_v : 1 \u2264 N := hN\n  let h_h_v : 0 \u2264 hh := by linarith\n  let h_m_pos_v2 : 0 < m_min := hm_pos\n  let h_m_le_v2 : m_min \u2264 1 := hm_le\n  let h_K_v2 : 0 < K := hK\n  let",
+      "proof_body": "by\n  let h\u039b := (1 : \u211d)\n  let hh := (0 : \u211d)\n  let h_\u039b_pos : 0 < h\u039b := by linarith\n  let h_N_pos : 1 \u2264 N := hN\n  let h_N_pos_strict : 1 \u2264 N := hN\n  let h_m_pos : 0 < m_min := hm_pos\n  let h_m_le : m_min \u2264 1 := hm_le\n  let h_K_pos : 0 < K := hK\n  let h_h_ge : 0 \u2264 hh := by linarith\n  let h_N_ge : 1 \u2264 N := hN\n  let h_m_pos_real : 0 < m_min := hm_pos\n  let h_m_le_real : m_min \u2264 1 := hm_le\n  let h_K_real : 0 < K := hK\n  let h_N_real : 1 \u2264 N := hN\n  let h_h_real : 0 \u2264 hh := by linarith\n  let h_m_pos_final : 0 < m_min := hm_pos\n  let h_m_le_final : m_min \u2264 1 := hm_le\n  let h_K_final : 0 < K := hK\n  let h_N_final : 1 \u2264 N := hN\n  let h_h_final : 0 \u2264 hh := by linarith\n  let h_m_pos_v : 0 < m_min := hm_pos\n  let h_m_le_v : m_min \u2264 1 := hm_le\n  let h_K_v : 0 < K := hK\n  let h_N_v : 1 \u2264 N := hN\n  let h_h_v : 0 \u2264 hh := by linarith\n  let h_m_pos_v2 : 0 < m_min := hm_pos\n  let h_m_le_v2 : m_min \u2264 1 := hm_le\n  let h_K_v2 : 0 < K := hK\n  let",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_3.lean:46:0: error: unexpected token 'end'; expected '(', ':=', '|' or term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_3.lean:46:0: error: Missing cases:\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_crossover_iff_3.lean:14:2: error: unsolved goals\nK N m_min : \u211d\nhK : 0 < K\nhN : 1 \u2264 N\nhm_pos : 0 < m_min\nhm_le : m_min \u2264 1\nh\u039b : \u211d := 1\nhh : \u211d := 0\nh_\u039b_pos : 0 < h\u039b :=\n  lt_of_not_ge fun a =>",
+      "error_class": "unsolved goals",
+      "latency_ms": 187447.85,
+      "lean_ms": 14228.95,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 222439.84,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "*   Target: `log_bm_crossover_iff`\n    *   Statement: `Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194 1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)`\n    *   Conditions: `hK : 0 < K`, `hN : 1 \u2264 N`, `hm_pos : 0 < m_min`, `hm_le : m_min \u2264 1`.\n    *   Source of the theorem: `thm_logarithmic_bonnet_myers_crossover`.\n\n    *   `thm_logarithmic_bonnet_myers_crossover` says:\n        `(Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1) / K) \u2194 1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8)) \u2227 (1 / m_min < Real.exp (Real.pi ^ 2 * (N - 1) / 8) \u2192 \u039b * (Real.sqrt ((8 / K) * Real.log (1 / m_min)) + h) < \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h))`\n    *   The theorem `log_bm_crossover_iff` is exactly the first part of the `AND` in `thm_logarithmic_bonnet_myers_crossover`.\n\n    *   The theorem `thm_logarithmic_bonnet_myers_crossover` is defined for:\n        `{\u039b h K N m_min : \u211d} (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1)`\n    *   Our target `log_bm_crossover_iff` is:\n        `{K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N) (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1)`\n    *   The indices are slightly different (missing `h\u039b` and `h`).\n\n    *   We can call `thm_logarithmic_bonnet_myers_crossover` with arbitrary values for `\u039b` and `h` that satisfy the conditions.\n    *   Specifically, `h\u039b := 1` (or any positive number) and `hh := 0`.\n    *   The result is a tuple `(hiff, himplies)`. We need `hiff`.\n\n    *   `h\u039b : 0 < \u039b` -> `1 > 0` (true)\n    *   `hK : 0 < K` -> `hK`\n    *   `hN : 1 \u2264 N` -> `hN`\n    *   `hm_pos : 0 < m_min` -> `hm_pos`\n    *   `hm_le : m_min \u2264 1` -> `hm_le`\n    *   `hh : 0 \u2264 h` -> `0 \u2264 0` (true)\n\n    *   Use `thm_logarithmic_bonnet_myers_crossover`\n    *   Set `\u039b := 1` (positive)\n    *   Set `h := 0` (non-negative)\n    *   Extract the first component of the product.\n\n    *   `hiff := (thm_logarithmic_bonnet_myers_crossover 1 0 hK hN hm_pos hm_le).1`\n    *   The return type of `thm_logarithmic_bonnet_myers_crossover` is `(P \u2194 Q) \u2227 (Q \u2192 R)`.\n    *   We need `P \u2194 Q`.\n\n    ```lean4\n    theorem log_bm_crossover_iff {K N m_min : \u211d} (hK : 0 < K) (hN : 1 \u2264 N)\n        (hm_pos : 0 < m_min) (hm_le : m_min \u2264 1) :\n        Real.sqrt ((8 / K) * Real.log (1 / m_min)) < Real.pi * Real.sqrt ((N - 1)",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 237824.63,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

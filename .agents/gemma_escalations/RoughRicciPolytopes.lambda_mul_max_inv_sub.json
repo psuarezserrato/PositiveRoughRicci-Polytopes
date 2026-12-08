@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_mul_max_inv_sub",
+  "raw_name": "lambda_mul_max_inv_sub",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_mul_max_inv_sub_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_mul_max_inv_sub {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T00:51:36Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_max_inv_sub_anti",
+    "RoughRicciPolytopes.lambda_inv_mul_max_mul_add",
+    "RoughRicciPolytopes.lambda_max_mul_add_mono",
+    "RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le",
+    "RoughRicciPolytopes.norm_unitDir_sub_le_inv_mul",
+    "RoughRicciPolytopes.norm_unitProj_sub_le_inv_mul",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.le_max_sub_add",
+    "RoughRicciPolytopes.lambda_concentration_shift_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_mul_max_inv_sub {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0 :=\n  by\n  rw [max_mul_of_nonneg (by linarith), mul_add, mul_inv_cancel_left (by linarith)]",
+      "proof_body": "by\n  rw [max_mul_of_nonneg (by linarith), mul_add, mul_inv_cancel_left (by linarith)]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_mul_max_inv_sub_1.lean:15:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  max ?m.42 ?b * ?m.40\nin the target expression\n  \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\n\u22a2 \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0",
+      "error_class": "other",
+      "latency_ms": 80105.28,
+      "lean_ms": 11821.66,
+      "tokens": 97,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_mul_max_inv_sub {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0 :=\n  by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_inv_pos : 0 < \u039b\u207b\u00b9 := by\n    have h_pos_le : 0 \u2264 \u039b := h\u039b.le\n    have h_pos_lt : 0 < \u039b := h\u039b\n    exact (inv_le_inv\u2080 h_pos_lt).mpr h_pos_lt\n  \n  rw [max_mul_of_nonneg _ (by linarith), mul_add, mul_inv_cancel_left h_pos]\n  -- The above rw fails because max_mul_of_nonneg requires a non-negative multiplier.\n  -- Let's use a more direct approach.\n  rfleet\n  have h_pos_lt : 0 < \u039b := h\u039b\n  have h_inv_pos_lt : 0 < \u039b\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b.trans_le h\u039b)).mpr h\u039b\n  \n  -- We need to show \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - h) 0\n  -- Let x = \u039b\u207b\u00b9 * d - h. The LHS is \u039b * max x 0.\n  -- Since \u039b > 0, \u039b * max x 0 = max (\u039b * x) 0 = max (d - \u039b * h) 0.\n  \n  -- Let's re-write to use the identity: a * max(b, c) = max(a * b, a * c) for a > 0.\n  -- This is equivalent to saying:\n  -- 1. If x > 0, then \u039b * x = max (\u039b * x) 0\n  -- 2. If x \u2264 0, then 0 = max (\u039b * x) 0\n  \n  -- Proof:\n  let x := \u039b\u207b\u00b9 * d - h\n  have h_x : x = \u039b\u207b\u00b9 * d - h := rfl\n  have h_max : max x 0 = if x > 0 then x else 0 := by rw [max_iff]",
+      "proof_body": "by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_inv_pos : 0 < \u039b\u207b\u00b9 := by\n    have h_pos_le : 0 \u2264 \u039b := h\u039b.le\n    have h_pos_lt : 0 < \u039b := h\u039b\n    exact (inv_le_inv\u2080 h_pos_lt).mpr h_pos_lt\n  \n  rw [max_mul_of_nonneg _ (by linarith), mul_add, mul_inv_cancel_left h_pos]\n  -- The above rw fails because max_mul_of_nonneg requires a non-negative multiplier.\n  -- Let's use a more direct approach.\n  rfleet\n  have h_pos_lt : 0 < \u039b := h\u039b\n  have h_inv_pos_lt : 0 < \u039b\u207b\u00b9 := (inv_le_inv\u2080 (h\u039b.trans_le h\u039b)).mpr h\u039b\n  \n  -- We need to show \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - h) 0\n  -- Let x = \u039b\u207b\u00b9 * d - h. The LHS is \u039b * max x 0.\n  -- Since \u039b > 0, \u039b * max x 0 = max (\u039b * x) 0 = max (d - \u039b * h) 0.\n  \n  -- Let's re-write to use the identity: a * max(b, c) = max(a * b, a * c) for a > 0.\n  -- This is equivalent to saying:\n  -- 1. If x > 0, then \u039b * x = max (\u039b * x) 0\n  -- 2. If x \u2264 0, then 0 = max (\u039b * x) 0\n  \n  -- Proof:\n  let x := \u039b\u207b\u00b9 * d - h\n  have h_x : x = \u039b\u207b\u00b9 * d - h := rfl\n  have h_max : max x 0 = if x > 0 then x else 0 := by rw [max_iff]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_mul_max_inv_sub_2.lean:24:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_mul_max_inv_sub_2.lean:19:33: error(lean.invalidField): Invalid field `mpr`: The environment does not contain `Function.mpr`, so it is not possible to project the field `mpr` from an expression\n  inv_le_inv\u2080 h_pos_lt\nof type\n  0 < ?m.74 \u2192 (\u039b\u207b\u00b9 \u2264 ?m.74\u207b\u00b9 \u2194 ?m.74 \u2264 \u039b)",
+      "error_class": "syntax",
+      "latency_ms": 187079.04,
+      "lean_ms": 11711.33,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_mul_max_inv_sub {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0 :=\n  by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_pos_eq : 0 < \u039b := h\u039b\n  -- Use the property: a * max(b, c) = max(a * b, a * c) for a > 0\n  -- This is exactly what `mul_max_of_nonneg` provides when the multiplier is positive.\n  rw [mul_max_of_nonneg (by linarith), mul_add]\n  -- Now we have \u039b * (\u039b\u207b\u00b9 * d - h) = d - \u039b * h\n  -- We need to simplify \u039b * \u039b\u207b\u00b9 * d\n  field_simp [h\u039b]\n  -- And simplify \u039b * h\n  field_simp [h\u039b]\n  -- This leaves us with d - \u039b * h = d - \u039b * h\n  simp",
+      "proof_body": "by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_pos_eq : 0 < \u039b := h\u039b\n  -- Use the property: a * max(b, c) = max(a * b, a * c) for a > 0\n  -- This is exactly what `mul_max_of_nonneg` provides when the multiplier is positive.\n  rw [mul_max_of_nonneg (by linarith), mul_add]\n  -- Now we have \u039b * (\u039b\u207b\u00b9 * d - h) = d - \u039b * h\n  -- We need to simplify \u039b * \u039b\u207b\u00b9 * d\n  field_simp [h\u039b]\n  -- And simplify \u039b * h\n  field_simp [h\u039b]\n  -- This leaves us with d - \u039b * h = d - \u039b * h\n  simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_mul_max_inv_sub_3.lean:19:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.52 * max ?m.54 ?c\nin the target expression\n  \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0\n\u039b h d : \u211d\nh\u039b h_pos h_pos_eq : 0 < \u039b\n\u22a2 \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0",
+      "error_class": "other",
+      "latency_ms": 116277.8,
+      "lean_ms": 11829.08,
+      "tokens": 253,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 222706.26,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem lambda_mul_max_inv_sub {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0 :=\n  by\n      rw [mul_max_of_nonneg (by linarith)]\n      simp",
+      "proof_body": "by\n      rw [mul_max_of_nonneg (by linarith)]\n      simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_mul_max_inv_sub_5.lean:15:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.40 * max ?m.42 ?c\nin the target expression\n  \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\n\u22a2 \u039b * max (\u039b\u207b\u00b9 * d - h) 0 = max (d - \u039b * h) 0",
+      "error_class": "other",
+      "latency_ms": 208990.07,
+      "lean_ms": 11438.01,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

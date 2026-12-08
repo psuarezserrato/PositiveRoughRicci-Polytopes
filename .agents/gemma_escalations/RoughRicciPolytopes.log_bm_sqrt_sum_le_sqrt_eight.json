@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+  "raw_name": "log_bm_sqrt_sum_le_sqrt_eight",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem log_bm_sqrt_sum_le_sqrt_eight {K m_min mu mv : \u211d} (hK : 0 < K) (hm_min : 0 < m_min)\n    (hmu_min : m_min \u2264 mu) (hmv_min : m_min \u2264 mv) (hmu1 : mu \u2264 1) (_hmv1 : mv \u2264 1) :\n    Real.sqrt (2 / K) * (Real.sqrt (-Real.log mu) + Real.sqrt (-Real.log mv)) \u2264\n      Real.sqrt ((8 / K) * Real.log (1 / m_min))",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T06:37:32Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.weak_bm_arcsin_cos_trig",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_pairwise",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_diam",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.log_bm_optimal_t_mem_Icc",
+    "RoughRicciPolytopes.log_bm_sharpness_ratio_formula"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem log_bm_sqrt_sum_le_sqrt_eight {K m_min mu mv : \u211d} (hK : 0 < K) (hm_min : 0 < m_min)\n    (hmu_min : m_min \u2264 mu) (hmv_min : m_min \u2264 mv) (hmu1 : mu \u2264 1) (_hmv1 : mv \u2264 1) :\n    Real.sqrt (2 / K) * (Real.sqrt (-Real.log mu) + Real.sqrt (-Real.log mv)) \u2264\n      Real.sqrt ((8 / K) * Real.log (1 / m_min)) :=\n  by\n  have hmu_pos : 0 < mu := lt_of_lte (by rw [hm_min] ; exact hm_min)\n  have hmv_pos : 0 < mv := lt_of_lte (by rw [hmv_min] ; exact hm_min)\n  have hmu_le_one : mu \u2264 1 := hmu1\n  have hmv_le_one : mv \u2264 1 := _hmv1\n  have hinv_mu : 1 / mu \u2265 1 := 1 / mu \u2265 1 / (mu \u2264 1) (by rw [hmu_le_one]; exact one_le_one_div hmu_pos)\n  have hinv_mv : 1 / mv \u2265 1 / (mv \u2264 1) (by rw [hmv_le_one]; exact one_le_one_div hmv_pos)\n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div (by rw [hm_min]; exact one_le_one_div hm_min))\n  have hlog_mu_le_min : Real.log (1 / mu) \u2264 Real.log (1 / m_min) := \n    le_of_le_of_le (by rw [hmu_min]; exact hm_min) (by rw [hmv_min]; exact hm_min) (by rw [hm_min]; exact hm_min)\n  -- This is actually: log(1/mu) <= log(1/m_min) is true if 1/mu <= 1/m_min, i.e., mu >= m_min.\n  have h_mu_ge_min : Real.log (1 / mu) \u2264 Real",
+      "proof_body": "by\n  have hmu_pos : 0 < mu := lt_of_lte (by rw [hm_min] ; exact hm_min)\n  have hmv_pos : 0 < mv := lt_of_lte (by rw [hmv_min] ; exact hm_min)\n  have hmu_le_one : mu \u2264 1 := hmu1\n  have hmv_le_one : mv \u2264 1 := _hmv1\n  have hinv_mu : 1 / mu \u2265 1 := 1 / mu \u2265 1 / (mu \u2264 1) (by rw [hmu_le_one]; exact one_le_one_div hmu_pos)\n  have hinv_mv : 1 / mv \u2265 1 / (mv \u2264 1) (by rw [hmv_le_one]; exact one_le_one_div hmv_pos)\n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div (by rw [hm_min]; exact one_le_one_div hm_min))\n  have hlog_mu_le_min : Real.log (1 / mu) \u2264 Real.log (1 / m_min) := \n    le_of_le_of_le (by rw [hmu_min]; exact hm_min) (by rw [hmv_min]; exact hm_min) (by rw [hm_min]; exact hm_min)\n  -- This is actually: log(1/mu) <= log(1/m_min) is true if 1/mu <= 1/m_min, i.e., mu >= m_min.\n  have h_mu_ge_min : Real.log (1 / mu) \u2264 Real",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_1.lean:20:89: error: unexpected token 'have'; expected ':=' or '|'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_1.lean:15:27: error(lean.unknownIdentifier): Unknown identifier `lt_of_lte`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_1.lean:16:27: error(lean.unknownIdentifier): Unknown identifier `lt_of_lte`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_1.lean:19:44: error: Function expected at\n  mu \u2264 1\nbut this term has type\n  Prop\nNote: Expected a function because this term is being applied to the argument\n  (by rw [hmu_le_one]; exact one_le_one_div hmu_pos)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_1.lean:20:30: error: Function expected at\n  mv \u2264 1\nbut this term has type",
+      "error_class": "unknown identifier",
+      "latency_ms": 197404.94,
+      "lean_ms": 13924.55,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem log_bm_sqrt_sum_le_sqrt_eight {K m_min mu mv : \u211d} (hK : 0 < K) (hm_min : 0 < m_min)\n    (hmu_min : m_min \u2264 mu) (hmv_min : m_min \u2264 mv) (hmu1 : mu \u2264 1) (_hmv1 : mv \u2264 1) :\n    Real.sqrt (2 / K) * (Real.sqrt (-Real.log mu) + Real.sqrt (-Real.log mv)) \u2264\n      Real.sqrt ((8 / K) * Real.log (1 / m_min)) :=\n  by\n  let hmu_pos := lt_of_lte (by rw [hm_min]; exact hm_min)\n  let hmv_pos := lt_of_lte (by rw [hm_min]; exact hm_min)\n  let hmu_le_one := hmu1\n  let hmv_le_one := _hmv1\n  let hinv_mu := one_div_pos.mpr (by rw [hmu_le_one]; exact one_le_one_div hmu_pos)\n  let hinv_mv := one_div_pos.mpr (by rw [hmv_le_one]; exact one_le_one_div hmv_pos)\n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div (by rw [hm_min]; exact one_le_one_div hmu_pos))\n  have h_mu_le_min : mu \u2264 1 := hmu_le_one\n  have h_mv_le_min : mv \u2264 1 := hmv_le_one\n  have h_inv_min : 1 / m_min \u2265 1 := one_div_pos.mpr (by rw [hm_min]; exact one_le_one_div hmu_pos)\n  have h_inv_mu_le_inv_min : 1 / mu \u2264 1 / m_min := one_div_le_of_le_of_pos (by rw [hm_min]; exact hm_min) (by rw [hm_min]; exact hm_min)\n  have h_inv_mv_le_inv_min : 1 / mv \u2264 1 / m_min := one_div_le_of_le_",
+      "proof_body": "by\n  let hmu_pos := lt_of_lte (by rw [hm_min]; exact hm_min)\n  let hmv_pos := lt_of_lte (by rw [hm_min]; exact hm_min)\n  let hmu_le_one := hmu1\n  let hmv_le_one := _hmv1\n  let hinv_mu := one_div_pos.mpr (by rw [hmu_le_one]; exact one_le_one_div hmu_pos)\n  let hinv_mv := one_div_pos.mpr (by rw [hmv_le_one]; exact one_le_one_div hmv_pos)\n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div (by rw [hm_min]; exact one_le_one_div hmu_pos))\n  have h_mu_le_min : mu \u2264 1 := hmu_le_one\n  have h_mv_le_min : mv \u2264 1 := hmv_le_one\n  have h_inv_min : 1 / m_min \u2265 1 := one_div_pos.mpr (by rw [hm_min]; exact one_le_one_div hmu_pos)\n  have h_inv_mu_le_inv_min : 1 / mu \u2264 1 / m_min := one_div_le_of_le_of_pos (by rw [hm_min]; exact hm_min) (by rw [hm_min]; exact hm_min)\n  have h_inv_mv_le_inv_min : 1 / mv \u2264 1 / m_min := one_div_le_of_le_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_2.lean:15:17: error(lean.unknownIdentifier): Unknown identifier `lt_of_lte`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_2.lean:14:2: error: unsolved goals\nK m_min mu mv : \u211d\nhK : 0 < K\nhm_min : 0 < m_min\nhmu_min : m_min \u2264 mu\nhmv_min : m_min \u2264 mv\nhmu1 : mu \u2264 1\n_hmv1 : mv \u2264 1\n\u22a2 \u221a(2 / K) * (\u221a(-Real.log mu) + \u221a(-Real.log mv)) \u2264 \u221a(8 / K * Real.log (1 / m_min))",
+      "error_class": "unknown identifier",
+      "latency_ms": 210838.32,
+      "lean_ms": 13807.16,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem log_bm_sqrt_sum_le_sqrt_eight {K m_min mu mv : \u211d} (hK : 0 < K) (hm_min : 0 < m_min)\n    (hmu_min : m_min \u2264 mu) (hmv_min : m_min \u2264 mv) (hmu1 : mu \u2264 1) (_hmv1 : mv \u2264 1) :\n    Real.sqrt (2 / K) * (Real.sqrt (-Real.log mu) + Real.sqrt (-Real.log mv)) \u2264\n      Real.sqrt ((8 / K) * Real.log (1 / m_min)) :=\n  by\n  let hmu_pos : 0 < mu := lt_of_le (by rw [hm_min]; exact hm_min)\n  let hmv_pos : 0 < mv := lt_of_le (by rw [hm_min]; exact hm_min)\n  let hmu_le_1 : mu \u2264 1 := hmu1\n  let hmv_le_1 : mv \u2264 1 := _hmv1\n  let hinv_mu : 1 / mu \u2265 1 := one_div_pos.mpr (by rw [hmu_le_1]; exact one_le_one_div hmu_pos)\n  let hinv_mv : 1 / mv \u2265 1 := one_div_pos.mpr (by rw [hmv_le_1]; exact one_le_one_div hmv_pos)\n  let hinv_min : 1 / m_min > 1 := one_div_pos.mpr (by rw [hm_min]; exact one_le_one_div hm_min)\n  \n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div hinv_min)\n  \n  have h_mu_le_min : mu \u2264 m_min := (by rw [hm_min]; exact hm_min)\n  have h_mv_le_min : mv \u2264 m_min := (by rw [hm_min]; exact hm_min)\n  \n  have h_inv_mu_ge_inv_min : (1 / mu) \u2265 (1 / m_min) := one_div_pos.mpr (by rw [h_mu_le_min]; exact one_le_one_div (by rw [hm_",
+      "proof_body": "by\n  let hmu_pos : 0 < mu := lt_of_le (by rw [hm_min]; exact hm_min)\n  let hmv_pos : 0 < mv := lt_of_le (by rw [hm_min]; exact hm_min)\n  let hmu_le_1 : mu \u2264 1 := hmu1\n  let hmv_le_1 : mv \u2264 1 := _hmv1\n  let hinv_mu : 1 / mu \u2265 1 := one_div_pos.mpr (by rw [hmu_le_1]; exact one_le_one_div hmu_pos)\n  let hinv_mv : 1 / mv \u2265 1 := one_div_pos.mpr (by rw [hmv_le_1]; exact one_le_one_div hmv_pos)\n  let hinv_min : 1 / m_min > 1 := one_div_pos.mpr (by rw [hm_min]; exact one_le_one_div hm_min)\n  \n  have hlog_mu : 0 \u2264 Real.log (1 / mu) := Real.log_nonneg (one_le_one_div hinv_mu)\n  have hlog_mv : 0 \u2264 Real.log (1 / mv) := Real.log_nonneg (one_le_one_div hinv_mv)\n  have hlog_min : 0 \u2264 Real.log (1 / m_min) := Real.log_nonneg (one_le_one_div hinv_min)\n  \n  have h_mu_le_min : mu \u2264 m_min := (by rw [hm_min]; exact hm_min)\n  have h_mv_le_min : mv \u2264 m_min := (by rw [hm_min]; exact hm_min)\n  \n  have h_inv_mu_ge_inv_min : (1 / mu) \u2265 (1 / m_min) := one_div_pos.mpr (by rw [h_mu_le_min]; exact one_le_one_div (by rw [hm_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_3.lean:30:125: error: unexpected token 'end'; expected ']'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_3.lean:15:26: error(lean.unknownIdentifier): Unknown identifier `lt_of_le`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_3.lean:16:26: error(lean.unknownIdentifier): Unknown identifier `lt_of_le`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight_3.lean:19:54: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hmu_le_1` is a proof of\n  mu \u2264 1",
+      "error_class": "unknown identifier",
+      "latency_ms": 182053.01,
+      "lean_ms": 14810.93,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 235848.87,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 233848.45,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

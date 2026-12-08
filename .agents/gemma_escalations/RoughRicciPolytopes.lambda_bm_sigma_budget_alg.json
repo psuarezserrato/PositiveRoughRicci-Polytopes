@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_bm_sigma_budget_alg",
+  "raw_name": "lambda_bm_sigma_budget_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_bm_sigma_budget_alg {t W\u2080 W\u2081 W \u039b h D_A : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hW : W ^ 2 \u2264 D_A ^ 2)\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264\n      t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T02:25:29Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_bm_budget_delta_alg",
+    "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.lambda_concentration_shift_alg",
+    "RoughRicciPolytopes.lambda_talagrand_ball_bound_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_sigma_budget_alg {t W\u2080 W\u2081 W \u039b h D_A : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hW : W ^ 2 \u2264 D_A ^ 2)\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264\n      t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2) :=\n  by\n  have h_nonneg : 0 \u2264 t * (1 - t) = by\n    have h_t : 0 \u2264 t := ht0\n    have h_1t : t \u2264 1 := ht1\n    exact mul_nonneg (mul_nonneg h_t (sub_nonneg.mpr h_1t)) (sq_nonneg (W - W))\n  \n  have h_W_sq : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_W_abs : |W| \u2264 |D_A| := by\n      have h_W_sq_le : W ^ 2 \u2264 D_A ^ 2 := by\n        rcases (abs_sq_eq_sq W).mp x r x.mp here\n        tauto\n      exact (le_of_iff (sq_le_sq.mp h_W_sq_le)) (sq_le_sq.mp h_W_sq_le)\n    rcases (le_of_iff (abs_le_abs.mp h_W_abs)).mp as h_abs\n    rw [abs_sq]\n    exact (mul_le_mul (le_of_iff (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (",
+      "proof_body": "by\n  have h_nonneg : 0 \u2264 t * (1 - t) = by\n    have h_t : 0 \u2264 t := ht0\n    have h_1t : t \u2264 1 := ht1\n    exact mul_nonneg (mul_nonneg h_t (sub_nonneg.mpr h_1t)) (sq_nonneg (W - W))\n  \n  have h_W_sq : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_W_abs : |W| \u2264 |D_A| := by\n      have h_W_sq_le : W ^ 2 \u2264 D_A ^ 2 := by\n        rcases (abs_sq_eq_sq W).mp x r x.mp here\n        tauto\n      exact (le_of_iff (sq_le_sq.mp h_W_sq_le)) (sq_le_sq.mp h_W_sq_le)\n    rcases (le_of_iff (abs_le_abs.mp h_W_abs)).mp as h_abs\n    rw [abs_sq]\n    exact (mul_le_mul (le_of_iff (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_1.lean:18:33: error: unexpected token '='; expected ':=' or '|'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_1.lean:18:7: error: Missing cases:\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_1.lean:17:2: error: unsolved goals\nt W\u2080 W\u2081 W \u039b h D_A : \u211d\nh\u039b : 1 \u2264 \u039b\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nhW : W ^ 2 \u2264 D_A ^ 2\nhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2\nh_nonneg : 0 \u2264 t * (1 - t)\n\u22a2 (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2)",
+      "error_class": "unsolved goals",
+      "latency_ms": 159561.09,
+      "lean_ms": 11697.84,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_sigma_budget_alg {t W\u2080 W\u2081 W \u039b h D_A : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hW : W ^ 2 \u2264 D_A ^ 2)\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264\n      t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2) :=\n  by\n  have h_nonneg : 0 \u2264 t * (1 - t) := by\n    exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg (1 - 0))\n  \n  have h_W_le : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_pos : 0 \u2264 (1 - t) := by\n      have h_lt : t \u2264 1 := ht1\n      exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr h_lt)) (sq_nonneg (1 - 0))\n    rcases (le_of_iff (sq_le_sq.mp hW)) as h_sq\n    exact (mul_le_mul (le_of_iff (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le",
+      "proof_body": "by\n  have h_nonneg : 0 \u2264 t * (1 - t) := by\n    exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg (1 - 0))\n  \n  have h_W_le : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_pos : 0 \u2264 (1 - t) := by\n      have h_lt : t \u2264 1 := ht1\n      exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr h_lt)) (sq_nonneg (1 - 0))\n    rcases (le_of_iff (sq_le_sq.mp hW)) as h_sq\n    exact (mul_le_mul (le_of_iff (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le_of_le (le",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_2.lean:26:446: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_2.lean:19:21: error: Application type mismatch: The argument\n  mul_nonneg ht0 (sub_nonneg.mpr ht1)\nhas type\n  0 \u2264 t * (1 - t)\nbut is expected to have type\n  0 \u2264 t\nin the application\n  mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1))\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_2.lean:24:6: error: Type mismatch\n  mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr h_lt)) (sq_nonneg (1 - 0))\nhas type",
+      "error_class": "unknown identifier",
+      "latency_ms": 158159.39,
+      "lean_ms": 10840.28,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_sigma_budget_alg {t W\u2080 W\u2081 W \u039b h D_A : \u211d}\n    (h\u039b : 1 \u2264 \u039b) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) (hW : W ^ 2 \u2264 D_A ^ 2)\n    (hs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) :\n    (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264\n      t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2) :=\n  by\n  have h_nonneg : 0 \u2264 t * (1 - t) := by\n    exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg 1)\n  have h_W_sq : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_pos : 0 \u2264 (1 - t) := by\n      exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg 1)\n    exact mul_le_mul (le_of_le.mp hW) h_pos\n  have h_bound : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2 := hs\n  have h_lhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + (\u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) := by\n    tauto\n  have h_rhs_bound : t * (1 - t) * W ^ 2 + (\u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) \u2264 t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2) := by\n    have h_pos : 0 \u2264 (1 - t) * (\u039b ^ 2 - 1) * t * (1 - t) := by\n      have h_sq : 0 \u2264 (\u039b ^ 2 - 1) := by\n        have h_le : 1 \u2264 \u039b := h\u039b\n        exact (le_",
+      "proof_body": "by\n  have h_nonneg : 0 \u2264 t * (1 - t) := by\n    exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg 1)\n  have h_W_sq : (1 - t) * W ^ 2 \u2264 (1 - t) * D_A ^ 2 := by\n    have h_pos : 0 \u2264 (1 - t) := by\n      exact mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg 1)\n    exact mul_le_mul (le_of_le.mp hW) h_pos\n  have h_bound : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 \u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2 := hs\n  have h_lhs : (1 - t) * W\u2080 ^ 2 + t * W\u2081 ^ 2 \u2264 t * (1 - t) * W ^ 2 + (\u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) := by\n    tauto\n  have h_rhs_bound : t * (1 - t) * W ^ 2 + (\u039b ^ 2 * t * (1 - t) * W ^ 2 + h ^ 2) \u2264 t * (1 - t) * W ^ 2 + ((\u039b ^ 2 - 1) * t * (1 - t) * D_A ^ 2 + h ^ 2) := by\n    have h_pos : 0 \u2264 (1 - t) * (\u039b ^ 2 - 1) * t * (1 - t) := by\n      have h_sq : 0 \u2264 (\u039b ^ 2 - 1) := by\n        have h_le : 1 \u2264 \u039b := h\u039b\n        exact (le_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_3.lean:31:18: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_3.lean:19:21: error: Application type mismatch: The argument\n  mul_nonneg ht0 (sub_nonneg.mpr ht1)\nhas type\n  0 \u2264 t * (1 - t)\nbut is expected to have type\n  0 \u2264 t\nin the application\n  mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1))\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_sigma_budget_alg_3.lean:22:6: error: Type mismatch\n  mul_nonneg (mul_nonneg ht0 (sub_nonneg.mpr ht1)) (sq_nonneg 1)\nhas type",
+      "error_class": "unknown identifier",
+      "latency_ms": 170491.76,
+      "lean_ms": 11260.56,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 222482.55,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 209645.82,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

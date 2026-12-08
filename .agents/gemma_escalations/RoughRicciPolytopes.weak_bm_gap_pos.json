@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_bm_gap_pos",
+  "raw_name": "weak_bm_gap_pos",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.weak_bm_gap_pos_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem weak_bm_gap_pos {d \u039b B h : \u211d} (h\u039b : 0 < \u039b) (hlt : \u039b * (B + h) < d) :\n    0 < (d - \u039b * (B + h)) / 4",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T03:10:38Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.bm_gap_pos",
+    "RoughRicciPolytopes.weak_bm_eps_pos",
+    "bm_gap_pos",
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.bm_one_eps_pos",
+    "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.weak_bm_arcsin_cos_trig"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_bm_gap_pos {d \u039b B h : \u211d} (h\u039b : 0 < \u039b) (hlt : \u039b * (B + h) < d) :\n    0 < (d - \u039b * (B + h)) / 4 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_gap_pos_1.lean:12:39: warning: Variable name `h\u039b` is not explicitly referenced.\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\u039b\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "error_class": "other",
+      "latency_ms": 44972.42,
+      "lean_ms": 10138.98,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_bm_gap_pos {d \u039b B h : \u211d} (h\u039b : 0 < \u039b) (hlt : \u039b * (B + h) < d) :\n    0 < (d - \u039b * (B + h)) / 4 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_gap_pos_2.lean:12:39: warning: Variable name `h\u039b` is not explicitly referenced.\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\u039b\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "error_class": "other",
+      "latency_ms": 43255.98,
+      "lean_ms": 7498.08,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_bm_gap_pos {d \u039b B h : \u211d} (h\u039b : 0 < \u039b) (hlt : \u039b * (B + h) < d) :\n    0 < (d - \u039b * (B + h)) / 4 :=\n  by\n  linarith",
+      "proof_body": "by\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_gap_pos_3.lean:12:39: warning: Variable name `h\u039b` is not explicitly referenced.\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\u039b\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "error_class": "other",
+      "latency_ms": 47829.38,
+      "lean_ms": 7509.67,
+      "tokens": 68,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 159181.56,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem weak_bm_gap_pos {d \u039b B h : \u211d} (h\u039b : 0 < \u039b) (hlt : \u039b * (B + h) < d) :\n    0 < (d - \u039b * (B + h)) / 4 :=\n  by\n      linarith",
+      "proof_body": "by\n      linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_gap_pos_5.lean:12:39: warning: Variable name `h\u039b` is not explicitly referenced.\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\u039b\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "error_class": "other",
+      "latency_ms": 143983.04,
+      "lean_ms": 13423.99,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

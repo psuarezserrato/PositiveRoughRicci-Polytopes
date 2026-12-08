@@ -1,0 +1,84 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_bm_dist_sq_nonneg",
+  "raw_name": "lambda_bm_dist_sq_nonneg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T02:38:28Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_bm_sigma_budget_alg",
+    "RoughRicciPolytopes.lambda_bm_budget_delta_alg",
+    "RoughRicciPolytopes.v7_bm_budget_le",
+    "RoughRicciPolytopes.v7_strong_bilip_sq_le",
+    "RoughRicciPolytopes.lambda_curv_sq_scale_nonneg",
+    "RoughRicciPolytopes.weak_bm_theta_gt_of_dist_balls",
+    "RoughRicciPolytopes.integrable_exp_mul_dist_sq_of_roughLambdaCurvP2",
+    "RoughRicciPolytopes.ball_coord_mem_Icc_of_lt",
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.log_bm_sq_bound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2 :=\n  by\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_t_neg : t * (1 - t) \u2264 0 := by\n    have h1 : 0 \u2264 t := h_t_pos\n    have h2 : 1 - t \u2265 0 := mul_le_mul_of_nonneg (by nlinarith) (sub_nonneg.mpr h_t_le_1)\n    -- Wait, the logic for t*(1-t) needs to be careful.\n    -- If 0 <= t <= 1, then (1-t) >= 0, so t*(1-t) >= 0.\n    none\n  -- Let's use nlinarith directly on the inequality\n  nlinarith",
+      "proof_body": "by\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_t_neg : t * (1 - t) \u2264 0 := by\n    have h1 : 0 \u2264 t := h_t_pos\n    have h2 : 1 - t \u2265 0 := mul_le_mul_of_nonneg (by nlinarith) (sub_nonneg.mpr h_t_le_1)\n    -- Wait, the logic for t*(1-t) needs to be careful.\n    -- If 0 <= t <= 1, then (1-t) >= 0, so t*(1-t) >= 0.\n    none\n  -- Let's use nlinarith directly on the inequality\n  nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_1.lean:22:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_1.lean:19:27: error: Type mismatch\n  mul_le_mul_of_nonneg ?m.94 (sub_nonneg.mpr h_t_le_1)\nhas type\n  0 \u2264 ?m.88 \u2192 0 \u2264 1 - t \u2192 ?m.88 * 0 \u2264 ?m.89 * (1 - t)\nbut is expected to have type\n  1 - t \u2265 0\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_1.lean:17:36: error: unsolved goals\nt _W\u2080 _W\u2081 W : \u211d\nht0 : 0 \u2264 t\nht1 h_t_le_1 : t \u2264 1\nh_t_pos h1 : 0 \u2264 t",
+      "error_class": "type mismatch",
+      "latency_ms": 100410.58,
+      "lean_ms": 11096.25,
+      "tokens": 257,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2 :=\n  by\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_one_minus_t : 0 \u2264 (1 - t) := by\n    nlinarith\n  have h_t_times_one_minus_t : 0 \u2264 t * (1 - t) := by\n    mul_le_mul_of_nonneg h_t_pos h_one_minus_t\n  have h_W_sq : 0 \u2264 W ^ 2 := by\n    nonneg\n  linarith",
+      "proof_body": "by\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_one_minus_t : 0 \u2264 (1 - t) := by\n    nlinarith\n  have h_t_times_one_minus_t : 0 \u2264 t * (1 - t) := by\n    mul_le_mul_of_nonneg h_t_pos h_one_minus_t\n  have h_W_sq : 0 \u2264 W ^ 2 := by\n    nonneg\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_2.lean:20:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_2.lean:19:50: error: unsolved goals\nt _W\u2080 _W\u2081 W : \u211d\nht0 : 0 \u2264 t\nht1 h_t_le_1 : t \u2264 1\nh_t_pos : 0 \u2264 t\nh_one_minus_t : 0 \u2264 1 - t\n\u22a2 0 \u2264 t * (1 - t)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_2.lean:14:2: error: unsolved goals\nt _W\u2080 _W\u2081 W : \u211d\nht0 : 0 \u2264 t\nht1 h_t_le_1 : t \u2264 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 96001.71,
+      "lean_ms": 9219.94,
+      "tokens": 203,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2 :=\n  by\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_one_minus_t : 0 \u2264 1 - t := by\n    nlinarith\n  have h_prod : 0 \u2264 t * (1 - t) := mul_le_mul_of_nonneg h_t_pos h_one_minus_t\n  have h_sq : 0 \u2264 W ^ 2 := nonneg\n  linarith",
+      "proof_body": "by\n  have h_t_pos : 0 \u2264 t := ht0\n  have h_t_le_1 : t \u2264 1 := ht1\n  have h_one_minus_t : 0 \u2264 1 - t := by\n    nlinarith\n  have h_prod : 0 \u2264 t * (1 - t) := mul_le_mul_of_nonneg h_t_pos h_one_minus_t\n  have h_sq : 0 \u2264 W ^ 2 := nonneg\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_3.lean:19:35: error: Type mismatch\n  mul_le_mul_of_nonneg h_t_pos h_one_minus_t\nhas type\n  0 \u2264 0 \u2192 0 \u2264 1 - t \u2192 0 * 0 \u2264 t * (1 - t)\nbut is expected to have type\n  0 \u2264 t * (1 - t)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_3.lean:20:27: error(lean.unknownIdentifier): Unknown identifier `nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_3.lean:21:2: error: linarith failed to find a contradiction\nt _W\u2080 _W\u2081 W : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\nh_t_pos : 0 \u2264 t",
+      "error_class": "unknown identifier",
+      "latency_ms": 90411.97,
+      "lean_ms": 9023.75,
+      "tokens": 186,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2 :=\n  by\n      nlinarith",
+      "proof_body": "by\n      nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_4.lean:15:6: error: linarith failed to find a contradiction\nt _W\u2080 _W\u2081 W : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\na\u271d : t * (1 - t) * W ^ 2 < 0\n\u22a2 False\nfailed",
+      "error_class": "other",
+      "latency_ms": 195892.1,
+      "lean_ms": 8980.01,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem lambda_bm_dist_sq_nonneg {t _W\u2080 _W\u2081 W : \u211d} (ht0 : 0 \u2264 t) (ht1 : t \u2264 1) :\n    0 \u2264 t * (1 - t) * W ^ 2 :=\n  by\n      have h_pos : 0 \u2264 t := ht0\n      have h_one_minus_t : 0 \u2264 1 - t := by nlinarith\n      have h_prod : 0 \u2264 t * (1 - t) := mul_le_mul_of_nonneg h_pos h_one_minus_t\n      have h_W_sq : 0 \u2264 W ^ 2 := by nlinarith\n      exact mul_le_mul_of_nonneg h_prod h_W_sq",
+      "proof_body": "by\n      have h_pos : 0 \u2264 t := ht0\n      have h_one_minus_t : 0 \u2264 1 - t := by nlinarith\n      have h_prod : 0 \u2264 t * (1 - t) := mul_le_mul_of_nonneg h_pos h_one_minus_t\n      have h_W_sq : 0 \u2264 W ^ 2 := by nlinarith\n      exact mul_le_mul_of_nonneg h_prod h_W_sq",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_5.lean:17:39: error: Type mismatch\n  mul_le_mul_of_nonneg h_pos h_one_minus_t\nhas type\n  0 \u2264 0 \u2192 0 \u2264 1 - t \u2192 0 * 0 \u2264 t * (1 - t)\nbut is expected to have type\n  0 \u2264 t * (1 - t)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_bm_dist_sq_nonneg_5.lean:19:6: error: Type mismatch\n  mul_le_mul_of_nonneg h_prod h_W_sq\nhas type\n  0 \u2264 0 \u2192 0 \u2264 W ^ 2 \u2192 0 * 0 \u2264 t * (1 - t) * W ^ 2\nbut is expected to have type\n  0 \u2264 t * (1 - t) * W ^ 2",
+      "error_class": "type mismatch",
+      "latency_ms": 169234.24,
+      "lean_ms": 8076.85,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

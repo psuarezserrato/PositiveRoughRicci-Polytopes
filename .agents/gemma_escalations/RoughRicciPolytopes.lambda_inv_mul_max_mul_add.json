@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_inv_mul_max_mul_add",
+  "raw_name": "lambda_inv_mul_max_mul_add",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_inv_mul_max_mul_add {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T01:02:13Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_mul_max_inv_sub",
+    "RoughRicciPolytopes.lambda_max_mul_add_mono",
+    "RoughRicciPolytopes.lambda_max_inv_sub_anti",
+    "RoughRicciPolytopes.four_mul_maxVoronoiRadius_add_pos",
+    "RoughRicciPolytopes.thetaLambda_of_nonneg",
+    "RoughRicciPolytopes.thetaLambda",
+    "RoughRicciPolytopes.maxVoronoiRadius_le_quarter_four_mul_add",
+    "RoughRicciPolytopes.lambda_concentration_shift_alg",
+    "RoughRicciPolytopes.graphLambdaScale",
+    "RoughRicciPolytopes.v3_sqrt_sub_lambda_mul_le"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_inv_mul_max_mul_add {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0 :=\n  by\n  rw [max_mul_of_nonneg (by linarith)]\n  rw [mul_add]\n  rw [mul_sub]\n  rw [mul_inv_cancel_left\u2080 h\u039b.ne']\n  simp",
+      "proof_body": "by\n  rw [max_mul_of_nonneg (by linarith)]\n  rw [mul_add]\n  rw [mul_sub]\n  rw [mul_inv_cancel_left\u2080 h\u039b.ne']\n  simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_1.lean:15:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  max ?m.44 ?b * ?m.42\nin the target expression\n  \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0\n\u039b h d : \u211d\nh\u039b : 0 < \u039b\n\u22a2 \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0",
+      "error_class": "other",
+      "latency_ms": 72797.25,
+      "lean_ms": 11631.25,
+      "tokens": 120,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_inv_mul_max_mul_add {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0 :=\n  by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_pos_le : 0 \u2264 \u039b := h_pos.le\n  have h_pos_ge : 0 \u2264 \u039b := h_pos.le\n  \n  -- max (\u039b * d + h) 0 can be written as max (\u039b * (d + \u039b\u207b\u00b9 * h)) 0\n  -- Since \u039b > 0, \u039b * max (d + \u039b\u207b\u00b9 * h) 0 = max (\u039b * (d + \u039b\u207b\u00b9 * h)) 0\n  -- and \u039b * (d + \u039b\u207b\u00b9 * h) = \u039b * d + h\n  rw [mul_add, mul_sub]\n  rw [mul_max_of_nonneg (by linarith) h_pos]\n  simp [h_pos]",
+      "proof_body": "by\n  have h_pos : 0 < \u039b := h\u039b\n  have h_pos_le : 0 \u2264 \u039b := h_pos.le\n  have h_pos_ge : 0 \u2264 \u039b := h_pos.le\n  \n  -- max (\u039b * d + h) 0 can be written as max (\u039b * (d + \u039b\u207b\u00b9 * h)) 0\n  -- Since \u039b > 0, \u039b * max (d + \u039b\u207b\u00b9 * h) 0 = max (\u039b * (d + \u039b\u207b\u00b9 * h)) 0\n  -- and \u039b * (d + \u039b\u207b\u00b9 * h) = \u039b * d + h\n  rw [mul_add, mul_sub]\n  rw [mul_max_of_nonneg (by linarith) h_pos]\n  simp [h_pos]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_2.lean:22:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b + ?c)\nin the target expression\n  \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0\n\u039b h d : \u211d\nh\u039b h_pos : 0 < \u039b\nh_pos_le h_pos_ge : 0 \u2264 \u039b\n\u22a2 \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0",
+      "error_class": "other",
+      "latency_ms": 84947.8,
+      "lean_ms": 10698.79,
+      "tokens": 254,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_inv_mul_max_mul_add {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0 :=\n  by\n  have h_pos : 0 < \u039b := h\u039b\n  -- The goal is \u039b\u207b\u00b9 * max (\u039b * (d + \u039b\u207b\u00b9 * h), 0) = max (d + \u039b\u207b\u00b9 * h, 0)\n  -- This follows from the property: c * max (a, 0) = max (c * a, 0) for c > 0\n  rw [mul_add, mul_sub]\n  rw [mul_max_of_nonneg (by linarith) h_pos]\n  simp [h_pos]",
+      "proof_body": "by\n  have h_pos : 0 < \u039b := h\u039b\n  -- The goal is \u039b\u207b\u00b9 * max (\u039b * (d + \u039b\u207b\u00b9 * h), 0) = max (d + \u039b\u207b\u00b9 * h, 0)\n  -- This follows from the property: c * max (a, 0) = max (c * a, 0) for c > 0\n  rw [mul_add, mul_sub]\n  rw [mul_max_of_nonneg (by linarith) h_pos]\n  simp [h_pos]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_3.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b + ?c)\nin the target expression\n  \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0\n\u039b h d : \u211d\nh\u039b h_pos : 0 < \u039b\n\u22a2 \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0",
+      "error_class": "other",
+      "latency_ms": 82944.06,
+      "lean_ms": 12271.52,
+      "tokens": 195,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 168555.84,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem lambda_inv_mul_max_mul_add {\u039b h d : \u211d} (h\u039b : 0 < \u039b) :\n    \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0 :=\n  by\n  have h_pos : 0 < \u039b := h\u039b\n          have h_pos_le : 0 \u2264 \u039b := h_pos.le\n          have h_pos_ge : 0 \u2264 \u039b := h_pos.le\n          rw [mul_add, mul_sub]\n          rw [mul_max_of_nonneg (by linarith) h_pos]\n          simp [h_pos]",
+      "proof_body": "by\n  have h_pos : 0 < \u039b := h\u039b\n          have h_pos_le : 0 \u2264 \u039b := h_pos.le\n          have h_pos_ge : 0 \u2264 \u039b := h_pos.le\n          rw [mul_add, mul_sub]\n          rw [mul_max_of_nonneg (by linarith) h_pos]\n          simp [h_pos]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_5.lean:14:2: error: unsolved goals\n\u039b h d : \u211d\nh\u039b h_pos : 0 < \u039b\n\u22a2 \u039b\u207b\u00b9 * max (\u039b * d + h) 0 = max (d + \u039b\u207b\u00b9 * h) 0\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_inv_mul_max_mul_add_5.lean:16:10: error: unexpected token 'have'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 178707.55,
+      "lean_ms": 12334.57,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

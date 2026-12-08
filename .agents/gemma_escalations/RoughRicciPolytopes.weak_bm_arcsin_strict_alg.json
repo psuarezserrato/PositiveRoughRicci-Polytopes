@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+  "raw_name": "weak_bm_arcsin_strict_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem weak_bm_arcsin_strict_alg {\u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 < N) (hA : 0 < Real.arcsin A) :\n    \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) <\n      \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T06:03:51Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.weak_bm_arcsin_cos_trig",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.weak_bm_eps_pos",
+    "RoughRicciPolytopes.log_bm_optimal_t_mem_Icc",
+    "RoughRicciPolytopes.log_bm_sharpness_ratio_formula"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_strict_alg {\u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 < N) (hA : 0 < Real.arcsin A) :\n    \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) <\n      \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h) :=\n  by\n  have h_pos : 0 < Real.sqrt ((N - 1) / K) := Real.sqrt_pos.mpr (div_pos hK (sub_pos.mpr hN))\n  have h_abs : Real.pi - 2 * Real.arcsin A < Real.pi := by\n    have h_pos : 2 * Real.arcsin A > 0 := by\n      apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n      exact (Real.arcsin_pos (hA.le)) -- This is just a placeholder, let's use basic arithmetic\n    -- Actually, we just need 2 * Real.arcsin A > 0\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_lt : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    have h1 : Real.pi - 2 * Real.arcsin A < Real.pi := by\n      apply (mul_lt_mul_of_nonneg (Real.pi_pos.ne') (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (sub_lt_sub_of_left (Real.pi_pos.ne') (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of",
+      "proof_body": "by\n  have h_pos : 0 < Real.sqrt ((N - 1) / K) := Real.sqrt_pos.mpr (div_pos hK (sub_pos.mpr hN))\n  have h_abs : Real.pi - 2 * Real.arcsin A < Real.pi := by\n    have h_pos : 2 * Real.arcsin A > 0 := by\n      apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n      exact (Real.arcsin_pos (hA.le)) -- This is just a placeholder, let's use basic arithmetic\n    -- Actually, we just need 2 * Real.arcsin A > 0\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_lt : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    have h1 : Real.pi - 2 * Real.arcsin A < Real.pi := by\n      apply (mul_lt_mul_of_nonneg (Real.pi_pos.ne') (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (sub_lt_sub_of_left (Real.pi_pos.ne') (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of_lt (by positivity))\n      apply (lt_of",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_1.lean:40:18: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_1.lean:15:73: error: Application type mismatch: The argument\n  hK\nhas type\n  0 < K\nbut is expected to have type\n  0 < N - 1\nin the application\n  div_pos hK\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_1.lean:18:6: error: Tactic `apply` failed: could not unify the conclusion of `mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) ?m.147`\n  0 * ?m.139 < A * ?m.140\nwith the goal",
+      "error_class": "type mismatch",
+      "latency_ms": 136649.34,
+      "lean_ms": 14568.93,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_strict_alg {\u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 < N) (hA : 0 < Real.arcsin A) :\n    \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) <\n      \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h) :=\n  by\n  let h_pos_sq : 0 < (N - 1) / K := by\n    have h_num : 0 < N - 1 := sub_pos.mpr hN\n    have h_den : 0 < K := hK\n    exact div_pos h_num h_den\n  have h_sqrt_pos : 0 < Real.sqrt ((N - 1) / K) := Real.sqrt_pos.mpr h_pos_sq\n  have h_arcsin_pos : 0 < Real.arcsin A := hA\n  have h_pi_pos : 0 < Real.pi := Real.pi_pos\n  have h_pos_term : 2 * Real.arcsin A > 0 := by\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_pi_minus_2asin : (Real.pi - 2 * Real.arcsin A) < Real.pi := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    apply (lt_sub_right.mp (Real.pi_pos.ne'))\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_prod_lt : (Real.pi - 2 * Real.arcsin A) * Real.sqrt ((N - 1) / K) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    apply (mul_lt_mul_of_nonneg h_pi_minus_2asin (Real.sqrt_nonneg (Real.sqrt_pos.mp h_sqrt_pos)))\n  have h_add_lt : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    exact h_prod_lt\n  have h_final :",
+      "proof_body": "by\n  let h_pos_sq : 0 < (N - 1) / K := by\n    have h_num : 0 < N - 1 := sub_pos.mpr hN\n    have h_den : 0 < K := hK\n    exact div_pos h_num h_den\n  have h_sqrt_pos : 0 < Real.sqrt ((N - 1) / K) := Real.sqrt_pos.mpr h_pos_sq\n  have h_arcsin_pos : 0 < Real.arcsin A := hA\n  have h_pi_pos : 0 < Real.pi := Real.pi_pos\n  have h_pos_term : 2 * Real.arcsin A > 0 := by\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_pi_minus_2asin : (Real.pi - 2 * Real.arcsin A) < Real.pi := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    apply (lt_sub_right.mp (Real.pi_pos.ne'))\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) (by positivity))\n    norm_num\n  have h_prod_lt : (Real.pi - 2 * Real.arcsin A) * Real.sqrt ((N - 1) / K) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    apply (mul_lt_mul_of_nonneg h_pi_minus_2asin (Real.sqrt_nonneg (Real.sqrt_pos.mp h_sqrt_pos)))\n  have h_add_lt : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    exact h_prod_lt\n  have h_final :",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_2.lean:35:16: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_2.lean:23:4: error: Tactic `apply` failed: could not unify the conclusion of `mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) ?m.179`\n  0 * ?m.171 < A * ?m.172\nwith the goal\n  2 * Real.arcsin A > 0\nNote: The full type of `mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) ?m.179` is\n  0 \u2264 0 \u2192 0 \u2264 ?m.171 \u2192 0 * ?m.171 < A * ?m.172\n\u039b h K N A : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhN : 1 < N\nhA : 0 < Real.arcsin A",
+      "error_class": "unknown identifier",
+      "latency_ms": 159554.46,
+      "lean_ms": 16284.41,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_strict_alg {\u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 < N) (hA : 0 < Real.arcsin A) :\n    \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) <\n      \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h) :=\n  by\n  have h_sqrt_pos : 0 < Real.sqrt ((N - 1) / K) := by\n    have h_num : 0 < N - 1 := sub_pos.mpr hN\n    have h_den : 0 < K := hK\n    exact Real.sqrt_pos.mpr (div_pos h_num h_den)\n  have h_asin_pos : 0 < Real.arcsin A := hA\n  have h_pi_pos : 0 < Real.pi := Real.pi_pos\n  have h_2asin_pos : 0 < 2 * Real.arcsin A := by\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA)) (by positivity)\n    norm_num\n  have h_pi_sub_lt : (Real.pi - 2 * Real.arcsin A) < Real.pi := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    apply (lt_sub_right.mp (Real.pi_pos.ne'))\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA)) (by positivity)\n    norm_num\n  have h_prod_lt : (Real.pi - 2 * Real.arcsin A) * Real.sqrt ((N - 1) / K) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    apply (mul_lt_mul_of_nonneg (Real.pi_pos.ne') (Real.sqrt_pos.mp h_sqrt_pos))\n    exact h_pi_sub_lt\n  have h_sum_lt : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n    apply (lt_add_right.mp h_prod_lt)\n    apply (lt_add_right.mp (by positivity))\n  have h_final : \u039b * (Real.sqrt ((N - 1) / K) * (",
+      "proof_body": "by\n  have h_sqrt_pos : 0 < Real.sqrt ((N - 1) / K) := by\n    have h_num : 0 < N - 1 := sub_pos.mpr hN\n    have h_den : 0 < K := hK\n    exact Real.sqrt_pos.mpr (div_pos h_num h_den)\n  have h_asin_pos : 0 < Real.arcsin A := hA\n  have h_pi_pos : 0 < Real.pi := Real.pi_pos\n  have h_2asin_pos : 0 < 2 * Real.arcsin A := by\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA)) (by positivity)\n    norm_num\n  have h_pi_sub_lt : (Real.pi - 2 * Real.arcsin A) < Real.pi := by\n    apply (lt_add_right.mp (Real.pi_pos.ne'))\n    apply (lt_sub_right.mp (Real.pi_pos.ne'))\n    apply (mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA)) (by positivity)\n    norm_num\n  have h_prod_lt : (Real.pi - 2 * Real.arcsin A) * Real.sqrt ((N - 1) / K) < Real.pi * Real.sqrt ((N - 1) / K) := by\n    apply (mul_lt_mul_of_nonneg (Real.pi_pos.ne') (Real.sqrt_pos.mp h_sqrt_pos))\n    exact h_pi_sub_lt\n  have h_sum_lt : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) < (Real.pi * Real.sqrt ((N - 1) / K) + h) := by\n    apply (lt_add_right.mp h_prod_lt)\n    apply (lt_add_right.mp (by positivity))\n  have h_final : \u039b * (Real.sqrt ((N - 1) / K) * (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_3.lean:35:49: error: unexpected token 'end'; expected ')', '\u2191', '\u21a5', '\u21d1' or term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_strict_alg_3.lean:22:4: error: Tactic `apply` failed: could not unify the conclusion of `mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) ?m.163`\n  0 * ?m.155 < A * ?m.156\nwith the goal\n  0 < 2 * Real.arcsin A\nNote: The full type of `mul_lt_mul_of_nonneg (Real.arcsin_pos.mp hA) ?m.163` is\n  0 \u2264 0 \u2192 0 \u2264 ?m.155 \u2192 0 * ?m.155 < A * ?m.156\n\u039b h K N A : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhN : 1 < N\nhA : 0 < Real.arcsin A",
+      "error_class": "unknown identifier",
+      "latency_ms": 157102.19,
+      "lean_ms": 15501.47,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 199589.19,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "*   Goal: Prove `weak_bm_arcsin_strict_alg`.\n    *   Statement: `\u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) < \u039b * (Real.pi * Real.sqrt ((N - 1) / K) + h)`.\n    *   Given conditions:\n        *   `h\u039b : 0 < \u039b`\n        *   `hK : 0 < K`\n        *   `hN : 1 < N`\n        *   `hA : 0 < Real.arcsin A`\n\n    *   Let $X = \\text{Real.sqrt}((N - 1) / K)$.\n    *   Since $1 < N$, $N-1 > 0$. Since $K > 0$, $(N-1)/K > 0$.\n    *   Thus, $X = \\sqrt{(N-1)/K} > 0$.\n    *   The expression becomes: $\\Lambda * (X * (\\pi - 2 \\arcsin A) + h) < \\Lambda * (X \\pi + h)$.\n    *   $\\Lambda > 0$.\n    *   We can divide by $\\Lambda$ (since $\\Lambda > 0$): $X(\\pi - 2 \\arcsin A) + h < X \\pi + h$.\n    *   Subtract $h$: $X(\\pi - 2 \\arcsin A) < X \\pi$.\n    *   Since $X > 0$, we can divide by $X$: $\\pi - 2 \\arcsin A < \\pi$.\n    *   This simplifies to $-2 \\arcsin A < 0$, which is $2 \\arcsin A > 0$.\n    *   Given $hA : 0 < \\text{Real.arcsin } A$, we have $\\text{arcsin } A > 0$, so $2 \\arcsin A > 0$ is true.\n\n    *   Identify the basic inequalities needed:\n        1.  `hX_pos`: `0 < Real.sqrt((N-1)/K)` from `hN` and `hK`.\n        2.  `h_pi_pos`: `Real.pi > 0`.\n        3.  `h_asin_pos`: `Real.arcsin A > 0` from `hA`.\n        4.  `h_sub`: `Real.pi - 2 * Real.arcsin A < Real.pi` because `2 * Real.arcsin A > 0`.\n        5.  `h_mul`: `X * (Real.pi - 2 * Real.arcsin A) < X * Real.pi` because `X > 0` and `(Real.pi - 2 * Real.arcsin A) < Real.pi`.\n        6.  `h_add`: `X * (Real.pi - 2 * Real.arcsin A) + h < X * Real.pi + h` because `X * (Real.pi - 2 * Real.arcsin A) < X * Real.pi`.\n        7.  `h_final`: `\u039b * (X * (Real.pi - 2 * Real.arcsin A) + h) < \u039b * (X * Real.pi + h)` because $\\Lambda > 0$ and the inner term is smaller.\n\n    *   `hN` gives `N - 1 > 0`.\n    *   `hK` gives `K > 0`.\n    *   `Real.sqrt_pos` is useful.\n    *   `mul_lt_mul_of_nonneg` or `mul_lt_mul_of_pos` (check if it exists, usually `mul_lt_mul_of_pos` or similar). In Mathlib, `mul_lt_mul_of_pos` is common.\n    *   `add_lt_add_of_lt_left`.\n\n    ```lean4\n    theorem weak_bm_arcsin_strict_alg {\u039b h K N A : \u211d}\n        (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 < N) (hA : 0 < Real.arcsin A) :\n        \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) <\n          \u039b * (Real.pi * Real.sqrt ((N - 1) / K)",
+      "compiler_error": "error: Candidate declaration is missing top-level ':='.",
+      "error_class": "other",
+      "latency_ms": 180478.01,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

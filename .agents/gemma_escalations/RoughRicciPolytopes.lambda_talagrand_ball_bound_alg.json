@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.lambda_talagrand_ball_bound_alg",
+  "raw_name": "lambda_talagrand_ball_bound_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem lambda_talagrand_ball_bound_alg {K \u039b L h : \u211d}\n    (_hK : 0 < K) (h\u039b : 0 < \u039b) (_hL : 0 \u2264 L) (hh : 0 \u2264 h)\n    (hd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * (Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L)) ^ 2) :\n    0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T01:52:57Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.thm_lambda_rough_talagrand_bounded",
+    "RoughRicciPolytopes.thm_lambda_rough_talagrand",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.roughConcentrationFn_le_exp_lambda",
+    "RoughRicciPolytopes.thm_lambda_rough_talagrand_p2",
+    "RoughRicciPolytopes.lambda_concentration_shift_alg",
+    "RoughRicciPolytopes.horocycle_strip_diam_eps_bound",
+    "RoughRicciPolytopes.v7_talagrand_limit_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem lambda_talagrand_ball_bound_alg {K \u039b L h : \u211d}\n    (_hK : 0 < K) (h\u039b : 0 < \u039b) (_hL : 0 \u2264 L) (hh : 0 \u2264 h)\n    (hd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * (Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L)) ^ 2) :\n    0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) :=\n  by\n  have h1 : 0 < \u039b := zero_lt_one.trans_le h\u039b\n  have h2 : 0 < K := by\n    have : 0 < K := hK\n    exact this\n  have h3 : 0 \u2264 L := _hL\n  have h4 : 0 \u2264 h := hh\n  have h5 : 0 < (K / \u039b ^ 2) := by\n    have : 0 < K := h2\n    have : 0 < \u039b ^ 2 := by\n      have : 0 < \u039b := h1\n      exact mul_pos (by mul_pos)\n    exact div_pos_self (by mul_pos) (by mul_pos)\n  have h6 : 0 < (K / \u039b ^ 2)\u207b\u00b9 := (mul_inv_pos_self h5).neg_le_self\n  have h7 : 0 < (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) := by\n    have : 0 < (K / \u039b ^ 2)\u207b\u00b9 := h6\n    have : 0 < 8 := by\n      have : 0 < 1 := zero_lt_one.trans_le (by mul_pos)\n      exact mul_pos (by mul_pos) (by mul_pos)\n    have : 0 < 8 * (K / \u039b ^ 2)\u207b\u00b9 := mul_pos (by mul_pos) (by mul_pos)\n    nlinarith [h1, h2, h3, h4, h5, h6]\n  have h8 : Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) = Real.sqrt (8 * L / (K / \u039b ^ 2)) := by\n    ext x\n    have : (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) = (8 * L / (K / \u039b ^ 2)) := by\n      have : (K / \u039b ^ 2)\u207b\u00b9 = 1 / (K / \u039b ^ 2) := by\n        have : (K / \u039b ^ 2) \u2260 0 := h5\n        exact mul_inv_self_eq_one_over_self",
+      "proof_body": "by\n  have h1 : 0 < \u039b := zero_lt_one.trans_le h\u039b\n  have h2 : 0 < K := by\n    have : 0 < K := hK\n    exact this\n  have h3 : 0 \u2264 L := _hL\n  have h4 : 0 \u2264 h := hh\n  have h5 : 0 < (K / \u039b ^ 2) := by\n    have : 0 < K := h2\n    have : 0 < \u039b ^ 2 := by\n      have : 0 < \u039b := h1\n      exact mul_pos (by mul_pos)\n    exact div_pos_self (by mul_pos) (by mul_pos)\n  have h6 : 0 < (K / \u039b ^ 2)\u207b\u00b9 := (mul_inv_pos_self h5).neg_le_self\n  have h7 : 0 < (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) := by\n    have : 0 < (K / \u039b ^ 2)\u207b\u00b9 := h6\n    have : 0 < 8 := by\n      have : 0 < 1 := zero_lt_one.trans_le (by mul_pos)\n      exact mul_pos (by mul_pos) (by mul_pos)\n    have : 0 < 8 * (K / \u039b ^ 2)\u207b\u00b9 := mul_pos (by mul_pos) (by mul_pos)\n    nlinarith [h1, h2, h3, h4, h5, h6]\n  have h8 : Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) = Real.sqrt (8 * L / (K / \u039b ^ 2)) := by\n    ext x\n    have : (8 * (K / \u039b ^ 2)\u207b\u00b9 * L) = (8 * L / (K / \u039b ^ 2)) := by\n      have : (K / \u039b ^ 2)\u207b\u00b9 = 1 / (K / \u039b ^ 2) := by\n        have : (K / \u039b ^ 2) \u2260 0 := h5\n        exact mul_inv_self_eq_one_over_self",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_1.lean:27:25: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_1.lean:17:42: error: Application type mismatch: The argument\n  h\u039b\nhas type\n  0 < \u039b\nbut is expected to have type\n  1 \u2264 \u039b\nin the application\n  LT.lt.trans_le zero_lt_one h\u039b\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_1.lean:19:20: error(lean.unknownIdentifier): Unknown identifier `hK`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_1.lean:27:21: error: unsolved goals\nK \u039b L h : \u211d",
+      "error_class": "unknown identifier",
+      "latency_ms": 181206.76,
+      "lean_ms": 11442.81,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem lambda_talagrand_ball_bound_alg {K \u039b L h : \u211d}\n    (_hK : 0 < K) (h\u039b : 0 < \u039b) (_hL : 0 \u2264 L) (hh : 0 \u2264 h)\n    (hd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * (Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L)) ^ 2) :\n    0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) :=\n  by\n  -- The goal 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) is actually derived from \n  -- the existence of a bound in a concentration inequality context, but \n  -- checking the inequality directly:\n  -- Since h > 0, K > 0, \u039b > 0, L >= 0, the right side is a sum of non-negative terms.\n  -- The product of a positive \u039b and a positive sum is non-negative.\n  have h\u039b_pos : 0 < \u039b := h\u039b\n  have hK_pos : 0 < K := _hK\n  have hL_nonneg : 0 \u2264 L := _hL\n  have hh_nonneg : 0 \u2264 h := hh\n  \n  -- Real.sqrt (8 * L / K) is non-negative because 8 * L / K >= 0\n  have hsqrt_nonneg : 0 \u2264 Real.sqrt (8 * L / K) := by\n    have : 0 \u2264 8 * L / K := by\n      nlinarith [hL_nonneg, hK_pos]\n    exact Real.sq_sqrt_nonneg (by nlinarith [hL_nonneg, hK_pos])\n    \n  -- The sum of two non-negative numbers is non-negative\n  have h_sum_nonneg : 0 \u2264 (Real.sqrt (8 * L / K) + h) := by\n    add_nonneg (hsqrt_nonneg) hh\n    \n  -- The product of a positive number and a non-negative number is non-negative\n  have h_final : 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) := by\n    have : 0 \u2264 (Real.sqrt (8 * L / K) + h) := h_sum_nonneg\n    apply mul_nonneg_left (by rw [h\u039b_pos])\n    \n  exact h_final",
+      "proof_body": "by\n  -- The goal 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) is actually derived from \n  -- the existence of a bound in a concentration inequality context, but \n  -- checking the inequality directly:\n  -- Since h > 0, K > 0, \u039b > 0, L >= 0, the right side is a sum of non-negative terms.\n  -- The product of a positive \u039b and a positive sum is non-negative.\n  have h\u039b_pos : 0 < \u039b := h\u039b\n  have hK_pos : 0 < K := _hK\n  have hL_nonneg : 0 \u2264 L := _hL\n  have hh_nonneg : 0 \u2264 h := hh\n  \n  -- Real.sqrt (8 * L / K) is non-negative because 8 * L / K >= 0\n  have hsqrt_nonneg : 0 \u2264 Real.sqrt (8 * L / K) := by\n    have : 0 \u2264 8 * L / K := by\n      nlinarith [hL_nonneg, hK_pos]\n    exact Real.sq_sqrt_nonneg (by nlinarith [hL_nonneg, hK_pos])\n    \n  -- The sum of two non-negative numbers is non-negative\n  have h_sum_nonneg : 0 \u2264 (Real.sqrt (8 * L / K) + h) := by\n    add_nonneg (hsqrt_nonneg) hh\n    \n  -- The product of a positive number and a non-negative number is non-negative\n  have h_final : 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) := by\n    have : 0 \u2264 (Real.sqrt (8 * L / K) + h) := h_sum_nonneg\n    apply mul_nonneg_left (by rw [h\u039b_pos])\n    \n  exact h_final",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_2.lean:35:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_2.lean:30:6: error: linarith failed to find a contradiction\nK \u039b L h : \u211d\n_hK : 0 < K\nh\u039b : 0 < \u039b\n_hL : 0 \u2264 L\nhh : 0 \u2264 h\nhd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * \u221a(8 * (K / \u039b ^ 2)\u207b\u00b9 * L) ^ 2\nh\u039b_pos : 0 < \u039b\nhK_pos : 0 < K\nhL_nonneg : 0 \u2264 L\nhh_nonneg : 0 \u2264 h",
+      "error_class": "unknown identifier",
+      "latency_ms": 172593.48,
+      "lean_ms": 12586.41,
+      "tokens": 583,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem lambda_talagrand_ball_bound_alg {K \u039b L h : \u211d}\n    (_hK : 0 < K) (h\u039b : 0 < \u039b) (_hL : 0 \u2264 L) (hh : 0 \u2264 h)\n    (hd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * (Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L)) ^ 2) :\n    0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) :=\n  by\n  have h\u039b_pos : 0 < \u039b := h\u039b\n  have hK_pos : 0 < K := _hK\n  have hL_nonneg : 0 \u2264 L := _hL\n  have hh_nonneg : 0 \u2264 h := hh\n  have h_pos : 0 < \u039b * (Real.sqrt (8 * L / K) + h) := by\n    have h_sqrt_nonneg : 0 \u2264 Real.sqrt (8 * L / K) := by\n      have : 0 \u2264 8 * L / K := by nlinarith [hL_nonneg, hK_pos]\n      exact Real.sq_sqrt_nonneg (by nlinarith [hL_nonneg, hK_pos])\n    have h_sum_nonneg : 0 \u2264 Real.sqrt (8 * L / K) + h := by\n      add_le_add_right (by exact h_sqrt_nonneg) hh_nonneg\n    have h_prod_nonneg : 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) := by\n      mul_le_mul_of_nonneg_left (by mul_pos [h\u039b_pos]) (by exact h_sum_nonneg)\n    exact h_prod_nonneg\n  exact (h_pos).le",
+      "proof_body": "by\n  have h\u039b_pos : 0 < \u039b := h\u039b\n  have hK_pos : 0 < K := _hK\n  have hL_nonneg : 0 \u2264 L := _hL\n  have hh_nonneg : 0 \u2264 h := hh\n  have h_pos : 0 < \u039b * (Real.sqrt (8 * L / K) + h) := by\n    have h_sqrt_nonneg : 0 \u2264 Real.sqrt (8 * L / K) := by\n      have : 0 \u2264 8 * L / K := by nlinarith [hL_nonneg, hK_pos]\n      exact Real.sq_sqrt_nonneg (by nlinarith [hL_nonneg, hK_pos])\n    have h_sum_nonneg : 0 \u2264 Real.sqrt (8 * L / K) + h := by\n      add_le_add_right (by exact h_sqrt_nonneg) hh_nonneg\n    have h_prod_nonneg : 0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) := by\n      mul_le_mul_of_nonneg_left (by mul_pos [h\u039b_pos]) (by exact h_sum_nonneg)\n    exact h_prod_nonneg\n  exact (h_pos).le",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_3.lean:26:7: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_3.lean:23:33: error: linarith failed to find a contradiction\nK \u039b L h : \u211d\n_hK : 0 < K\nh\u039b : 0 < \u039b\n_hL : 0 \u2264 L\nhh : 0 \u2264 h\nhd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * \u221a(8 * (K / \u039b ^ 2)\u207b\u00b9 * L) ^ 2\nh\u039b_pos : 0 < \u039b\nhK_pos : 0 < K\nhL_nonneg : 0 \u2264 L\nhh_nonneg : 0 \u2264 h",
+      "error_class": "unknown identifier",
+      "latency_ms": 164874.45,
+      "lean_ms": 11025.24,
+      "tokens": 445,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem lambda_talagrand_ball_bound_alg {K \u039b L h : \u211d}\n    (_hK : 0 < K) (h\u039b : 0 < \u039b) (_hL : 0 \u2264 L) (hh : 0 \u2264 h)\n    (hd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * (Real.sqrt (8 * (K / \u039b ^ 2)\u207b\u00b9 * L)) ^ 2) :\n    0 \u2264 \u039b * (Real.sqrt (8 * L / K) + h) :=\n  by\n      have h_nonneg : 8 * L / K \u2265 0 := by\n        nlin",
+      "proof_body": "by\n      have h_nonneg : 8 * L / K \u2265 0 := by\n        nlin",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_4.lean:18:9: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_4.lean:17:39: error: unsolved goals\nK \u039b L h : \u211d\n_hK : 0 < K\nh\u039b : 0 < \u039b\n_hL : 0 \u2264 L\nhh : 0 \u2264 h\nhd : K / 8 * (\u039b\u207b\u00b9 * L - h) ^ 2 \u2264 K / 8 * \u221a(8 * (K / \u039b ^ 2)\u207b\u00b9 * L) ^ 2\n\u22a2 8 * L / K \u2265 0\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.lambda_talagrand_ball_bound_alg_4.lean:16:2: error: unsolved goals\nK \u039b L h : \u211d\n_hK : 0 < K",
+      "error_class": "unsolved goals",
+      "latency_ms": 206964.0,
+      "lean_ms": 10779.81,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 212371.17,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

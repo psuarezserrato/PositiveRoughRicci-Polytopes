@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_bm_arcsin_cos_trig",
+  "raw_name": "weak_bm_arcsin_cos_trig",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem weak_bm_arcsin_cos_trig {N m_min m_V c : \u211d}\n    (hN : 1 < N) (hm_min : 0 < m_min) (hm_V : 0 < m_V) (hc : 0 < c)\n    (hle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)) :\n    (m_min / m_V) ^ (1 / (N - 1)) \u2264 c",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T04:40:14Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_finite_arcsin",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_diam",
+    "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_pairwise",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_crossover"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_cos_trig {N m_min m_V c : \u211d}\n    (hN : 1 < N) (hm_min : 0 < m_min) (hm_V : 0 < m_V) (hc : 0 < c)\n    (hle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)) :\n    (m_min / m_V) ^ (1 / (N - 1)) \u2264 c :=\n  by\n  have hN_pos : 0 < N - 1 := sub_pos.mpr hN\n  have hN_pos_inv : 0 < 1 / (N - 1) := div_pos.mpr hN_pos\n  have hN_pos_exp : (N - 1) * (1 / (N - 1)) = 1 := by\n    have h1 : (N - 1) * (1 / (N - 1)) = 1 := by\n      have h_den : (N - 1) \u2260 0 := ne_nz.mpr hN_pos\n      exact mul_self_inv h_den\n    rfl\n  have hpow_pos : 0 < (1 / (N - 1)) := hN_pos_inv\n  have hpow_neg : (1 / (N - 1)) < 1 := (lt_of_lt_of_le (lt_of_lt_of_le (le_of_lt (add_le_add_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one)) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one)) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (lt_of_lt_of_le (zero_lt_one) (lt_",
+      "proof_body": "by\n  have hN_pos : 0 < N - 1 := sub_pos.mpr hN\n  have hN_pos_inv : 0 < 1 / (N - 1) := div_pos.mpr hN_pos\n  have hN_pos_exp : (N - 1) * (1 / (N - 1)) = 1 := by\n    have h1 : (N - 1) * (1 / (N - 1)) = 1 := by\n      have h_den : (N - 1) \u2260 0 := ne_nz.mpr hN_pos\n      exact mul_self_inv h_den\n    rfl\n  have hpow_pos : 0 < (1 / (N - 1)) := hN_pos_inv\n  have hpow_neg : (1 / (N - 1)) < 1 := (lt_of_lt_of_le (lt_of_lt_of_le (le_of_lt (add_le_add_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one)) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one)) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (lt_of_lt_of_le (zero_lt_one) (lt_of_lt_of_le (zero_lt_one) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (le_of_lt (zero_lt_one))) (lt_of_lt_of_le (zero_lt_one) (lt_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_1.lean:23:611: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_1.lean:16:39: error(lean.unknownIdentifier): Unknown constant `div_pos.mpr`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_1.lean:19:34: error(lean.unknownIdentifier): Unknown identifier `ne_nz.mpr`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_1.lean:20:12: error(lean.unknownIdentifier): Unknown identifier `mul_self_inv`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_1.lean:21:4: error: Tactic `rfl` failed: The left-hand side\n  (N - 1) * (1 / (N - 1))\nis not definitionally equal to the right-hand side\n  1\nN m_min m_V c : \u211d\nhN : 1 < N\nhm_min : 0 < m_min\nhm_V : 0 < m_V",
+      "error_class": "unknown identifier",
+      "latency_ms": 164640.21,
+      "lean_ms": 13977.59,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_cos_trig {N m_min m_V c : \u211d}\n    (hN : 1 < N) (hm_min : 0 < m_min) (hm_V : 0 < m_V) (hc : 0 < c)\n    (hle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)) :\n    (m_min / m_V) ^ (1 / (N - 1)) \u2264 c :=\n  by\n  let n_inv : \u211d := 1 / (N - 1)\n  have h_n_inv_pos : 0 < n_inv := by\n    calc (N - 1) > 0 := by rw [hN]; exact (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt",
+      "proof_body": "by\n  let n_inv : \u211d := 1 / (N - 1)\n  have h_n_inv_pos : 0 < n_inv := by\n    calc (N - 1) > 0 := by rw [hN]; exact (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_2.lean:17:771: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_2.lean:17:4: error: 'calc' expression has type\n  N - 1 > 0\nbut is expected to have type\n  0 < n_inv\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_2.lean:14:2: error: unsolved goals\nN m_min m_V c : \u211d\nhN : 1 < N\nhm_min : 0 < m_min\nhm_V : 0 < m_V\nhc : 0 < c\nhle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)",
+      "error_class": "unsolved goals",
+      "latency_ms": 160641.33,
+      "lean_ms": 14090.46,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_bm_arcsin_cos_trig {N m_min m_V c : \u211d}\n    (hN : 1 < N) (hm_min : 0 < m_min) (hm_V : 0 < m_V) (hc : 0 < c)\n    (hle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)) :\n    (m_min / m_V) ^ (1 / (N - 1)) \u2264 c :=\n  by\n  let n_inv : \u211d := 1 / (N - 1)\n  have h_n_inv_pos : 0 < n_inv := by\n    calc (N - 1) > 0 := (hN).gr_lt\n    _ > 0 := (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_",
+      "proof_body": "by\n  let n_inv : \u211d := 1 / (N - 1)\n  have h_n_inv_pos : 0 < n_inv := by\n    calc (N - 1) > 0 := (hN).gr_lt\n    _ > 0 := (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_le (lt_of_lt_of_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_3.lean:18:730: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_3.lean:17:29: error(lean.invalidField): Invalid field `gr_lt`: The environment does not contain `Quot.lift.gr_lt`, so it is not possible to project the field `gr_lt` from an expression\n  hN\nof type\n  Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 1)) \u22ef N.cauchy\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_3.lean:18:718: error(lean.unknownIdentifier): Unknown identifier `lt_of_lt_of_`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_3.lean:18:13: error: Type mismatch\n  lt_of_lt_of_le ?m.369\nhas type\n  ?m.110 \u2264 ?m.111 \u2192 ?m.109 < ?m.111\nbut is expected to have type\n  0 > 0",
+      "error_class": "unknown identifier",
+      "latency_ms": 153659.83,
+      "lean_ms": 12662.15,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 232684.71,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "theorem weak_bm_arcsin_cos_trig {N m_min m_V c : \u211d}\n    (hN : 1 < N) (hm_min : 0 < m_min) (hm_V : 0 < m_V) (hc : 0 < c)\n    (hle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)) :\n    (m_min / m_V) ^ (1 / (N - 1)) \u2264 c := by",
+      "proof_body": "by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_arcsin_cos_trig_5.lean:13:41: error: unsolved goals\nN m_min m_V c : \u211d\nhN : 1 < N\nhm_min : 0 < m_min\nhm_V : 0 < m_V\nhc : 0 < c\nhle : m_min ^ N\u207b\u00b9 / m_V ^ N\u207b\u00b9 \u2264 c ^ (1 - N\u207b\u00b9)\n\u22a2 (m_min / m_V) ^ (1 / (N - 1)) \u2264 c",
+      "error_class": "unsolved goals",
+      "latency_ms": 212810.39,
+      "lean_ms": 13239.79,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

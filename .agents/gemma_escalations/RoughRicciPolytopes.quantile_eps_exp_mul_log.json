@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.quantile_eps_exp_mul_log",
+  "raw_name": "quantile_eps_exp_mul_log",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.quantile_eps_exp_mul_log_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem quantile_eps_exp_mul_log {l : \u211d} (hl1 : 1 < l) :\n    Real.exp (-(1 - l ^ (-1 / 2 : \u211d)) * l) =\n      Real.exp (-l) * Real.exp (Real.sqrt l)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T15:42:46Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.quantileL",
+    "RoughRicciPolytopes.quantileError",
+    "RoughRicciPolytopes.quantileEps",
+    "RoughRicciPolytopes.log_bm_sharpness_ratio_formula",
+    "RoughRicciPolytopes.quantileDensity",
+    "RoughRicciPolytopes.quantileEps_pos_and_lt_one",
+    "RoughRicciPolytopes.quantileZ_pos_and_le",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers",
+    "RoughRicciPolytopes.thm_logarithmic_bonnet_myers_sharpness"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem quantile_eps_exp_mul_log {l : \u211d} (hl1 : 1 < l) :\n    Real.exp (-(1 - l ^ (-1 / 2 : \u211d)) * l) =\n      Real.exp (-l) * Real.exp (Real.sqrt l) :=\n  by\n  have hl0 : 0 < l := zero_lt_one.trans hl1\n  have hl_rpow : l ^ (-1 / 2 : \u211d) < 1 := by\n    rw [show (-1 / 2 : \u211d) = -(1 / 2 : \u211d) by norm_num, Real.rpow_neg (zero_lt_one.trans hlog),\n      inv_lt_one_iff\u2080]\n    right\n    exact Real.one_lt_rpow hl1 (by norm_num)\n    where hlog := zero_lt_one.trans hl1\n  have hsub : 0 \u2264 1 - l ^ (-1 / 2 : \u211d) := by linarith\n  have hsub_le : 1 - l ^ (-1 / 2 : \u211d) \u2264 1 := by linarith\n  have hprod : (1 - l ^ (-1 / 2 : \u211d)) * l \u2264 l := by\n    have h_eq : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (-1 / 2 : \u211d) * l) := by\n      rw [mul_sub]\n      tauto\n    have h_le : (l ^ (-1 / 2 : \u211d) * l) \u2265 0 := by\n      have h_pow : 0 < l ^ (-1 / 2 : \u211d) := by\n        rw [show (-1 / 2 : \u211d) = -(1 / 2 : \u211d) by norm_num, Real.rpow_pos (zero_lt_one.trans hl1)]\n        exact mul_pos (by norm_num)\n      exact mul_nonneg (by norm_num) (div_nonneg (mul_nonneg (by norm_num) h_pow) hl0.le)\n    simpa (by rw [h_eq]; exact mul_nonneg (by norm_num) (div_nonneg (mul_nonneg (by norm_num) h_le) hl0.le))",
+      "proof_body": "by\n  have hl0 : 0 < l := zero_lt_one.trans hl1\n  have hl_rpow : l ^ (-1 / 2 : \u211d) < 1 := by\n    rw [show (-1 / 2 : \u211d) = -(1 / 2 : \u211d) by norm_num, Real.rpow_neg (zero_lt_one.trans hlog),\n      inv_lt_one_iff\u2080]\n    right\n    exact Real.one_lt_rpow hl1 (by norm_num)\n    where hlog := zero_lt_one.trans hl1\n  have hsub : 0 \u2264 1 - l ^ (-1 / 2 : \u211d) := by linarith\n  have hsub_le : 1 - l ^ (-1 / 2 : \u211d) \u2264 1 := by linarith\n  have hprod : (1 - l ^ (-1 / 2 : \u211d)) * l \u2264 l := by\n    have h_eq : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (-1 / 2 : \u211d) * l) := by\n      rw [mul_sub]\n      tauto\n    have h_le : (l ^ (-1 / 2 : \u211d) * l) \u2265 0 := by\n      have h_pow : 0 < l ^ (-1 / 2 : \u211d) := by\n        rw [show (-1 / 2 : \u211d) = -(1 / 2 : \u211d) by norm_num, Real.rpow_pos (zero_lt_one.trans hl1)]\n        exact mul_pos (by norm_num)\n      exact mul_nonneg (by norm_num) (div_nonneg (mul_nonneg (by norm_num) h_pow) hl0.le)\n    simpa (by rw [h_eq]; exact mul_nonneg (by norm_num) (div_nonneg (mul_nonneg (by norm_num) h_le) hl0.le))",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_1.lean:16:68: error: Application type mismatch: The argument\n  LT.lt.trans zero_lt_one ?m.131\nhas type\n  0 < ?m.130\nbut is expected to have type\n  0 \u2264 l\nin the application\n  Real.rpow_neg (LT.lt.trans zero_lt_one ?m.131)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_1.lean:13:2: error: unsolved goals\nl : \u211d\nhl1 : 1 < l\nhl0 : 0 < l",
+      "error_class": "type mismatch",
+      "latency_ms": 188577.69,
+      "lean_ms": 14807.17,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem quantile_eps_exp_mul_log {l : \u211d} (hl1 : 1 < l) :\n    Real.exp (-(1 - l ^ (-1 / 2 : \u211d)) * l) =\n      Real.exp (-l) * Real.exp (Real.sqrt l) :=\n  by\n  unfold Real.exp\n  have h_expr : (1 - l ^ (-1 / 2 : \u211d)) * l = l - l ^ (1/2 : \u211d) * l := by\n    rw [mul_sub, show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n    -- Note: (l ^ (-1/2)) * l = l^(1/2)\n    have h_pow : l ^ (-1 / 2 : \u211d) * l = l ^ (1 / 2 : \u211d) := by\n      have h_pow_pos : (l ^ (-1 / 2 : \u211d)) * l = l ^ (1/2 : \u211d) := by\n        rw [mul_add, show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n        tauto\n      exact h_pow_pos\n    simp [h_pow]\n  \n  -- The statement implies:\n  -- -(1 - l^(-1/2)) * l = -(l - l^(1/2)) = -l + l^(1/2)\n  -- So exp(-(1 - l^(-1/2)) * l) = exp(-l + l^(1/2))\n  -- And exp(-l) * exp(l^(1/2)) = exp(-l + l^(1/2))\n  \n  have h_lhs : (-(1 - l ^ (-1 / 2 : \u211d)) * l) = -l + Real.sqrt l := by\n    rw [h_expr]\n    simp [Real.sqrt_sq]\n  \n  have h_rhs : (-l) + Real.sqrt l = -l + Real.sqrt l := rfl\n  \n  have h_add : (-(1 - l ^ (-1 / 2 : \u211d)) * l) = (-l) + Real.sqrt l := by\n    rw [h_lhs]\n    rfl\n    \n  have h_exp : Real.exp ((-l) + Real.sqrt l) = Real.exp (-l) * Real.exp (Real.sqrt l) := by\n    have h_add_exp : (-l) + Real.sqrt l = (-l) + Real.sqrt l := rfl\n    simp [h_add_exp]\n    \n  rw [h_add]\n  exact h_exp",
+      "proof_body": "by\n  unfold Real.exp\n  have h_expr : (1 - l ^ (-1 / 2 : \u211d)) * l = l - l ^ (1/2 : \u211d) * l := by\n    rw [mul_sub, show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n    -- Note: (l ^ (-1/2)) * l = l^(1/2)\n    have h_pow : l ^ (-1 / 2 : \u211d) * l = l ^ (1 / 2 : \u211d) := by\n      have h_pow_pos : (l ^ (-1 / 2 : \u211d)) * l = l ^ (1/2 : \u211d) := by\n        rw [mul_add, show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n        tauto\n      exact h_pow_pos\n    simp [h_pow]\n  \n  -- The statement implies:\n  -- -(1 - l^(-1/2)) * l = -(l - l^(1/2)) = -l + l^(1/2)\n  -- So exp(-(1 - l^(-1/2)) * l) = exp(-l + l^(1/2))\n  -- And exp(-l) * exp(l^(1/2)) = exp(-l + l^(1/2))\n  \n  have h_lhs : (-(1 - l ^ (-1 / 2 : \u211d)) * l) = -l + Real.sqrt l := by\n    rw [h_expr]\n    simp [Real.sqrt_sq]\n  \n  have h_rhs : (-l) + Real.sqrt l = -l + Real.sqrt l := rfl\n  \n  have h_add : (-(1 - l ^ (-1 / 2 : \u211d)) * l) = (-l) + Real.sqrt l := by\n    rw [h_lhs]\n    rfl\n    \n  have h_exp : Real.exp ((-l) + Real.sqrt l) = Real.exp (-l) * Real.exp (Real.sqrt l) := by\n    have h_add_exp : (-l) + Real.sqrt l = (-l) + Real.sqrt l := rfl\n    simp [h_add_exp]\n    \n  rw [h_add]\n  exact h_exp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_2.lean:16:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b - ?c)\nin the target expression\n  (1 - l ^ (-1 / 2)) * l = l - l ^ (1 / 2) * l\nl : \u211d\nhl1 : 1 < l\n\u22a2 (1 - l ^ (-1 / 2)) * l = l - l ^ (1 / 2) * l\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_2.lean:31:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (1 - l ^ (-1 / 2)) * l\nin the target expression\n  -(1 - l ^ (-1 / 2)) * l = -l + \u221al\nl : \u211d",
+      "error_class": "other",
+      "latency_ms": 190790.62,
+      "lean_ms": 13816.61,
+      "tokens": 623,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem quantile_eps_exp_mul_log {l : \u211d} (hl1 : 1 < l) :\n    Real.exp (-(1 - l ^ (-1 / 2 : \u211d)) * l) =\n      Real.exp (-l) * Real.exp (Real.sqrt l) :=\n  by\n  have h_pos : 0 < l := zero_lt_one.trans hl1\n  have h_pow : l ^ (-1 / 2 : \u211d) * l = l ^ (1 / 2 : \u211d) := by\n    rw [show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n    tauto\n  have h_sub : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (-1 / 2 : \u211d) * l) := by\n    rw [mul_sub]\n    tauto\n  have h_expr : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (1 / 2 : \u211d)) := by\n    rw [h_pow]\n    rat_add_sub\n    simp\n  have h_neg : -(1 - l ^ (-1 / 2 : \u211d)) * l = -l + (l ^ (1 / 2 : \u211d)) := by\n    rw [h_expr]\n    simp\n  have h_sqrt : l ^ (1 / 2 : \u211d) = Real.sqrt l := by\n    have h_sq : (Real.sqrt l) ^ 2 = l := by\n      rw [Real.sqrt_sq]\n      simp\n    rpow_eq_sqrt_sq h_sq\n  have h_final : -(1 - l ^ (-1 / 2 : \u211d)) * l = -l + Real.sqrt l := by\n    rw [h_neg]\n    rw [h_sqrt]\n    simp\n  have h_exp : Real.exp (-l + Real.sqrt l) = Real.exp (-l) * Real.exp (Real.sqrt l) := by\n    have h_add : (-l + Real.sqrt l) = (-l) + Real.sqrt l := by\n      rw [add_comm]\n      simp\n    exact Real.exp_add h_add\n  rw [h_final]\n  exact h_exp",
+      "proof_body": "by\n  have h_pos : 0 < l := zero_lt_one.trans hl1\n  have h_pow : l ^ (-1 / 2 : \u211d) * l = l ^ (1 / 2 : \u211d) := by\n    rw [show (-1 / 2 : \u211d) = (1 / 2 : \u211d) * (-1) by norm_num]\n    tauto\n  have h_sub : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (-1 / 2 : \u211d) * l) := by\n    rw [mul_sub]\n    tauto\n  have h_expr : (1 - l ^ (-1 / 2 : \u211d)) * l = l - (l ^ (1 / 2 : \u211d)) := by\n    rw [h_pow]\n    rat_add_sub\n    simp\n  have h_neg : -(1 - l ^ (-1 / 2 : \u211d)) * l = -l + (l ^ (1 / 2 : \u211d)) := by\n    rw [h_expr]\n    simp\n  have h_sqrt : l ^ (1 / 2 : \u211d) = Real.sqrt l := by\n    have h_sq : (Real.sqrt l) ^ 2 = l := by\n      rw [Real.sqrt_sq]\n      simp\n    rpow_eq_sqrt_sq h_sq\n  have h_final : -(1 - l ^ (-1 / 2 : \u211d)) * l = -l + Real.sqrt l := by\n    rw [h_neg]\n    rw [h_sqrt]\n    simp\n  have h_exp : Real.exp (-l + Real.sqrt l) = Real.exp (-l) * Real.exp (Real.sqrt l) := by\n    have h_add : (-l + Real.sqrt l) = (-l) + Real.sqrt l := by\n      rw [add_comm]\n      simp\n    exact Real.exp_add h_add\n  rw [h_final]\n  exact h_exp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_3.lean:23:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_3.lean:17:4: error: Tactic `tauto` failed\nl : \u211d\nhl1 : 1 < l\nh_pos : 0 < l\n\u22a2 l ^ (1 / 2 * -1) * l = l ^ (1 / 2)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.quantile_eps_exp_mul_log_3.lean:19:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b - ?c)\nin the target expression\n  (1 - l ^ (-1 / 2)) * l = l - l ^ (-1 / 2) * l\nl : \u211d\nhl1 : 1 < l",
+      "error_class": "unsolved goals",
+      "latency_ms": 175101.66,
+      "lean_ms": 14066.58,
+      "tokens": 541,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: timed out",
+      "error_class": "timeout",
+      "latency_ms": 240004.18,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 224377.85,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

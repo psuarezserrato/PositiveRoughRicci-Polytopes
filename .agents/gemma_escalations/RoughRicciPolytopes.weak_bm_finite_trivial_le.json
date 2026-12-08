@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.weak_bm_finite_trivial_le",
+  "raw_name": "weak_bm_finite_trivial_le",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/specs/RoughRicciPolytopes.weak_bm_finite_trivial_le_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "theorem weak_bm_finite_trivial_le {d \u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 \u2264 N)\n    (hd : d \u2264 \u039b * h) (hA : Real.arcsin A \u2264 Real.pi / 2) :\n    d \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T06:19:08Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.weak_bm_eps_calc",
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.log_bm_crossover_iff",
+    "RoughRicciPolytopes.weak_bm_arcsin_cos_trig",
+    "RoughRicciPolytopes.log_bm_sqrt_sum_le_sqrt_eight",
+    "RoughRicciPolytopes.log_bm_optimal_t_pos_sub",
+    "RoughRicciPolytopes.weak_bm_eps_pos",
+    "RoughRicciPolytopes.log_bm_optimal_t_mem_Icc"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem weak_bm_finite_trivial_le {d \u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 \u2264 N)\n    (hd : d \u2264 \u039b * h) (hA : Real.arcsin A \u2264 Real.pi / 2) :\n    d \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) :=\n  by\n  have hN_gt : 1 < N := by\n    specialize hN\n    rcases hN with rfl | gt\n    \u00b7 contradiction\n    \u00b7 exact gt\n  have h_sq_nonneg : (N - 1) / K \u2265 0 := by\n    have h1 : N - 1 \u2265 0 := by\n      specialize hN_gt\n      exact (sub_nonneg.mpr hN_gt).trans (sub_le_sub_of_le_add_zero (by positivity))\n    specialize hK\n    exact div_nonneg h1 hK\n  have h_term_nonneg : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) \u2265 0 := by\n    have h_pi_2_asin : Real.pi - 2 * Real.arcsin A \u2265 0 := by\n      specialize hA\n      calc Real.pi - 2 * Real.arcsin A \u2265 Real.pi - 2 * (Real.pi / 2) := by\n        simp [Real.pi_div_two]\n      _ = 0 := by\n        simp\n      _ \u2265 0 := by\n        norm_num\n    have h_sqrt : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n    exact mul_nonneg_nonneg h_sqrt h_pi_2_asin\n  have h_final : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    have h_sum : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h \u2265 h := by\n      have h_add : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A)) + h \u2265 h := by\n        specialize h_term_nonneg\n        exact add_ge_add_right h_term_nonneg (by positivity)\n      exact h_add\n    exact mul_le_mul_of_nonneg_left h_sum h\u039b",
+      "proof_body": "by\n  have hN_gt : 1 < N := by\n    specialize hN\n    rcases hN with rfl | gt\n    \u00b7 contradiction\n    \u00b7 exact gt\n  have h_sq_nonneg : (N - 1) / K \u2265 0 := by\n    have h1 : N - 1 \u2265 0 := by\n      specialize hN_gt\n      exact (sub_nonneg.mpr hN_gt).trans (sub_le_sub_of_le_add_zero (by positivity))\n    specialize hK\n    exact div_nonneg h1 hK\n  have h_term_nonneg : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) \u2265 0 := by\n    have h_pi_2_asin : Real.pi - 2 * Real.arcsin A \u2265 0 := by\n      specialize hA\n      calc Real.pi - 2 * Real.arcsin A \u2265 Real.pi - 2 * (Real.pi / 2) := by\n        simp [Real.pi_div_two]\n      _ = 0 := by\n        simp\n      _ \u2265 0 := by\n        norm_num\n    have h_sqrt : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n    exact mul_nonneg_nonneg h_sqrt h_pi_2_asin\n  have h_final : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    have h_sum : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h \u2265 h := by\n      have h_add : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A)) + h \u2265 h := by\n        specialize h_term_nonneg\n        exact add_ge_add_right h_term_nonneg (by positivity)\n      exact h_add\n    exact mul_le_mul_of_nonneg_left h_sum h\u039b",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_1.lean:30:30: error: unexpected token '_'; expected ':='\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_1.lean:17:19: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  1 < N\ncase inl\nd \u039b h K N A : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhd : d \u2264 \u039b * h\nhA : Real.arcsin A \u2264 Real.pi / 2\nh\u271d : 1 < N\n\u22a2 1 < N\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_1.lean:23:42: error(lean.unknownIdentifier): Unknown identifier `sub_le_sub_of_le_add_zero`",
+      "error_class": "unknown identifier",
+      "latency_ms": 172830.35,
+      "lean_ms": 14753.99,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem weak_bm_finite_trivial_le {d \u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 \u2264 N)\n    (hd : d \u2264 \u039b * h) (hA : Real.arcsin A \u2264 Real.pi / 2) :\n    d \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) :=\n  by\n  have h1 : N \u2265 1 := by\n    rcases hN with rfl | gt\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n  have h2 : (N - 1) / K \u2265 0 := by\n    have h3 : N - 1 \u2265 0 := (sub_le_sub_of_le_add_zero (by positivity)).trans h1\n    exact div_nonneg h3 hK\n  have h3 : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n  have h4 : Real.pi - 2 * Real.arcsin A \u2265 0 := by\n    have h5 : Real.pi / 2 - Real.arcsin A \u2265 0 := by\n      apply mul_le_mul_of_nonneg_left (by norm_num)\n      exact hA\n    exact (mul_le_mul_of_nonneg_left (by norm_num) h5).mul_right (by norm_num)\n  have h5 : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) \u2265 0 := by\n    exact mul_le_mul_of_nonneg_left h3 h4\n  have h6 : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 h := by\n    exact add_le_add_of_le_right h5 (by positivity)\n  have h7 : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    exact mul_le_mul_of_nonneg_left h6 (by positivity)\n  have h8 : \u039b * h \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) := by\n    simpa (by positivity) at h7\n  exact hd.trans h8",
+      "proof_body": "by\n  have h1 : N \u2265 1 := by\n    rcases hN with rfl | gt\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n  have h2 : (N - 1) / K \u2265 0 := by\n    have h3 : N - 1 \u2265 0 := (sub_le_sub_of_le_add_zero (by positivity)).trans h1\n    exact div_nonneg h3 hK\n  have h3 : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n  have h4 : Real.pi - 2 * Real.arcsin A \u2265 0 := by\n    have h5 : Real.pi / 2 - Real.arcsin A \u2265 0 := by\n      apply mul_le_mul_of_nonneg_left (by norm_num)\n      exact hA\n    exact (mul_le_mul_of_nonneg_left (by norm_num) h5).mul_right (by norm_num)\n  have h5 : Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) \u2265 0 := by\n    exact mul_le_mul_of_nonneg_left h3 h4\n  have h6 : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 h := by\n    exact add_le_add_of_le_right h5 (by positivity)\n  have h7 : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    exact mul_le_mul_of_nonneg_left h6 (by positivity)\n  have h8 : \u039b * h \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) := by\n    simpa (by positivity) at h7\n  exact hd.trans h8",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_2.lean:16:19: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  1 < N\ncase inl\nd \u039b h K N A : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhd : d \u2264 \u039b * h\nhA : Real.arcsin A \u2264 Real.pi / 2\nh\u271d : 1 < N\n\u22a2 N \u2265 1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_2.lean:20:28: error(lean.unknownIdentifier): Unknown identifier `sub_le_sub_of_le_add_zero`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_2.lean:21:24: error: Application type mismatch: The argument",
+      "error_class": "unknown identifier",
+      "latency_ms": 163913.24,
+      "lean_ms": 14169.97,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem weak_bm_finite_trivial_le {d \u039b h K N A : \u211d}\n    (h\u039b : 0 < \u039b) (hK : 0 < K) (hN : 1 \u2264 N)\n    (hd : d \u2264 \u039b * h) (hA : Real.arcsin A \u2264 Real.pi / 2) :\n    d \u2264 \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) :=\n  by\n  have hN_ge : N \u2265 1 := by\n    rcases hN with rfl | gt\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n  have hN_minus_1_ge : N - 1 \u2265 0 := (sub_le_sub_of_le_add_zero (by positivity)).trans hN_ge\n  have h_div_pos : (N - 1) / K \u2265 0 := div_nonneg hN_minus_1_ge (by positivity)\n  have h_sqrt_nonneg : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n  have h_asin_le : (Real.pi / 2) - Real.arcsin A \u2265 0 := (mul_le_mul_of_nonneg_left (by norm_num) (by positivity)).trans hA\n  have h_pi_minus_2_asin : Real.pi - 2 * Real.arcsin A \u2265 0 := (mul_le_mul_of_nonneg_left (by norm_num) h_asin_le).mul_right (by norm_num)\n  have h_term_nonneg : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A)) \u2265 0 := mul_nonneg_nonneg h_sqrt_nonneg h_pi_minus_2_asin\n  have h_add_le : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 h := by\n    apply le_add_right\n    exact h_term_nonneg\n  have h_mul_le : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    apply mul_le_mul_of_nonneg_left (by positivity)\n    exact h_add_le\n  have h_final : \u039b * h \u2265 d := by\n    apply mul",
+      "proof_body": "by\n  have hN_ge : N \u2265 1 := by\n    rcases hN with rfl | gt\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n    \u00b7 exact (sub_le_sub_of_le_add_zero (by positivity))\n  have hN_minus_1_ge : N - 1 \u2265 0 := (sub_le_sub_of_le_add_zero (by positivity)).trans hN_ge\n  have h_div_pos : (N - 1) / K \u2265 0 := div_nonneg hN_minus_1_ge (by positivity)\n  have h_sqrt_nonneg : Real.sqrt ((N - 1) / K) \u2265 0 := Real.sqrt_nonneg (by positivity)\n  have h_asin_le : (Real.pi / 2) - Real.arcsin A \u2265 0 := (mul_le_mul_of_nonneg_left (by norm_num) (by positivity)).trans hA\n  have h_pi_minus_2_asin : Real.pi - 2 * Real.arcsin A \u2265 0 := (mul_le_mul_of_nonneg_left (by norm_num) h_asin_le).mul_right (by norm_num)\n  have h_term_nonneg : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A)) \u2265 0 := mul_nonneg_nonneg h_sqrt_nonneg h_pi_minus_2_asin\n  have h_add_le : (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 h := by\n    apply le_add_right\n    exact h_term_nonneg\n  have h_mul_le : \u039b * (Real.sqrt ((N - 1) / K) * (Real.pi - 2 * Real.arcsin A) + h) \u2265 \u039b * h := by\n    apply mul_le_mul_of_nonneg_left (by positivity)\n    exact h_add_le\n  have h_final : \u039b * h \u2265 d := by\n    apply mul",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_3.lean:16:19: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  1 < N\ncase inl\nd \u039b h K N A : \u211d\nh\u039b : 0 < \u039b\nhK : 0 < K\nhd : d \u2264 \u039b * h\nhA : Real.arcsin A \u2264 Real.pi / 2\nh\u271d : 1 < N\n\u22a2 N \u2265 1\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_3.lean:19:37: error(lean.unknownIdentifier): Unknown identifier `sub_le_sub_of_le_add_zero`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w1-transport-c9ec1fbf/.agents/gemma_scratch/RoughRicciPolytopes.weak_bm_finite_trivial_le_3.lean:21:75: error: not a positivity goal",
+      "error_class": "unknown identifier",
+      "latency_ms": 160699.83,
+      "lean_ms": 15282.44,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 191216.16,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 182143.57,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
