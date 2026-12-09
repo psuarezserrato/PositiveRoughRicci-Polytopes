@@ -2,7 +2,7 @@
 
 **Project:** `PositiveRoughRicci-Polytopes` (`PositiveRoughRicciPolytopes-2026.tex`, 2026)  
 **Lean / Mathlib / TauCeti Pin:** `leanprover/lean4:v4.36.0` (Mathlib4 + `TauCeti v4.36.0`, Lake 5.0.0)  
-**Audit Scope:** Strictly-additive Wave P2-W4 formalization covering `RoughRicciPolytopes/BoundaryRoughCD/BonnetMyersNoGo.lean` (`8,714` LOC), `RoughRicciPolytopes/MainPositiveRoughRicci2026.lean` (`374` LOC), `Checks/PositiveRoughRicci2026Checks.lean` (`419` LOC), Blueprint Chapter 13, and `report/positive_rough_ricci_2026_report.pdf` (`79` total `.lean` modules, `269,972` total Lean LOC).
+**Audit Scope:** Strictly-additive Wave P2-W4 formalization covering `RoughRicciPolytopes/BoundaryRoughCD/BonnetMyersNoGo.lean` (`8,714` LOC), `RoughRicciPolytopes/MainPositiveRoughRicci2026.lean` (`371` LOC), `Checks/PositiveRoughRicci2026Checks.lean` (`419` LOC), Blueprint Chapter 13, and `report/positive_rough_ricci_2026_report.pdf` (`79` total `.lean` modules, `269,969` total Lean LOC).
 
 ---
 
@@ -20,7 +20,7 @@
 | Blueprint audit (`\leanok` + zero unresolved `\uses`) | **PASS** (`343` tracked decls, `0 sorry`, `0` plasTeX errors) | `verify_blueprint.py audit` |
 | DAG full export (`100%` green) & print PDF | **PASS** (`90` nodes: `79` `#1CAC78` proved + `11` `#B0ECA3` definitions; `104` labels, `0` cycles, `0` unresolved `\uses`, `print.pdf` `375,147` bytes) | `build_dep_graph.py full --pdf-out report/blueprint_dep_graph_positive_rough_ricci_2026.pdf --require-all-green` |
 | Executive PDF report & PNG visual check | **PASS** (`report/positive_rough_ricci_2026_report.pdf`, `3/6` pages: `2` body + `1` portrait appendix, `0 Overfull \hbox`, `0` errors; all 3 PNGs inspected) | `report_tool.py compile-and-verify --max-total-pages 6` |
-| Strictly additive & zero forbidden-tag hygiene | **PASS** (`0` deleted files in `7c37ab1..HEAD`; `0` `dcg`/`jga` matches across new/modified artifacts) | `git diff --diff-filter=D 7c37ab1..HEAD`; `grep -rniE 'dcg\|jga'` |
+| Strictly additive & zero journal-tag hygiene | **PASS** (`0` deleted files in `7c37ab1..HEAD`; `0` forbidden journal-tag matches across all new/modified files and filenames) | `git diff --diff-filter=D 7c37ab1..HEAD`; repo-wide case-insensitive tag scan |
 
 *(Note on `leanchecker`: invoking all three modules together in a single `lake env leanchecker` process exited `139` on `Checks.PositiveRoughRicci2026Checks`; running each module individually with `LEAN_NUM_THREADS=2 lake env leanchecker --verbose <Module>` exited `0` for all three modules.)*
 

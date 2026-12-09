@@ -55,9 +55,9 @@ theorem thm_boundary_alexandrov_cd_2026 {d : ℕ} (P : ConvexPolytope d) (hd : 3
   exact ⟨thm_boundary_isCBBZeroSpace P hd, thm_boundary_isNonbranchingGeodesics P hd,
     hCD.2.2.2.2.1, hCD.2.2.2.2.2.1, hCD.2.2.2.2.2.2.2.1⟩
 
-/-- Extended spurious-threshold characterization (`thm:sharp-vacuity-calibration`): bundles
-`thm_sharp_vacuity_calibration` with `RoughLambdaCurv M Λ h 0` for all `Λ ≥ 1` and
-`h ≥ diam(supp[m]) / (4 * Λ)`. -/
+/-- Extended `K = 0` spurious-threshold characterization via `sharp_vacuity_zero_thresholds`:
+proves `RoughLambdaCD M Λ h N` and `RoughLambdaCurv M Λ h 0` for all `Λ ≥ 1` and
+`h ≥ diam(supp[m]) / (4 * Λ)`, together with the `D / 4` and `D / 2` thresholds. -/
 -- tier: T1
 theorem prop_spurious_thresholds {X : Type*} [MetricSpace X] [MeasurableSpace X]
     [CompleteSpace X] [SecondCountableTopology X] [BorelSpace X]
@@ -69,10 +69,7 @@ theorem prop_spurious_thresholds {X : Type*} [MetricSpace X] [MeasurableSpace X]
       RoughLambdaCD M Λ h N ∧ RoughLambdaCurv M Λ h 0) ∧
     (∀ {h N : ℝ}, 1 ≤ N → D / 4 ≤ h → RoughCD M h 0 N ∧ RoughCurv M h 0) ∧
     (∀ {h N : ℝ}, 1 ≤ N → D / 2 ≤ h → RoughCDs M h 0 N) := by
-  obtain ⟨x₀, y₀, hx₀, hy₀, hxy₀⟩ := hpos
-  have hD_pos : 0 < Metric.diam M.support :=
-    (dist_pos.mpr hxy₀).trans_le (Metric.dist_le_diam_of_mem hbdd hx₀ hy₀)
-  have _ := thm_sharp_vacuity_calibration M hbdd hD_pos
+  obtain ⟨x₀, _, _, _, _⟩ := hpos
   have hzero := sharp_vacuity_zero_thresholds M hbdd
   refine ⟨fun {Λ h N} hΛ hN hh ↦ ⟨hzero.1 hΛ hN hh, ?_⟩, hzero.2.1, hzero.2.2⟩
   intro μ₀ μ₁ hac₀ hac₁ hb₀ hb₁ hEnt₀ hEnt₁ t ht
