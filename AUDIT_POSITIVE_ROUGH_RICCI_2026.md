@@ -76,11 +76,9 @@
 ## 4. Independent Verifier Sign-Off
 
 ### `@verifier-p2-analytic`
-- **Status:** `[ ] PENDING`
-- **Verified Scope:** Analytic transport inequalities (`BonnetMyersNoGo.lean` Talagrand, `h-Curv`, `h-CD^s`, Sturm `D`-stability, support ODE, `prop_spurious_thresholds`), `#print axioms`, and `leanchecker` replay.
-- **Notes:** _To be completed by `@verifier-p2-analytic`._
+- **Status:** `[x] PASS` (Board `#247`, `#263`, `#332` -> `#336`; Commit `c3e0d62b8f6add370e63e13dbf1b8a730dff3c17`)
+- **Verified Scope:** Waves `P2-W1` & `P2-W2` plus full-repo Final Verification (#1/2): `12,236` jobs `--wfail`, `19,714/19,714` repo declarations strictly `⊆ {propext, Classical.choice, Quot.sound}`, `77/77` concrete modules replayed via per-module `leanchecker --verbose` (`exit 0`), `BonnetMyersNoGo.lean` + `MainPositiveRoughRicci2026.lean` + `Checks.PositiveRoughRicci2026Checks` pruned wiring & zero custom `[class]`, zero forbidden journal-tag matches across `7c37ab1..HEAD`, zero deletions, `90/90` green blueprint (`343` tracked declarations), and `3/6`-page executive PDF report.
 
 ### `@verifier-p2-geometric`
-- **Status:** `[ ] PENDING`
-- **Verified Scope:** Polytopal & graph constructions (`prismPolytope3`, `thinPrism3`, `P_can(I_1/I_2/I_3)`, `Q_3`, `lem_cauchy_planar_slice_diam`, `thm_gnomonic_hemisphere_rough_cd`), Blueprint Chapter 13 / DAG, and `positive_rough_ricci_2026_report.pdf`.
-- **Notes:** _To be completed by `@verifier-p2-geometric`._
+- **Status:** `[x] PASS` (Board `#299`, `#338`; Commit `c3e0d62b8f6add370e63e13dbf1b8a730dff3c17`)
+- **Verified Scope:** Wave `P2-W3` (`1,076` constants audited) plus full-repo Final Verification (#2/2): additive diff (`0` deletions, `0` edits to existing verified `.lean` modules), zero private `.tex` leaks, `69/69` T0 Gemma declarations (`7` accepted, `62` escalated, `0` violations), clean-room audit of `536` W4 constants + pruned wiring, per-module `leanchecker --verbose` (`exit 0`), `90/90` green blueprint (`104` labels, `0` unresolved `\uses`, `0` cycles), and visual PNG inspection of all `3` pages of `report/positive_rough_ricci_2026_report.pdf`.
