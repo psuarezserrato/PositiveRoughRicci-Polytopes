@@ -1,0 +1,194 @@
+\pdfminorversion=7
+\documentclass[10pt]{article}
+\usepackage[margin=0.68in, top=0.65in, bottom=0.68in]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{pdfpages}
+\usepackage[colorlinks=true, linkcolor=navy, citecolor=navy, urlcolor=navy]{hyperref}
+
+\graphicspath{{./}{report/}}
+
+\definecolor{navy}{HTML}{12355B}
+\definecolor{tealok}{HTML}{0E6B47}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{cardbg}{HTML}{F8FAFC}
+
+% Metrics macros (populated from verified report_metrics.json)
+\newcommand{\NModules}{79}
+\newcommand{\TotalLeanLOC}{269{,}972}
+\newcommand{\NLeanDecls}{343}
+\newcommand{\CheckedTheorems}{32}
+\newcommand{\BlueprintNodes}{90}
+\newcommand{\NDefNodes}{11}
+\newcommand{\NProvedNodes}{79}
+\newcommand{\DagPdf}{blueprint_dep_graph_positive_rough_ricci_2026.pdf}
+
+\emergencystretch=3em
+\let\origus\_
+\renewcommand{\_}{\origus\allowbreak}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbf{R}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{navy}\textbf{Positive Rough Ricci Curvature on Polytopal Boundaries (2026)}}
+\rhead{\small\color{gray}Lean~4 Kernel Verification Report}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=1.5pt, topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{navy} Positive Rough Ricci Curvature on Polytopal Boundaries and Their $1$-Skeletons}\\[4pt]
+  {\normalsize Unconditional Lean~4.36 / Mathlib / TauCeti Formalization Report (\code{PositiveRoughRicciPolytopes-2026})}\\[4pt]
+  {\small\color{gray} Pablo Su\'arez-Serrato \quad$\cdot$\quad 2026 \quad$\cdot$\quad Zero \code{sorryAx}, Zero \code{native\_decide}, Zero Uninstantiated Typeclasses}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{rulegray}{cardbg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small
+\textbf{Executive Summary.}
+This report documents the complete, unconditional formalization in Lean~4 (\code{v4.36.0})
+of \emph{Positive rough Ricci curvature on polytopal boundaries and their $1$-skeletons}
+(\code{MainPositiveRoughRicci2026.lean}, exposing all \CheckedTheorems{} Paper~2 headline exports
+across \NModules{} modules and \TotalLeanLOC{} Lean LOC).
+Every theorem, proposition, lemma, corollary, and remark relies strictly on the three
+standard Lean~4 foundations (\code{propext}, \code{Classical.choice}, \code{Quot.sound}),
+passes independent \code{leanchecker} kernel replay, and achieves $100\%$ blueprint DAG
+coverage (\BlueprintNodes{} verified nodes: \NDefNodes{} definitions, \NProvedNodes{} proved statements;
+\NLeanDecls{} tracked blueprint declarations).
+}}
+
+\section{Architectural Overview and Verification Metrics}
+
+The formalization unifies Alexandrov boundary geometry ($\mathrm{CBB}(0)$ and $\mathsf{CD}(0, d-1)$),
+multiplicative-additive rough curvature $(\Lambda, h)\text{-}\mathsf{CD}(K, N)$ and
+$(\Lambda, h)\text{-}\mathrm{Curv} \ge K$, inradius-free gnomonic hemisphere transport,
+canonical midsphere $3$-polytopes ($P_{\mathrm{can}}(I_1, I_2, I_3)$), asymptotic spherical
+nets ($I_k, O_k$), dimension optimality ($I_{32}$), and sharp transfer / local-to-global no-go
+obstructions.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Audit Gate} & \textbf{Verified Scope} & \textbf{Status} \\
+\midrule
+Kernel Axioms & All \CheckedTheorems{} Paper~2 exports in \code{MainPositiveRoughRicci2026.lean} (\NLeanDecls{} BP decls) & Standard Only \\
+Prohibited Tokens & Zero \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, \code{unsafe} & \color{tealok}\textbf{PASS} \\
+Independent Replay & \code{lake env leanchecker --verbose} on concrete modules & \color{tealok}\textbf{PASS} \\
+Typeclass Discipline & Explicit \code{CanonicalMidsphere3} \& unconditional Pillar~S & \color{tealok}\textbf{PASS} \\
+Blueprint & \BlueprintNodes{} nodes (\NDefNodes{} def, \NProvedNodes{} proved), $0$ unresolved \code{\textbackslash uses} & \color{tealok}\textbf{100\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Main Positive Rough Curvature Contributions (2026)}
+
+\begin{itemize}
+  \item \textbf{Inradius-Free Gnomonic Hemisphere Transfer (\code{thm\_gnomonic\_hemisphere\_boundary\_cd},
+  \code{thm\_gnomonic\_hemisphere\_rough\_cd}):} Lifting $\partial P$ to the upper gnomonic
+  hemisphere $\partial\widetilde{P} \subset \R^d \times \R$ eliminates all $r_{\mathrm{in}}$
+  dependence, delivering positive $(\Lambda, h)\text{-}\mathsf{CD}$ and
+  $(\Lambda, h)\text{-}\mathrm{Curv}$ on $(V, d_G, \widetilde{m}_V)$ with prefactor
+  $2\varsigma_{\partial P}(P) R_{\mathrm{out}} / (\sqrt{d - 2}\,\ell_{\min})$, checked explicitly
+  on thin square prisms $[0, 1]^2 \times [0, \varepsilon]$ ($\varepsilon \to 0$).
+  \item \textbf{Multiplicative-Additive Bonnet--Myers and Spindle Sharpness:} Proves weak
+  $(\Lambda, h)$-Bonnet--Myers (\code{thm\_weak\_lambda\_bonnet\_myers}), the finite-mass
+  $\arcsin(m_{\min})$ sharpening (\code{thm\_weak\_lambda\_bonnet\_myers\_finite\_arcsin}),
+  the logarithmic-mass bound $\operatorname{diam}(V) \le \Lambda(\sqrt{(8/K)\log(1/m_{\min})} + h)$
+  (\code{thm\_logarithmic\_bonnet\_myers}), infinite-mass counterexamples, and asymptotic
+  spindle sharpness (\code{thm\_spindle\_bonnet\_myers\_sharpness}).
+  \item \textbf{Calibrated Non-Spuriousness and Canonical Polyhedra:} Unifies spherical Jung
+  Voronoi bounds, direct $2 R_S$ pushforward comparisons (\code{rem\_pushforward\_vs\_rough\_cd}),
+  extended $K=0$ vacuity calibration (\code{prop\_spurious\_thresholds} for $h \ge D/(4\Lambda)$),
+  unit-ratio broom lower bounds (\code{prop\_bounded\_ratio\_calibration}), and Banach--Krawczyk
+  certification of $P_{\mathrm{can}}(I_1), P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)$.
+  \item \textbf{Asymptotic Vanishing and $I_{32}$ Dimension Optimality:} Proves vanishing rough
+  scales on spherical nets and $I_k$, octahedron corner-angle degeneration to $90^\circ$ ($O_k$),
+  and unconditional refutation of $4 R_{32}\text{-}\mathsf{CD}(0, N)$ on $I_{32}$ for
+  $N \in [1, 3/2]$.
+\end{itemize}
+
+\section{No-Go Obstructions: Transfer Limits and Local-to-Global Rigidity}
+
+Two formal no-go suites in \code{BoundaryRoughCD/BonnetMyersNoGo.lean} establish sharp boundaries
+on rough transport methods:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Transfer Bonnet--Myers No-Go (\code{rem\_transfer\_bonnet\_myers\_nogo}):}
+  Under continuum $\mathsf{CD}(K_1, N)$ and bi-Lipschitz $(\alpha, \beta)$-transfer
+  ($K_2 = K_1/\alpha^2$, $\Lambda = \beta/\alpha$, $h_2 = \beta h_1$), universal
+  $\alpha$-cancellation preserves $\Lambda\pi\sqrt{(N-1)/K_2} = \beta\pi\sqrt{(N-1)/K_1}$
+  while inflating the additive defect by $\beta^2 h_1 / \alpha > \beta\operatorname{diam}(M_1)$.
+  Both radial and gnomonic combinatorial bounds strictly exceed Cauchy's planar-slice
+  bound $\pi\varsigma R_{\mathrm{out}} / \ell_{\min}$. Moreover, the $C^2$ support-function ODE
+  $h_\Gamma'' + h_\Gamma \le \kappa_0^{-1}$ forces $R_{\mathrm{out}}(\Sigma) \le \kappa_0^{-1}$,
+  and Sturm limit stability forces $K(\Sigma_n) \to 0$ near flat polytope facets.
+  \item \textbf{Local-to-Global No-Go and $\Lambda h < 1$ Phase Transition (\code{rem\_local\_to\_global\_nogo}):}
+  Via $1\mathrm{D}$ Gaussian quantile Talagrand transfer
+  $d_W(\nu, m_B)^2 \le (4/\pi) R^2 \operatorname{Ent}(\nu \mid m_B)$, every interval
+  $B = [-R, R]$ ($R \ge h/2 > 0$) carries positive $h\text{-}\mathrm{Curv} \ge \pi h^2/(16 R^4)$
+  and strong $h\text{-}\mathsf{CD}^s(3 h^6 / (16384\pi R^8), N)$ ($N \ge 2$). Consequently,
+  $S^1(0, R_{\mathrm{big}})$, long cycles $C_n$ ($h > 2$), and explicit convex $3$-polytopal
+  prisms $P_L \subset \R^3$ ($G(P_L) \cong C_4 \times \{0, \dots, L\}$, $\Delta(P_L) = L + 2 \to \infty$)
+  exhibit uniform local positive rough curvature independently of global diameter. Conversely,
+  every connected unweighted finite graph $(V, d_G, m_{\mathrm{unif}})$ with $|V| \ge 2$ obeys the
+  phase transition $\Lambda h < 1 \implies K \le 0$ under $(\Lambda, h)\text{-}\mathsf{CD}(K, N)$.
+\end{enumerate}
+
+\section{Complete Master Traceability Matrix}
+
+\begin{table}[!ht]
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Master Export (\code{MainPositiveRoughRicci2026})} & \textbf{Module} & \textbf{Role / Witness Summary} \\
+\midrule
+\code{mainRadialBiLipschitz}, \code{mainPlanarSliceDiameter} & \code{Polytopes}, \code{Midsphere3} & Radial bi-Lipschitz \& Cauchy slice diameter \\
+\code{mainBoundaryAlexandrovCD} & \code{BoundaryAlexandrov} & Buyalo $\mathrm{CBB}(0)$, non-branching, $\mathsf{CD}/\mathsf{RCD}$ \\
+\code{mainLambdaPosConsequences} & \code{RoughTransport} & Five positive $(\Lambda, h)$-$\mathrm{Curv}$ consequences \\
+\code{mainWeakLambdaBonnetMyers}, \code{mainFiniteArcsinBonnetMyers} & \code{RoughTransport} & Weak $(\Lambda, h)$ \& finite $\arcsin(m_{\min})$ BM \\
+\code{mainLocallyFiniteBMCounterexample}, \code{mainLogarithmicBonnetMyers} & \code{RoughTransport} & Infinite-mass counterexample \& $\log(1/m_{\min})$ BM \\
+\code{mainSpindleBonnetMyersSharpness} & \code{SphereCD} & Asymptotic $\arcsin(m_{\min})$ spindle sharpness \\
+\code{mainSpuriousThresholds}, \code{mainBoundedRatioCalibration} & \code{RoughTransport} & $D/(4\Lambda)$ thresholds \& $\rho_{\mathrm{vol}}=1$ brooms \\
+\code{mainCanonicalI1Witness}, \code{mainCanonicalI2I3Interval} & \code{Midsphere3} & Exact $I_1$ \& Banach--Krawczyk $I_2, I_3$ \\
+\code{mainPosRoughBS3Polyhedra}, \code{mainPosRoughBSConsequences2026} & \code{Midsphere3}, \code{BoundaryRoughCD} & Canonical midsphere rough curvature \& $\arcsin$ \\
+\code{mainVoronoiRadiusFacet}, \code{mainSphericalJungVoronoi} & \code{BoundaryRoughCD} & Intrinsic \& spherical Jung Voronoi radii \\
+\code{mainCalibratedRoughCurvature}, \code{mainCombinatorialNonspurious} & \code{BoundaryRoughCD} & Calibrated $K=0, K_S > 0$ \& combinatorial criterion \\
+\code{mainPushforwardVsRoughCD}, \code{mainGraphPositiveRoughCD2026} & \code{BoundaryRoughCD} & Direct $2 R_S$ comparison \& $G(P)$ positive rough CD \\
+\code{mainSphericalAndGraphConsequences2026} & \code{BoundaryRoughCD} & Spherical \& $1$-skeleton consequences \\
+\code{mainGnomonicBoundaryCD}, \code{mainGnomonicHemisphereRoughCD} & \code{BoundaryAlexandrov}, \code{BoundaryRoughCD} & Inradius-free gnomonic Alexandrov \& $G(P)$ rough CD \\
+\code{mainTransferBonnetMyersNoGo}, \code{mainLocalToGlobalNoGo} & \code{BoundaryRoughCD} & Remarks 4 \& 5 no-go, prisms $P_L$, $\Lambda h < 1$ \\
+\code{mainGeodesicIcosahedronAcuteness}, \code{mainGeodesicOctahedronAcuteness} & \code{BoundaryRoughCD}, \code{Families} & Acuteness on $I_k$ ($\cos > 1/12$) \& $O_k$ \\
+\code{mainOctahedronSubdivisionDegeneration2026}, \code{mainAsymptoticVanishing} & \code{Families}, \code{BoundaryRoughCD} & $O_k$ angle $\to 90^\circ$ \& $I_k$/net vanishing \\
+\code{mainDimensionOptimalityNets}, \code{mainI32DimensionOptimalityWitness} & \code{BoundaryRoughCD} & Lower bound $N \ge d-1$ \& $I_{32}$ refutation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\appendix
+\section{Formal Blueprint Dependency Graph}
+\label{app:dag}
+\noindent The full formalization dependency graph comprises \BlueprintNodes{} verified
+nodes (\NDefNodes{} definitions and \NProvedNodes{} proved theorems/lemmas/propositions,
+$0$ unproved nodes).
+
+\vspace{4pt}
+\begin{center}
+  \includegraphics[width=\textwidth, height=0.82\textheight, keepaspectratio]{\DagPdf}
+\end{center}
+
+\end{document}

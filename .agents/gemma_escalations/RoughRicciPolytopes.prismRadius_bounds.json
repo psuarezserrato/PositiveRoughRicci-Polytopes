@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.prismRadius_bounds",
+  "raw_name": "prismRadius_bounds",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/9ac7b3ba-bc50-426c-8969-052e24a1cf8f/scratch/bonnet_myers_nogo_extra_t0_spec.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma prismRadius_bounds (L : \u2115) (j : Fin (L + 1)) :\n    1 \u2264 prismRadius L j \u2227 prismRadius L j \u2264 33 / 32",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T14:11:51Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.prolateRing_bounds",
+    "RoughRicciPolytopes.facetCentroidVoronoiRadius_bounds",
+    "RoughRicciPolytopes.cos_pi_div_8_and_32_lt",
+    "RoughRicciPolytopes.icoRec_lyapunov_bounds",
+    "RoughRicciPolytopes.sphericalVertexDiam_bounds",
+    "RoughRicciPolytopes.ptrigHalfShifted_bounds",
+    "RoughRicciPolytopes.prolateRingRadius",
+    "RoughRicciPolytopes.icoRec_bounds_and_mesh_halfChords",
+    "RoughRicciPolytopes.near_regular_simplex_stiffness_bounds",
+    "RoughRicciPolytopes.simplicial_vertex_cell_card_bounds"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma prismRadius_bounds (L : \u2115) (j : Fin (L + 1)) :\n    1 \u2264 prismRadius L j \u2227 prismRadius L j \u2264 33 / 32 :=\n  by\n  unfold prismRadius\n  have hL_pos : (0 : \u211d) < (L : \u211d) + 1 := by positivity\n  have hj_lt : (j.val : \u211d) < (L : \u211d) + 1 := by\n    have h1 : (j.val : \u211d) \u2264 (L : \u211d) := by exact_mod_cast j.isLt\n    linarith\n  have hfrac_pos : 0 < ((j.val : \u211d) + 1) / ((L : \u211d) + 1) := div_pos (by positivity) hL_pos\n  have hfrac_lt1 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) < 1 := (div_lt_one hL_pos).mpr hj_lt\n  have hfrac_le2 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) \u2264 2 := (div_le_iff\u2080 (by positivity)).mpr (by\n    have h1 : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n      have h2 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n      linarith\n    exact_mod_cast h2\n  )\n  have hsum : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n    have h1 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n    linarith\n  have hfrac_sq_le4 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) ^ 2 \u2264 4 := (div_le_iff\u2080 (by positivity)).mpr (by\n    have h1 : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n      have h2 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n      linarith\n    exact_mod_cast h2\n  )\n  have h_lower_bound : 1 \u2264 (j.val : \u211d) + 1 / ((L : \u211d) + 1) := by\n    have h1 : (j.val : \u211d) + 1 \u2265 (L : \u211d) + 1 := by\n      have h2 : (j.val : \u211d",
+      "proof_body": "by\n  unfold prismRadius\n  have hL_pos : (0 : \u211d) < (L : \u211d) + 1 := by positivity\n  have hj_lt : (j.val : \u211d) < (L : \u211d) + 1 := by\n    have h1 : (j.val : \u211d) \u2264 (L : \u211d) := by exact_mod_cast j.isLt\n    linarith\n  have hfrac_pos : 0 < ((j.val : \u211d) + 1) / ((L : \u211d) + 1) := div_pos (by positivity) hL_pos\n  have hfrac_lt1 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) < 1 := (div_lt_one hL_pos).mpr hj_lt\n  have hfrac_le2 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) \u2264 2 := (div_le_iff\u2080 (by positivity)).mpr (by\n    have h1 : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n      have h2 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n      linarith\n    exact_mod_cast h2\n  )\n  have hsum : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n    have h1 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n    linarith\n  have hfrac_sq_le4 : ((j.val : \u211d) + 1) / ((L : \u211d) + 1) ^ 2 \u2264 4 := (div_le_iff\u2080 (by positivity)).mpr (by\n    have h1 : (j.val : \u211d) + 1 \u2264 2 * ((L : \u211d) + 1) := by\n      have h2 : (j.val : \u211d) \u2264 (L : \u211d) + 1 := by exact_mod_cast j.isLt\n      linarith\n    exact_mod_cast h2\n  )\n  have h_lower_bound : 1 \u2264 (j.val : \u211d) + 1 / ((L : \u211d) + 1) := by\n    have h1 : (j.val : \u211d) + 1 \u2265 (L : \u211d) + 1 := by\n      have h2 : (j.val : \u211d",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_1.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_1.lean:45:26: error: unexpected token 'end'; expected ')'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_1.lean:24:42: error: mod_cast has type\n  \u2191j < L + 1\nbut is expected to have type\n  \u2191j \u2264 L\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_1.lean:27:84: error: Application type mismatch: The argument\n  hj_lt\nhas type\n  \u2191\u2191j < \u2191L + 1\nbut is expected to have type\n  \u2191\u2191j + 1 < \u2191L + 1",
+      "error_class": "unknown identifier",
+      "latency_ms": 141341.23,
+      "lean_ms": 18302.06,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma prismRadius_bounds (L : \u2115) (j : Fin (L + 1)) :\n    1 \u2264 prismRadius L j \u2227 prismRadius L j \u2264 33 / 32 :=\n  by\n  unfold prismRadius\n  -- prismRadius L j = (j.val + 1) / (L + 1)\n  let val_j := (j.val : \u211d)\n  let val_L := (L : \u211d)\n  have h_j_le_Lplus1 : val_j \u2264 val_L + 1 := by\n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_L_pos : 0 < val_L + 1 := by positivity\n  have h_frac_pos : 0 < (val_j + 1) / (val_L + 1) := \n    div_pos (by positivity) h_L_pos\n  -- Since j < L + 1, j+1 <= L+1 is not necessarily true for j=L.\n  -- However, j is in Fin(L+1), so j <= L.\n  have h_j_le_L : (j.val : \u2115) \u2264 L := by \n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_num_le_den : (val_j + 1) \u2264 (val_L + 1) := by\n    have h_le : (j.val : \u2115) \u2264 L := by exact_mod_cast j.isLt\n    linarith",
+      "proof_body": "by\n  unfold prismRadius\n  -- prismRadius L j = (j.val + 1) / (L + 1)\n  let val_j := (j.val : \u211d)\n  let val_L := (L : \u211d)\n  have h_j_le_Lplus1 : val_j \u2264 val_L + 1 := by\n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_L_pos : 0 < val_L + 1 := by positivity\n  have h_frac_pos : 0 < (val_j + 1) / (val_L + 1) := \n    div_pos (by positivity) h_L_pos\n  -- Since j < L + 1, j+1 <= L+1 is not necessarily true for j=L.\n  -- However, j is in Fin(L+1), so j <= L.\n  have h_j_le_L : (j.val : \u2115) \u2264 L := by \n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_num_le_den : (val_j + 1) \u2264 (val_L + 1) := by\n    have h_le : (j.val : \u2115) \u2264 L := by exact_mod_cast j.isLt\n    linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_2.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_2.lean:27:4: error: linarith failed to find a contradiction\nL : \u2115\nj : Fin (L + 1)\nval_j : \u211d := \u2191\u2191j\nval_L : \u211d := \u2191L\nh_j_lt : \u2191j < L + 1\na\u271d : val_L + 1 < val_j\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_2.lean:37:38: error: mod_cast has type\n  \u2191j < L + 1",
+      "error_class": "unsolved goals",
+      "latency_ms": 177832.02,
+      "lean_ms": 18787.31,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma prismRadius_bounds (L : \u2115) (j : Fin (L + 1)) :\n    1 \u2264 prismRadius L j \u2227 prismRadius L j \u2264 33 / 32 :=\n  by\n  unfold prismRadius\n  let val_j := (j.val : \u211d)\n  let val_L := (L : \u211d)\n  have h_j_le_L : val_j \u2264 val_L := by\n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_j_le_L_plus_1 : val_j \u2264 val_L + 1 := by\n    linarith\n  have h_L_pos : 0 < val_L + 1 := by positivity\n  have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n    linarith\n  have h_val_ge_1 : (val_j + 1) \u2265 1 := by\n    have h_j_ge_0 : val_j \u2265 0 := by\n      have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n      linarith\n    linarith\n  have h_val_le_33_32 : (val_j + 1) / (val_L + 1) \u2264 33 / 32 := by\n    have h_le : (val_j + 1) * 32 \u2264 (val_L + 1) * 33 := by\n      have h_j_le_L : val_j \u2264 val_L := by\n        have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n        linarith\n      have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n        linarith\n      have h_32_le_33 : 32 \u2264 33 := by positivity\n      have h_le_final : (val_j + 1) * 32 \u2264 (val_L + 1) * 33 := by\n        have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n          linarith\n        have h_32_le_33 : 32 \u2264 33 := by positivity\n        linarith\n      exact h_le_final\n    have h_div_le : (val_j + 1) / (val_L +",
+      "proof_body": "by\n  unfold prismRadius\n  let val_j := (j.val : \u211d)\n  let val_L := (L : \u211d)\n  have h_j_le_L : val_j \u2264 val_L := by\n    have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n    linarith\n  have h_j_le_L_plus_1 : val_j \u2264 val_L + 1 := by\n    linarith\n  have h_L_pos : 0 < val_L + 1 := by positivity\n  have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n    linarith\n  have h_val_ge_1 : (val_j + 1) \u2265 1 := by\n    have h_j_ge_0 : val_j \u2265 0 := by\n      have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n      linarith\n    linarith\n  have h_val_le_33_32 : (val_j + 1) / (val_L + 1) \u2264 33 / 32 := by\n    have h_le : (val_j + 1) * 32 \u2264 (val_L + 1) * 33 := by\n      have h_j_le_L : val_j \u2264 val_L := by\n        have h_j_lt : (j.val : \u2115) < (L + 1) := by exact_mod_cast j.isLt\n        linarith\n      have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n        linarith\n      have h_32_le_33 : 32 \u2264 33 := by positivity\n      have h_le_final : (val_j + 1) * 32 \u2264 (val_L + 1) * 33 := by\n        have h_val_le_Lplus1 : (val_j + 1) \u2264 (val_L + 1) := by\n          linarith\n        have h_32_le_33 : 32 \u2264 33 := by positivity\n        linarith\n      exact h_le_final\n    have h_div_le : (val_j + 1) / (val_L +",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_3.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instDivInvMonoid', which is 'noncomputable'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_3.lean:51:42: error: unexpected token 'end'; expected term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_3.lean:26:4: error: linarith failed to find a contradiction\nL : \u2115\nj : Fin (L + 1)\nval_j : \u211d := \u2191\u2191j\nval_L : \u211d := \u2191L\nh_j_lt : \u2191j < L + 1\na\u271d : val_L < val_j\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.prismRadius_bounds_3.lean:35:6: error: linarith failed to find a contradiction",
+      "error_class": "type mismatch",
+      "latency_ms": 171464.7,
+      "lean_ms": 17937.54,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 235973.25,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "def prismRadius (L : \u2115) (j : Fin (L + 1)) : \u211d :=",
+      "compiler_error": "error: Declaration statement before ':=' was modified.\nExpected: lemma prismRadius_bounds (L : \u2115) (j : Fin (L + 1)) :\n    1 \u2264 prismRadius L j \u2227 prismRadius L j \u2264 33 / 32\nGot:      def prismRadius (L : \u2115) (j : Fin (L + 1)) : \u211d",
+      "error_class": "other",
+      "latency_ms": 212366.53,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

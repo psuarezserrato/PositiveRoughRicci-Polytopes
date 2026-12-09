@@ -20,7 +20,9 @@ Polytopal Graphs} (Chapters~5--9), the V7 positive rough-curvature and 3D/4D wit
 the explicit Fibonacci Ring Lemma, uniform bounded-degree circumradius, combinatorial
 $\log\tau(G)$ theory, unconditional conformal Poincar\'e bounds, and zero-\texttt{native\_decide}
 Banach--Krawczyk certification of $P_{\mathrm{can}}(I_2)$ and $P_{\mathrm{can}}(I_3)$
-(Chapter~12). All nodes marked with \texttt{\textbackslash leanok} are proved unconditionally in
+(Chapter~12), and the complete 2026 positive rough Ricci curvature synthesis on
+polytopal boundaries and their $1$-skeletons (Chapter~13). All nodes marked with
+\texttt{\textbackslash leanok} are proved unconditionally in
 Lean with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero
 uninstantiated geometric typeclasses, depending strictly on \texttt{propext},
 \texttt{Classical.choice}, and \texttt{Quot.sound}. External geometric pillars---(Pillar~S)
@@ -1397,4 +1399,262 @@ Sturm limit stability $I_k \to S^2$.
 \end{proposition}
 \begin{proof}\leanok
 Verified directly by Lean~4 kernel evaluation in \texttt{Checks/AlexandrovSpectralCompleteChecks.lean}.
+\end{proof}
+
+% =========================================================================
+\chapter{Positive Rough Ricci Curvature on Polytopal Boundaries (2026)}
+\label{chap_positive_rough_ricci_2026}
+
+This chapter formalizes the complete 2026 framework of
+\emph{Positive rough Ricci curvature on polytopal boundaries and their $1$-skeletons},
+integrating multiplicative-additive Bonnet--Myers sharpness, inradius-free gnomonic
+hemisphere transfer, no-go rigidity bounds, and master kernel verification
+in \texttt{RoughRicciPolytopes/MainPositiveRoughRicci2026.lean}.
+
+\begin{theorem}[Weak $(\Lambda, h)$-Bonnet--Myers Diameter Bound]
+  \label{thm_weak_lambda_bonnet_myers}
+  \lean{RoughRicciPolytopes.thm_weak_lambda_bonnet_myers}
+  \leanok
+  \uses{def_general_lambda_cd}
+  For every metric-measure space $(X, d, m)$ with $\operatorname{supp}[m] = X$
+  satisfying weak $(\Lambda, h)\text{-}\mathsf{CD}(K, N)$ ($\Lambda \ge 1$, $h \ge 0$,
+  $K > 0$, $N > 1$) or weak $(\Lambda, h)\text{-}\mathrm{Curv} \ge K$ ($K > 0$) with
+  finite-dimensional distortion, $\operatorname{diam}(X)$ is bounded explicitly in terms
+  of $\Lambda$, $h$, $K$, and $N$.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{RoughTransport/WeakAndLogBonnetMyers.lean}.
+\end{proof}
+
+\begin{theorem}[Finite-Mass $\arcsin$ Bonnet--Myers Sharpening]
+  \label{thm_finite_arcsin_bm}
+  \lean{RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_finite_arcsin}
+  \leanok
+  \uses{thm_weak_lambda_bonnet_myers}
+  Under weak $(\Lambda, h)\text{-}\mathsf{CD}(K, N)$ on a finite-mass space with minimum
+  atomic probability $m_{\min} > 0$, every pair of distinct points satisfies the sharpened
+  strict $\arcsin(m_{\min})$ diameter bound without passing through strong scale
+  $h_s = O(\sqrt{D R})$.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{RoughTransport/WeakAndLogBonnetMyers.lean}.
+\end{proof}
+
+\begin{proposition}[Remark: Infinite-Mass Locally Finite Bonnet--Myers Counterexample]
+  \label{rem_locally_finite_bm}
+  \lean{RoughRicciPolytopes.rem_locally_finite_bm_counterexample}
+  \leanok
+  \uses{thm_weak_lambda_bonnet_myers}
+  There exist locally finite infinite-mass metric-measure spaces of arbitrarily large
+  diameter satisfying weak $(\Lambda, h)\text{-}\mathsf{CD}(K, N)$ with $K > 0$ when
+  the finite-mass hypothesis is dropped.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{RoughTransport/WeakAndLogBonnetMyers.lean}.
+\end{proof}
+
+\begin{theorem}[Logarithmic-Mass Bonnet--Myers Diameter Bound]
+  \label{thm_log_bm}
+  \lean{RoughRicciPolytopes.thm_logarithmic_bonnet_myers}
+  \leanok
+  \uses{def_general_lambda_cd}
+  Under $(\Lambda, h)\text{-}\mathrm{Curv} \ge K > 0$ on a discrete finite space
+  $(V, d, m)$ with minimum atomic mass $m_{\min} > 0$, the diameter satisfies
+  $\operatorname{diam}(V) \le \Lambda(\sqrt{(8/K)\log(1/m_{\min})} + h)$, together with
+  the exact crossover regime against the finite-dimensional bound.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{RoughTransport/WeakAndLogBonnetMyers.lean}.
+\end{proof}
+
+\begin{proposition}[Spindle Sharpness of $\arcsin(m_{\min})$ Bonnet--Myers]
+  \label{thm_spindle_bm}
+  \lean{RoughRicciPolytopes.thm_spindle_bonnet_myers_sharpness}
+  \leanok
+  \uses{thm_weak_lambda_bonnet_myers}
+  On explicit round-sphere spindle truncations, the weak Bonnet--Myers diameter bound is
+  asymptotically sharp in the $\arcsin(m_{\min})$ defect parameter.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{SphereCD/SpindleSharpness.lean}.
+\end{proof}
+
+\begin{proposition}[Extended Spurious $(\Lambda, h)$ Thresholds at $K = 0$]
+  \label{prop_spurious_thresholds_2026}
+  \lean{RoughRicciPolytopes.prop_spurious_thresholds}
+  \leanok
+  \uses{thm_sharp_vacuity_calibration,def_general_lambda_cd}
+  For any bounded metric-measure space of diameter $D$ and $\Lambda \ge 1$, both weak
+  $(\Lambda, h)\text{-}\mathsf{CD}(0, N)$ and $(\Lambda, h)\text{-}\mathrm{Curv} \ge 0$
+  hold vacuously whenever $h \ge D / (4\Lambda)$.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{MainPositiveRoughRicci2026.lean} via
+\texttt{sharp\_vacuity\_zero\_thresholds}.
+\end{proof}
+
+\begin{proposition}[Unit-Ratio Uniform Broom Calibration]
+  \label{prop_bounded_ratio_2026}
+  \lean{RoughRicciPolytopes.prop_bounded_ratio_calibration}
+  \leanok
+  \uses{prop_spurious_thresholds_2026}
+  Connected uniform-measure broom graphs ($\rho_{\mathrm{vol}} = 1$) refute weak
+  $h\text{-}\mathsf{CD}(0, N)$ and $h\text{-}\mathrm{Curv} \ge 0$ at every scale
+  $h \in (0, D/4)$.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{RoughTransport/SharpCalibration.lean}.
+\end{proof}
+
+\begin{theorem}[Inradius-Free Gnomonic Hemisphere Alexandrov Curvature]
+  \label{thm_gnomonic_boundary_cd_2026}
+  \lean{RoughRicciPolytopes.thm_gnomonic_hemisphere_boundary_cd}
+  \leanok
+  \uses{thm_boundary_alexandrov_cd}
+  For every $3 \le d$ and convex $d$-polytope $P \subset \mathbf{R}^d$ with circumradius
+  $R_{\mathrm{out}}$ around $p_0 \in \operatorname{int}(P)$, the gnomonic hemisphere
+  lift $\partial\widetilde{P}$ satisfies $\mathsf{CD}(0, d - 1)$ and $\mathsf{CD}(0, \infty)$
+  and admits a bi-Lipschitz chart independent of $r_{\mathrm{in}}$.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean}.
+\end{proof}
+
+\begin{theorem}[Inradius-Free Gnomonic Rough Curvature on $G(P)$]
+  \label{thm_gnomonic_rough_cd_2026}
+  \lean{RoughRicciPolytopes.thm_gnomonic_hemisphere_rough_cd}
+  \leanok
+  \uses{thm_gnomonic_boundary_cd_2026,thm_weak_lambda_bonnet_myers,thm_finite_arcsin_bm,thm_log_bm}
+  Passing the gnomonic hemisphere Voronoi discretization to $(V, d_{\partial P}, \widetilde{m}_V)$
+  and $(V, d_G, \widetilde{m}_V)$ yields $(\Lambda, h)\text{-}\mathsf{CD}$ and
+  $(\Lambda, h)\text{-}\mathrm{Curv}$ together with all five positive-curvature
+  consequences with prefactor $2\varsigma_{\partial P}(P) R_{\mathrm{out}} / (\sqrt{d - 2}\,\ell_{\min})$,
+  completely free of $r_{\mathrm{in}}$.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/GnomonicHemisphereCD.lean}.
+\end{proof}
+
+\begin{theorem}[Positive Graph Transfer and Quantitative Consequences (2026)]
+  \label{thm_graph_pos_rough_cd_2026}
+  \lean{RoughRicciPolytopes.thm_graph_positive_rough_cd_2026}
+  \leanok
+  \uses{cor_graph_multiplicative_rough_cd_v7,thm_log_bm,thm_finite_arcsin_bm}
+  Extends multiplicative-additive graph transfer on $(V, d_G, m_V^S)$ to bundle
+  $(\Lambda_G^S, h_{G,\bullet}^S)\text{-}\mathrm{Curv} \ge K_G^S$ and delivers all five
+  spherical-projection and intrinsic $1$-skeleton consequences in
+  \texttt{cor\_spherical\_and\_graph\_consequences\_2026}.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/GnomonicHemisphereCD.lean}.
+\end{proof}
+
+\begin{proposition}[Remark: Direct Voronoi Pushforward Comparison]
+  \label{rem_pushforward_vs_rough_cd_2026}
+  \lean{RoughRicciPolytopes.rem_pushforward_vs_rough_cd}
+  \leanok
+  \uses{thm_gnomonic_rough_cd_2026,lem_spherical_jung_voronoi_radius}
+  Quantifies the $2 R_S$ error incurred by direct Voronoi pushforward
+  $S^{d-1}(p_0, \rho) \to V'$ across Talagrand, L\'evy--Gromov, McShane, and
+  diameter bounds.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/GnomonicHemisphereCD.lean}.
+\end{proof}
+
+\begin{corollary}[Canonical Midsphere Consequences with $\arcsin$ Sharpening]
+  \label{cor_pos_roughBS_conseq_2026}
+  \lean{RoughRicciPolytopes.cor_pos_roughBS_consequences_2026}
+  \leanok
+  \uses{thm_pos_roughBS_3polyhedra,thm_finite_arcsin_bm,thm_log_bm}
+  Enhances the canonical midsphere rough curvature consequences on $3$-polyhedra
+  with the finite-mass weak $\arcsin(m_{V,\min})$ Bonnet--Myers bound at $h_0 = 4 r_{\max}$.
+\end{corollary}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/GnomonicHemisphereCD.lean}.
+\end{proof}
+
+\begin{proposition}[Remark~4: Transfer Bonnet--Myers No-Go and Support-Function ODE]
+  \label{rem_transfer_bm_nogo}
+  \lean{RoughRicciPolytopes.rem_transfer_bonnet_myers_nogo}
+  \leanok
+  \uses{lem_bilipschitz_rough_cd_transfer,thm_spherical_ring_lemma}
+  Establishes universal $\alpha$-cancellation under continuum $\mathsf{CD}$, radial and
+  gnomonic dominance over Cauchy's planar-slice bound
+  $\pi \varsigma R_{\mathrm{out}} / \ell_{\min}$, the $C^2$ planar support-function ODE
+  $h_\Gamma'' + h_\Gamma \le \kappa_0^{-1} \implies R_{\mathrm{out}}(\Sigma) \le \kappa_0^{-1}$,
+  and Sturm limit stability $K(\Sigma_\delta) \to 0$ at flat polytope facets.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/BonnetMyersNoGo.lean}.
+\end{proof}
+
+\begin{proposition}[Remark~5: Local-to-Global No-Go and $\Lambda h < 1$ Phase Transition]
+  \label{rem_local_to_global_nogo_2026}
+  \lean{RoughRicciPolytopes.rem_local_to_global_nogo}
+  \leanok
+  \uses{rem_transfer_bm_nogo,thm_log_bm}
+  Proves $1\mathrm{D}$ Gaussian quantile Talagrand transfer
+  $d_W(\nu, m_B)^2 \le (4/\pi) R^2 \operatorname{Ent}(\nu \mid m_B)$,
+  positive $h\text{-}\mathrm{Curv}$ and strong $h\text{-}\mathsf{CD}^s$ on $[-R, R]$,
+  unbounded-diameter local positive curvature on $S^1(0, R_{\mathrm{big}})$, long cycles
+  $C_n$, and explicit convex $3$-polytopal prisms $P_L \subset \mathbf{R}^3$
+  ($G(P_L) \cong C_4 \times \{0, \dots, L\}$), together with the universal phase transition
+  $\Lambda h < 1 \implies K \le 0$ on unweighted finite connected graphs.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/BonnetMyersNoGo.lean}.
+\end{proof}
+
+\begin{proposition}[Asymptotic Vanishing for Geodesic Icosahedra and Spherical Nets]
+  \label{prop_asymp_vanishing_2026}
+  \lean{RoughRicciPolytopes.prop_asymptotic_vanishing}
+  \leanok
+  \uses{lem_geodesic_icosahedron_acuteness}
+  Proves $R_{\partial P_n} \to 0$, $D_{\partial P_n} \to \pi$, $\kappa_w, \kappa_s \to 0$,
+  and $\mathbf{D}(m_{V_n}, m_{S^{d-1}}) \to 0$ for $\varepsilon_n$-nets on $S^{d-1}$
+  and explicitly for the geodesic icosahedron sequence $I_k$.
+\end{proposition}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/IcosahedronAndNets.lean}.
+\end{proof}
+
+\begin{theorem}[Unconditional $I_{32}$ Dimension-Optimality Witness]
+  \label{thm_I32_dim_opt_2026}
+  \lean{RoughRicciPolytopes.thm_I32_dimension_optimality_witness}
+  \leanok
+  \uses{prop_dimension_optimality_nets,lem_geodesic_icosahedron_acuteness}
+  Refutes weak $4 R_{32}\text{-}\mathsf{CD}(0, N)$ unconditionally on $I_{32}$ for every
+  $N \in [1, 3/2]$.
+\end{theorem}
+\begin{proof}\leanok
+Proved unconditionally in \texttt{BoundaryRoughCD/DimensionOptimality.lean}.
+\end{proof}
+
+\begin{theorem}[Master 2026 Positive Rough Ricci Re-Export]
+  \label{thm_main_pos_rough_ricci_2026}
+  \lean{RoughRicciPolytopes.mainGnomonicHemisphereRoughCD,
+    RoughRicciPolytopes.mainTransferBonnetMyersNoGo,
+    RoughRicciPolytopes.mainLocalToGlobalNoGo}
+  \leanok
+  \uses{thm_gnomonic_rough_cd_2026,thm_graph_pos_rough_cd_2026,rem_transfer_bm_nogo,rem_local_to_global_nogo_2026,thm_I32_dim_opt_2026,prop_asymp_vanishing_2026,cor_pos_roughBS_conseq_2026,prop_canonical_I2_I3_interval,prop_canonical_I1_witness}
+  Master interface re-exporting all 32 Paper~2 headline results of
+  \texttt{PositiveRoughRicciPolytopes-2026.tex} in
+  \texttt{RoughRicciPolytopes/MainPositiveRoughRicci2026.lean}.
+\end{theorem}
+\begin{proof}\leanok
+Assembled by \texttt{RoughRicciPolytopes/MainPositiveRoughRicci2026.lean}.
+\end{proof}
+
+\begin{proposition}[2026 Kernel Axiom and Concrete Witness Suite]
+  \label{prop_pos_rough_ricci_2026_checks}
+  \lean{Checks.PositiveRoughRicci2026Checks.check_pos_rough_ricci_2026_suite}
+  \leanok
+  \uses{thm_main_pos_rough_ricci_2026,rem_local_to_global_nogo_2026}
+  Kernel-checked \texttt{\#print axioms} verification across all 32 Paper~2 master exports and
+  concrete zero-\texttt{native\_decide} witnesses on $P_{\mathrm{can}}(I_1, I_2, I_3)$,
+  $Q_3$, thin square prisms $[0, 1]^2 \times [0, \varepsilon]$, and convex prisms $P_L$.
+\end{proposition}
+\begin{proof}\leanok
+Verified directly by Lean~4 kernel evaluation in \texttt{Checks/PositiveRoughRicci2026Checks.lean}.
 \end{proof}

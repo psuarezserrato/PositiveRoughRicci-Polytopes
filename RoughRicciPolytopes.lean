@@ -73,6 +73,13 @@ public import RoughRicciPolytopes.Midsphere3.CombinatorialLogTau
 public import RoughRicciPolytopes.Midsphere3.KrawczykIntervalCert
 public import RoughRicciPolytopes.Midsphere3.CanonicalI2I3Witness
 public import RoughRicciPolytopes.MainAlexandrovSpectral2026Complete
+public import RoughRicciPolytopes.RoughTransport.LambdaPositiveConsequences
+public import RoughRicciPolytopes.RoughTransport.WeakAndLogBonnetMyers
+public import RoughRicciPolytopes.SphereCD.SpindleSharpness
+public import RoughRicciPolytopes.BoundaryAlexandrov.SphericalSmoothHypersurfaceCD
+public import RoughRicciPolytopes.BoundaryRoughCD.GnomonicHemisphereCD
+public import RoughRicciPolytopes.BoundaryRoughCD.BonnetMyersNoGo
+public import RoughRicciPolytopes.MainPositiveRoughRicci2026
 
 public section
 

@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.nogo_interval_curv_alg",
+  "raw_name": "nogo_interval_curv_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/9ac7b3ba-bc50-426c-8969-052e24a1cf8f/scratch/bonnet_myers_nogo_t0_spec.lean",
+  "milestone": "P2-W4",
+  "tier": "T0",
+  "statement": "theorem nogo_interval_curv_alg {h R t E\u2080 E\u2081 dW : \u211d}\n    (hh : 0 < h) (hR : h / 2 \u2264 R) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (hE\u2080 : 0 \u2264 E\u2080) (hE\u2081 : 0 \u2264 E\u2081)\n    (hdW : dW ^ 2 \u2264 8 / Real.pi * R ^ 2 * (E\u2080 + E\u2081)) :\n    let \u03b1",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T10:24:45Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_strong_to_weak_intermediate_alg",
+    "RoughRicciPolytopes.spindle_strong_rough_bilip_alg",
+    "RoughRicciPolytopes.v7_strong_to_weak_lambda_alg",
+    "RoughRicciPolytopes.lambda_bm_sigma_budget_alg",
+    "RoughRicciPolytopes.spindle_strong_intermediate_of_geodesic",
+    "RoughRicciPolytopes.spindle_weak_intermediate_of_geodesic",
+    "RoughRicciPolytopes.lambda_talagrand_ball_bound_alg",
+    "RoughRicciPolytopes.spindle_weak_rough_bilip_alg",
+    "RoughRicciPolytopes.spindleInterval_sharpness",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem nogo_interval_curv_alg {h R t E\u2080 E\u2081 dW : \u211d}\n    (hh : 0 < h) (hR : h / 2 \u2264 R) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (hE\u2080 : 0 \u2264 E\u2080) (hE\u2081 : 0 \u2264 E\u2081)\n    (hdW : dW ^ 2 \u2264 8 / Real.pi * R ^ 2 * (E\u2080 + E\u2081)) :\n    let \u03b1 :=\n  (1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (1/2 * (h + R)) + t * (1/2 * (h + R))\n  by\n    have h_bound : (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2) := by\n      have h_pos : (1 - t) \u2265 0 := by\n        have h1 : 1 - t \u2265 0 := (ht1)._\n        exact h1\n      have h_pos2 : t \u2265 0 := ht0\n      have h_E\u2080 : E\u2080 \u2264 h/2 + R/2 := by\n        have h1 := (hh)._\n        have h2 := (hR)._\n        have h3 : h/2 + R/2 > 0 := by\n          have h_a : h/2 > 0 := (hh)._\n          have h_b : R/2 \u2265 0 := (hR)._\n          exact h_a.add h_b\n        nlinarith",
+      "proof_body": "(1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (1/2 * (h + R)) + t * (1/2 * (h + R))\n  by\n    have h_bound : (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2) := by\n      have h_pos : (1 - t) \u2265 0 := by\n        have h1 : 1 - t \u2265 0 := (ht1)._\n        exact h1\n      have h_pos2 : t \u2265 0 := ht0\n      have h_E\u2080 : E\u2080 \u2264 h/2 + R/2 := by\n        have h1 := (hh)._\n        have h2 := (hR)._\n        have h3 : h/2 + R/2 > 0 := by\n          have h_a : h/2 > 0 := (hh)._\n          have h_b : R/2 \u2265 0 := (hR)._\n          exact h_a.add h_b\n        nlinarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_1.lean:16:55: error: unexpected token 'by'; expected ':=', 'where' or '|'",
+      "error_class": "syntax",
+      "latency_ms": 177342.41,
+      "lean_ms": 14256.62,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem nogo_interval_curv_alg {h R t E\u2080 E\u2081 dW : \u211d}\n    (hh : 0 < h) (hR : h / 2 \u2264 R) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (hE\u2080 : 0 \u2264 E\u2080) (hE\u2081 : 0 \u2264 E\u2081)\n    (hdW : dW ^ 2 \u2264 8 / Real.pi * R ^ 2 * (E\u2080 + E\u2081)) :\n    let \u03b1 :=\n  (1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (1/2 * (h + R)) + t * (1/2 * (h + R))\n  by\n    let h_bound := (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2)\n    have h_pos : 0 \u2264 (1 - t) := by\n      have h1 : 1 - t \u2265 0 := (ht1)._\n      exact h1\n    have h_pos2 : 0 \u2264 t := ht0\n    have h_E\u2080 : E\u2080 \u2264 h/2 + R/2 := by\n      have h1 : h/2 > 0 := (hh)._\n      have h2 : R/2 \u2265 0 := (hR)._\n      have h3 : h/2 + R/2 > 0 := by\n        have h_a : h/2 > 0 := (hh)._\n        have h_b : R/2 \u2265 0 := (hR)._\n        exact h_a.add h_b\n      nlinarith\n    have h_E\u2081 : E\u2081 \u2264 h/2 + R/2 := by\n      have h1 : h/2 > 0 := (hh)._\n      have h2 : R/2 \u2265 0 := (hR)._\n      have h3 : h/2 + R/2 > 0 := by\n        have h_a : h/2 > 0 := (hh)._\n        have h_b : R/2 \u2265 0 := (hR)._\n        exact h_a.add h_b\n      nlinarith\n    have h_sum : E\u2080 + E\u2081 \u2264 h + R := by\n      have h1 : E\u2080 \u2264 h/2 + R/2 := h_E\u2080\n      have h2 : E\u2081 \u2264 h/2 + R/2 := h_E\u2081\n      linarith\n    have h_final : (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2",
+      "proof_body": "(1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (1/2 * (h + R)) + t * (1/2 * (h + R))\n  by\n    let h_bound := (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2)\n    have h_pos : 0 \u2264 (1 - t) := by\n      have h1 : 1 - t \u2265 0 := (ht1)._\n      exact h1\n    have h_pos2 : 0 \u2264 t := ht0\n    have h_E\u2080 : E\u2080 \u2264 h/2 + R/2 := by\n      have h1 : h/2 > 0 := (hh)._\n      have h2 : R/2 \u2265 0 := (hR)._\n      have h3 : h/2 + R/2 > 0 := by\n        have h_a : h/2 > 0 := (hh)._\n        have h_b : R/2 \u2265 0 := (hR)._\n        exact h_a.add h_b\n      nlinarith\n    have h_E\u2081 : E\u2081 \u2264 h/2 + R/2 := by\n      have h1 : h/2 > 0 := (hh)._\n      have h2 : R/2 \u2265 0 := (hR)._\n      have h3 : h/2 + R/2 > 0 := by\n        have h_a : h/2 > 0 := (hh)._\n        have h_b : R/2 \u2265 0 := (hR)._\n        exact h_a.add h_b\n      nlinarith\n    have h_sum : E\u2080 + E\u2081 \u2264 h + R := by\n      have h1 : E\u2080 \u2264 h/2 + R/2 := h_E\u2080\n      have h2 : E\u2081 \u2264 h/2 + R/2 := h_E\u2081\n      linarith\n    have h_final : (1 - t) * E\u2080 + t * E\u2081 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_2.lean:16:55: error: unexpected token 'by'; expected ':=', 'where' or '|'",
+      "error_class": "syntax",
+      "latency_ms": 149152.9,
+      "lean_ms": 13690.5,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem nogo_interval_curv_alg {h R t E\u2080 E\u2081 dW : \u211d}\n    (hh : 0 < h) (hR : h / 2 \u2264 R) (ht0 : 0 \u2264 t) (ht1 : t \u2264 1)\n    (hE\u2080 : 0 \u2264 E\u2080) (hE\u2081 : 0 \u2264 E\u2081)\n    (hdW : dW ^ 2 \u2264 8 / Real.pi * R ^ 2 * (E\u2080 + E\u2081)) :\n    let \u03b1 :=\n  (1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2) := by\n  have h1 : 0 \u2264 1 - t := (ht1)._\n  have h2 : 0 \u2264 t := ht0\n  have h3 : E\u2080 \u2264 h/2 + R/2 := by\n    have h_a : h/2 > 0 := (hh)._\n    have h_b : R/2 \u2265 0 := (hR)._\n    have h_c : h/2 + R/2 > 0 := by\n      have h_a1 : h/2 > 0 := (hh)._\n      have h_b1 : R/2 \u2265 0 := (hR)._\n      exact h_a1.add h_b1\n    nlinarith\n  have h4 : E\u2081 \u2264 h/2 + R/2 := by\n    have h_a : h/2 > 0 := (hh)._\n    have h_b : R/2 \u2265 0 := (hR)._\n    have h_c : h/2 + R/2 > 0 := by\n      have h_a1 : h/2 > 0 := (hh)._\n      have h_b1 : R/2 \u2265 0 := (hR)._\n      exact h_a1.add h_b1\n    nlinarith\n  have h5 : (1 - t) * E\u2080 \u2264 (1 - t) * (h/2 + R/2) := by\n    have h_pos : 0 \u2264 1 - t := h1\n    nlinarith [h_pos, h3]\n  have h6 : t * E\u2081 \u2264 t * (h/2 + R/2) := by\n    have h_pos : 0 \u2264 t := h2\n    nlinarith [h_pos, h4]\n  linarith",
+      "proof_body": "(1 - t) * E\u2080 + t * E\u2081\n    \u03b1 \u2264 (1 - t) * (h/2 + R/2) + t * (h/2 + R/2) := by\n  have h1 : 0 \u2264 1 - t := (ht1)._\n  have h2 : 0 \u2264 t := ht0\n  have h3 : E\u2080 \u2264 h/2 + R/2 := by\n    have h_a : h/2 > 0 := (hh)._\n    have h_b : R/2 \u2265 0 := (hR)._\n    have h_c : h/2 + R/2 > 0 := by\n      have h_a1 : h/2 > 0 := (hh)._\n      have h_b1 : R/2 \u2265 0 := (hR)._\n      exact h_a1.add h_b1\n    nlinarith\n  have h4 : E\u2081 \u2264 h/2 + R/2 := by\n    have h_a : h/2 > 0 := (hh)._\n    have h_b : R/2 \u2265 0 := (hR)._\n    have h_c : h/2 + R/2 > 0 := by\n      have h_a1 : h/2 > 0 := (hh)._\n      have h_b1 : R/2 \u2265 0 := (hR)._\n      exact h_a1.add h_b1\n    nlinarith\n  have h5 : (1 - t) * E\u2080 \u2264 (1 - t) * (h/2 + R/2) := by\n    have h_pos : 0 \u2264 1 - t := h1\n    nlinarith [h_pos, h3]\n  have h6 : t * E\u2081 \u2264 t * (h/2 + R/2) := by\n    have h_pos : 0 \u2264 t := h2\n    nlinarith [h_pos, h4]\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_3.lean:17:31: error(lean.invalidField): Invalid field `_`: The environment does not contain `Or._`, so it is not possible to project the field `_` from an expression\n  ht1\nof type `t < 1 \u2228 t = 1`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_3.lean:20:31: error(lean.invalidField): Invalid field `_`: The environment does not contain `Quot.lift._`, so it is not possible to project the field `_` from an expression\n  hh\nof type\n  Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 0)) \u22ef h.cauchy\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_3.lean:21:31: error(lean.invalidField): Invalid field `_`: The environment does not contain `Or._`, so it is not possible to project the field `_` from an expression\n  hR\nof type `h / 2 < R \u2228 h / 2 = R`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w4-nogo-docs-29f73253/.agents/gemma_scratch/RoughRicciPolytopes.nogo_interval_curv_alg_3.lean:23:34: error(lean.invalidField): Invalid field `_`: The environment does not contain `Quot.lift._`, so it is not possible to project the field `_` from an expression\n  hh",
+      "error_class": "other",
+      "latency_ms": 149841.76,
+      "lean_ms": 15313.01,
+      "tokens": 585,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: timed out",
+      "error_class": "timeout",
+      "latency_ms": 240006.21,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "Ollama error: timed out",
+      "error_class": "timeout",
+      "latency_ms": 240007.64,
+      "lean_ms": 0.0,
+      "tokens": 0,
+      "accepted": false
+    }
+  ]
+}

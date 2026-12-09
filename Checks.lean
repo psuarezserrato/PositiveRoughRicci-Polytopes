@@ -15,6 +15,7 @@ public import Checks.PolytopeChecks
 public import Checks.AlexandrovSpectralChecks
 public import Checks.AlexandrovSpectralV7Checks
 public import Checks.AlexandrovSpectralCompleteChecks
+public import Checks.PositiveRoughRicci2026Checks
 
 public section
 

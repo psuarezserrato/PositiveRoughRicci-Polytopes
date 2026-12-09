@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Positive Rough Ricci Curvature on Polytopal Boundaries (2026)</title>
+<link rel="prev" href="chap_complete_2026_theory.html" title="Fibonacci Ring Lemma, Uniform Circumradius, Combinatorial τ(G), and Krawczyk Pcan(I2), Pcan(I3)" />
+<link rel="up" href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs" />
+<link rel="stylesheet" href="styles/theme-blue.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Positive Rough Ricci Curvature on Polytopal Graphs</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap_status.html"><span class="toc_ref">1</span> <span class="toc_entry">Status and Conventions</span></a>
+ </li>
+<li class="">
+  <a href="chap_interfaces_transport.html"><span class="toc_ref">2</span> <span class="toc_entry">Shared Interfaces and Rough Optimal Transport</span></a>
+ </li>
+<li class="">
+  <a href="chap_polytopes.html"><span class="toc_ref">3</span> <span class="toc_entry">Polytopal Geometry, Schlegel Embeddings, and Circumradius Bounds</span></a>
+ </li>
+<li class="">
+  <a href="chap_pillars.html"><span class="toc_ref">4</span> <span class="toc_entry">Unconditional Pillars: Round Sphere \(CD\) and Geometric Steinitz</span></a>
+ </li>
+<li class="">
+  <a href="chap_main_results.html"><span class="toc_ref">5</span> <span class="toc_entry">Polytopal Curvature Lemmas and Headline Theorems</span></a>
+ </li>
+<li class="">
+  <a href="chap_boundary_alexandrov.html"><span class="toc_ref">6</span> <span class="toc_entry">Intrinsic Polytope Boundary and Continuum Pillar B</span></a>
+ </li>
+<li class="">
+  <a href="chap_spectral_thmA.html"><span class="toc_ref">7</span> <span class="toc_entry">Geodesic \(\Delta \)-Complex FEM, MainTheorem A, and Hypercube Loss</span></a>
+ </li>
+<li class="">
+  <a href="chap_canonical_3d_thmB.html"><span class="toc_ref">8</span> <span class="toc_entry">3D Canonical Midspheres, MainTheorem B, and Equatorial Separation</span></a>
+ </li>
+<li class="">
+  <a href="chap_doubling_calibration_thmCD.html"><span class="toc_ref">9</span> <span class="toc_entry">MainTheorem C, Sharp Calibration, and MainTheorem D</span></a>
+ </li>
+<li class="">
+  <a href="chap_families_invariants_checks.html"><span class="toc_ref">10</span> <span class="toc_entry">Analytical Families, Realization Invariants, and V3 Certified Checks</span></a>
+ </li>
+<li class="">
+  <a href="chap_v7_upgrades.html"><span class="toc_ref">11</span> <span class="toc_entry">V7 Positive Rough Curvature, Canonical Distortion, and 3D/4D Witnesses</span></a>
+ </li>
+<li class="">
+  <a href="chap_audit_s4_completions.html"><span class="toc_ref">12</span> <span class="toc_entry">Audit-§4 Completions: Intrinsic Delaunay Existence, Sturm Stability, and Sharp Diameters</span></a>
+ </li>
+<li class="">
+  <a href="chap_complete_2026_theory.html"><span class="toc_ref">13</span> <span class="toc_entry">Fibonacci Ring Lemma, Uniform Circumradius, Combinatorial \(\log \tau (G)\), and Krawczyk \(P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)\)</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap_positive_rough_ricci_2026.html"><span class="toc_ref">14</span> <span class="toc_entry">Positive Rough Ricci Curvature on Polytopal Boundaries (2026)</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap_positive_rough_ricci_2026">14 Positive Rough Ricci Curvature on Polytopal Boundaries (2026)</h1>
+
+<p>This chapter formalizes the complete 2026 framework of <em>Positive rough Ricci curvature on polytopal boundaries and their \(1\)-skeletons</em>, integrating multiplicative-additive Bonnet–Myers sharpness, inradius-free gnomonic hemisphere transfer, no-go rigidity bounds, and master kernel verification in <span class="ttfamily">RoughRicciPolytopes/MainPositiveRoughRicci2026.lean</span>. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_weak_lambda_bonnet_myers">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.1</span>
+    <span class="theorem_thmtitle">Weak \((\Lambda , h)\)-Bonnet–Myers Diameter Bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_weak_lambda_bonnet_myers">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#def_general_lambda_cd">Definition 11.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_weak_lambda_bonnet_myers" class="lean_decl">RoughRicciPolytopes.thm_weak_lambda_bonnet_myers</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every metric-measure space \((X, d, m)\) with \(\operatorname {supp}[m] = X\) satisfying weak \((\Lambda , h)\text{-}\mathsf{CD}(K, N)\) (\(\Lambda \ge 1\), \(h \ge 0\), \(K {\gt} 0\), \(N {\gt} 1\)) or weak \((\Lambda , h)\text{-}\mathrm{Curv} \ge K\) (\(K {\gt} 0\)) with finite-dimensional distortion, \(\operatorname {diam}(X)\) is bounded explicitly in terms of \(\Lambda \), \(h\), \(K\), and \(N\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">RoughTransport/WeakAndLogBonnetMyers.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_finite_arcsin_bm">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.2</span>
+    <span class="theorem_thmtitle">Finite-Mass \(\arcsin \) Bonnet–Myers Sharpening</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_finite_arcsin_bm">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_weak_lambda_bonnet_myers">Theorem 14.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_finite_arcsin" class="lean_decl">RoughRicciPolytopes.thm_weak_lambda_bonnet_myers_finite_arcsin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under weak \((\Lambda , h)\text{-}\mathsf{CD}(K, N)\) on a finite-mass space with minimum atomic probability \(m_{\min } {\gt} 0\), every pair of distinct points satisfies the sharpened strict \(\arcsin (m_{\min })\) diameter bound without passing through strong scale \(h_s = O(\sqrt{D R})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">RoughTransport/WeakAndLogBonnetMyers.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_locally_finite_bm">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.3</span>
+    <span class="proposition_thmtitle">Remark: Infinite-Mass Locally Finite Bonnet–Myers Counterexample</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#rem_locally_finite_bm">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_weak_lambda_bonnet_myers">Theorem 14.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_locally_finite_bm_counterexample" class="lean_decl">RoughRicciPolytopes.rem_locally_finite_bm_counterexample</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    There exist locally finite infinite-mass metric-measure spaces of arbitrarily large diameter satisfying weak \((\Lambda , h)\text{-}\mathsf{CD}(K, N)\) with \(K {\gt} 0\) when the finite-mass hypothesis is dropped. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">RoughTransport/WeakAndLogBonnetMyers.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_log_bm">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.4</span>
+    <span class="theorem_thmtitle">Logarithmic-Mass Bonnet–Myers Diameter Bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_log_bm">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#def_general_lambda_cd">Definition 11.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_logarithmic_bonnet_myers" class="lean_decl">RoughRicciPolytopes.thm_logarithmic_bonnet_myers</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under \((\Lambda , h)\text{-}\mathrm{Curv} \ge K {\gt} 0\) on a discrete finite space \((V, d, m)\) with minimum atomic mass \(m_{\min } {\gt} 0\), the diameter satisfies \(\operatorname {diam}(V) \le \Lambda (\sqrt{(8/K)\log (1/m_{\min })} + h)\), together with the exact crossover regime against the finite-dimensional bound. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">RoughTransport/WeakAndLogBonnetMyers.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="thm_spindle_bm">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.5</span>
+    <span class="proposition_thmtitle">Spindle Sharpness of \(\arcsin (m_{\min })\) Bonnet–Myers</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_spindle_bm">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_weak_lambda_bonnet_myers">Theorem 14.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_spindle_bonnet_myers_sharpness" class="lean_decl">RoughRicciPolytopes.thm_spindle_bonnet_myers_sharpness</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    On explicit round-sphere spindle truncations, the weak Bonnet–Myers diameter bound is asymptotically sharp in the \(\arcsin (m_{\min })\) defect parameter. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">SphereCD/SpindleSharpness.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_spurious_thresholds_2026">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.6</span>
+    <span class="proposition_thmtitle">Extended Spurious \((\Lambda , h)\) Thresholds at \(K = 0\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#prop_spurious_thresholds_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#thm_sharp_vacuity_calibration">Theorem 9.3</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#def_general_lambda_cd">Definition 11.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_spurious_thresholds" class="lean_decl">RoughRicciPolytopes.prop_spurious_thresholds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For any bounded metric-measure space of diameter \(D\) and \(\Lambda \ge 1\), both weak \((\Lambda , h)\text{-}\mathsf{CD}(0, N)\) and \((\Lambda , h)\text{-}\mathrm{Curv} \ge 0\) hold vacuously whenever \(h \ge D / (4\Lambda )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">MainPositiveRoughRicci2026.lean</span> via <span class="ttfamily">sharp_vacuity_zero_thresholds</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_bounded_ratio_2026">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.7</span>
+    <span class="proposition_thmtitle">Unit-Ratio Uniform Broom Calibration</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#prop_bounded_ratio_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#prop_spurious_thresholds_2026">Proposition 14.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_bounded_ratio_calibration" class="lean_decl">RoughRicciPolytopes.prop_bounded_ratio_calibration</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Connected uniform-measure broom graphs (\(\rho _{\mathrm{vol}} = 1\)) refute weak \(h\text{-}\mathsf{CD}(0, N)\) and \(h\text{-}\mathrm{Curv} \ge 0\) at every scale \(h \in (0, D/4)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">RoughTransport/SharpCalibration.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_gnomonic_boundary_cd_2026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.8</span>
+    <span class="theorem_thmtitle">Inradius-Free Gnomonic Hemisphere Alexandrov Curvature</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_gnomonic_boundary_cd_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_boundary_alexandrov.html#thm_boundary_alexandrov_cd">Theorem 6.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_gnomonic_hemisphere_boundary_cd" class="lean_decl">RoughRicciPolytopes.thm_gnomonic_hemisphere_boundary_cd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every \(3 \le d\) and convex \(d\)-polytope \(P \subset \mathbf{R}^d\) with circumradius \(R_{\mathrm{out}}\) around \(p_0 \in \operatorname {int}(P)\), the gnomonic hemisphere lift \(\partial \widetilde{P}\) satisfies \(\mathsf{CD}(0, d - 1)\) and \(\mathsf{CD}(0, \infty )\) and admits a bi-Lipschitz chart independent of \(r_{\mathrm{in}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_gnomonic_rough_cd_2026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.9</span>
+    <span class="theorem_thmtitle">Inradius-Free Gnomonic Rough Curvature on \(G(P)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_gnomonic_rough_cd_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_gnomonic_boundary_cd_2026">Theorem 14.8</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_weak_lambda_bonnet_myers">Theorem 14.1</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_finite_arcsin_bm">Theorem 14.2</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_log_bm">Theorem 14.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_gnomonic_hemisphere_rough_cd" class="lean_decl">RoughRicciPolytopes.thm_gnomonic_hemisphere_rough_cd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Passing the gnomonic hemisphere Voronoi discretization to \((V, d_{\partial P}, \widetilde{m}_V)\) and \((V, d_G, \widetilde{m}_V)\) yields \((\Lambda , h)\text{-}\mathsf{CD}\) and \((\Lambda , h)\text{-}\mathrm{Curv}\) together with all five positive-curvature consequences with prefactor \(2\varsigma _{\partial P}(P) R_{\mathrm{out}} / (\sqrt{d - 2}\, \ell _{\min })\), completely free of \(r_{\mathrm{in}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/GnomonicHemisphereCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_graph_pos_rough_cd_2026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.10</span>
+    <span class="theorem_thmtitle">Positive Graph Transfer and Quantitative Consequences (2026)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_graph_pos_rough_cd_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#cor_graph_multiplicative_rough_cd_v7">Corollary 11.8</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_log_bm">Theorem 14.4</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_finite_arcsin_bm">Theorem 14.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_graph_positive_rough_cd_2026" class="lean_decl">RoughRicciPolytopes.thm_graph_positive_rough_cd_2026</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Extends multiplicative-additive graph transfer on \((V, d_G, m_V^S)\) to bundle \((\Lambda _G^S, h_{G,\bullet }^S)\text{-}\mathrm{Curv} \ge K_G^S\) and delivers all five spherical-projection and intrinsic \(1\)-skeleton consequences in <span class="ttfamily">cor_spherical_and_graph_consequences_2026</span>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/GnomonicHemisphereCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_pushforward_vs_rough_cd_2026">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.11</span>
+    <span class="proposition_thmtitle">Remark: Direct Voronoi Pushforward Comparison</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#rem_pushforward_vs_rough_cd_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_gnomonic_rough_cd_2026">Theorem 14.9</a></li>
+          
+          <li><a href="chap_v7_upgrades.html#lem_spherical_jung_voronoi_radius">Lemma 11.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_pushforward_vs_rough_cd" class="lean_decl">RoughRicciPolytopes.rem_pushforward_vs_rough_cd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Quantifies the \(2 R_S\) error incurred by direct Voronoi pushforward \(S^{d-1}(p_0, \rho ) \to V'\) across Talagrand, Lévy–Gromov, McShane, and diameter bounds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000073">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/GnomonicHemisphereCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor_pos_roughBS_conseq_2026">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">14.12</span>
+    <span class="corollary_thmtitle">Canonical Midsphere Consequences with \(\arcsin \) Sharpening</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#cor_pos_roughBS_conseq_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_main_results.html#thm_pos_roughBS_3polyhedra">Theorem 5.4</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_finite_arcsin_bm">Theorem 14.2</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_log_bm">Theorem 14.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.cor_pos_roughBS_consequences_2026" class="lean_decl">RoughRicciPolytopes.cor_pos_roughBS_consequences_2026</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Enhances the canonical midsphere rough curvature consequences on \(3\)-polyhedra with the finite-mass weak \(\arcsin (m_{V,\min })\) Bonnet–Myers bound at \(h_0 = 4 r_{\max }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/GnomonicHemisphereCD.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_transfer_bm_nogo">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.13</span>
+    <span class="proposition_thmtitle">Remark&#160;4: Transfer Bonnet–Myers No-Go and Support-Function ODE</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#rem_transfer_bm_nogo">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_v7_upgrades.html#lem_bilipschitz_rough_cd_transfer">Lemma 11.3</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#thm_spherical_ring_lemma">Theorem 8.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_transfer_bonnet_myers_nogo" class="lean_decl">RoughRicciPolytopes.rem_transfer_bonnet_myers_nogo</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Establishes universal \(\alpha \)-cancellation under continuum \(\mathsf{CD}\), radial and gnomonic dominance over Cauchy’s planar-slice bound \(\pi \varsigma R_{\mathrm{out}} / \ell _{\min }\), the \(C^2\) planar support-function ODE \(h_\Gamma '' + h_\Gamma \le \kappa _0^{-1} \implies R_{\mathrm{out}}(\Sigma ) \le \kappa _0^{-1}\), and Sturm limit stability \(K(\Sigma _\delta ) \to 0\) at flat polytope facets. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000075">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/BonnetMyersNoGo.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rem_local_to_global_nogo_2026">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.14</span>
+    <span class="proposition_thmtitle">Remark&#160;5: Local-to-Global No-Go and \(\Lambda h {\lt} 1\) Phase Transition</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#rem_local_to_global_nogo_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#rem_transfer_bm_nogo">Proposition 14.13</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_log_bm">Theorem 14.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.rem_local_to_global_nogo" class="lean_decl">RoughRicciPolytopes.rem_local_to_global_nogo</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Proves \(1\mathrm{D}\) Gaussian quantile Talagrand transfer \(d_W(\nu , m_B)^2 \le (4/\pi ) R^2 \operatorname {Ent}(\nu \mid m_B)\), positive \(h\text{-}\mathrm{Curv}\) and strong \(h\text{-}\mathsf{CD}^s\) on \([-R, R]\), unbounded-diameter local positive curvature on \(S^1(0, R_{\mathrm{big}})\), long cycles \(C_n\), and explicit convex \(3\)-polytopal prisms \(P_L \subset \mathbf{R}^3\) (\(G(P_L) \cong C_4 \times \{ 0, \dots , L\} \)), together with the universal phase transition \(\Lambda h {\lt} 1 \implies K \le 0\) on unweighted finite connected graphs. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/BonnetMyersNoGo.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_asymp_vanishing_2026">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.15</span>
+    <span class="proposition_thmtitle">Asymptotic Vanishing for Geodesic Icosahedra and Spherical Nets</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#prop_asymp_vanishing_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#lem_geodesic_icosahedron_acuteness">Lemma 9.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.prop_asymptotic_vanishing" class="lean_decl">RoughRicciPolytopes.prop_asymptotic_vanishing</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Proves \(R_{\partial P_n} \to 0\), \(D_{\partial P_n} \to \pi \), \(\kappa _w, \kappa _s \to 0\), and \(\mathbf{D}(m_{V_n}, m_{S^{d-1}}) \to 0\) for \(\varepsilon _n\)-nets on \(S^{d-1}\) and explicitly for the geodesic icosahedron sequence \(I_k\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/IcosahedronAndNets.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_I32_dim_opt_2026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.16</span>
+    <span class="theorem_thmtitle">Unconditional \(I_{32}\) Dimension-Optimality Witness</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_I32_dim_opt_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#prop_dimension_optimality_nets">Proposition 9.6</a></li>
+          
+          <li><a href="chap_doubling_calibration_thmCD.html#lem_geodesic_icosahedron_acuteness">Lemma 9.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.thm_I32_dimension_optimality_witness" class="lean_decl">RoughRicciPolytopes.thm_I32_dimension_optimality_witness</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Refutes weak \(4 R_{32}\text{-}\mathsf{CD}(0, N)\) unconditionally on \(I_{32}\) for every \(N \in [1, 3/2]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Proved unconditionally in <span class="ttfamily">BoundaryRoughCD/DimensionOptimality.lean</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm_main_pos_rough_ricci_2026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14.17</span>
+    <span class="theorem_thmtitle">Master 2026 Positive Rough Ricci Re-Export</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#thm_main_pos_rough_ricci_2026">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000079"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_gnomonic_rough_cd_2026">Theorem 14.9</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_graph_pos_rough_cd_2026">Theorem 14.10</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#rem_transfer_bm_nogo">Proposition 14.13</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#rem_local_to_global_nogo_2026">Proposition 14.14</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_I32_dim_opt_2026">Theorem 14.16</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#prop_asymp_vanishing_2026">Proposition 14.15</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#cor_pos_roughBS_conseq_2026">Corollary 14.12</a></li>
+          
+          <li><a href="chap_complete_2026_theory.html#prop_canonical_I2_I3_interval">Proposition 13.7</a></li>
+          
+          <li><a href="chap_canonical_3d_thmB.html#prop_canonical_I1_witness">Proposition 8.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainGnomonicHemisphereRoughCD" class="lean_decl">RoughRicciPolytopes.mainGnomonicHemisphereRoughCD</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainTransferBonnetMyersNoGo" class="lean_decl">RoughRicciPolytopes.mainTransferBonnetMyersNoGo</a></li>
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/RoughRicciPolytopes.mainLocalToGlobalNoGo" class="lean_decl">RoughRicciPolytopes.mainLocalToGlobalNoGo</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Master interface re-exporting all 32 Paper&#160;2 headline results of <span class="ttfamily">PositiveRoughRicciPolytopes-2026.tex</span> in <span class="ttfamily">RoughRicciPolytopes/MainPositiveRoughRicci2026.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000079">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Assembled by <span class="ttfamily">RoughRicciPolytopes/MainPositiveRoughRicci2026.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop_pos_rough_ricci_2026_checks">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">14.18</span>
+    <span class="proposition_thmtitle">2026 Kernel Axiom and Concrete Witness Suite</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#prop_pos_rough_ricci_2026_checks">#</a>
+    
+    <a class="icon proof" href="chap_positive_rough_ricci_2026.html#a0000000080"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#thm_main_pos_rough_ricci_2026">Theorem 14.17</a></li>
+          
+          <li><a href="chap_positive_rough_ricci_2026.html#rem_local_to_global_nogo_2026">Proposition 14.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/Checks.PositiveRoughRicci2026Checks.check_pos_rough_ricci_2026_suite" class="lean_decl">Checks.PositiveRoughRicci2026Checks.check_pos_rough_ricci_2026_suite</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Kernel-checked <span class="ttfamily">#print axioms</span> verification across all 32 Paper&#160;2 master exports and concrete zero-<span class="ttfamily">native_decide</span> witnesses on \(P_{\mathrm{can}}(I_1, I_2, I_3)\), \(Q_3\), thin square prisms \([0, 1]^2 \times [0, \varepsilon ]\), and convex prisms \(P_L\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000080">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Verified directly by Lean&#160;4 kernel evaluation in <span class="ttfamily">Checks/PositiveRoughRicci2026Checks.lean</span>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap_complete_2026_theory.html" title="Fibonacci Ring Lemma, Uniform Circumradius, Combinatorial \(\log \tau (G)\), and Krawczyk \(P_{\mathrm{can}}(I_2), P_{\mathrm{can}}(I_3)\)"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Positive Rough Ricci Curvature on Polytopal Graphs"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
