@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_gauss_cancel_aux",
+  "raw_name": "gnomonic_gauss_cancel_aux",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/SphericalSmoothHypersurfaceCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "private lemma gnomonic_gauss_cancel_aux\n    (Rxyzw c1 c2 br a1 b1 a2 b2 : \u211d)\n    (h1 : (c1 - a1 - b1) - (c2 - a2 - b2) - br = 0)\n    (h2 : Rxyzw = c1 - c2 - br) :\n    Rxyzw = (a1 - a2) + (b1 - b2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T03:18:09Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.sph_cross3_bac_cab_coords",
+    "RoughRicciPolytopes.sort3Nat_eq_of_same_set",
+    "RoughRicciPolytopes.sph_cross3_lagrange_id",
+    "RoughRicciPolytopes.v7_acute_circumradius_gram_ineq",
+    "RoughRicciPolytopes.bs_lawson_power_identity",
+    "RoughRicciPolytopes.bs_lawson_phi_decrease_identity",
+    "RoughRicciPolytopes.bs_quad_area_conservation",
+    "RoughRicciPolytopes.bs_bary_power_identity",
+    "RoughRicciPolytopes.DI.mulS",
+    "RoughRicciPolytopes.gnomInv"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_gauss_cancel_aux\n    (Rxyzw c1 c2 br a1 b1 a2 b2 : \u211d)\n    (h1 : (c1 - a1 - b1) - (c2 - a2 - b2) - br = 0)\n    (h2 : Rxyzw = c1 - c2 - br) :\n    Rxyzw = (a1 - a2) + (b1 - b2) :=\n  by\n  unfold Rxyzw\n  rw [h2]\n  rw [h1]\n  linarith",
+      "proof_body": "by\n  unfold Rxyzw\n  rw [h2]\n  rw [h1]\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_1.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_1.lean:13:9: error: Tactic `unfold` failed: Local variable `Rxyzw` has no definition",
+      "error_class": "other",
+      "latency_ms": 122438.43,
+      "lean_ms": 19191.06,
+      "tokens": 140,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_gauss_cancel_aux\n    (Rxyzw c1 c2 br a1 b1 a2 b2 : \u211d)\n    (h1 : (c1 - a1 - b1) - (c2 - a2 - b2) - br = 0)\n    (h2 : Rxyzw = c1 - c2 - br) :\n    Rxyzw = (a1 - a2) + (b1 - b2) :=\n  by\n  rw [h2]\n  calc Rxyzw = (c1 - c2 - br)\n       = (c1 - a1 - b1 + a1 + b1 - c2 + a2 + b2 - br) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) + (a1 + b1 - a2 - b2) - br) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) - br + (a1 - a2) + (b1 - b2)) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) - br) + (a1 - a2) + (b1 - b2) := by ring\n       = 0 + (a1 - a2) + (b1 - b2) := by rw [h1]\n       = (a1 - a2) + (b1 - b2) := by ring",
+      "proof_body": "by\n  rw [h2]\n  calc Rxyzw = (c1 - c2 - br)\n       = (c1 - a1 - b1 + a1 + b1 - c2 + a2 + b2 - br) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) + (a1 + b1 - a2 - b2) - br) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) - br + (a1 - a2) + (b1 - b2)) := by ring\n       = (c1 - a1 - b1 - (c2 - a2 - b2) - br) + (a1 - a2) + (b1 - b2) := by ring\n       = 0 + (a1 - a2) + (b1 - b2) := by rw [h1]\n       = (a1 - a2) + (b1 - b2) := by ring",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_2.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_2.lean:14:2: error: 'calc' expression has type\n  (Rxyzw = c1 - c2 - br) = (Rxyzw = c1 - c2 - br)\nbut is expected to have type\n  c1 - c2 - br = a1 - a2 + (b1 - b2)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_2.lean:15:7: error: unexpected token '='; expected command",
+      "error_class": "syntax",
+      "latency_ms": 141457.76,
+      "lean_ms": 18531.67,
+      "tokens": 352,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_gauss_cancel_aux\n    (Rxyzw c1 c2 br a1 b1 a2 b2 : \u211d)\n    (h1 : (c1 - a1 - b1) - (c2 - a2 - b2) - br = 0)\n    (h2 : Rxyzw = c1 - c2 - br) :\n    Rxyzw = (a1 - a2) + (b1 - b2) :=\n  by\n  rw [h2]\n  rw [h1]\n  linarith",
+      "proof_body": "by\n  rw [h2]\n  rw [h1]\n  linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_3.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_3.lean:14:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  c1 - a1 - b1 - (c2 - a2 - b2) - br\nin the target expression\n  c1 - c2 - br = a1 - a2 + (b1 - b2)\nRxyzw c1 c2 br a1 b1 a2 b2 : \u211d\nh1 : c1 - a1 - b1 - (c2 - a2 - b2) - br = 0\nh2 : Rxyzw = c1 - c2 - br\n\u22a2 c1 - c2 - br = a1 - a2 + (b1 - b2)",
+      "error_class": "other",
+      "latency_ms": 122147.34,
+      "lean_ms": 18454.34,
+      "tokens": 133,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 220873.77,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "private lemma gnomonic_gauss_cancel_aux\n    (Rxyzw c1 c2 br a1 b1 a2 b2 : \u211d)\n    (h1 : (c1 - a1 - b1) - (c2 - a2 - b2) - br = 0)\n    (h2 : Rxyzw = c1 - c2 - br) :\n    Rxyzw = (a1 - a2) + (b1 - b2) :=\n  *   Goal: Prove `Rxyzw = (a1 - a2) + (b1 - b2)` given `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0` and `Rxyzw = c1 - c2 - br`.\n    *   Hypotheses:\n        *   `h1`: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`\n        *   `h2`: `Rxyzw = c1 - c2 - br`\n    *   Expression to derive: `Rxyzw = (a1 - a2) + (b1 - b2)`\n\n    *   `h1`: `c1 - a1 - b1 - c2 + a2 + b2 - br = 0`\n    *   `h2`: `Rxyzw = c1 - c2 - br`\n    *   Substitute `c1 - c2 - br` from `h2` into `h1`:\n        *   `(c1 - c2 - br) - (a1 + b1) + (a2 + b2) = 0`\n        *   `Rxyzw - (a1 + b1) + (a2 + b2) = 0`\n        *   `Rxyzw = (a1 + b1) - (a2 + b2)`\n        *   `Rxyzw = (a1 - a2) + (b1 - b2)`\n\n    *   The goal is `Rxyzw = (a1 - a2) + (b1 - b2)`.\n    *   Start from `h1`.\n    *   `h1` is `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n    *   Rewrite `h1` as `(c1 - c2 - br) - (a1 + b1) + (a2 + b2) = 0`.\n    *   Apply `h2` (substituting `c1 - c2 - br` with `Rxyzw`).\n    *   `Rxyzw - (a1 + b1) + (a2 + b2) = 0`.\n    *   `Rxyzw = (a1 + b1) - (a2 + b2)`.\n    *   Simplify `(a1 + b1) - (a2 + b2)` to `(a1 - a2) + (b1 - b2)`.\n\n    Attempt 1: `unfold Rxyzw`, `rw [h2]`, `rw [h1]`, `linarith`.\n    Attempt 2: `calc` style.\n    Attempt 3: `rw [h2]`, `rw [h1]`, `linarith`.\n\n    Wait, why did they fail?\n    Let's look at `h1` again: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n    `h1` says `c1 - a1 - b1 - c2 + a2 + b2 - br = 0`.\n    `h2` says `Rxyzw = c1 - c2 - br`.\n    Substituting `c1 - c2 - br` into `h1`:\n    `(c1 - c2 - br) - a1 - b1 + a2 + b2 = 0`\n    `Rxyzw - (a1 + b1) + (a2 + b2) = 0`\n    `Rxyzw = a1 + b1 - a2 - b2`\n    `Rxyzw = (a1 - a2) + (b1 - b2)`.\n\n    The logic seems perfectly straightforward. Let's see if `linarith` or `rw` fails because of some type issues or group theory stuff.\n\n    `h1`: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`\n    Is `(c1 - a1 - b1)` a single term? No, it's `c1 - a1 - b1`.\n    The expression is `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n\n    Let's try:\n    ```lean4\n    rw [h2] at *\n    rw [h1]",
+      "proof_body": "*   Goal: Prove `Rxyzw = (a1 - a2) + (b1 - b2)` given `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0` and `Rxyzw = c1 - c2 - br`.\n    *   Hypotheses:\n        *   `h1`: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`\n        *   `h2`: `Rxyzw = c1 - c2 - br`\n    *   Expression to derive: `Rxyzw = (a1 - a2) + (b1 - b2)`\n\n    *   `h1`: `c1 - a1 - b1 - c2 + a2 + b2 - br = 0`\n    *   `h2`: `Rxyzw = c1 - c2 - br`\n    *   Substitute `c1 - c2 - br` from `h2` into `h1`:\n        *   `(c1 - c2 - br) - (a1 + b1) + (a2 + b2) = 0`\n        *   `Rxyzw - (a1 + b1) + (a2 + b2) = 0`\n        *   `Rxyzw = (a1 + b1) - (a2 + b2)`\n        *   `Rxyzw = (a1 - a2) + (b1 - b2)`\n\n    *   The goal is `Rxyzw = (a1 - a2) + (b1 - b2)`.\n    *   Start from `h1`.\n    *   `h1` is `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n    *   Rewrite `h1` as `(c1 - c2 - br) - (a1 + b1) + (a2 + b2) = 0`.\n    *   Apply `h2` (substituting `c1 - c2 - br` with `Rxyzw`).\n    *   `Rxyzw - (a1 + b1) + (a2 + b2) = 0`.\n    *   `Rxyzw = (a1 + b1) - (a2 + b2)`.\n    *   Simplify `(a1 + b1) - (a2 + b2)` to `(a1 - a2) + (b1 - b2)`.\n\n    Attempt 1: `unfold Rxyzw`, `rw [h2]`, `rw [h1]`, `linarith`.\n    Attempt 2: `calc` style.\n    Attempt 3: `rw [h2]`, `rw [h1]`, `linarith`.\n\n    Wait, why did they fail?\n    Let's look at `h1` again: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n    `h1` says `c1 - a1 - b1 - c2 + a2 + b2 - br = 0`.\n    `h2` says `Rxyzw = c1 - c2 - br`.\n    Substituting `c1 - c2 - br` into `h1`:\n    `(c1 - c2 - br) - a1 - b1 + a2 + b2 = 0`\n    `Rxyzw - (a1 + b1) + (a2 + b2) = 0`\n    `Rxyzw = a1 + b1 - a2 - b2`\n    `Rxyzw = (a1 - a2) + (b1 - b2)`.\n\n    The logic seems perfectly straightforward. Let's see if `linarith` or `rw` fails because of some type issues or group theory stuff.\n\n    `h1`: `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`\n    Is `(c1 - a1 - b1)` a single term? No, it's `c1 - a1 - b1`.\n    The expression is `(c1 - a1 - b1) - (c2 - a2 - b2) - br = 0`.\n\n    Let's try:\n    ```lean4\n    rw [h2] at *\n    rw [h1]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_5.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_gauss_cancel_aux_5.lean:11:36: error: unexpected token '*'; expected term",
+      "error_class": "syntax",
+      "latency_ms": 210873.59,
+      "lean_ms": 18966.5,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

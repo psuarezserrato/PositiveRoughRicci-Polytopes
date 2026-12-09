@@ -1,0 +1,82 @@
+{
+  "declaration": "SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg",
+  "raw_name": "ricci_pos_weighted_geom_mean_alg",
+  "spec_file": "RoughRicciPolytopes/BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma ricci_pos_weighted_geom_mean_alg\n    (n : \u2115) (hn : 2 \u2264 n)\n    (s a0 a1 \u03c30 \u03c31 b0 b1 : \u211d)\n    (hs0 : 0 \u2264 s) (hs1 : s \u2264 1)\n    (ha0 : 0 \u2264 a0) (ha1 : 0 \u2264 a1)\n    (h\u03c30 : 0 \u2264 \u03c30) (h\u03c31 : 0 \u2264 \u03c31)\n    (hb0 : 0 \u2264 b0) (hb1 : 0 \u2264 b1)\n    (ha : (1 - s) * a0 + s * a1 \u2264 1)\n    (hb : \u03c30 * b0 + \u03c31 * b1 \u2264 1) :\n    ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) *\n        (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n)) +\n      (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) *\n        (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n)) \u2264\n      1",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T22:43:42Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.bs_lawson_phi_decrease_identity",
+    "RoughRicciPolytopes.bs_lawson_power_identity",
+    "RoughRicciPolytopes.sph_cross3_bac_cab_coords",
+    "RoughRicciPolytopes.sph_cross3_lagrange_id",
+    "RoughRicciPolytopes.sort3Nat_eq_of_same_set",
+    "RoughRicciPolytopes.bs_quad_area_conservation",
+    "RoughRicciPolytopes.bs_bary_power_identity",
+    "RoughRicciPolytopes.v3_ico_ratio_factor_alg",
+    "TauCeti.vectorBundleScalarDiffeomorph_trans",
+    "TauCeti.CotangentBundle.overOpenScalarDiffeomorph_trans"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_weighted_geom_mean_alg\n    (n : \u2115) (hn : 2 \u2264 n)\n    (s a0 a1 \u03c30 \u03c31 b0 b1 : \u211d)\n    (hs0 : 0 \u2264 s) (hs1 : s \u2264 1)\n    (ha0 : 0 \u2264 a0) (ha1 : 0 \u2264 a1)\n    (h\u03c30 : 0 \u2264 \u03c30) (h\u03c31 : 0 \u2264 \u03c31)\n    (hb0 : 0 \u2264 b0) (hb1 : 0 \u2264 b1)\n    (ha : (1 - s) * a0 + s * a1 \u2264 1)\n    (hb : \u03c30 * b0 + \u03c31 * b1 \u2264 1) :\n    ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) *\n        (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n)) +\n      (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) *\n        (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n)) \u2264\n      1 :=\n  by\n  have h_pos : (1 - s) \u2265 0 := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_pos_s : s \u2265 0 := hs0\n  have h_pos_a0 : a0 \u2265 0 := ha0\n  have h_pos_a1 : a1 \u2265 0 := ha1\n  have h_pos_\u03c30 : \u03c30 \u2265 0 := h\u03c30\n  have h_pos_\u03c31 : \u03c31 \u2265 0 := h\u03c31\n  have h_pos_b0 : b0 \u2265 0 := hb0\n  have h_pos_b1 : b1 \u2265 0 := hb1\n  \n  let term1 := ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) * (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n))\n  let term2 := (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) * (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n))",
+      "proof_body": "by\n  have h_pos : (1 - s) \u2265 0 := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_pos_s : s \u2265 0 := hs0\n  have h_pos_a0 : a0 \u2265 0 := ha0\n  have h_pos_a1 : a1 \u2265 0 := ha1\n  have h_pos_\u03c30 : \u03c30 \u2265 0 := h\u03c30\n  have h_pos_\u03c31 : \u03c31 \u2265 0 := h\u03c31\n  have h_pos_b0 : b0 \u2265 0 := hb0\n  have h_pos_b1 : b1 \u2265 0 := hb1\n  \n  let term1 := ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) * (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n))\n  let term2 := (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) * (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n))",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_1.lean:72:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_1.lean:69:30: error: unsolved goals\nn : \u2115\nhn : 2 \u2264 n\ns a0 a1 \u03c30 \u03c31 b0 b1 : \u211d\nhs0 : 0 \u2264 s\nhs1 : s \u2264 1\nha0 : 0 \u2264 a0\nha1 : 0 \u2264 a1\nh\u03c30 : 0 \u2264 \u03c30\nh\u03c31 : 0 \u2264 \u03c31\nhb0 : 0 \u2264 b0",
+      "error_class": "unsolved goals",
+      "latency_ms": 103950.94,
+      "lean_ms": 10984.78,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_weighted_geom_mean_alg\n    (n : \u2115) (hn : 2 \u2264 n)\n    (s a0 a1 \u03c30 \u03c31 b0 b1 : \u211d)\n    (hs0 : 0 \u2264 s) (hs1 : s \u2264 1)\n    (ha0 : 0 \u2264 a0) (ha1 : 0 \u2264 a1)\n    (h\u03c30 : 0 \u2264 \u03c30) (h\u03c31 : 0 \u2264 \u03c31)\n    (hb0 : 0 \u2264 b0) (hb1 : 0 \u2264 b1)\n    (ha : (1 - s) * a0 + s * a1 \u2264 1)\n    (hb : \u03c30 * b0 + \u03c31 * b1 \u2264 1) :\n    ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) *\n        (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n)) +\n      (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) *\n        (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n)) \u2264\n      1 :=\n  by\n  let r := (1 : \u211d) / n\n  let rn := ((n : \u211d) - 1) / n\n  have h_pos_s : 0 \u2264 s := hs0\n  have h_pos_1_s : 0 \u2264 (1 - s) := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_pos_a0 : 0 \u2264 a0 := ha0\n  have h_pos_a1 : 0 \u2264 a1 := ha1\n  have h_pos_\u03c30 : 0 \u2264 \u03c30 := h\u03c30\n  have h_pos_\u03c31 : 0 \u2264 \u03c31 := h\u03c31\n  have h_pos_b0 : 0 \u2264 b0 := hb0\n  have h_pos_b1 : 0 \u2264 b1 := hb1\n  \n  let term1 := ((1 - s) ^ r * \u03c30 ^ rn) * (a0 ^ r * b0 ^ rn)\n  let term2 := (s ^ r * \u03c31 ^ rn) * (a1 ^ r * b1 ^ rn)",
+      "proof_body": "by\n  let r := (1 : \u211d) / n\n  let rn := ((n : \u211d) - 1) / n\n  have h_pos_s : 0 \u2264 s := hs0\n  have h_pos_1_s : 0 \u2264 (1 - s) := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_pos_a0 : 0 \u2264 a0 := ha0\n  have h_pos_a1 : 0 \u2264 a1 := ha1\n  have h_pos_\u03c30 : 0 \u2264 \u03c30 := h\u03c30\n  have h_pos_\u03c31 : 0 \u2264 \u03c31 := h\u03c31\n  have h_pos_b0 : 0 \u2264 b0 := hb0\n  have h_pos_b1 : 0 \u2264 b1 := hb1\n  \n  let term1 := ((1 - s) ^ r * \u03c30 ^ rn) * (a0 ^ r * b0 ^ rn)\n  let term2 := (s ^ r * \u03c31 ^ rn) * (a1 ^ r * b1 ^ rn)",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_2.lean:75:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_2.lean:72:34: error: unsolved goals\nn : \u2115\nhn : 2 \u2264 n\ns a0 a1 \u03c30 \u03c31 b0 b1 : \u211d\nhs0 : 0 \u2264 s\nhs1 : s \u2264 1\nha0 : 0 \u2264 a0\nha1 : 0 \u2264 a1\nh\u03c30 : 0 \u2264 \u03c30\nh\u03c31 : 0 \u2264 \u03c31\nhb0 : 0 \u2264 b0",
+      "error_class": "unsolved goals",
+      "latency_ms": 116857.49,
+      "lean_ms": 6707.01,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_weighted_geom_mean_alg\n    (n : \u2115) (hn : 2 \u2264 n)\n    (s a0 a1 \u03c30 \u03c31 b0 b1 : \u211d)\n    (hs0 : 0 \u2264 s) (hs1 : s \u2264 1)\n    (ha0 : 0 \u2264 a0) (ha1 : 0 \u2264 a1)\n    (h\u03c30 : 0 \u2264 \u03c30) (h\u03c31 : 0 \u2264 \u03c31)\n    (hb0 : 0 \u2264 b0) (hb1 : 0 \u2264 b1)\n    (ha : (1 - s) * a0 + s * a1 \u2264 1)\n    (hb : \u03c30 * b0 + \u03c31 * b1 \u2264 1) :\n    ((1 - s) ^ ((1 : \u211d) / n) * \u03c30 ^ (((n : \u211d) - 1) / n)) *\n        (a0 ^ ((1 : \u211d) / n) * b0 ^ (((n : \u211d) - 1) / n)) +\n      (s ^ ((1 : \u211d) / n) * \u03c31 ^ (((n : \u211d) - 1) / n)) *\n        (a1 ^ ((1 : \u211d) / n) * b1 ^ (((n : \u211d) - 1) / n)) \u2264\n      1 :=\n  by\n  let r := (1 : \u211d) / (n : \u211d)\n  let rn := (n - 1) / (n : \u211d)\n  have h_nonneg_s : 0 \u2264 s := hs0\n  have h_le_1 : s \u2264 1 := hs1\n  have h_nonneg_1_s : 0 \u2264 (1 - s) := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_nonneg_a0 : 0 \u2264 a0 := ha0\n  have h_nonneg_a1 : 0 \u2264 a1 := ha1\n  have h_nonneg_\u03c30 : 0 \u2264 \u03c30 := h\u03c30\n  have h_nonneg_\u03c31 : 0 \u2264 \u03c31 := h\u03c31\n  have h_nonneg_b0 : 0 \u2264 b0 := hb0\n  have h_nonneg_b1 : 0 \u2264 b1 := hb1",
+      "proof_body": "by\n  let r := (1 : \u211d) / (n : \u211d)\n  let rn := (n - 1) / (n : \u211d)\n  have h_nonneg_s : 0 \u2264 s := hs0\n  have h_le_1 : s \u2264 1 := hs1\n  have h_nonneg_1_s : 0 \u2264 (1 - s) := by\n    have h_s : 0 \u2264 s := hs0\n    have h_le : s \u2264 1 := hs1\n    itae\n  have h_nonneg_a0 : 0 \u2264 a0 := ha0\n  have h_nonneg_a1 : 0 \u2264 a1 := ha1\n  have h_nonneg_\u03c30 : 0 \u2264 \u03c30 := h\u03c30\n  have h_nonneg_\u03c31 : 0 \u2264 \u03c31 := h\u03c31\n  have h_nonneg_b0 : 0 \u2264 b0 := hb0\n  have h_nonneg_b1 : 0 \u2264 b1 := hb1",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_3.lean:76:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_weighted_geom_mean_alg_3.lean:73:37: error: unsolved goals\nn : \u2115\nhn : 2 \u2264 n\ns a0 a1 \u03c30 \u03c31 b0 b1 : \u211d\nhs0 : 0 \u2264 s\nhs1 : s \u2264 1\nha0 : 0 \u2264 a0\nha1 : 0 \u2264 a1\nh\u03c30 : 0 \u2264 \u03c30\nh\u03c31 : 0 \u2264 \u03c31\nhb0 : 0 \u2264 b0",
+      "error_class": "unsolved goals",
+      "latency_ms": 117435.4,
+      "lean_ms": 11312.75,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 137260.23,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 132728.11,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

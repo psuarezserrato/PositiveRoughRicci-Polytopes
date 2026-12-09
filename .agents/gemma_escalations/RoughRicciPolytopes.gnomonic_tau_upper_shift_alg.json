@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_tau_upper_shift_alg",
+  "raw_name": "gnomonic_tau_upper_shift_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/SphericalSmoothHypersurfaceCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "private lemma gnomonic_tau_upper_shift_alg {a \u03c4 E l : \u211d} (hlo : a \u2264 \u03c4) (hhi : \u03c4 \u2264 a + E) :\n    \u03c4 * l \u2264 a * l + E * max l 0",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T04:40:50Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.lambda_concentration_shift_alg",
+    "RoughRicciPolytopes.lazy_walk_eigenvalue_mem_Icc",
+    "RoughRicciPolytopes.DI.mem_sqrt_of_sq",
+    "RoughRicciPolytopes.DI.mem_sqrt5_of_sq",
+    "RoughRicciPolytopes.nonobtuse_cone_norm_sq_le_two",
+    "RoughRicciPolytopes.forall_of_checkRangePow2",
+    "RoughRicciPolytopes.v7_tentacle_tau_sq_step_alg",
+    "RoughRicciPolytopes.v7_marton_gauss_alg",
+    "RoughRicciPolytopes.v7_midsphere_marton_threshold_alg",
+    "RoughRicciPolytopes.v7_midsphere_gauss_threshold_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_upper_shift_alg {a \u03c4 E l : \u211d} (hlo : a \u2264 \u03c4) (hhi : \u03c4 \u2264 a + E) :\n    \u03c4 * l \u2264 a * l + E * max l 0 :=\n  by\n  have hmax : max l 0 \u2265 l := by\n    rcases (max l 0).cases with\n    | inl => rw [max_left]\n    | inr => rw [max_right]\n  have h_tau : \u03c4 \u2264 a + E := hhi\n  have h_sub : \u03c4 - a \u2264 E := (sub_le_add_right h_tau.le).trans (le_add_right (by linarith))\n  have h_prod : (\u03c4 - a) * l \u2264 E * max l 0 := by\n    have h_le_max : (\u03c4 - a) * l \u2264 E * (max l 0) := by\n      rcases (max l 0).cases with\n      | inl => rw [max_left]\n      | inr => rw [max_right]\n      none\n    -- Since l <= max l 0, and (tau - a) is non-negative? No, we need to be careful.\n    -- Wait, h_sub says tau - a <= E.\n    -- Let's use linear arithmetic.\n    have h_tau_minus_a : \u03c4 - a \u2264 E := (sub_le_add_right h_tau.le).trans (le_add_right (by linarith))\n    -- Actually, let's just use the direct derivation:\n    -- \u03c4 * l = (a + (\u03c4 - a)) * l = a * l + (\u03c4 - a) * l\n    -- Since \u03c4 - a <= E and l <= max l 0, does (\u03c4 - a) * l <= E * max l 0?\n    -- Only if (\u03c4 - a) is non-negative or l is non-positive.\n    -- But the inequality we want is \u03c4 * l \u2264 a * l + E * max l 0.\n    -- This is equivalent to (\u03c4 - a) * l \u2264 E * max l 0.\n    tauto",
+      "proof_body": "by\n  have hmax : max l 0 \u2265 l := by\n    rcases (max l 0).cases with\n    | inl => rw [max_left]\n    | inr => rw [max_right]\n  have h_tau : \u03c4 \u2264 a + E := hhi\n  have h_sub : \u03c4 - a \u2264 E := (sub_le_add_right h_tau.le).trans (le_add_right (by linarith))\n  have h_prod : (\u03c4 - a) * l \u2264 E * max l 0 := by\n    have h_le_max : (\u03c4 - a) * l \u2264 E * (max l 0) := by\n      rcases (max l 0).cases with\n      | inl => rw [max_left]\n      | inr => rw [max_right]\n      none\n    -- Since l <= max l 0, and (tau - a) is non-negative? No, we need to be careful.\n    -- Wait, h_sub says tau - a <= E.\n    -- Let's use linear arithmetic.\n    have h_tau_minus_a : \u03c4 - a \u2264 E := (sub_le_add_right h_tau.le).trans (le_add_right (by linarith))\n    -- Actually, let's just use the direct derivation:\n    -- \u03c4 * l = (a + (\u03c4 - a)) * l = a * l + (\u03c4 - a) * l\n    -- Since \u03c4 - a <= E and l <= max l 0, does (\u03c4 - a) * l <= E * max l 0?\n    -- Only if (\u03c4 - a) is non-negative or l is non-positive.\n    -- But the inequality we want is \u03c4 * l \u2264 a * l + E * max l 0.\n    -- This is equivalent to (\u03c4 - a) * l \u2264 E * max l 0.\n    tauto",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_1.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_1.lean:18:31: error: unexpected token '|'; expected rcasesPat\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_1.lean:18:4: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_1.lean:16:2: error: unsolved goals\na \u03c4 E l : \u211d\nhlo : a \u2264 \u03c4\nhhi : \u03c4 \u2264 a + E\nhmax : max l 0 \u2265 l\n\u22a2 \u03c4 * l \u2264 a * l + E * max l 0",
+      "error_class": "unsolved goals",
+      "latency_ms": 165171.2,
+      "lean_ms": 28255.81,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_upper_shift_alg {a \u03c4 E l : \u211d} (hlo : a \u2264 \u03c4) (hhi : \u03c4 \u2264 a + E) :\n    \u03c4 * l \u2264 a * l + E * max l 0 :=\n  by\n  rw [max_left, max_right]\n  have h_sub : \u03c4 - a \u2264 E := (sub_le_add_right hhi.le).trans (le_add_right (by linarith))\n  calc \u03c4 * l = (a + (\u03c4 - a)) * l\n        = a * l + (\u03c4 - a) * l := by ring\n        _ \u2264 a * l + E * l := (h_sub.mul (by linarith))\n        _ \u2264 a * l + E * (max l 0) := by \n          rcases (max l 0).cases with\n          | inl => rw [max_left]\n          | inr => rw [max_right]",
+      "proof_body": "by\n  rw [max_left, max_right]\n  have h_sub : \u03c4 - a \u2264 E := (sub_le_add_right hhi.le).trans (le_add_right (by linarith))\n  calc \u03c4 * l = (a + (\u03c4 - a)) * l\n        = a * l + (\u03c4 - a) * l := by ring\n        _ \u2264 a * l + E * l := (h_sub.mul (by linarith))\n        _ \u2264 a * l + E * (max l 0) := by \n          rcases (max l 0).cases with\n          | inl => rw [max_left]\n          | inr => rw [max_right]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_2.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_2.lean:17:6: error(lean.unknownIdentifier): Unknown identifier `max_left`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_2.lean:16:2: error: unsolved goals\na \u03c4 E l : \u211d\nhlo : a \u2264 \u03c4\nhhi : \u03c4 \u2264 a + E\n\u22a2 \u03c4 * l \u2264 a * l + E * max l 0\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_2.lean:20:8: error: unexpected token '='; expected command",
+      "error_class": "unknown identifier",
+      "latency_ms": 124743.7,
+      "lean_ms": 19481.78,
+      "tokens": 227,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_upper_shift_alg {a \u03c4 E l : \u211d} (hlo : a \u2264 \u03c4) (hhi : \u03c4 \u2264 a + E) :\n    \u03c4 * l \u2264 a * l + E * max l 0 :=\n  by\n  rcases (max l 0).cases with\n  | inl => \n    simp at *\n    linarith\n  | inr => \n    simp at *\n    linarith",
+      "proof_body": "by\n  rcases (max l 0).cases with\n  | inl => \n    simp at *\n    linarith\n  | inr => \n    simp at *\n    linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_3.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_upper_shift_alg_3.lean:17:29: error: unexpected token '|'; expected rcasesPat",
+      "error_class": "syntax",
+      "latency_ms": 109115.36,
+      "lean_ms": 18667.82,
+      "tokens": 107,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 215294.14,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 196012.56,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

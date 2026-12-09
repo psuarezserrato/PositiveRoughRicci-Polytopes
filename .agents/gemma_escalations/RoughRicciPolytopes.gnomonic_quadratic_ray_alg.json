@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_quadratic_ray_alg",
+  "raw_name": "gnomonic_quadratic_ray_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/SphericalSmoothHypersurfaceCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "private lemma gnomonic_quadratic_ray_alg {R u_sq A B : \u211d} (hu : u_sq \u2264 R ^ 2) (hA : 0 < A) :\n    0 \u2264 (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A \u2227\n      u_sq + 2 * ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) * B +\n        ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) ^ 2 * A = R ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T03:35:57Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.log_bm_sq_bound",
+    "RoughRicciPolytopes.DI.mem_sqrt_of_sq",
+    "RoughRicciPolytopes.weak_bm_arcsin_strict_alg",
+    "RoughRicciPolytopes.spindle_strong_eps_sq_le",
+    "RoughRicciPolytopes.weak_bm_arcsin_dist_alg",
+    "RoughRicciPolytopes.lambda_talagrand_ball_bound_alg",
+    "RoughRicciPolytopes.v3_strip_l2_sq_sum_ge",
+    "RoughRicciPolytopes.v7_midsphere_strong_half_sq_alg",
+    "RoughRicciPolytopes.cube_three_stretch_sq",
+    "RoughRicciPolytopes.equilateral_centroid_sq_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_quadratic_ray_alg {R u_sq A B : \u211d} (hu : u_sq \u2264 R ^ 2) (hA : 0 < A) :\n    0 \u2264 (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A \u2227\n      u_sq + 2 * ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) * B +\n        ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) ^ 2 * A = R ^ 2 :=\n  by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  -- Part 1: 0 \u2264 x\n  have hx_pos : 0 \u2264 x := by\n    have h_sq : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 0 := by\n      have h_diff : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n      have h_pos : A > 0 := hA\n      exact mul_nonneg_le_nonneg h_diff h_pos\n    have h_sqrt : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 0 := Real.sqrt_nonneg.mp h_sq\n    have h_sum : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 B := by\n      calc Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp (le_add_right (by_example (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2))) (by_example (A * (R ^ 2 - u_sq) \u2265 0)))\n      _ = |B| := Real.sqrt_sq\n      _ = B  := by\n        -- Since we need a proof that |B| >= B, this is always true.\n        have h_abs : |B| \u2265 B := by rw [abs_ge]\n        exact h_abs\n    have h_sub : (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) - B) \u2265 0 := by\n      have h_add : (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) - B) + B = Real.sqrt (B ^ 2 + A",
+      "proof_body": "by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  -- Part 1: 0 \u2264 x\n  have hx_pos : 0 \u2264 x := by\n    have h_sq : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 0 := by\n      have h_diff : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n      have h_pos : A > 0 := hA\n      exact mul_nonneg_le_nonneg h_diff h_pos\n    have h_sqrt : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 0 := Real.sqrt_nonneg.mp h_sq\n    have h_sum : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 B := by\n      calc Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp (le_add_right (by_example (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2))) (by_example (A * (R ^ 2 - u_sq) \u2265 0)))\n      _ = |B| := Real.sqrt_sq\n      _ = B  := by\n        -- Since we need a proof that |B| >= B, this is always true.\n        have h_abs : |B| \u2265 B := by rw [abs_ge]\n        exact h_abs\n    have h_sub : (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) - B) \u2265 0 := by\n      have h_add : (Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) - B) + B = Real.sqrt (B ^ 2 + A",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:31:90: error: unexpected token 'end'; expected ')', ',' or ':'\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:19:44: error(lean.invalidField): Invalid field `le`: The environment does not contain `Or.le`, so it is not possible to project the field `le` from an expression\n  hu\nof type `u_sq < R ^ 2 \u2228 u_sq = R ^ 2`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:21:12: error(lean.unknownIdentifier): Unknown identifier `mul_nonneg_le_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:22:64: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_nonneg.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:24:73: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_le_sqrt.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_1.lean:25:17: error: Type mismatch\n  Real.sqrt_sq",
+      "error_class": "unknown identifier",
+      "latency_ms": 165636.87,
+      "lean_ms": 19769.01,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_quadratic_ray_alg {R u_sq A B : \u211d} (hu : u_sq \u2264 R ^ 2) (hA : 0 < A) :\n    0 \u2264 (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A \u2227\n      u_sq + 2 * ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) * B +\n        ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) ^ 2 * A = R ^ 2 :=\n  by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  constructor\n  \u00b7 have h_sq_pos : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 0 := by\n      have h_diff : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n      exact mul_nonneg_le_nonneg h_diff.le hA.le\n    have h_sqrt_ge : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 0 := Real.sqrt_nonneg.mp h_sq_pos\n    have h_sqrt_ge_B : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp (le_add_right h_sq_pos)\n    refine (Real.sqrt_sq.mp (by rw [Real.sqrt_sq])).mp (by rw [Real.sqrt_sq]; exact (abs_ge (Real.sqrt (B ^ 2))).mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le))) )\n    \u00b7 exact (mul_le_mul_of_nonneg h_sqrt_ge_B (Real.sqrt_pos.mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le)))))\n  \u00b7 by",
+      "proof_body": "by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  constructor\n  \u00b7 have h_sq_pos : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 0 := by\n      have h_diff : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n      exact mul_nonneg_le_nonneg h_diff.le hA.le\n    have h_sqrt_ge : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 0 := Real.sqrt_nonneg.mp h_sq_pos\n    have h_sqrt_ge_B : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp (le_add_right h_sq_pos)\n    refine (Real.sqrt_sq.mp (by rw [Real.sqrt_sq])).mp (by rw [Real.sqrt_sq]; exact (abs_ge (Real.sqrt (B ^ 2))).mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le))) )\n    \u00b7 exact (mul_le_mul_of_nonneg h_sqrt_ge_B (Real.sqrt_pos.mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le)))))\n  \u00b7 by",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:18:44: error(lean.invalidField): Invalid field `le`: The environment does not contain `Or.le`, so it is not possible to project the field `le` from an expression\n  hu\nof type `u_sq < R ^ 2 \u2228 u_sq = R ^ 2`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:19:12: error(lean.unknownIdentifier): Unknown identifier `mul_nonneg_le_nonneg`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:20:67: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_nonneg.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:21:85: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_le_sqrt.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:22:12: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_sq.mp`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:23:4: error: No goals to be solved\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_2.lean:24:2: error: unsolved goals",
+      "error_class": "unknown identifier",
+      "latency_ms": 220163.17,
+      "lean_ms": 20095.2,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_quadratic_ray_alg {R u_sq A B : \u211d} (hu : u_sq \u2264 R ^ 2) (hA : 0 < A) :\n    0 \u2264 (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A \u2227\n      u_sq + 2 * ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) * B +\n        ((-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A) ^ 2 * A = R ^ 2 :=\n  by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  constructor\n  \u00b7 have h1 : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n  \u00b7 have h2 : A * (R ^ 2 - u_sq) \u2265 0 := (mul_le_mul_of_nonneg h1.le).mp (by rw [mul_tor_self]; exact hA.le)\n  \u00b7 have h3 : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 B ^ 2 := (add_le_add_of_le (by rw [mul_tor_self]; exact h2.le))\n  \u00b7 have h4 : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp h3\n  \u00b7 have h5 : Real.sqrt (B ^ 2) = |B| := Real.sqrt_sq\n  \u00b7 have h6 : |B| \u2265 B := (abs_ge (Real.sqrt (B ^ 2))).mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le))) -- wait, this logic is simpler\n  \u00b7 by\n    -- Simplified derivation:\n    -- sqrt(B^2 + A(R^2 - u_sq)) >= |B|\n    -- Since A > 0 and R^2 - u_sq >= 0, B^2 + A(R^2 - u_sq) >= B^2\n    -- sqrt(B^2 + A(R^2 - u_sq)) >= |B|\n    -- -B + sqrt(...) >= |B| - B >= 0\n    -- Since A > 0, (-B + sqrt(...))/A >= 0\n    have h_sq : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 B ^ 2 := (",
+      "proof_body": "by\n  let x := (-B + Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq))) / A\n  constructor\n  \u00b7 have h1 : R ^ 2 - u_sq \u2265 0 := (hu.le).mp (le_sub_iff)\n  \u00b7 have h2 : A * (R ^ 2 - u_sq) \u2265 0 := (mul_le_mul_of_nonneg h1.le).mp (by rw [mul_tor_self]; exact hA.le)\n  \u00b7 have h3 : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 B ^ 2 := (add_le_add_of_le (by rw [mul_tor_self]; exact h2.le))\n  \u00b7 have h4 : Real.sqrt (B ^ 2 + A * (R ^ 2 - u_sq)) \u2265 Real.sqrt (B ^ 2) := Real.sqrt_le_sqrt.mp h3\n  \u00b7 have h5 : Real.sqrt (B ^ 2) = |B| := Real.sqrt_sq\n  \u00b7 have h6 : |B| \u2265 B := (abs_ge (Real.sqrt (B ^ 2))).mp (by rw [Real.sqrt_sq]; exact (le_of_lt (abs_lt_zero_iff hA.le))) -- wait, this logic is simpler\n  \u00b7 by\n    -- Simplified derivation:\n    -- sqrt(B^2 + A(R^2 - u_sq)) >= |B|\n    -- Since A > 0 and R^2 - u_sq >= 0, B^2 + A(R^2 - u_sq) >= B^2\n    -- sqrt(B^2 + A(R^2 - u_sq)) >= |B|\n    -- -B + sqrt(...) >= |B| - B >= 0\n    -- Since A > 0, (-B + sqrt(...))/A >= 0\n    have h_sq : B ^ 2 + A * (R ^ 2 - u_sq) \u2265 B ^ 2 := (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_3.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_3.lean:17:38: error(lean.invalidField): Invalid field `le`: The environment does not contain `Or.le`, so it is not possible to project the field `le` from an expression\n  hu\nof type `u_sq < R ^ 2 \u2228 u_sq = R ^ 2`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_quadratic_ray_alg_3.lean:17:2: error: unsolved goals\ncase left\nR u_sq A B : \u211d\nhu : u_sq \u2264 R ^ 2\nhA : 0 < A\nx : \u211d := (-B + \u221a(B ^ 2 + A * (R ^ 2 - u_sq))) / A",
+      "error_class": "unknown identifier",
+      "latency_ms": 201389.16,
+      "lean_ms": 20156.96,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 215955.22,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 204306.77,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

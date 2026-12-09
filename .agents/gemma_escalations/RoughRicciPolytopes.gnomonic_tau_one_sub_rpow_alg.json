@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg",
+  "raw_name": "gnomonic_tau_one_sub_rpow_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/SphericalSmoothHypersurfaceCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "private lemma gnomonic_tau_one_sub_rpow_alg {y z N' : \u211d} (hy1 : 1 \u2264 y) (hy2 : y \u2264 2)\n    (hN' : 2 \u2264 N') (hz_lb : 1 - (y - 1) / N' \u2264 z) (hz_ub : z \u2264 1) :\n    y - 2 * (y - 1) / N' \u2264 y * z \u2227 y * z \u2264 y",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T04:26:12Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v3_simplex_trace_cspec_lb",
+    "RoughRicciPolytopes.v7_tentacle_tau_sq_step_alg",
+    "RoughRicciPolytopes.not_roughCD_of_vertex_cut_test",
+    "RoughRicciPolytopes.DI.absUb",
+    "RoughRicciPolytopes.v7_vertex_cap_tmin_sq_ub",
+    "RoughRicciPolytopes.DI.abs_le_absUb",
+    "RoughRicciPolytopes.DI.sub",
+    "RoughRicciPolytopes.krawczyk_edge_norm_gt_one_alg",
+    "RoughRicciPolytopes.simplex_diam_ub_le_unfolding",
+    "RoughRicciPolytopes.horocycle_chain_elementary_ub"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_one_sub_rpow_alg {y z N' : \u211d} (hy1 : 1 \u2264 y) (hy2 : y \u2264 2)\n    (hN' : 2 \u2264 N') (hz_lb : 1 - (y - 1) / N' \u2264 z) (hz_ub : z \u2264 1) :\n    y - 2 * (y - 1) / N' \u2264 y * z \u2227 y * z \u2264 y :=\n  by\n  constructor\n  \u00b7 by\n    have h1 : y - 1 \u2264 1 := by linarith\n    have h2 : 1 / N' \u2264 1 / 2 := by linarith\n    have h3 : (y - 1) / N' \u2264 (y - 1) / 2 := by linarith\n    have h4 : (y - 1) / N' \u2264 1 / 2 := hy1.mul_le_mul_of_nonneg_left h3\n    have h5 : 2 * (y - 1) / N' \u2264 1 := by linarith\n    have h6 : y - 1 \u2264 y := by linarith\n    have h7 : y - 1 \u2264 y - 1 := rfl\n    have h8 : y - 1 \u2264 y := by linarith\n    have h9 : y - (y - 1) \u2264 y := by linarith\n    have h10 : y - (y - 1) \u2264 y - (y - 1) / 2 := by linarith\n    have h11 : y - (y - 1) \u2264 y - (y - 1) / N' := by linarith\n    have h12 : y - (y - 1) / N' \u2264 y - (y - 1) / N' := rfl\n    have h13 : y - (y - 1) / N' \u2264 y - 1 / N' := by linarith\n    have h14 : y - 1 / N' \u2264 y - 2 / N' := by linarith",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    have h1 : y - 1 \u2264 1 := by linarith\n    have h2 : 1 / N' \u2264 1 / 2 := by linarith\n    have h3 : (y - 1) / N' \u2264 (y - 1) / 2 := by linarith\n    have h4 : (y - 1) / N' \u2264 1 / 2 := hy1.mul_le_mul_of_nonneg_left h3\n    have h5 : 2 * (y - 1) / N' \u2264 1 := by linarith\n    have h6 : y - 1 \u2264 y := by linarith\n    have h7 : y - 1 \u2264 y - 1 := rfl\n    have h8 : y - 1 \u2264 y := by linarith\n    have h9 : y - (y - 1) \u2264 y := by linarith\n    have h10 : y - (y - 1) \u2264 y - (y - 1) / 2 := by linarith\n    have h11 : y - (y - 1) \u2264 y - (y - 1) / N' := by linarith\n    have h12 : y - (y - 1) / N' \u2264 y - (y - 1) / N' := rfl\n    have h13 : y - (y - 1) / N' \u2264 y - 1 / N' := by linarith\n    have h14 : y - 1 / N' \u2264 y - 2 / N' := by linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_1.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_1.lean:18:2: error: unsolved goals\ncase left\ny z N' : \u211d\nhy1 : 1 \u2264 y\nhy2 : y \u2264 2\nhN' : 2 \u2264 N'\nhz_lb : 1 - (y - 1) / N' \u2264 z\nhz_ub : z \u2264 1\n\u22a2 y - 2 * (y - 1) / N' \u2264 y * z",
+      "error_class": "unsolved goals",
+      "latency_ms": 169966.7,
+      "lean_ms": 20144.9,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_one_sub_rpow_alg {y z N' : \u211d} (hy1 : 1 \u2264 y) (hy2 : y \u2264 2)\n    (hN' : 2 \u2264 N') (hz_lb : 1 - (y - 1) / N' \u2264 z) (hz_ub : z \u2264 1) :\n    y - 2 * (y - 1) / N' \u2264 y * z \u2227 y * z \u2264 y :=\n  by\n  constructor\n  \u00b7 by\n    -- Goal: y - 2 * (y - 1) / N' \u2264 y * z\n    -- From hz_lb: 1 - (y - 1) / N' \u2264 z\n    -- Multiply by y: y - y * (y - 1) / N' \u2264 y * z\n    -- Since y \u2265 1, (y - 1) / N' \u2264 (y - 1) / 2, so 2 * (y - 1) / N' is larger?\n    -- Wait: 1 - (y-1)/N' <= z  =>  y - y(y-1)/N' <= yz\n    -- We need to show y - 2(y-1)/N' <= y - y(y-1)/N'\n    -- This is equivalent to 2(y-1)/N' >= y(y-1)/N'\n    -- Since y <= 2 and N' > 0, and y >= 1, this is true.\n    have h_pos : 0 < N' := by linarith\n    have h_y_minus_1_pos : 0 \u2264 y - 1 := by linarith\n    have h_y_le_2 : y \u2264 2 := hy2\n    -- From hz_lb: y * (1 - (y - 1) / N') \u2264 y * z\n    -- Since y \u2265 1, this simplifies to y - y * (y-1) / N' \u2264 y * z\n    have h_hz_lb_mul : y - y * (y - 1) / N' \u2264 y * z := by\n      have h_y_pos : 0 < y := by linarith\n      have h_mul : (y * (1 - (y - 1) / N')) = (y - y * (y - 1) / N') := by ring\n      exact (mul_le_mul_of_nonneg_left h_y_pos).mp hz_lb",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    -- Goal: y - 2 * (y - 1) / N' \u2264 y * z\n    -- From hz_lb: 1 - (y - 1) / N' \u2264 z\n    -- Multiply by y: y - y * (y - 1) / N' \u2264 y * z\n    -- Since y \u2265 1, (y - 1) / N' \u2264 (y - 1) / 2, so 2 * (y - 1) / N' is larger?\n    -- Wait: 1 - (y-1)/N' <= z  =>  y - y(y-1)/N' <= yz\n    -- We need to show y - 2(y-1)/N' <= y - y(y-1)/N'\n    -- This is equivalent to 2(y-1)/N' >= y(y-1)/N'\n    -- Since y <= 2 and N' > 0, and y >= 1, this is true.\n    have h_pos : 0 < N' := by linarith\n    have h_y_minus_1_pos : 0 \u2264 y - 1 := by linarith\n    have h_y_le_2 : y \u2264 2 := hy2\n    -- From hz_lb: y * (1 - (y - 1) / N') \u2264 y * z\n    -- Since y \u2265 1, this simplifies to y - y * (y-1) / N' \u2264 y * z\n    have h_hz_lb_mul : y - y * (y - 1) / N' \u2264 y * z := by\n      have h_y_pos : 0 < y := by linarith\n      have h_mul : (y * (1 - (y - 1) / N')) = (y - y * (y - 1) / N') := by ring\n      exact (mul_le_mul_of_nonneg_left h_y_pos).mp hz_lb",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_2.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_2.lean:18:2: error: unsolved goals\ncase left\ny z N' : \u211d\nhy1 : 1 \u2264 y\nhy2 : y \u2264 2\nhN' : 2 \u2264 N'\nhz_lb : 1 - (y - 1) / N' \u2264 z\nhz_ub : z \u2264 1\n\u22a2 y - 2 * (y - 1) / N' \u2264 y * z",
+      "error_class": "unsolved goals",
+      "latency_ms": 185348.2,
+      "lean_ms": 17375.32,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_tau_one_sub_rpow_alg {y z N' : \u211d} (hy1 : 1 \u2264 y) (hy2 : y \u2264 2)\n    (hN' : 2 \u2264 N') (hz_lb : 1 - (y - 1) / N' \u2264 z) (hz_ub : z \u2264 1) :\n    y - 2 * (y - 1) / N' \u2264 y * z \u2227 y * z \u2264 y :=\n  by\n  constructor\n  \u00b7 by\n    have h_pos : 0 < N' := by linarith\n    have h_y_pos : 0 < y := by linarith\n    have h_y_minus_1_pos : 0 \u2264 y - 1 := by linarith\n    have h_y_le_2 : y \u2264 2 := hy2\n    -- (y - 1) / N' \u2264 (y - 1) / 2 because N' \u2265 2 and y-1 \u2265 0\n    have h_frac : (y - 1) / N' \u2264 (y - 1) / 2 := by\n      have h_frac_le := (le_div_iff\u2080 (by positivity)).mp (by linarith)\n      exact h_frac_le\n    -- 1 - (y - 1) / N' \u2264 1 - (y - 1) / 2\n    -- Since (y-1) >= 0, (y-1)/N' <= (y-1)/2\n    -- Subtracting a smaller non-negative number gives a larger result\n    have h_sub : 1 - (y - 1) / N' \u2264 1 - (y - 1) / 2 := by\n      have h_le := (le_sub_of_le_sub (by positivity)).mp (by linarith)\n      exact h_le\n    -- 1 - (y - 1) / 2 <= (1 - (y - 1) / N') <= z  ? No, we need:\n    -- y - 2 * (y - 1) / N' <= y * z\n    -- From hz_lb: 1 - (y - 1) / N' \u2264 z\n    -- Multiply by y: y - y * (y - 1) / N' \u2264 y * z\n    -- We need to show y - 2 * (y - 1) / N' \u2264 y - y * (y - 1) / N'\n    -- Which is equivalent to y * (y - 1) / N' \u2264 2 * (y - 1) / N'\n    -- Since y \u2264 2 and (y-1)/N' \u2265 0, this holds.\n    have h_mul_le",
+      "proof_body": "by\n  constructor\n  \u00b7 by\n    have h_pos : 0 < N' := by linarith\n    have h_y_pos : 0 < y := by linarith\n    have h_y_minus_1_pos : 0 \u2264 y - 1 := by linarith\n    have h_y_le_2 : y \u2264 2 := hy2\n    -- (y - 1) / N' \u2264 (y - 1) / 2 because N' \u2265 2 and y-1 \u2265 0\n    have h_frac : (y - 1) / N' \u2264 (y - 1) / 2 := by\n      have h_frac_le := (le_div_iff\u2080 (by positivity)).mp (by linarith)\n      exact h_frac_le\n    -- 1 - (y - 1) / N' \u2264 1 - (y - 1) / 2\n    -- Since (y-1) >= 0, (y-1)/N' <= (y-1)/2\n    -- Subtracting a smaller non-negative number gives a larger result\n    have h_sub : 1 - (y - 1) / N' \u2264 1 - (y - 1) / 2 := by\n      have h_le := (le_sub_of_le_sub (by positivity)).mp (by linarith)\n      exact h_le\n    -- 1 - (y - 1) / 2 <= (1 - (y - 1) / N') <= z  ? No, we need:\n    -- y - 2 * (y - 1) / N' <= y * z\n    -- From hz_lb: 1 - (y - 1) / N' \u2264 z\n    -- Multiply by y: y - y * (y - 1) / N' \u2264 y * z\n    -- We need to show y - 2 * (y - 1) / N' \u2264 y - y * (y - 1) / N'\n    -- Which is equivalent to y * (y - 1) / N' \u2264 2 * (y - 1) / N'\n    -- Since y \u2264 2 and (y-1)/N' \u2265 0, this holds.\n    have h_mul_le",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_3.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_tau_one_sub_rpow_alg_3.lean:18:2: error: unsolved goals\ncase left\ny z N' : \u211d\nhy1 : 1 \u2264 y\nhy2 : y \u2264 2\nhN' : 2 \u2264 N'\nhz_lb : 1 - (y - 1) / N' \u2264 z\nhz_ub : z \u2264 1\n\u22a2 y - 2 * (y - 1) / N' \u2264 y * z",
+      "error_class": "unsolved goals",
+      "latency_ms": 205310.78,
+      "lean_ms": 17337.71,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 232215.68,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 216017.21,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

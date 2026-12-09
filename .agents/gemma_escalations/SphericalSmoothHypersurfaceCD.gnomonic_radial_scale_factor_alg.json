@@ -1,0 +1,83 @@
+{
+  "declaration": "SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg",
+  "raw_name": "gnomonic_radial_scale_factor_alg",
+  "spec_file": "RoughRicciPolytopes/BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma gnomonic_radial_scale_factor_alg\n    (c n1 n2 uSq : \u211d) (hc : 0 < c) (hn1 : c \u2264 n1) (hn2 : c \u2264 n2) (hu : 0 \u2264 uSq) :\n    uSq / (n1 * n2) \u2264 uSq / c ^ 2",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T22:24:33Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.rough_scale_strong_sq_eq",
+    "RoughRicciPolytopes.jung_factor_dim3_sq",
+    "RoughRicciPolytopes.equilateral_centroid_sq_alg",
+    "RoughRicciPolytopes.v7_spherical_jung_factor_eq",
+    "RoughRicciPolytopes.v7_median_shell_exp_lam_eq",
+    "RoughRicciPolytopes.v7_median_shell_exp_two_eq",
+    "RoughRicciPolytopes.jung_factor_sq_le_half",
+    "RoughRicciPolytopes.v3_ico_ratio_factor_alg",
+    "RoughRicciPolytopes.posGraphWeakScale",
+    "RoughRicciPolytopes.posGraphStrongScale"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma gnomonic_radial_scale_factor_alg\n    (c n1 n2 uSq : \u211d) (hc : 0 < c) (hn1 : c \u2264 n1) (hn2 : c \u2264 n2) (hu : 0 \u2264 uSq) :\n    uSq / (n1 * n2) \u2264 uSq / c ^ 2 :=\n  by\n  have h_pos : n1 > 0 := by\n    have h_n1 : n1 \u2265 c := hn1\n    linarith\n  have h_pos2 : n2 > 0 := by\n    have h_n2 : n2 \u2265 c := hn2\n    linarith\n  have h_prod : n1 * n2 > 0 := by\n    linarith\n  have h_den : (n1 * n2) > 0 := h_prod\n  have h_inv : 1 / (n1 * n2) \u2264 1 / c ^ 2 := by\n    have h_c_sq : c ^ 2 > 0 := by\n      apply (positivity).basic\n      linarith\n    have h_den2 : c ^ 2 > 0 := h_c_sq\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n  have h_final : uSq / (n1 * n2) \u2264 uSq / c ^ 2 := by\n    have h_u_pos : uSq \u2265 0 := hu\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 mut_dif_left (by linarith)\n    \u00b7 mut_dif_right (by linarith)\n    \u00b7 exact h_inv\n  exact h_final",
+      "proof_body": "by\n  have h_pos : n1 > 0 := by\n    have h_n1 : n1 \u2265 c := hn1\n    linarith\n  have h_pos2 : n2 > 0 := by\n    have h_n2 : n2 \u2265 c := hn2\n    linarith\n  have h_prod : n1 * n2 > 0 := by\n    linarith\n  have h_den : (n1 * n2) > 0 := h_prod\n  have h_inv : 1 / (n1 * n2) \u2264 1 / c ^ 2 := by\n    have h_c_sq : c ^ 2 > 0 := by\n      apply (positivity).basic\n      linarith\n    have h_den2 : c ^ 2 > 0 := h_c_sq\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n  have h_final : uSq / (n1 * n2) \u2264 uSq / c ^ 2 := by\n    have h_u_pos : uSq \u2265 0 := hu\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 mut_dif_left (by linarith)\n    \u00b7 mut_dif_right (by linarith)\n    \u00b7 exact h_inv\n  exact h_final",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_1.lean:78:7: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_1.lean:63:4: error: linarith failed to find a contradiction\nc n1 n2 uSq : \u211d\nhc : 0 < c\nhn1 : c \u2264 n1\nhn2 : c \u2264 n2\nhu : 0 \u2264 uSq\nh_pos : n1 > 0\nh_pos2 : n2 > 0\na\u271d : n1 * n2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 61770.6,
+      "lean_ms": 8777.02,
+      "tokens": 420,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma gnomonic_radial_scale_factor_alg\n    (c n1 n2 uSq : \u211d) (hc : 0 < c) (hn1 : c \u2264 n1) (hn2 : c \u2264 n2) (hu : 0 \u2264 uSq) :\n    uSq / (n1 * n2) \u2264 uSq / c ^ 2 :=\n  by\n  -- n1 * n2 >= c^2 because n1 >= c and n2 >= c and c > 0\n  have h1 : n1 * n2 \u2265 c ^ 2 := by\n    have h_pos : c > 0 := hc\n    have h_ge : n1 \u2265 c := hn1\n    have h_ge2 : n2 \u2265 c := hn2\n    linarith\n  -- n1 * n2 > 0 because n1 >= c > 0 and n2 >= c > 0\n  have h2 : n1 * n2 > 0 := by\n    have h_pos : c > 0 := hc\n    have h_ge : n1 \u2265 c := hn1\n    have h_ge2 : n2 \u2265 c := hn2\n    linarith\n  -- c^2 > 0 because c > 0\n  have h3 : c ^ 2 > 0 := by\n    have h_pos : c > 0 := hc\n    linarith\n  -- uSq / (n1 * n2) <= uSq / c^2 is equivalent to uSq * c^2 <= uSq * (n1 * n2)\n  -- Since n1 * n2 > 0 and c^2 > 0, we can divide by (n1 * n2) * c^2\n  -- Alternatively, we can show uSq * (n1 * n2 - c^2) >= 0\n  have h_diff : n1 * n2 - c ^ 2 \u2265 0 := by\n    submkdepr (by linarith)\n    exact h1\n  have h_final : uSq * (n1 * n2 - c ^ 2) \u2265 0 := by\n    have h_u_pos : uSq \u2265 0 := hu\n    linarith\n  -- Now we show uSq / (n1 * n2) \u2264 uSq / c^2\n  -- Multiply both sides by (n1 * n2) * c^2 (which is positive)\n  -- uSq * c^2 \u2264 uSq * (n1 * n2)\n  -- 0 \u2264 uSq * (n1 * n2 - c^2)\n  have h_den : (n1 * n2) * (c ^ 2) > 0 := by\n    have h_p1 : n1 * n2 > 0 := h2\n    have h_p2 : c ^",
+      "proof_body": "by\n  -- n1 * n2 >= c^2 because n1 >= c and n2 >= c and c > 0\n  have h1 : n1 * n2 \u2265 c ^ 2 := by\n    have h_pos : c > 0 := hc\n    have h_ge : n1 \u2265 c := hn1\n    have h_ge2 : n2 \u2265 c := hn2\n    linarith\n  -- n1 * n2 > 0 because n1 >= c > 0 and n2 >= c > 0\n  have h2 : n1 * n2 > 0 := by\n    have h_pos : c > 0 := hc\n    have h_ge : n1 \u2265 c := hn1\n    have h_ge2 : n2 \u2265 c := hn2\n    linarith\n  -- c^2 > 0 because c > 0\n  have h3 : c ^ 2 > 0 := by\n    have h_pos : c > 0 := hc\n    linarith\n  -- uSq / (n1 * n2) <= uSq / c^2 is equivalent to uSq * c^2 <= uSq * (n1 * n2)\n  -- Since n1 * n2 > 0 and c^2 > 0, we can divide by (n1 * n2) * c^2\n  -- Alternatively, we can show uSq * (n1 * n2 - c^2) >= 0\n  have h_diff : n1 * n2 - c ^ 2 \u2265 0 := by\n    submkdepr (by linarith)\n    exact h1\n  have h_final : uSq * (n1 * n2 - c ^ 2) \u2265 0 := by\n    have h_u_pos : uSq \u2265 0 := hu\n    linarith\n  -- Now we show uSq / (n1 * n2) \u2264 uSq / c^2\n  -- Multiply both sides by (n1 * n2) * c^2 (which is positive)\n  -- uSq * c^2 \u2264 uSq * (n1 * n2)\n  -- 0 \u2264 uSq * (n1 * n2 - c^2)\n  have h_den : (n1 * n2) * (c ^ 2) > 0 := by\n    have h_p1 : n1 * n2 > 0 := h2\n    have h_p2 : c ^",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_2.lean:76:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_2.lean:61:4: error: linarith failed to find a contradiction\nc n1 n2 uSq : \u211d\nhc : 0 < c\nhn1 : c \u2264 n1\nhn2 : c \u2264 n2\nhu : 0 \u2264 uSq\nh_pos : c > 0\nh_ge : n1 \u2265 c\nh_ge2 : n2 \u2265 c\na\u271d : n1 * n2 < c ^ 2\n\u22a2 False",
+      "error_class": "unsolved goals",
+      "latency_ms": 82644.51,
+      "lean_ms": 6603.32,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma gnomonic_radial_scale_factor_alg\n    (c n1 n2 uSq : \u211d) (hc : 0 < c) (hn1 : c \u2264 n1) (hn2 : c \u2264 n2) (hu : 0 \u2264 uSq) :\n    uSq / (n1 * n2) \u2264 uSq / c ^ 2 :=\n  by\n  have h_pos1 : n1 > 0 := by\n    have h_n1 : n1 \u2265 c := hn1\n    linarith\n  have h_pos2 : n2 > 0 := by\n    have h_n2 : n2 \u2265 c := hn2\n    linarith\n  have h_prod : n1 * n2 > 0 := by\n    linarith\n  have h_c_pos : c ^ 2 > 0 := by\n    have h_c : 0 < c := hc\n    linarith\n  have h_ge : n1 * n2 \u2265 c ^ 2 := by\n    have h_n1_ge : n1 \u2265 c := hn1\n    have h_n2_ge : n2 \u2265 c := hn2\n    have h_c_pos_inner : c > 0 := hc\n    linarith\n  have h_frac : 1 / (n1 * n2) \u2264 1 / c ^ 2 := by\n    have h_den1 : (n1 * n2) > 0 := h_prod\n    have h_den2 : c ^ 2 > 0 := h_c_pos\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 exact h_ge\n  have h_final : uSq / (n1 * n2) \u2264 uSq / c ^ 2 := by\n    have h_den1 : (n1 * n2) > 0 := h_prod\n    have h_den2 : c ^ 2 > 0 := h_c_pos\n    apply (le_div_iff).mp (by linaritch)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 exact h_frac\n  exact h_final",
+      "proof_body": "by\n  have h_pos1 : n1 > 0 := by\n    have h_n1 : n1 \u2265 c := hn1\n    linarith\n  have h_pos2 : n2 > 0 := by\n    have h_n2 : n2 \u2265 c := hn2\n    linarith\n  have h_prod : n1 * n2 > 0 := by\n    linarith\n  have h_c_pos : c ^ 2 > 0 := by\n    have h_c : 0 < c := hc\n    linarith\n  have h_ge : n1 * n2 \u2265 c ^ 2 := by\n    have h_n1_ge : n1 \u2265 c := hn1\n    have h_n2_ge : n2 \u2265 c := hn2\n    have h_c_pos_inner : c > 0 := hc\n    linarith\n  have h_frac : 1 / (n1 * n2) \u2264 1 / c ^ 2 := by\n    have h_den1 : (n1 * n2) > 0 := h_prod\n    have h_den2 : c ^ 2 > 0 := h_c_pos\n    apply (le_div_iff).mp (by linarith)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 exact h_ge\n  have h_final : uSq / (n1 * n2) \u2264 uSq / c ^ 2 := by\n    have h_den1 : (n1 * n2) > 0 := h_prod\n    have h_den2 : c ^ 2 > 0 := h_c_pos\n    apply (le_div_iff).mp (by linaritch)\n    \u00b7 exact h_prod\n    \u00b7 exact h_den2\n    \u00b7 exact h_frac\n  exact h_final",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_3.lean:82:31: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_3.lean:63:4: error: linarith failed to find a contradiction\nc n1 n2 uSq : \u211d\nhc : 0 < c\nhn1 : c \u2264 n1\nhn2 : c \u2264 n2\nhu : 0 \u2264 uSq\nh_pos1 : n1 > 0\nh_pos2 : n2 > 0\na\u271d : n1 * n2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 70657.7,
+      "lean_ms": 8725.37,
+      "tokens": 511,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "lemma gnomonic_radial_scale_factor_alg\n    (c n1 n2 uSq : \u211d) (hc : 0 < c) (hn1 : c \u2264 n1) (hn2 : c \u2264 n2) (hu : 0 \u2264 uSq) :\n    uSq / (n1 * n2) \u2264 uSq / c ^ 2 :=\n  by\n      have h_pos1 : n1 > 0 := by\n        linarith\n      have h_pos2 : n2 > 0 := by\n        linarith\n      have h_pos3 : c ^ 2 > 0 := by\n        linarith",
+      "proof_body": "by\n      have h_pos1 : n1 > 0 := by\n        linarith\n      have h_pos2 : n2 > 0 := by\n        linarith\n      have h_pos3 : c ^ 2 > 0 := by\n        linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_4.lean:61:8: error: linarith failed to find a contradiction\nc n1 n2 uSq : \u211d\nhc : 0 < c\nhn1 : c \u2264 n1\nhn2 : c \u2264 n2\nhu : 0 \u2264 uSq\nh_pos1 : n1 > 0\nh_pos2 : n2 > 0\na\u271d : c ^ 2 \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_radial_scale_factor_alg_4.lean:55:2: error: unsolved goals",
+      "error_class": "unsolved goals",
+      "latency_ms": 102725.83,
+      "lean_ms": 10174.34,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 109037.38,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

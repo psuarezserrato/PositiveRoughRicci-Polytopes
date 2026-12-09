@@ -1,0 +1,82 @@
+{
+  "declaration": "SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg",
+  "raw_name": "gnomonic_inv_lip_alg",
+  "spec_file": "RoughRicciPolytopes/BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma gnomonic_inv_lip_alg\n    (R h1 h2 s2 diffU diffH : \u211d)\n    (hR : 0 < R) (hh1 : R / \u221a2 \u2264 h1) (hh2 : R / \u221a2 \u2264 h2)\n    (hs2 : 0 \u2264 s2) (hs2R : s2 \u2264 R / \u221a2)\n    (hdiffU : 0 \u2264 diffU) (hdiffH : 0 \u2264 diffH) :\n    ((R / h1) * diffU + (R * s2 / (h1 * h2)) * diffH) ^ 2 \u2264\n      4 * (diffU ^ 2 + diffH ^ 2)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T22:15:26Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.gnomInv",
+    "RoughRicciPolytopes.ring_quasiconcave_rat",
+    "RoughRicciPolytopes.gnomInv_props",
+    "RoughRicciPolytopes.v7_diaconis_stroock_sufficient_alg",
+    "RoughRicciPolytopes.prolate_polar_cap_lip_alg",
+    "RoughRicciPolytopes.invRescaledStereoProj_cap_iff_closedBall",
+    "RoughRicciPolytopes.invRescaledStereoProj_unit_and_lt",
+    "RoughRicciPolytopes.invRescaledStereoProj_mem_closedBall_iff",
+    "RoughRicciPolytopes.rescaledStereoProj_inv_identities",
+    "IsLocalMin.inv"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma gnomonic_inv_lip_alg\n    (R h1 h2 s2 diffU diffH : \u211d)\n    (hR : 0 < R) (hh1 : R / \u221a2 \u2264 h1) (hh2 : R / \u221a2 \u2264 h2)\n    (hs2 : 0 \u2264 s2) (hs2R : s2 \u2264 R / \u221a2)\n    (hdiffU : 0 \u2264 diffU) (hdiffH : 0 \u2264 diffH) :\n    ((R / h1) * diffU + (R * s2 / (h1 * h2)) * diffH) ^ 2 \u2264\n      4 * (diffU ^ 2 + diffH ^ 2) :=\n  by\n  have h_h1 : 0 < h1 := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h2 : 0 < h2 := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h1h2 : 0 < h1 * h2 := mul_pos h_h1 h_h2\n  have h_s2R : 0 \u2264 s2 := hs2\n  have h_s2 : s2 \u2264 R / \u221a2 := hs2R\n  \n  -- Bound the coefficients\n  -- R / h1 <= (R / (R/sqrt(2))) = sqrt(2)\n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    have h_R_h1_pos : 0 < h1 := h_h1\n    field_simp [h_h1_pos]\n    linarith\n  \n  -- R * s2 / (h1 * h2) <= (R * (R/sqrt(2))) / (R/sqrt(2) * R/sqrt(2)) = (R^2 / sqrt(2)) / (R^2 / 2) = sqrt(2)\n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    have h_h1h2_pos : 0 < h1 * h2 := h_h1h2\n    field_simp [h_h1h2_pos]\n    -- (R * (R/sqrt(2))) / ( (R/sqrt(2)) * (R/sqrt(2)) )\n    -- = (R^2 / sqrt(2)) / (R^2 / 2) = 2 / sqrt(2) = sqrt(2)\n    have h_mult : (R * (R / \u221a2)) / ((R / \u221a2) * (R / \u221a2)) = \u221a2 := by\n      have",
+      "proof_body": "by\n  have h_h1 : 0 < h1 := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h2 : 0 < h2 := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h1h2 : 0 < h1 * h2 := mul_pos h_h1 h_h2\n  have h_s2R : 0 \u2264 s2 := hs2\n  have h_s2 : s2 \u2264 R / \u221a2 := hs2R\n  \n  -- Bound the coefficients\n  -- R / h1 <= (R / (R/sqrt(2))) = sqrt(2)\n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    have h_R_h1_pos : 0 < h1 := h_h1\n    field_simp [h_h1_pos]\n    linarith\n  \n  -- R * s2 / (h1 * h2) <= (R * (R/sqrt(2))) / (R/sqrt(2) * R/sqrt(2)) = (R^2 / sqrt(2)) / (R^2 / 2) = sqrt(2)\n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    have h_h1h2_pos : 0 < h1 * h2 := h_h1h2\n    field_simp [h_h1h2_pos]\n    -- (R * (R/sqrt(2))) / ( (R/sqrt(2)) * (R/sqrt(2)) )\n    -- = (R^2 / sqrt(2)) / (R^2 / 2) = 2 / sqrt(2) = sqrt(2)\n    have h_mult : (R * (R / \u221a2)) / ((R / \u221a2) * (R / \u221a2)) = \u221a2 := by\n      have",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_1.lean:76:0: error: unexpected token 'end'; expected '(', ':=', '|' or term\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_1.lean:49:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh1\nhas type `instLE.1 (R / \u221a2) h1` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_1.lean:50:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh2\nhas type `instLE.1 (R / \u221a2) h2` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_1.lean:59:16: error(lean.unknownIdentifier): Unknown identifier `h_h1_pos`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_1.lean:60:4: error: linarith failed to find a contradiction\nR h1 h2 s2 diffU diffH : \u211d\nhR : 0 < R\nhh1 : R / \u221a2 \u2264 h1",
+      "error_class": "unknown identifier",
+      "latency_ms": 119147.46,
+      "lean_ms": 14298.56,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma gnomonic_inv_lip_alg\n    (R h1 h2 s2 diffU diffH : \u211d)\n    (hR : 0 < R) (hh1 : R / \u221a2 \u2264 h1) (hh2 : R / \u221a2 \u2264 h2)\n    (hs2 : 0 \u2264 s2) (hs2R : s2 \u2264 R / \u221a2)\n    (hdiffU : 0 \u2264 diffU) (hdiffH : 0 \u2264 diffH) :\n    ((R / h1) * diffU + (R * s2 / (h1 * h2)) * diffH) ^ 2 \u2264\n      4 * (diffU ^ 2 + diffH ^ 2) :=\n  by\n  have h_h1 : 0 < h1 := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h2 : 0 < h2 := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h1h2 : 0 < h1 * h2 := mul_pos h_h1 h_h2\n  \n  -- Coefficients bound\n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    field_simp [h_h1]\n    linarith\n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    field_simp [h_h1h2]\n    -- s2 <= R/\u221a2 and h1 >= R/\u221a2 and h2 >= R/\u221a2\n    -- R * s2 / (h1 * h2) <= R * (R/\u221a2) / ((R/\u221a2) * (R/\u221a2)) = (R^2/\u221a2) / (R^2/2) = \u221a2\n    have h_s2_le_Rsqrt2 : s2 \u2264 R / \u221a2 := hs2R\n    have h_h1_ge_Rsqrt2 : R / \u221a2 \u2264 h1 := hh1\n    have h_h2_ge_Rsqrt2 : R / \u221a2 \u2264 h2 := hh2\n    linarith",
+      "proof_body": "by\n  have h_h1 : 0 < h1 := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h2 : 0 < h2 := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  have h_h1h2 : 0 < h1 * h2 := mul_pos h_h1 h_h2\n  \n  -- Coefficients bound\n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    field_simp [h_h1]\n    linarith\n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    field_simp [h_h1h2]\n    -- s2 <= R/\u221a2 and h1 >= R/\u221a2 and h2 >= R/\u221a2\n    -- R * s2 / (h1 * h2) <= R * (R/\u221a2) / ((R/\u221a2) * (R/\u221a2)) = (R^2/\u221a2) / (R^2/2) = \u221a2\n    have h_s2_le_Rsqrt2 : s2 \u2264 R / \u221a2 := hs2R\n    have h_h1_ge_Rsqrt2 : R / \u221a2 \u2264 h1 := hh1\n    have h_h2_ge_Rsqrt2 : R / \u221a2 \u2264 h2 := hh2\n    linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_2.lean:49:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh1\nhas type `instLE.1 (R / \u221a2) h1` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_2.lean:50:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh2\nhas type `instLE.1 (R / \u221a2) h2` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_2.lean:56:4: error: linarith failed to find a contradiction\nR h1 h2 s2 diffU diffH : \u211d\nhR : 0 < R\nhh1 : R / \u221a2 \u2264 h1\nhh2 : R / \u221a2 \u2264 h2\nhs2 : 0 \u2264 s2",
+      "error_class": "unsolved goals",
+      "latency_ms": 133665.47,
+      "lean_ms": 11957.33,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma gnomonic_inv_lip_alg\n    (R h1 h2 s2 diffU diffH : \u211d)\n    (hR : 0 < R) (hh1 : R / \u221a2 \u2264 h1) (hh2 : R / \u221a2 \u2264 h2)\n    (hs2 : 0 \u2264 s2) (hs2R : s2 \u2264 R / \u221a2)\n    (hdiffU : 0 \u2264 diffU) (hdiffH : 0 \u2264 diffH) :\n    ((R / h1) * diffU + (R * s2 / (h1 * h2)) * diffH) ^ 2 \u2264\n      4 * (diffU ^ 2 + diffH ^ 2) :=\n  by\n  let h1_pos := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  let h2_pos := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  let h1h2_pos := mul_pos h1_pos h2_pos\n  \n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    field_simp [h1_pos]\n    linarith\n  \n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    have h_s2_le_Rsqrt2 : s2 \u2264 R / \u221a2 := hs2R\n    have h_h1_ge_Rsqrt2 : R / \u221a2 \u2264 h1 := hh1\n    have h_h2_ge_Rsqrt2 : R / \u221a2 \u2264 h2 := hh2\n    have h_h1h2_pos : 0 < h1 * h2 := by\n      -- Ensure h1*h2 > 0\n      have h1_pos_2 : 0 < h1 := h1_pos\n      have h2_pos_2 : 0 < h2 := h2_pos\n      refine mul_pos h1_pos_2 h2_pos_2\n    field_simp [h_h1h2_pos]\n    linarith",
+      "proof_body": "by\n  let h1_pos := (hh1.mp (by positivity)).trans (sq_pos_of_pos hR)\n  let h2_pos := (hh2.mp (by positivity)).trans (sq_pos_of_pos hR)\n  let h1h2_pos := mul_pos h1_pos h2_pos\n  \n  have h_R_h1 : R / h1 \u2264 \u221a2 := by\n    field_simp [h1_pos]\n    linarith\n  \n  have h_R_s2_h1h2 : (R * s2) / (h1 * h2) \u2264 \u221a2 := by\n    have h_s2_le_Rsqrt2 : s2 \u2264 R / \u221a2 := hs2R\n    have h_h1_ge_Rsqrt2 : R / \u221a2 \u2264 h1 := hh1\n    have h_h2_ge_Rsqrt2 : R / \u221a2 \u2264 h2 := hh2\n    have h_h1h2_pos : 0 < h1 * h2 := by\n      -- Ensure h1*h2 > 0\n      have h1_pos_2 : 0 < h1 := h1_pos\n      have h2_pos_2 : 0 < h2 := h2_pos\n      refine mul_pos h1_pos_2 h2_pos_2\n    field_simp [h_h1h2_pos]\n    linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_3.lean:49:17: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  hh1\nhas type `instLE.1 (R / \u221a2) h1` which does not have the necessary form.\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_inv_lip_alg_3.lean:48:2: error: unsolved goals\nR h1 h2 s2 diffU diffH : \u211d\nhR : 0 < R\nhh1 : R / \u221a2 \u2264 h1\nhh2 : R / \u221a2 \u2264 h2\nhs2 : 0 \u2264 s2\nhs2R : s2 \u2264 R / \u221a2\nhdiffU : 0 \u2264 diffU\nhdiffH : 0 \u2264 diffH",
+      "error_class": "unsolved goals",
+      "latency_ms": 136829.85,
+      "lean_ms": 11551.54,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 153849.42,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 150258.29,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

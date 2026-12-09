@@ -1,0 +1,82 @@
+{
+  "declaration": "SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg",
+  "raw_name": "gnomonic_diff_sq_bounds_alg",
+  "spec_file": "RoughRicciPolytopes/BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma gnomonic_diff_sq_bounds_alg\n    (R normXSq normVSq ipSq : \u211d)\n    (hR : 0 < R) (hx : 0 \u2264 normXSq) (hxR : normXSq \u2264 R ^ 2)\n    (hv : 0 \u2264 normVSq) (hip0 : 0 \u2264 ipSq) (hip : ipSq \u2264 normXSq * normVSq) :\n    (1 / 4 : \u211d) * normVSq \u2264\n        (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2227\n      (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2264\n        normVSq",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T22:03:14Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.spindle_speed_sq_bounds",
+    "RoughRicciPolytopes.CanonicalMidsphere3.stereo_tangency_normSq_alg",
+    "RoughRicciPolytopes.equilateral_centroid_sq_alg",
+    "RoughRicciPolytopes.convexComb_norm_sq_identity",
+    "RoughRicciPolytopes.sphericalVertexDiam_bounds",
+    "RoughRicciPolytopes.v7_tentacle_tau_sq_step_alg",
+    "RoughRicciPolytopes.norm_cross3_sq",
+    "RoughRicciPolytopes.norm_sq_mvfderiv_smoothRadialMap",
+    "RoughRicciPolytopes.sph_bol_fiala_vertex_norm_alg",
+    "RoughRicciPolytopes.unitMidpoint_halfChord_sq_formulas"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma gnomonic_diff_sq_bounds_alg\n    (R normXSq normVSq ipSq : \u211d)\n    (hR : 0 < R) (hx : 0 \u2264 normXSq) (hxR : normXSq \u2264 R ^ 2)\n    (hv : 0 \u2264 normVSq) (hip0 : 0 \u2264 ipSq) (hip : ipSq \u2264 normXSq * normVSq) :\n    (1 / 4 : \u211d) * normVSq \u2264\n        (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2227\n      (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2264\n        normVSq :=\n  by\n  have hpos : 0 < R ^ 2 := by nlinarith\n  have hnormXSq_pos : 0 \u2264 normXSq := hx\n  have hden_pos : 0 < (R ^ 2 + normXSq) := by\n    add_measure_pos hpos hnormXSq_pos\n  have hnormVSq_pos : 0 \u2264 normVSq := hv\n  have hip0_pos : 0 \u2264 ipSq := hip0\n  have hip_pos : 0 \u2264 normXSq * normVSq := mul_nonneg hnormXSq_pos hnormVSq_pos\n  have hip_le_prod : ipSq \u2264 normXSq * normVSq := hip",
+      "proof_body": "by\n  have hpos : 0 < R ^ 2 := by nlinarith\n  have hnormXSq_pos : 0 \u2264 normXSq := hx\n  have hden_pos : 0 < (R ^ 2 + normXSq) := by\n    add_measure_pos hpos hnormXSq_pos\n  have hnormVSq_pos : 0 \u2264 normVSq := hv\n  have hip0_pos : 0 \u2264 ipSq := hip0\n  have hip_pos : 0 \u2264 normXSq * normVSq := mul_nonneg hnormXSq_pos hnormVSq_pos\n  have hip_le_prod : ipSq \u2264 normXSq * normVSq := hip",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_1.lean:52:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_1.lean:51:43: error: unsolved goals\nR normXSq normVSq ipSq : \u211d\nhR : 0 < R\nhx : 0 \u2264 normXSq\nhxR : normXSq \u2264 R ^ 2\nhv : 0 \u2264 normVSq\nhip0 : 0 \u2264 ipSq\nhip : ipSq \u2264 normXSq * normVSq\nhpos : 0 < R ^ 2\nhnormXSq_pos : 0 \u2264 normXSq\n\u22a2 0 < R ^ 2 + normXSq",
+      "error_class": "unsolved goals",
+      "latency_ms": 86522.07,
+      "lean_ms": 27620.96,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma gnomonic_diff_sq_bounds_alg\n    (R normXSq normVSq ipSq : \u211d)\n    (hR : 0 < R) (hx : 0 \u2264 normXSq) (hxR : normXSq \u2264 R ^ 2)\n    (hv : 0 \u2264 normVSq) (hip0 : 0 \u2264 ipSq) (hip : ipSq \u2264 normXSq * normVSq) :\n    (1 / 4 : \u211d) * normVSq \u2264\n        (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2227\n      (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2264\n        normVSq :=\n  by\n  let den := R ^ 2 + normXSq\n  have hden_pos : 0 < den := by\n    have hpos : 0 < R ^ 2 := by nlinarith\n    exact add_measure_pos hpos hx\n  have h_denom_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n  have h_den_sq_pos : 0 < (R ^ 2 + normXSq) ^ 2 := by\n    have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n    exact sq_pos_of_pos h_den_pos\n\n  constructor\n  \u00b71\n    rw [div_sub_cancel]\n    have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n    have h_den_sq_pos : 0 < (R ^ 2 + normXSq) ^ 2 := h_den_sq_pos\n    have h_frac_pos : 0 < R ^ 2 / (R ^ 2 + normXSq) := by\n      have h_num_pos : 0 < R ^ 2 := by nlinarith\n      have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n      exact div_lt_of_lt_of_pos h_num_pos h_den_pos\n    have h_frac_sq_pos : 0 < (R ^ 2 / (R ^ 2 + normXSq)) ^ 2 := by\n      have h_frac_pos : 0 < R ^ 2 / (R ^ 2 + normXSq) := h_frac_pos\n      exact sq_pos_of_pos h_frac_",
+      "proof_body": "by\n  let den := R ^ 2 + normXSq\n  have hden_pos : 0 < den := by\n    have hpos : 0 < R ^ 2 := by nlinarith\n    exact add_measure_pos hpos hx\n  have h_denom_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n  have h_den_sq_pos : 0 < (R ^ 2 + normXSq) ^ 2 := by\n    have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n    exact sq_pos_of_pos h_den_pos\n\n  constructor\n  \u00b71\n    rw [div_sub_cancel]\n    have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n    have h_den_sq_pos : 0 < (R ^ 2 + normXSq) ^ 2 := h_den_sq_pos\n    have h_frac_pos : 0 < R ^ 2 / (R ^ 2 + normXSq) := by\n      have h_num_pos : 0 < R ^ 2 := by nlinarith\n      have h_den_pos : 0 < (R ^ 2 + normXSq) := hden_pos\n      exact div_lt_of_lt_of_pos h_num_pos h_den_pos\n    have h_frac_sq_pos : 0 < (R ^ 2 / (R ^ 2 + normXSq)) ^ 2 := by\n      have h_frac_pos : 0 < R ^ 2 / (R ^ 2 + normXSq) := h_frac_pos\n      exact sq_pos_of_pos h_frac_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_2.lean:52:10: error(lean.unknownIdentifier): Unknown identifier `add_measure_pos`\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_2.lean:59:2: error: unsolved goals\ncase left\nR normXSq normVSq ipSq : \u211d\nhR : 0 < R\nhx : 0 \u2264 normXSq\nhxR : normXSq \u2264 R ^ 2\nhv : 0 \u2264 normVSq\nhip0 : 0 \u2264 ipSq\nhip : ipSq \u2264 normXSq * normVSq\nden : \u211d := \u22ef\nhden_pos : 0 < den",
+      "error_class": "unknown identifier",
+      "latency_ms": 126188.27,
+      "lean_ms": 14701.25,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma gnomonic_diff_sq_bounds_alg\n    (R normXSq normVSq ipSq : \u211d)\n    (hR : 0 < R) (hx : 0 \u2264 normXSq) (hxR : normXSq \u2264 R ^ 2)\n    (hv : 0 \u2264 normVSq) (hip0 : 0 \u2264 ipSq) (hip : ipSq \u2264 normXSq * normVSq) :\n    (1 / 4 : \u211d) * normVSq \u2264\n        (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2227\n      (R ^ 2 / (R ^ 2 + normXSq)) * normVSq -\n          (R ^ 2 / (R ^ 2 + normXSq) ^ 2) * ipSq \u2264\n        normVSq :=\n  by\n  let den := R ^ 2 + normXSq\n  have hden_pos : 0 < den := by\n    nlinarith\n  have h_den_sq_pos : 0 < den ^ 2 := by\n    apply sq_pos_of_pos hden_pos\n  constructor\n  \u00b7 gpp\n  \u00b7 gpp\n  where\n    gpp : (R ^ 2 / den) * normVSq - (R ^ 2 / den ^ 2) * ipSq \u2264 normVSq := by\n      have h_sub : (R ^ 2 / den) * normVSq - (R ^ 2 / den ^ 2) * ipSq \u2264 (R ^ 2 / den) * normVSq := by\n        have h_ip_pos : 0 \u2264 ipSq := hip0\n        have h_den_sq_pos : 0 < den ^ 2 := h_den_sq_pos\n        have h_frac_pos : 0 < R ^ 2 / den ^ 2 := by\n          have h_num_pos : 0 < R ^ 2 := by nlinarith\n          have h_den_pos : 0 < den ^ 2 := h_den_sq_pos\n          exact div_lt_of_lt_of_pos h_num_pos h_den_pos\n        have h_mult_pos : 0 < (R ^ 2 / den ^ 2) := by\n          have h_f := h_frac_pos\n          exact mul_pos_of_pos h_f h_den_sq_pos\n        simpa h_sub := mul_le_mul_of_nonneg (by linarith) (by mul_nonneg hip0 h_den_sq_pos)\n      have h_frac_le_1 : (R ^ 2",
+      "proof_body": "by\n  let den := R ^ 2 + normXSq\n  have hden_pos : 0 < den := by\n    nlinarith\n  have h_den_sq_pos : 0 < den ^ 2 := by\n    apply sq_pos_of_pos hden_pos\n  constructor\n  \u00b7 gpp\n  \u00b7 gpp\n  where\n    gpp : (R ^ 2 / den) * normVSq - (R ^ 2 / den ^ 2) * ipSq \u2264 normVSq := by\n      have h_sub : (R ^ 2 / den) * normVSq - (R ^ 2 / den ^ 2) * ipSq \u2264 (R ^ 2 / den) * normVSq := by\n        have h_ip_pos : 0 \u2264 ipSq := hip0\n        have h_den_sq_pos : 0 < den ^ 2 := h_den_sq_pos\n        have h_frac_pos : 0 < R ^ 2 / den ^ 2 := by\n          have h_num_pos : 0 < R ^ 2 := by nlinarith\n          have h_den_pos : 0 < den ^ 2 := h_den_sq_pos\n          exact div_lt_of_lt_of_pos h_num_pos h_den_pos\n        have h_mult_pos : 0 < (R ^ 2 / den ^ 2) := by\n          have h_f := h_frac_pos\n          exact mul_pos_of_pos h_f h_den_sq_pos\n        simpa h_sub := mul_le_mul_of_nonneg (by linarith) (by mul_nonneg hip0 h_den_sq_pos)\n      have h_frac_le_1 : (R ^ 2",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_3.lean:55:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.gnomonic_diff_sq_bounds_alg_3.lean:55:2: error: unsolved goals\ncase left\nR normXSq normVSq ipSq : \u211d\nhR : 0 < R\nhx : 0 \u2264 normXSq\nhxR : normXSq \u2264 R ^ 2\nhv : 0 \u2264 normVSq\nhip0 : 0 \u2264 ipSq\nhip : ipSq \u2264 normXSq * normVSq\nden : \u211d := \u22ef\nhden_pos : 0 < den",
+      "error_class": "unsolved goals",
+      "latency_ms": 135717.03,
+      "lean_ms": 15134.99,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 158303.82,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 141505.29,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

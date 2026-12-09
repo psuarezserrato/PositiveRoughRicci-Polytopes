@@ -1,0 +1,82 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg",
+  "raw_name": "gnomonic_sigma_taylor_upper_alg",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/SphericalSmoothHypersurfaceCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "private lemma gnomonic_sigma_taylor_upper_alg {x s num den : \u211d} (hx : 0 < x)\n    (hx_le : x \u2264 1 / 2) (hs0 : 0 \u2264 s) (hnum : num \u2264 s * x)\n    (hden_lb : x * (1 - x ^ 2 / 6) \u2264 den) :\n    num / den \u2264 s * (1 + x ^ 2 / 3)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T04:08:28Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.voronoi_of_check",
+    "RoughRicciPolytopes.krawczyk_edgeSystem_cert",
+    "RoughRicciPolytopes.krawczyk_edgeSystem_cert_via_tables",
+    "RoughRicciPolytopes.krawczyk_edge_foot_num_alg",
+    "RoughRicciPolytopes.v3_ico_ratio_factor_alg",
+    "RoughRicciPolytopes.checkKrawczykRow",
+    "RoughRicciPolytopes.checkKrawczykResidual",
+    "RoughRicciPolytopes.routingLoadDen",
+    "RoughRicciPolytopes.checkKrawczykResidualFromTable",
+    "RoughRicciPolytopes.v7_tentacle_tau_sq_step_alg"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_sigma_taylor_upper_alg {x s num den : \u211d} (hx : 0 < x)\n    (hx_le : x \u2264 1 / 2) (hs0 : 0 \u2264 s) (hnum : num \u2264 s * x)\n    (hden_lb : x * (1 - x ^ 2 / 6) \u2264 den) :\n    num / den \u2264 s * (1 + x ^ 2 / 3) :=\n  by\n  have h_den_pos : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n    linarith\n  have h_den_pos_strict : 1 - x ^ 2 / 6 > 0 := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (by norm_compress)\n    linarith\n  have h_den_pos_total : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (by norm_compress)\n    linarith\n    exact hx_sq_lt\n  have h_den_positive : (1 - x ^ 2 / 6) > 0 := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (",
+      "proof_body": "by\n  have h_den_pos : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n    linarith\n  have h_den_pos_strict : 1 - x ^ 2 / 6 > 0 := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (by norm_compress)\n    linarith\n  have h_den_pos_total : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (by norm_compress)\n    linarith\n    exact hx_sq_lt\n  have h_den_positive : (1 - x ^ 2 / 6) > 0 := by\n    have hx_sq_lt : x ^ 2 < 1 := by\n      have hx_sq_le : x ^ 2 \u2264 1/4 := by\n        have hx_le_sq : x \u2264 1/2 := hx_le\n        hq_sq_le_of_le hx_le\n      hq_sq_le_of_le hx_le\n      hq_le_of_lt (",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_1.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_1.lean:21:9: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_1.lean:19:37: error: unsolved goals\nx s num den : \u211d\nhx : 0 < x\nhx_le : x \u2264 1 / 2\nhs0 : 0 \u2264 s\nhnum : num \u2264 s * x\nhden_lb : x * (1 - x ^ 2 / 6) \u2264 den\nhx_le_sq : x \u2264 1 / 2",
+      "error_class": "unsolved goals",
+      "latency_ms": 177134.69,
+      "lean_ms": 20093.0,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_sigma_taylor_upper_alg {x s num den : \u211d} (hx : 0 < x)\n    (hx_le : x \u2264 1 / 2) (hs0 : 0 \u2264 s) (hnum : num \u2264 s * x)\n    (hden_lb : x * (1 - x ^ 2 / 6) \u2264 den) :\n    num / den \u2264 s * (1 + x ^ 2 / 3) :=\n  by\n  tauto",
+      "proof_body": "by\n  tauto",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_2.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_2.lean:17:2: error: Tactic `tauto` failed\nx s num den : \u211d\nhx : 0 < x\nhx_le : x \u2264 1 / 2\nhs0 : 0 \u2264 s\nhnum : num \u2264 s * x\nhden_lb : x * (1 - x ^ 2 / 6) \u2264 den\n\u22a2 num / den \u2264 s * (1 + x ^ 2 / 3)",
+      "error_class": "other",
+      "latency_ms": 116911.42,
+      "lean_ms": 18480.8,
+      "tokens": 120,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "private lemma gnomonic_sigma_taylor_upper_alg {x s num den : \u211d} (hx : 0 < x)\n    (hx_le : x \u2264 1 / 2) (hs0 : 0 \u2264 s) (hnum : num \u2264 s * x)\n    (hden_lb : x * (1 - x ^ 2 / 6) \u2264 den) :\n    num / den \u2264 s * (1 + x ^ 2 / 3) :=\n  by\n  have h_x_le_half : 0 < x \u2264 1 / 2 := by\n    constructor\n    _ := hx\n    _ := hx_le\n  have h_x_sq_le_quarter : x ^ 2 \u2264 1 / 4 := by\n    have hx_le_half : x \u2264 1 / 2 := hx_le\n    apply hq_sq_le_of_le\n  have h_den_pos : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq_lt_quarter : x ^ 2 < 1 / 4 := by\n      have hx_sq_le_quarter : x ^ 2 \u2264 1 / 4 := this\n      -- x < 1/2 and x > 0 implies x^2 < 1/4\n      have hx_lt_half : x < 1/2 := by\n        constructor\n        _ := hx_le\n        _ := (by norm_compress).constructor\n      hq_le_of_lt hx_lt_half\n    linarith\n    exact hx_sq_lt_quarter\n  have h_den_lb_pos : 0 < (1 - x ^ 2 / 6) := hx_sq_lt_quarter\n  have h_den_strict : (1 - x ^ 2 / 6) > 0 := h_den_pos\n  have h_den_le_den : x * (1 - x ^ 2 / 6) \u2264 den := hden_lb\n  have h_den_den_pos : (1 - x ^ 2 / 6) > 0 := h_den_strict\n  have h_den_div : (1 - x ^ 2 / 6) / x > 0 := by\n    have h_den_div_pos : (1 - x ^ 2 / 6) > 0 := h_den_strict\n    have hx_pos : x > 0 := hx\n    exact div_pos_of_pos hx_pos h_den_div_pos\n  have h_rhs : s * (1 + x ^ 2 / 3) \u2265 s * (1 + x ^ 2 / 3) := by\n    have h_",
+      "proof_body": "by\n  have h_x_le_half : 0 < x \u2264 1 / 2 := by\n    constructor\n    _ := hx\n    _ := hx_le\n  have h_x_sq_le_quarter : x ^ 2 \u2264 1 / 4 := by\n    have hx_le_half : x \u2264 1 / 2 := hx_le\n    apply hq_sq_le_of_le\n  have h_den_pos : 0 < (1 - x ^ 2 / 6) := by\n    have hx_sq_lt_quarter : x ^ 2 < 1 / 4 := by\n      have hx_sq_le_quarter : x ^ 2 \u2264 1 / 4 := this\n      -- x < 1/2 and x > 0 implies x^2 < 1/4\n      have hx_lt_half : x < 1/2 := by\n        constructor\n        _ := hx_le\n        _ := (by norm_compress).constructor\n      hq_le_of_lt hx_lt_half\n    linarith\n    exact hx_sq_lt_quarter\n  have h_den_lb_pos : 0 < (1 - x ^ 2 / 6) := hx_sq_lt_quarter\n  have h_den_strict : (1 - x ^ 2 / 6) > 0 := h_den_pos\n  have h_den_le_den : x * (1 - x ^ 2 / 6) \u2264 den := hden_lb\n  have h_den_den_pos : (1 - x ^ 2 / 6) > 0 := h_den_strict\n  have h_den_div : (1 - x ^ 2 / 6) / x > 0 := by\n    have h_den_div_pos : (1 - x ^ 2 / 6) > 0 := h_den_strict\n    have hx_pos : x > 0 := hx\n    exact div_pos_of_pos hx_pos h_den_div_pos\n  have h_rhs : s * (1 + x ^ 2 / 3) \u2265 s * (1 + x ^ 2 / 3) := by\n    have h_",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_3.lean:2:0: warning: \n'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by\nimport Mathlib.Analysis.Real.Sqrt\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_sigma_taylor_upper_alg_3.lean:16:2: error: unsolved goals\ncase h_x_le_half\nx s num den : \u211d\nhx : 0 < x\nhx_le : x \u2264 1 / 2\nhs0 : 0 \u2264 s\nhnum : num \u2264 s * x\nhden_lb : x * (1 - x ^ 2 / 6) \u2264 den\n\u22a2 0 < x",
+      "error_class": "unsolved goals",
+      "latency_ms": 189365.16,
+      "lean_ms": 18322.83,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 227492.11,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 218260.17,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

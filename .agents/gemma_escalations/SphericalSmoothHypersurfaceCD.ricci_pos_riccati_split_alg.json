@@ -1,0 +1,82 @@
+{
+  "declaration": "SphericalSmoothHypersurfaceCD.ricci_pos_riccati_split_alg",
+  "raw_name": "ricci_pos_riccati_split_alg",
+  "spec_file": "RoughRicciPolytopes/BoundaryAlexandrov/SphericalSmoothHypersurfaceCD.lean",
+  "milestone": "GI",
+  "tier": "T0",
+  "statement": "lemma ricci_pos_riccati_split_alg\n    (ric K\u03b8Sq u00 rowSq diagSq offDiagSq : \u211d)\n    (hric : K\u03b8Sq \u2264 ric) (hrow : 0 \u2264 rowSq) (hdiag : 0 \u2264 diagSq) (hoff : 0 \u2264 offDiagSq) :\n    (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) \u2264\n      -K\u03b8Sq - diagSq",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-08T22:33:04Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.riemannianVolume_curvatureDimension_zero",
+    "RoughRicciPolytopes.offDiagPairs_nonempty",
+    "RoughRicciPolytopes.equilateral_centroid_sq_alg",
+    "RoughRicciPolytopes.offDiagPairs",
+    "RoughRicciPolytopes.opNorm_matToCLM_le_of_rowSum_le",
+    "RoughRicciPolytopes.CanonicalMidsphere3.stereo_tangency_normSq_alg",
+    "RoughRicciPolytopes.sphericalCurvature_pos",
+    "RoughRicciPolytopes.v7_spherical_curv_pos",
+    "RoughRicciPolytopes.riemannianVolume_dynamic_plan_with_tail",
+    "RoughRicciPolytopes.sphericalVoronoiRadius_pos"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_riccati_split_alg\n    (ric K\u03b8Sq u00 rowSq diagSq offDiagSq : \u211d)\n    (hric : K\u03b8Sq \u2264 ric) (hrow : 0 \u2264 rowSq) (hdiag : 0 \u2264 diagSq) (hoff : 0 \u2264 offDiagSq) :\n    (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) \u2264\n      -K\u03b8Sq - diagSq :=\n  by\n  unfold K\u03b8Sq\n  unfold rowSq\n  unfold diagSq\n  unfold offDiagSq\n  unfold ric\n  unfold u00\n  have h1 : -ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq) = -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq := by\n    ring\n  have h2 : -(u00 ^ 2 + rowSq) = -u00 ^ 2 - rowSq := by\n    ring\n  have h3 : (h1).1 - (h2.1) = -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq - (-u00 ^ 2 - rowSq) := by\n    ring\n  have h4 : (h3).1 - (h2.1) = -ric - rowSq - diagSq - offDiagSq := by\n    ring\n  have h5 : -ric - rowSq - diagSq - offDiagSq \u2264 -ric - rowSq - diagSq := by\n    apply offDiagSq.le\n  have h6 : -ric - rowSq - diagSq \u2264 -K\u03b8Sq - rowSq - diagSq := by\n    apply hric.le\n    rlemma (by rw [mul_add])\n  have h7 : -ric - rowSq - diagSq \u2264 -K\u03b8Sq - diagSq := by\n    apply h6.le\n    rlemma (by rw [add_sub])\n  have h8 : -ric - rowSq - diagSq - offDiagSq \u2264 -ric - rowSq - diagSq := by\n    apply h5\n  have h9 : -ric - rowSq - diagSq - offDiagSq \u2264 -K\u03b8Sq - diagSq := by\n    apply h7\n  exact h9",
+      "proof_body": "by\n  unfold K\u03b8Sq\n  unfold rowSq\n  unfold diagSq\n  unfold offDiagSq\n  unfold ric\n  unfold u00\n  have h1 : -ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq) = -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq := by\n    ring\n  have h2 : -(u00 ^ 2 + rowSq) = -u00 ^ 2 - rowSq := by\n    ring\n  have h3 : (h1).1 - (h2.1) = -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq - (-u00 ^ 2 - rowSq) := by\n    ring\n  have h4 : (h3).1 - (h2.1) = -ric - rowSq - diagSq - offDiagSq := by\n    ring\n  have h5 : -ric - rowSq - diagSq - offDiagSq \u2264 -ric - rowSq - diagSq := by\n    apply offDiagSq.le\n  have h6 : -ric - rowSq - diagSq \u2264 -K\u03b8Sq - rowSq - diagSq := by\n    apply hric.le\n    rlemma (by rw [mul_add])\n  have h7 : -ric - rowSq - diagSq \u2264 -K\u03b8Sq - diagSq := by\n    apply h6.le\n    rlemma (by rw [add_sub])\n  have h8 : -ric - rowSq - diagSq - offDiagSq \u2264 -ric - rowSq - diagSq := by\n    apply h5\n  have h9 : -ric - rowSq - diagSq - offDiagSq \u2264 -K\u03b8Sq - diagSq := by\n    apply h7\n  exact h9",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_riccati_split_alg_1.lean:77:5: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_riccati_split_alg_1.lean:77:10: error: unexpected token '('; expected identifier",
+      "error_class": "syntax",
+      "latency_ms": 75764.94,
+      "lean_ms": 12548.91,
+      "tokens": 553,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_riccati_split_alg\n    (ric K\u03b8Sq u00 rowSq diagSq offDiagSq : \u211d)\n    (hric : K\u03b8Sq \u2264 ric) (hrow : 0 \u2264 rowSq) (hdiag : 0 \u2264 diagSq) (hoff : 0 \u2264 offDiagSq) :\n    (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) \u2264\n      -K\u03b8Sq - diagSq :=\n  by\n  constructor\n  \u00b7 simp [add_comm, mul_add, sub_add, sub_sub]\n    have h_sub : -ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq) - (-(u00 ^ 2 + rowSq)) =\n      -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq + u00 ^ 2 + rowSq := by\n      ring\n    simp [add_comm, sub_sub] at h_sub\n    have h_final : -ric - rowSq - diagSq - offDiagSq = -ric - rowSq - diagSq - offDiagSq := by\n      ring\n    rw [h_sub] at h_final\n    \u00b7 exact (hric.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n      \u00b7 rw [mul_add]\n      \u00b7 rw [mul_add]\n      \u00b7 rw [mul_add]\n    \u00b7 exact (hoff.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n  \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 mut_neq\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]",
+      "proof_body": "by\n  constructor\n  \u00b7 simp [add_comm, mul_add, sub_add, sub_sub]\n    have h_sub : -ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq) - (-(u00 ^ 2 + rowSq)) =\n      -ric - u00 ^ 2 - 2 * rowSq - diagSq - offDiagSq + u00 ^ 2 + rowSq := by\n      ring\n    simp [add_comm, sub_sub] at h_sub\n    have h_final : -ric - rowSq - diagSq - offDiagSq = -ric - rowSq - diagSq - offDiagSq := by\n      ring\n    rw [h_sub] at h_final\n    \u00b7 exact (hric.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n      \u00b7 rw [mul_add]\n      \u00b7 rw [mul_add]\n      \u00b7 rw [mul_add]\n    \u00b7 exact (hoff.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n  \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 mut_neq\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]\n    \u00b7 rw [mul_add]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_riccati_split_alg_2.lean:80:7: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 91409.67,
+      "lean_ms": 5259.74,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "lemma ricci_pos_riccati_split_alg\n    (ric K\u03b8Sq u00 rowSq diagSq offDiagSq : \u211d)\n    (hric : K\u03b8Sq \u2264 ric) (hrow : 0 \u2264 rowSq) (hdiag : 0 \u2264 diagSq) (hoff : 0 \u2264 offDiagSq) :\n    (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) \u2264\n      -K\u03b8Sq - diagSq :=\n  by\n  constructor\n  \u00b7 yeurt\n    have h_lhs : (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) =\n        -ric - rowSq - diagSq - offDiagSq := by\n        simp [add_comm, sub_sub, mul_add]\n        ring\n    have h_rhs : -K\u03b8Sq - diagSq = -K\u03b8Sq - diagSq := by\n      rfl\n    \u00b7 have h_reduced : -ric - rowSq - diagSq - offDiagSq \u2264 -K\u03b8Sq - rowSq - diagSq := by\n        -- -ric \u2264 -K\u03b8Sq\n        have h_ric : -ric \u2264 -K\u03b8Sq := (hric.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n        -- -offDiagSq \u2264 0\n        have h_off : -offDiagSq \u2264 0 := (hoff.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n        -- Combine: -ric - offDiagSq \u2264 -K\u03b8Sq\n        have h_combo : -ric - offDiagSq \u2264 -K\u03b8Sq := (h_ric.mp (by rw [mul_add]; ring)).mp (h_off.mp (by rw [mul_add]; ring))\n        -- -rowSq - diagSq \u2264 -rowSq - diagSq (identity)\n        rw [mul_add]\n        apply h_combo\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [",
+      "proof_body": "by\n  constructor\n  \u00b7 yeurt\n    have h_lhs : (-ric - (u00 ^ 2 + 2 * rowSq + diagSq + offDiagSq)) - (-(u00 ^ 2 + rowSq)) =\n        -ric - rowSq - diagSq - offDiagSq := by\n        simp [add_comm, sub_sub, mul_add]\n        ring\n    have h_rhs : -K\u03b8Sq - diagSq = -K\u03b8Sq - diagSq := by\n      rfl\n    \u00b7 have h_reduced : -ric - rowSq - diagSq - offDiagSq \u2264 -K\u03b8Sq - rowSq - diagSq := by\n        -- -ric \u2264 -K\u03b8Sq\n        have h_ric : -ric \u2264 -K\u03b8Sq := (hric.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n        -- -offDiagSq \u2264 0\n        have h_off : -offDiagSq \u2264 0 := (hoff.mp (by rw [mul_add]; ring)).mp (by rw [mul_add]; ring)\n        -- Combine: -ric - offDiagSq \u2264 -K\u03b8Sq\n        have h_combo : -ric - offDiagSq \u2264 -K\u03b8Sq := (h_ric.mp (by rw [mul_add]; ring)).mp (h_off.mp (by rw [mul_add]; ring))\n        -- -rowSq - diagSq \u2264 -rowSq - diagSq (identity)\n        rw [mul_add]\n        apply h_combo\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [mul_add]\n        \u00b7 rw [",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/SphericalSmoothHypersurfaceCD.ricci_pos_riccati_split_alg_3.lean:60:5: error: unknown tactic",
+      "error_class": "syntax",
+      "latency_ms": 85701.35,
+      "lean_ms": 10524.19,
+      "tokens": 640,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 109208.48,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 120130.22,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}

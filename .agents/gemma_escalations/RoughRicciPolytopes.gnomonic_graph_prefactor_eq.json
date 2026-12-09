@@ -1,0 +1,83 @@
+{
+  "declaration": "RoughRicciPolytopes.gnomonic_graph_prefactor_eq",
+  "raw_name": "gnomonic_graph_prefactor_eq",
+  "spec_file": "/Users/pablosuarez/.gemini/antigravity/brain/f49d182c-a78f-416b-9046-a880fcb264ab/scratch/GnomonicHemisphereCD_T0.lean",
+  "milestone": "P2-W3",
+  "tier": "T0",
+  "statement": "theorem gnomonic_graph_prefactor_eq {d : \u2115} {\u03c2 R_out \u2113_min \u2113_max : \u211d} (hd : 3 \u2264 d)\n    (hR : 0 < R_out) (hlmin : 0 < \u2113_min) (hlmax : 0 < \u2113_max) :\n    2 * (\u2113_max / \u2113_min) * \u03c2 / Real.sqrt (((d : \u211d) - 2) * \u2113_max ^ 2 / R_out ^ 2) =\n      2 * \u03c2 * R_out / (Real.sqrt ((d : \u211d) - 2) * \u2113_min)",
+  "max_attempts": 5,
+  "escalated_at": "2026-12-09T09:06:34Z",
+  "retrieved_premises": [
+    "RoughRicciPolytopes.v7_pos_graph_lambda_eq",
+    "RoughRicciPolytopes.posGraphStrongScale",
+    "RoughRicciPolytopes.pos_graph_nonvacuous_iff",
+    "RoughRicciPolytopes.posGraphLambdaScale",
+    "RoughRicciPolytopes.posGraphWeakScale",
+    "RoughRicciPolytopes.v3_graph_transfer_kappa_pos",
+    "RoughRicciPolytopes.crossPolytope_edgeLengths",
+    "RoughRicciPolytopes.v7_pos_graph_bm_rad_eq",
+    "RoughRicciPolytopes.lem_cauchy_planar_slice_diam",
+    "RoughRicciPolytopes.cor_mixing_time_of"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "think": false,
+      "candidate_code": "theorem gnomonic_graph_prefactor_eq {d : \u2115} {\u03c2 R_out \u2113_min \u2113_max : \u211d} (hd : 3 \u2264 d)\n    (hR : 0 < R_out) (hlmin : 0 < \u2113_min) (hlmax : 0 < \u2113_max) :\n    2 * (\u2113_max / \u2113_min) * \u03c2 / Real.sqrt (((d : \u211d) - 2) * \u2113_max ^ 2 / R_out ^ 2) =\n      2 * \u03c2 * R_out / (Real.sqrt ((d : \u211d) - 2) * \u2113_min) :=\n  by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    have h1 : 3 \u2264 d := hd\n    linarith\n  have h_denom : (d : \u211d) - 2 > 0 := h_pos\n  have h_real_sqrt : 0 < (d : \u211d) - 2 := h_denom\n  have h_R_out_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  \n  -- Simplify the LHS: 2 * (\u2113_max / \u2113_min) * \u03c2 / (sqrt((d-2)*\u2113_max^2/R_out^2))\n  -- = 2 * (\u2113_max / \u2113_min) * \u03c2 * (R_out / (sqrt(d-2)*\u2113_max))\n  -- = 2 * \u03c2 * (R_out / (\u2113_min * sqrt(d-2)))\n  \n  field_simp\n  rw [div_pow_neg, sqrt_sq]\n  field_simp\n  sfactor\n  field_simp\n  field_simp\n  simp",
+      "proof_body": "by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    have h1 : 3 \u2264 d := hd\n    linarith\n  have h_denom : (d : \u211d) - 2 > 0 := h_pos\n  have h_real_sqrt : 0 < (d : \u211d) - 2 := h_denom\n  have h_R_out_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  \n  -- Simplify the LHS: 2 * (\u2113_max / \u2113_min) * \u03c2 / (sqrt((d-2)*\u2113_max^2/R_out^2))\n  -- = 2 * (\u2113_max / \u2113_min) * \u03c2 * (R_out / (sqrt(d-2)*\u2113_max))\n  -- = 2 * \u03c2 * (R_out / (\u2113_min * sqrt(d-2)))\n  \n  field_simp\n  rw [div_pow_neg, sqrt_sq]\n  field_simp\n  sfactor\n  field_simp\n  field_simp\n  simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_1.lean:31:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_1.lean:17:4: error: linarith failed to find a contradiction\nd : \u2115\n\u03c2 R_out \u2113_min \u2113_max : \u211d\nhd : 3 \u2264 d\nhR : 0 < R_out\nhlmin : 0 < \u2113_min\nhlmax : 0 < \u2113_max\nh1 : 3 \u2264 d\na\u271d : \u2191d - 2 \u2264 0\n\u22a2 False\nfailed",
+      "error_class": "unknown identifier",
+      "latency_ms": 119022.44,
+      "lean_ms": 17850.76,
+      "tokens": 457,
+      "accepted": false
+    },
+    {
+      "attempt": 2,
+      "think": false,
+      "candidate_code": "theorem gnomonic_graph_prefactor_eq {d : \u2115} {\u03c2 R_out \u2113_min \u2113_max : \u211d} (hd : 3 \u2264 d)\n    (hR : 0 < R_out) (hlmin : 0 < \u2113_min) (hlmax : 0 < \u2113_max) :\n    2 * (\u2113_max / \u2113_min) * \u03c2 / Real.sqrt (((d : \u211d) - 2) * \u2113_max ^ 2 / R_out ^ 2) =\n      2 * \u03c2 * R_out / (Real.sqrt ((d : \u211d) - 2) * \u2113_min) :=\n  by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    linarith\n  have h_pos_sq : (d : \u211d) - 2 > 0 := h_pos\n  have h_den : 0 < (d : \u211d) - 2 := h_pos_sq\n  have h_den_pos : (d : \u211d) - 2 > 0 := h_den\n  have h_R_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  \n  -- Simplify the RHS/LHS terms\n  -- LHS: 2 * (\u2113_max / \u2113_min) * \u03c2 / (sqrt(d-2) * \u2113_max / R_out)\n  --    = 2 * (\u2113_max / \u2113_min) * \u03c2 * (R_out / (sqrt(d-2) * \u2113_max))\n  --    = 2 * \u03c2 * (R_out / (\u2113_min * sqrt(d-2)))\n  \n  field_simp\n  sfactor\n  field_simp\n  sfactor\n  field_simp\n  field_simp\n  simp",
+      "proof_body": "by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    linarith\n  have h_pos_sq : (d : \u211d) - 2 > 0 := h_pos\n  have h_den : 0 < (d : \u211d) - 2 := h_pos_sq\n  have h_den_pos : (d : \u211d) - 2 > 0 := h_den\n  have h_R_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  \n  -- Simplify the RHS/LHS terms\n  -- LHS: 2 * (\u2113_max / \u2113_min) * \u03c2 / (sqrt(d-2) * \u2113_max / R_out)\n  --    = 2 * (\u2113_max / \u2113_min) * \u03c2 * (R_out / (sqrt(d-2) * \u2113_max))\n  --    = 2 * \u03c2 * (R_out / (\u2113_min * sqrt(d-2)))\n  \n  field_simp\n  sfactor\n  field_simp\n  sfactor\n  field_simp\n  field_simp\n  simp",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_2.lean:30:3: error: unknown tactic\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_2.lean:16:4: error: linarith failed to find a contradiction\nd : \u2115\n\u03c2 R_out \u2113_min \u2113_max : \u211d\nhd : 3 \u2264 d\nhR : 0 < R_out\nhlmin : 0 < \u2113_min\nhlmax : 0 < \u2113_max\na\u271d : \u2191d - 2 \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_2.lean:14:2: error: unsolved goals",
+      "error_class": "unsolved goals",
+      "latency_ms": 140969.95,
+      "lean_ms": 16975.69,
+      "tokens": 469,
+      "accepted": false
+    },
+    {
+      "attempt": 3,
+      "think": false,
+      "candidate_code": "theorem gnomonic_graph_prefactor_eq {d : \u2115} {\u03c2 R_out \u2113_min \u2113_max : \u211d} (hd : 3 \u2264 d)\n    (hR : 0 < R_out) (hlmin : 0 < \u2113_min) (hlmax : 0 < \u2113_max) :\n    2 * (\u2113_max / \u2113_min) * \u03c2 / Real.sqrt (((d : \u211d) - 2) * \u2113_max ^ 2 / R_out ^ 2) =\n      2 * \u03c2 * R_out / (Real.sqrt ((d : \u211d) - 2) * \u2113_min) :=\n  by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    linarith\n  have h_den : 0 < (d : \u211d) - 2 := h_pos\n  have h_R_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  field_simp [h_den, h_lmin_pos]\n  field_simp [h_lmax_pos, h_R_pos]\n  simp [h_den]",
+      "proof_body": "by\n  have h_pos : (d : \u211d) - 2 > 0 := by\n    linarith\n  have h_den : 0 < (d : \u211d) - 2 := h_pos\n  have h_R_pos : 0 < R_out := hR\n  have h_lmax_pos : 0 < \u2113_max := hlmax\n  have h_lmin_pos : 0 < \u2113_min := hlmin\n  field_simp [h_den, h_lmin_pos]\n  field_simp [h_lmax_pos, h_R_pos]\n  simp [h_den]",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_3.lean:16:4: error: linarith failed to find a contradiction\nd : \u2115\n\u03c2 R_out \u2113_min \u2113_max : \u211d\nhd : 3 \u2264 d\nhR : 0 < R_out\nhlmin : 0 < \u2113_min\nhlmax : 0 < \u2113_max\na\u271d : \u2191d - 2 \u2264 0\n\u22a2 False\nfailed\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_3.lean:22:2: error: `field_simp` made no progress on the goal",
+      "error_class": "other",
+      "latency_ms": 120426.94,
+      "lean_ms": 16734.26,
+      "tokens": 312,
+      "accepted": false
+    },
+    {
+      "attempt": 4,
+      "think": true,
+      "candidate_code": "theorem gnomonic_graph_prefactor_eq {d : \u2115} {\u03c2 R_out \u2113_min \u2113_max : \u211d} (hd : 3 \u2264 d)\n    (hR : 0 < R_out) (hlmin : 0 < \u2113_min) (hlmax : 0 < \u2113_max) :\n    2 * (\u2113_max / \u2113_min) * \u03c2 / Real.sqrt (((d : \u211d) - 2) * \u2113_max ^ 2 / R_out ^ 2) =\n      2 * \u03c2 * R_out / (Real.sqrt ((d : \u211d) - 2) * \u2113_min) :=\n  by\n  have h_pos : 3 \u2264 d := hd\n      have h_gt_2 : (d : \u211d) > 2 := by\n        linarith",
+      "proof_body": "by\n  have h_pos : 3 \u2264 d := hd\n      have h_gt_2 : (d : \u211d) > 2 := by\n        linarith",
+      "compiler_error": "/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_4.lean:14:2: error: unsolved goals\nd : \u2115\n\u03c2 R_out \u2113_min \u2113_max : \u211d\nhd : 3 \u2264 d\nhR : 0 < R_out\nhlmin : 0 < \u2113_min\nhlmax : 0 < \u2113_max\nh_pos : 3 \u2264 d\n\u22a2 2 * (\u2113_max / \u2113_min) * \u03c2 / \u221a((\u2191d - 2) * \u2113_max ^ 2 / R_out ^ 2) = 2 * \u03c2 * R_out / (\u221a(\u2191d - 2) * \u2113_min)\n/Users/pablosuarez/.gemini/antigravity/worktrees/9972aa83-9559-4992-90ca-2a2000e4b926/swarm-worker-p2-w3-gnomonic-ea4b664e/.agents/gemma_scratch/RoughRicciPolytopes.gnomonic_graph_prefactor_eq_4.lean:16:6: error: unexpected token 'have'; expected command",
+      "error_class": "unsolved goals",
+      "latency_ms": 213925.41,
+      "lean_ms": 16799.03,
+      "tokens": 1024,
+      "accepted": false
+    },
+    {
+      "attempt": 5,
+      "think": true,
+      "candidate_code": "",
+      "compiler_error": "error: Empty response from model.",
+      "error_class": "other",
+      "latency_ms": 207841.64,
+      "lean_ms": 0.0,
+      "tokens": 1024,
+      "accepted": false
+    }
+  ]
+}
