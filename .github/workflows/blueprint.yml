@@ -62,7 +62,7 @@ jobs:
           lake exe cache get
           LEAN_NUM_THREADS=2 lake build --wfail
           bash tools/collect_axioms.sh
-          ! grep -rni 'dcg' RoughRicciPolytopes/ Checks/ .agents/gemma_escalations/ blueprint/src/content.tex report/executive_report_2026_complete.tex AUDIT_ALEXANDROV_SPECTRAL_2026.md README.md
+          ! grep -rni 'dcg' RoughRicciPolytopes/ Checks/ .agents/gemma_escalations/ blueprint/src/content.tex report/executive_report_2026_complete.tex report/positive_rough_ricci_2026_report.tex AUDIT_ALEXANDROV_SPECTRAL_2026.md AUDIT_POSITIVE_ROUGH_RICCI_2026.md README.md
 
       - name: Build Blueprint PDF
         working-directory: blueprint/src
@@ -83,7 +83,9 @@ jobs:
             report/executive_report_v3_2026.pdf \
             report/executive_report_v7_2026.pdf \
             report/executive_report_2026_complete.pdf \
-            report/blueprint_dep_graph_alexandrov_spectral_2026.pdf; do
+            report/blueprint_dep_graph_alexandrov_spectral_2026.pdf \
+            report/positive_rough_ricci_2026_report.pdf \
+            report/blueprint_dep_graph_positive_rough_ricci_2026.pdf; do
             if [ -f "$pdf" ]; then
               cp "$pdf" "blueprint/web/$(basename "$pdf")" || true
             fi
